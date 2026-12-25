@@ -1,0 +1,15 @@
+TASK=mag_check START=2026-12-24T15:43:43+03:00 LOG=logs/mag_check_20261224_154343_kgMAoYCn.log
+3.12.16
+PASS reference ranking metrics
+PASS forbidden inputs
+PASS pause PAUSED resume at 2
+PASS stop STOPPED resume at 4
+PASS pause PAUSED resume at 6
+PASS process killed and recovered 7
+PASS committed steps unchanged, all 15 unique
+PASS independent user-level quality and latency recalculation
+PASS exports, 90 rows, 11520 individual lists, 18 comparisons, SVG, reproducibility
+SYNTHETIC sample/MAG_DEMO_f403cd2485803042.zip
+PASS clean server shutdown, history and independent run identifiers
+PASS corrupt step rejected on resume and export, prior run still available
+END=2026-12-24T15:43:58+03:00 STATUS=PASS EXIT=0

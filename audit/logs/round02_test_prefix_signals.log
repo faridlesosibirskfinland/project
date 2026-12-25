@@ -1,0 +1,14 @@
+test_basket_signal (__main__.Signals.test_basket_signal) ... ok
+test_chat_ambiguity_and_neighbours (__main__.Signals.test_chat_ambiguity_and_neighbours) ... ok
+test_cold_signals_and_negative_sampling (__main__.Signals.test_cold_signals_and_negative_sampling) ... ok
+test_context_time (__main__.Signals.test_context_time) ... ok
+test_markov_repeat_and_no_successor (__main__.Signals.test_markov_repeat_and_no_successor) ... ok
+test_prefix_order_and_padding (__main__.Signals.test_prefix_order_and_padding) ... ok
+test_rerank_objectives (__main__.Signals.test_rerank_objectives) ... ok
+test_session_neighbour_symmetry (__main__.Signals.test_session_neighbour_symmetry) ... ok
+test_training_time_group_mask (__main__.Signals.test_training_time_group_mask) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 1.926s
+
+OK

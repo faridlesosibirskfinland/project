@@ -1,0 +1,24 @@
+{
+  "session": "session_20261224_172846_88551712",
+  "stage": "FINISHED",
+  "capture": "FINAL",
+  "all_cells_by_method": 84,
+  "partial_methods": 19,
+  "no_real_cells": 19,
+  "real_cells": 486,
+  "pending_cells": 52,
+  "priority_cells": 27,
+  "rounds": 4,
+  "unit_or_example_only": 19,
+  "local_retest_passed": 3,
+  "science": "NOT_EVALUATED",
+  "init": "INCOMPLETE",
+  "unreviewed_conflicts": [
+    "UNVERIFIED_ROUNDS_03_04"
+  ],
+  "notes": [
+    "Раунд 03 требует отдельной проверки кода, записей или статуса команды.",
+    "Раунд 04 требует отдельной проверки кода, записей или статуса команды.",
+    "Не объединять автоматически. Незавершённые раунды 03, 04. См. 00_QUEUE_RU.md."
+  ]
+}

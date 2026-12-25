@@ -1,0 +1,16 @@
+TASK=test39start START=2026-12-25T02:47:49+03:00 LOG=logs/inspect8_test39start_20261225_024749_596b3ec5.log
+TASK=mag_check START=2026-12-25T02:47:50+03:00 LOG=logs/mag_check_20261225_024749_iX2Mqebg.log
+PYTHON 3.9.25 data25/py/cpython-3.9-linux-x86_64-gnu/bin/python3
+PASS reference ranking metrics
+PASS forbidden inputs
+PASS pause PAUSED resume at 2
+PASS stop STOPPED resume at 4
+PASS pause PAUSED resume at 6
+PASS process killed and recovered 7
+PASS committed steps unchanged, all 15 unique
+PASS independent user-level quality and latency recalculation
+PASS exports, 90 rows, 11520 individual lists, 18 comparisons, SVG, reproducibility
+PASS clean server shutdown, history and independent run identifiers
+PASS corrupt step rejected on resume and export, prior run still available
+END=2026-12-25T02:48:03+03:00 STATUS=PASS EXIT=0
+END=2026-12-25T02:48:03+03:00 STATUS=PASS EXIT=0

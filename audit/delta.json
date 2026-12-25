@@ -1,0 +1,27 @@
+{
+  "base_owner1": {
+    "scores": 4,
+    "output": 0,
+    "queries": 0
+  },
+  "owner1_owner2": {
+    "scores": 123,
+    "output": 118,
+    "queries": 2
+  },
+  "owner1_replay1": {
+    "scores": 244,
+    "output": 52,
+    "queries": 0
+  },
+  "owner2_replay2": {
+    "scores": 242,
+    "output": 52,
+    "queries": 0
+  },
+  "replay2_checked": {
+    "scores": 0,
+    "output": 0,
+    "queries": 0
+  }
+}

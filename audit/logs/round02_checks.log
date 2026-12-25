@@ -1,0 +1,16 @@
+CONTROL_PASS independent_counts
+CONTROL_PASS determinism
+CONTROL_PASS mean_rating
+CONTROL_PASS EASE_ridge
+CONTROL_PASS SVD_truncation
+CONTROL_PASS KMeans_frequency
+CONTROL_PASS KMeans_neighbor
+CONTROL_PASS hidden_catalog
+CONTROL_PASS hidden_users
+CONTROL_PASS no_known_candidates
+CONTROL_PASS nan
+CONTROL_PASS shape
+CONTROL_PASS empty_catalog
+CONTROL_PASS probability
+CONTROL_PASS missing_simulator
+CONTROL_PASS missing_graph

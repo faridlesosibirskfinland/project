@@ -1,0 +1,1005 @@
+--- /dev/null
++++ b/scripts/audit_prefixes.py
+@@ -0,0 +1,69 @@
++"""Aggregate diagnostics only. Reproduce flat candidate scores without printing data.
++
++Run from the copy root with python3 -I scripts/audit_prefixes.py. This is
++separate from the fixed checker. No artificial inputs, training series or metrics.
++"""
++import json
++from collections import Counter
++from pathlib import Path
++import sys
++import numpy as np
++
++sys.path.insert(0, str(Path(__file__).resolve().parent))
++from probe import inputs, verify
++from core import scoring
++
++TASKS = set('R05 R06 R07 R08 R09 R10 R11 R12 R19 R21'.split())
++
++
++def audit():
++    scope = json.loads(Path('scope.json').read_text())
++    with Path('logs/candidate_01.jsonl').open() as stream:
++        old = {(r['profile'],r['task'],r['method']): r for r in map(json.loads,stream)}
++    totals = Counter()
++    for profile in scope['dataset_profiles']:
++        rows = [r for r in scope['cells'] if r['dataset']==profile and r['task'] in TASKS]
++        if not rows:
++            continue
++        path = Path('samples') / (profile+'.npz')
++        if not path.is_file():
++            totals['missing'] += len(rows)
++            print(profile,'missing',len(rows))
++            continue
++        with np.load(path,allow_pickle=False) as pack:
++            data = dict(pack)
++        for row in rows:
++            task, method = row['task'],row['method']
++            prev = old[profile,task,method]
++            if method in ('KBRD','KGSF') and 'kg' not in data:
++                totals['missing_graph'] += 1
++                continue
++            d,x,pool,active = inputs(profile,task,data)
++            scores = scoring(method,d,x,task)
++            rec = verify(scores,x,pool,active,task,method,d)
++            totals['checked'] += 1
++            if prev['scores'] != rec['scores']:
++                totals['changed_scores'] += 1
++            if prev['queries'] != rec['queries']:
++                print(profile,task,method,'queries before/after',prev['queries'],rec['queries'])
++            requests = np.flatnonzero(active & (pool.sum(1)>=5))[:8]
++            flat = sum(np.ptp(scores[u,pool[u]]) < 1e-10 for u in requests)
++            if flat:
++                print(profile,task,method,'flat',flat,'of',len(requests))
++            if task in ('R07','R09','R12') and method=='Markov-1':
++                # Check that a flat zero is explained by missing outgoing
++                # edges from all items in the final visible group.
++                sources = set()
++                for u in np.flatnonzero(d.get('train_rows',np.ones(len(x),bool))):
++                    valid = (d['seq'][u]>=0) & (d['clock'][u]<d['clock'][u,-1])
++                    sources.update(d['seq'][u,valid])
++                for u in requests:
++                    end = (d['seq'][u]>=0) & (d['clock'][u]==d['clock'][u,-1])
++                    missing = sources.isdisjoint(d['seq'][u,end])
++                    if missing != (not scores[u].any()):
++                        raise AssertionError('unexplained transition result')
++    print(dict(totals))
++
++
++if __name__ == '__main__':
++    audit()
+--- a/scripts/core.py
++++ b/scripts/core.py
+@@ -165,10 +165,12 @@
+ def rerank(m,d,x):
+     z=original(x);pop=x.sum(0);g=norm(d['V']);s=g@g.T
+     tail=(pop<=np.median(pop)).astype(int)
+-    out=np.full_like(x,-1.)
++    out=np.full(x.shape,-1.)
+     for u,r in enumerate(z):
+-        pool=[i for i in np.argsort(-r,kind='stable') if not d['mask'][u,i]][:100]
+-        rel=r/(r.max()+1e-9);chosen=[]
++        allowed=d['shortlist'][u] if 'shortlist' in d else d['mask'][u]==0
++        pool=[i for i in np.argsort(-r,kind='stable') if allowed[i]][:100]
++        if not pool:continue
++        rel=r/(r[pool].max()+1e-9);chosen=[]
+         if m=='OriginalOrder':
+             out[u,pool]=np.arange(len(pool),0,-1);continue
+         while pool and len(chosen)<10:
+@@ -185,11 +187,18 @@
+     a,b=x.shape
+     pop=lambda w:np.broadcast_to(w,(a,b)).copy()
+     if m=='Random':return rng.random(x.shape)
+-    if m=='MostPopular':return pop(x.sum(0))
++    if m=='MostPopular':
++        if task=='R19':return pop(d['replies'].sum(0))
++        if task in ('R10','R11'):return pop(d['orders'].sum((0,1)))
++        return pop(x[d['train_rows']].sum(0) if 'train_rows' in d else x.sum(0))
+     if m=='RecentPop':
+         t=d['last'];return pop((x*(t>=np.quantile(t[x>0],.8))).sum(0))
+     if m=='UserKNN':return keep(sim(x))@x
+-    if m=='ItemKNN':return original(x)
++    if m=='ItemKNN':
++        if task=='R09':return x@keep(sim(x[d['train_rows']].T))
++        if task=='R11':
++            return d['visible']@keep(sim(d['orders'].reshape(-1,b).T))
++        return original(x)
+     if m=='AsymKNN':
+         n=np.maximum(1,x.sum(0))
+         w=x.T@x/(n[:,None]**.3*n[None,:]**.7);np.fill_diagonal(w,0)
+@@ -231,32 +240,56 @@
+         if m=='CF+CBF':return .6*cf+.4*norm(cb)
+         return np.where((x.sum(0)<3)[None,:]|(x.sum(1)<4)[:,None],cb,cf)
+     if m=='CohortPop':
+-        w=d['U']@d['U'].T
+-        return rows(w)@x+.1*pop(x.mean(0))
++        fit=d.get('train_rows',slice(None))
++        w=d['U']@d['U'][fit].T
++        return rows(w)@x[fit]+.1*pop(x[fit].mean(0))
+     if m=='Markov-1':
++        from prefixes import add_transitions
+         seq=d['seq'];mat=np.zeros((b,b))
+-        for ss in seq:
+-            t=ss[ss>=0];np.add.at(mat,(t[:-1],t[1:]),1)
++        for u in np.flatnonzero(d.get('train_rows',np.ones(a,bool))):
++            valid=seq[u]>=0
++            add_transitions(mat,seq[u,valid],d['clock'][u,valid] if 'clock' in d else None)
+         if not mat.sum():raise ValueError('no transitions')
+-        return rows(mat)[seq[:,-1]]
++        transition=rows(mat)
++        out=np.zeros_like(x,dtype=float)
++        for u in np.flatnonzero(seq[:,-1]>=0):
++            last=seq[u,-1:]
++            if 'clock' in d:
++                last=seq[u,(seq[u]>=0)&(d['clock'][u]==d['clock'][u,-1])]
++            out[u]=transition[last].mean(0)
++        return out
+     if m in ['SKNN','V-SKNN','MentionKNN','PlaylistKNN']:
++        if m=='MentionKNN' and 'contexts' in d:
++            w=norm(x)@norm(d['contexts']).T
++            return keep(w)@d['replies']
+         z=x
+         if m=='V-SKNN':
+             z=np.zeros_like(x)
+             for i,ss in enumerate(d['seq']):
+-                for j,t in enumerate(ss):
+-                    if t>=0:z[i,t]=j+1
++                valid=ss[ss>=0]
++                for j,t in enumerate(valid):z[i,t]=j+1
+         w=norm(z)@norm(x).T;np.fill_diagonal(w,0)
++        if 'train_rows' in d:w[:,~d['train_rows']]=0
+         return keep(w)@(d['response'] if m=='MentionKNN' else x)
+     if m in ['PersonalFreq','LastBasket','TIFU-KNN','CoVisit','Apriori-Lift']:
+         o=d['orders'];flat=o.reshape(-1,b);flat=flat[flat.sum(1)>0]
+         if m=='LastBasket':return o[:,-1]
+         if m=='PersonalFreq':return o.sum(1)
+         if m=='TIFU-KNN':
+-            z=(o.reshape(a,4,3,b)*np.array([.64,.8,1])[None,None,:,None]).mean(2)
++            # The compact sample has at most 12 baskets. Align short fixtures
++            # to the same four groups, with the newest order on the right.
++            recent=np.zeros((a,12,b))
++            recent[:,-min(12,o.shape[1]):]=o[:,-12:]
++            z=(recent.reshape(a,4,3,b)*np.array([.64,.8,1])[None,None,:,None]).mean(2)
+             v=(z*(.75**np.arange(3,-1,-1))[None,:,None]).mean(1)
+             dist=((v[:,None]-v)**2).sum(2);np.fill_diagonal(dist,np.inf)
+-            return .6*v+.4*v[dist.argsort(1)[:,:5]].mean(1)
++            dist[:,~v.any(1)]=np.inf
++            out=v.copy()
++            for u,row in enumerate(dist):
++                neighbours=np.argsort(row,kind='stable')[:5]
++                neighbours=neighbours[np.isfinite(row[neighbours])]
++                if neighbours.size:out[u]=.6*v[u]+.4*v[neighbours].mean(0)
++            return out
+         c=flat.T@flat;np.fill_diagonal(c,0)
+         if m=='Apriori-Lift':
+             support=flat.sum(0);c*=len(flat)/np.maximum(1,support[:,None]*support)
+@@ -268,7 +301,7 @@
+             h=((d['clock'][:,-1]//3600)%24).astype(int)//4
+             z=((d['last']//3600)%24).astype(int)//4
+             return np.stack([(x*(z==q)).sum(0) for q in h])
+-        g=d['coords'];dist=np.linalg.norm(g[d['seq'][:,-1],None]-g,axis=2)
++        g=d['coords'];dist=np.linalg.norm(g[d['seq'][:,-1].clip(min=0),None]-g,axis=2)
+         return pop(x.sum(0))/(.01+dist)
+     if m in ('FeasiblePop','RuleFilter','WeightedUtility','CaseKNN'):
+         dist=np.linalg.norm(d['origin'][:,None]-d['coords'],axis=2)
+--- a/scripts/neural.py
++++ b/scripts/neural.py
+@@ -85,8 +85,14 @@
+         return train([w,linear],step)
+     if name in ('Two-Tower','TextEncoder-Cos','LightFM'):
+         A=T.eye(a);B=T.eye(b)
+-        if 'U' in d and task=='R05':A=unit(f(d['U']))
++        if task=='R05':A=unit(f(d['U']))
++        if task=='R06' and 'V' not in d:raise KeyError('cold item features')
+         if 'V' in d and task in ('R03','R04','R06','R23'):B=unit(f(d['V']))
++        def loss(s):
++            if task=='R06':
++                fit=T.as_tensor(d['train_items'])
++                return pairs(s[:,fit],x[:,fit])
++            return pairs(s,x)
+         if name=='TextEncoder-Cos':
+             t=f(d['text'])
+             if not t.sum():raise ValueError('missing tokens')
+@@ -99,13 +105,13 @@
+             U=init(A.shape[1]);V=init(B.shape[1]);bias=init(A.shape[1],1);ib=init(B.shape[1],1)
+             def step(tr):
+                 s=(A@U)@(B@V).T+A@bias+(B@ib).T
+-                return s,pairs(s,x)
++                return s,loss(s)
+             return train([U,V,bias,ib],step)
+         qa=nn.Sequential(nn.Linear(A.shape[1],16),nn.ReLU(),nn.Linear(16,k))
+         qb=nn.Sequential(nn.Linear(B.shape[1],16),nn.ReLU(),nn.Linear(16,k))
+         def step(tr):
+             s=unit(qa(A))@unit(qb(B)).T
+-            return s,pairs(s,x)
++            return s,loss(s)
+         return train([qa,qb],step)
+     if name in ('MultiDAE','MultiVAE','RecVAE','DiffRec'):
+         vae=name in ('MultiVAE','RecVAE')
+@@ -235,11 +241,19 @@
+         return train([u,v,rel,tail,linear],step)
+     if name=='DREAM':
+         O=f(d['orders']);rnn=nn.RNN(k,k,batch_first=True)
++        valid=O.any(2)
++        fit=valid[:,:-1]&valid[:,1:]
++        if not fit.any():raise ValueError('no completed basket transition')
+         def step(tr):
+             z=(O[:,:,:,None]*v).masked_fill(O[:,:,:,None]==0,-1e6).max(2).values
+             z=T.where(z< -1e5,T.zeros_like(z),z)
+-            h,_=rnn(z);s=h@v.T
+-            return s[:,-1],F.binary_cross_entropy_with_logits(s[:,:-1],O[:,1:])
++            h=T.zeros(1,a,k);states=[]
++            for j in range(O.shape[1]):
++                _,next_h=rnn(z[:,j:j+1],h)
++                h=T.where(valid[:,j][None,:,None],next_h,h)
++                states.append(h[0])
++            s=T.stack(states,1)@v.T
++            return s[:,-1],F.binary_cross_entropy_with_logits(s[:,:-1][fit],O[:,1:][fit])
+         return train([v,rnn],step)
+     if name in ('FPMC','GRU4Rec','Caser','SASRec','BERT4Rec','RepeatNet','NARM','SR-GNN','STAN','TIGER','P5'):
+         from sequence import run
+--- /dev/null
++++ b/scripts/prefixes.py
+@@ -0,0 +1,195 @@
++"""Engineering splits on prepared arrays, with an explicit feature allowlist.
++
++The catalogue and row selection in the supplied samples are fixed. These
++per-row splits do not establish global chronology or undo sample selection.
++"""
++import numpy as np
++
++SEQUENTIAL = ('R07', 'R08', 'R09', 'R12')
++
++
++def history(data):
++    seq, clock = data['seq'], data['clock']
++    n, b = data['mask'].shape
++    if (seq.ndim != 2 or seq.shape != clock.shape or seq.shape[0] != n
++            or not seq.shape[1] or seq.dtype.kind not in 'iu'
++            or np.any((seq < -1) | (seq >= b))):
++        raise ValueError('invalid sequence shape or ID')
++    valid = seq >= 0
++    if np.any(valid[:, :-1] & ~valid[:, 1:]):
++        raise ValueError('only left padding is supported')
++    if not np.isfinite(clock[valid]).all() or np.any(
++            valid[:, :-1] & (clock[:, :-1] > clock[:, 1:])):
++        raise ValueError('invalid event chronology')
++    return seq, clock, valid
++
++
++def compact(seq, clock, keep):
++    """Right align and canonicalize ties, preserving repeats."""
++    s = np.full(seq.shape, -1, dtype=np.int64)
++    c = np.zeros_like(clock)
++    for u, mask in enumerate(keep):
++        items, times = seq[u, mask], clock[u, mask]
++        if len(items):
++            order = np.lexsort((items, times))
++            s[u, -len(items):] = items[order]
++            c[u, -len(items):] = times[order]
++    return s, c
++
++
++def aggregate(seq, clock, keep, shape):
++    s, c = compact(seq, clock, keep)
++    freq = np.zeros(shape)
++    last = np.zeros(shape, dtype=c.dtype)
++    for j in range(s.shape[1]):
++        u = np.flatnonzero(s[:, j] >= 0)
++        items = s[u, j]
++        freq[u, items] += 1
++        last[u, items] = c[u, j]
++    x = (freq > 0).astype(float)
++    return dict(seq=s, clock=c, freq=freq, last=last, mask=x.copy()), x
++
++
++def add_transitions(matrix, items, times):
++    """One unit of mass per adjacent pair of groups, none within a tie."""
++    if len(items) < 2:
++        return
++    if times is None or np.all(times[1:] != times[:-1]):
++        np.add.at(matrix, (items[:-1], items[1:]), 1)
++        return
++    groups = np.split(items, np.flatnonzero(times[1:] != times[:-1])+1)
++    for src, dst in zip(groups, groups[1:]):
++        np.add.at(matrix, (src[:, None], dst[None, :]), 1./(len(src)*len(dst)))
++
++
++def sequential(task, data):
++    seq, clock, valid = history(data)
++    shape = data['mask'].shape
++    query = np.ones(len(seq), dtype=bool)
++    if task == 'R09':
++        # Reserve a fixed block of sessions, independent of click identities.
++        query = np.arange(len(seq)) < min(8, len(seq)//2)
++    keep = valid & (~query[:, None] | (clock < clock[:, -1:]))
++    d, x = aggregate(seq, clock, keep, shape)
++    if task == 'R09':
++        d['train_rows'] = ~query
++    if task == 'R08' and 'text' in data:
++        d['text'] = data['text']
++    if task == 'R12':
++        d['coords'] = data['coords']
++    return d, x, np.ones(shape, bool), query & keep.any(1)
++
++
++def confirmed_turns(items, times, flags):
++    """A message with any unflagged film cannot be a respondent turn.
++
++    A flagged film must occur in a respondent turn. Only a unique remaining
++    message can establish that turn. Never guess which repetition was a reply.
++    """
++    excluded = set(times[flags[items] == 0])
++    confirmed = set()
++    for item in np.flatnonzero(flags):
++        possible = set(times[items == item]) - excluded
++        if not possible:
++            return []
++        if len(possible) == 1:
++            confirmed.update(possible)
++    return sorted(confirmed)
++
++
++def dialogue(data):
++    """Hold out entire dialogues. Use only verified turns in training pairs."""
++    s, c, valid = history(data)
++    flags = data['response']
++    keep = np.zeros_like(valid)
++    labels = np.zeros_like(flags)
++    query = np.arange(len(s)) < 8
++    contexts, replies = [], []
++    for u in range(len(s)):
++        ids = s[u, valid[u]]
++        if 'freq' in data and not np.array_equal(
++                np.bincount(ids, minlength=flags.shape[1]), data['freq'][u]):
++            continue  # truncated conversation
++        times = c[u, valid[u]]
++        turns = confirmed_turns(ids, times, flags[u])
++        if not turns:
++            continue
++        cut = turns[0]
++        keep[u] = valid[u] & (c[u] < cut)
++        if query[u]:
++            continue
++        if keep[u].any():
++            labels[u, ids[times == cut]] = 1
++        for turn in turns:
++            if not (times < turn).any():
++                continue
++            context, reply = np.zeros((2, flags.shape[1]))
++            context[ids[times < turn]] = 1
++            reply[ids[times == turn]] = 1
++            contexts.append(context)
++            replies.append(reply)
++    d, x = aggregate(s, c, keep, flags.shape)
++    d.update(response=labels, train_rows=~query)
++    d['contexts'] = np.asarray(contexts).reshape(-1, flags.shape[1])
++    d['replies'] = np.asarray(replies).reshape(-1, flags.shape[1])
++    for key in ('kg', 'word_graph'):
++        if key in data:
++            d[key] = data[key]
++    return d, x, x == 0, query & keep.any(1)
++
++
++def baskets(task, data):
++    orders = data['orders']
++    if (orders.ndim != 3 or orders.shape[::2] != data['mask'].shape
++            or orders.shape[1] < 2 or not np.isin(orders, [0, 1]).all()):
++        raise ValueError('invalid basket matrix')
++    observed = orders.any(2)
++    if np.any(observed[:, :-1] & ~observed[:, 1:]):
++        raise ValueError('noncontiguous orders')
++    prior = np.zeros_like(orders, dtype=float)
++    prior[:, 1:] = orders[:, :-1]
++    x = prior.max(1)
++    d = dict(orders=prior, mask=x.copy(), freq=prior.sum(1))
++    if task == 'R10':
++        return d, x, np.ones_like(x, bool), observed[:, -2]
++    visible = orders[:, -1].astype(float)
++    for row in visible:
++        row[np.flatnonzero(row)[::2]] = 0
++    d['visible'] = visible
++    return d, x, visible == 0, visible.any(1)
++
++
++def cold(task, data, x):
++    seen = data['mask'].copy()
++    if task == 'R05':
++        x[:4] = seen[:4] = 0
++        pool = np.broadcast_to(seen.any(0), x.shape).copy()
++        d = dict(mask=seen, train_rows=np.arange(len(x)) >= 4)
++        if 'U' in data:
++            d['U'] = data['U']
++        return d, x, pool, ~d['train_rows']
++    x[:, :16] = seen[:, :16] = 0
++    fit = np.arange(x.shape[1]) >= 16
++    d = dict(mask=seen, train_items=fit)
++    if 'V' in data:
++        d['V'] = data['V']
++    return d, x, np.broadcast_to(~fit, x.shape).copy(), x.any(1)
++
++
++def shortlist(data, x):
++    from core import original
++    # MovieLens has one rating per pair. Keep the full known history before
++    # the last timestamp, including low ratings in the exclusion mask.
++    last = data['last']
++    seen = data['mask'] > 0
++    if not np.isfinite(last[seen]).all():
++        raise ValueError('invalid rating timestamp')
++    cutoff = np.where(seen, last, -np.inf).max(1, keepdims=True)
++    seen &= last < cutoff
++    x[~seen] = 0
++    z = original(x)
++    pool = np.zeros_like(seen)
++    for u, row in enumerate(z):
++        order = np.argsort(-row, kind='stable')
++        pool[u, order[~seen[u, order]][:100]] = True
++    return dict(mask=seen, V=data['V'], shortlist=pool), x, pool, x.any(1)
+--- a/scripts/probe.py
++++ b/scripts/probe.py
+@@ -11,30 +11,21 @@
+     if t.startswith('R') and p in ('AB','AT','AS','AZ','CD','DC','ML1','ML20','ML100'):
+         x*=d['R']>=4
+     pool=np.ones_like(x,dtype=bool);active=np.ones(n,dtype=bool)
+-    if t in ('R01','R02','R03','R04','R14','R15','R16','R17','R18','R19','R21','R23'):
++    if t in ('R01','R02','R03','R04','R14','R15','R16','R17','R18','R23'):
+         pool=d['mask']==0
+-    if t=='R05':
+-        x[:4]=0;active[4:]=False
+-    if t=='R06':
+-        x[:,:16]=0;pool[:,16:]=False
+-    if t=='R11':
+-        order=d['orders'].copy()
+-        visible=order[:,-1].copy()
+-        for row in visible:row[np.flatnonzero(row)[::2]]=0
+-        order[:,-1]=0;d['orders']=order;d['visible']=visible
+-        active=visible.sum(1)>0;pool=visible==0;x=order.max(1)
++    import prefixes
++    if t in ('R05','R06'):
++        d,x,pool,active=prefixes.cold(t,d,x)
++    if t in ('R10','R11'):
++        d,x,pool,active=prefixes.baskets(t,d)
+     if t=='R13':
+         pool=(d['cost'][None,:]<=d['budget'][:,None])&(d['cost'][None,:]>0)
+-    if t in ('R07','R08','R09','R12'):
+-        active=(d['seq'][:,-2]>=0)
++    if t in prefixes.SEQUENTIAL:
++        d,x,pool,active=prefixes.sequential(t,d)
+     if t=='R19':
+-        # Reconstruct the dialogue prefix only for query rows, no answer in its input.
+-        answer=d['response'].copy()
+-        for j in range(min(n,8)):
+-            seq=d['seq'][j];order=seq[seq>=0]
+-            cut=next((k for k,i in enumerate(order) if k>0 and answer[j,i]>0),0)
+-            x[j]=0;x[j,order[:cut]]=1;answer[j]=0
+-        active=np.arange(n)<8;active&=x.sum(1)>0;pool=x==0;d['response']=answer
++        d,x,pool,active=prefixes.dialogue(d)
++    if t=='R21':
++        d,x,pool,active=prefixes.shortlist(d,x)
+     check(x.sum()>0,'empty train domain')
+     return d,x,pool,active
+ def verify(scores,x,pool,active,t,m,d):
+--- a/scripts/sequence.py
++++ b/scripts/sequence.py
+@@ -1,77 +1,129 @@
+ """Small CPU sequence architectures for engineering checks of sequence-to-catalogue scoring."""
+ from neural import T,nn,F,train,f,ids,init,normalize,unit
++from prefixes import history, compact, add_transitions
++import numpy as np
++
++
++def views(d, b):
++    """Train on the last *visible* time group, predict from all visible IDs."""
++    seq, clock, valid = history(d)
++    fit = d.get('train_rows', np.ones(len(seq), bool))
++    earlier = valid & (clock < clock[:, -1:]) & fit[:, None]
++    target = valid & ~earlier & earlier.any(1)[:, None]
++    u, j = np.nonzero(target)
++    if not len(u):
++        raise ValueError('no earlier training transition')
++    counts = np.zeros((len(seq), b))
++    np.add.at(counts, (u, seq[u, j]), 1)
++    labels = f(counts / counts.sum(1, keepdims=True).clip(min=1))
++    # Keep the entire prepared window. Padding must not change kernel sizes.
++    width = max(24, int(valid.sum(1).max()))
++    def pack(mask):
++        s, c = compact(seq, clock, mask)
++        loc = np.full((len(s), width), -1)
++        times = np.zeros_like(loc, dtype=float)
++        size = min(width, s.shape[1])
++        loc[:, -size:] = s[:, -size:]
++        times[:, -size:] = c[:, -size:]
++        return ids(loc.clip(min=0)), T.as_tensor(loc >= 0), times
++    return (pack(valid), pack(earlier)), labels
++
++
++def causal_mask(valid):
++    width = valid.shape[1]
++    mask = T.ones(width, width, dtype=T.bool).triu(1) | ~valid[:, None, :]
++    # Padding queries can attend only to themselves, avoiding all-masked NaNs.
++    mask.diagonal(dim1=1, dim2=2).fill_(False)
++    return mask.repeat_interleave(2, dim=0)
+ 
+ def run(name,d,x):
+     a,b=x.shape;k=8
+-    sequence=ids(d['seq'][:,-10:]);n=sequence.shape[1];ss=sequence[:,:-1]
+-    y=sequence[:,-1];ok=(ss[:,-1]>=0)&(y>=0)
+-    if not ok.any():raise ValueError('no successive items')
+-    loc=ss.clamp(min=0);valid=ss>=0
++    batches,y=views(d,b)
++    n=batches[0][0].shape[1]+1
++    ok=y.sum(1)>0
+     e=init(b);w=init(b);pos=init(n);record=[e,w]
+-    def finish(s):return s,F.cross_entropy(s[ok],y[ok])
++    def finish(s,tr):return s,F.cross_entropy(s[ok],y[ok]) if tr else None
+     if name=='FPMC':
+         user=init(a);prev=init(b)
+-        def step(tr):return finish(user@e.T+prev[loc[:,-1]]@w.T)
++        def step(tr):
++            loc,valid,_=batches[tr]
++            return finish((user*ok[:,None])@e.T+(prev[loc[:,-1]]*valid[:,-1:])@w.T,tr)
+         return train([user,prev,e,w],step)
+     if name in ('GRU4Rec','NARM','RepeatNet'):
+         gru=nn.GRU(k,k,batch_first=True);att=nn.Linear(2*k,1);mix=nn.Linear(2*k,k);gate=nn.Linear(k,1)
+         def step(tr):
+-            h,_=gru(e[loc]*valid.unsqueeze(-1));z=h[:,-1]
+-            if name=='GRU4Rec':return finish(z@w.T)
++            loc,valid,_=batches[tr]
++            state=T.zeros(1,a,k);states=[]
++            for j in range(n-1):
++                _,new_state=gru(e[loc[:,j:j+1]],state)
++                state=T.where(valid[:,j][None,:,None],new_state,state)
++                states.append(state[0])
++            h=T.stack(states,1);z=h[:,-1]
++            if name=='GRU4Rec':return finish(z@w.T,tr)
+             raw=att(T.cat([h,z[:,None].expand_as(h)],-1).tanh()).squeeze(-1)
+             alpha=raw.masked_fill(~valid,-1e5).softmax(1)
+             combined=mix(T.cat([z,(h*alpha[:,:,None]).sum(1)],1))
+             s=combined@w.T
+-            if name=='NARM':return finish(s)
++            if name=='NARM':return finish(s,tr)
+             freq=T.zeros_like(x).scatter_add(1,loc,alpha*valid)
+             new=s.masked_fill(freq>0,-1e5).softmax(1);p=gate(z).sigmoid()
+-            return finish((p*freq+(1-p)*new).clamp(min=1e-12).log())
++            p=T.where((freq>0).all(1,keepdim=True),1.,p)*valid.any(1,keepdim=True)
++            return finish((p*freq+(1-p)*new).clamp(min=1e-12).log(),tr)
+         return train(record+[gru,att,mix,gate],step)
+     if name=='Caser':
+         horiz=nn.Conv2d(1,6,(3,k));vertical=nn.Conv2d(1,2,(n-1,1))
+         user=init(a);join=nn.Linear(k+6+2*k,k)
+         def step(tr):
++            loc,valid,_=batches[tr]
+             t=(e[loc]*valid[:,:,None])[:,None]
+-            h=F.relu(horiz(t)).flatten(2).max(2).values
+-            return finish(join(T.cat([h,vertical(t).flatten(1),user],1))@w.T)
++            h=F.relu(horiz(t)).flatten(2).masked_fill(~valid[:,None,2:],0).max(2).values
++            return finish(join(T.cat([h,vertical(t).flatten(1),user*ok[:,None]],1))@w.T,tr)
+         return train(record+[horiz,vertical,user,join],step)
+     if name in ('SASRec','BERT4Rec'):
+         block=nn.TransformerEncoderLayer(k,2,24,dropout=0.,batch_first=True)
+         mask_vector=init(1)
+         def step(tr):
++            loc,valid,_=batches[tr]
+             z=(e[loc]+pos[:-1])*valid[:,:,None]
+             if name=='BERT4Rec':
+                 z=T.cat([z,(mask_vector+pos[-1]).expand(a,1,k)],dim=1)
+                 h=block(z,src_key_padding_mask=T.cat([~valid,T.zeros(a,1,dtype=T.bool)],1))
+             else:
+-                causal=T.ones((n-1,n-1),dtype=T.bool).triu(1)
+-                h=block(z,src_mask=causal)
+-            return finish(h[:,-1]@w.T)
++                h=block(z,src_mask=causal_mask(valid))
++            return finish(h[:,-1]@w.T,tr)
+         return train(record+[pos,block,mask_vector],step)
+     if name=='SR-GNN':
+-        adj=T.zeros((a,b,b));batch=T.arange(a)[:,None].expand(a,n-2)
+-        adj.index_put_((batch,loc[:,:-1],loc[:,1:]),(valid[:,:-1]&valid[:,1:]).float(),accumulate=True)
+         cell=nn.GRUCell(2*k,k);join=nn.Linear(2*k,k)
++        graphs=[]
++        for loc,valid,times in batches:
++            graph=np.zeros((a,b,b),dtype=np.float32)
++            for u,mask in enumerate(valid.numpy()):
++                add_transitions(graph[u],loc[u].numpy()[mask],times[u,mask])
++            graphs.append(f(graph))
+         def step(tr):
++            loc,valid,_=batches[tr]
++            adj=graphs[tr]
+             msg=T.cat([normalize(adj)@e,normalize(adj.transpose(1,2))@e],2)
+             v=cell(msg.flatten(0,1),e.repeat(a,1)).reshape(a,b,k)
+             h=v[T.arange(a)[:,None],loc];last=h[:,-1]
+             att=(h*last[:,None]).sum(-1).masked_fill(~valid,-1e5).softmax(1)
+             z=join(T.cat([last,(h*att[:,:,None]).sum(1)],1))
+-            return finish(z@w.T)
++            return finish(z@w.T,tr)
+         return train(record+[cell,join],step)
+     if name=='STAN':
+-        g=f(d['coords']);t=f(d['clock'][:,-10:-1]/3600.)
+-        distances=T.cdist(g[loc],g[loc]);dt=(t[:,:,None]-t[:,None,:]).abs()
++        g=f(d['coords'])
+         weights=init(1,3)
+         def step(tr):
++            loc,valid,times=batches[tr]
++            distances=T.cdist(g[loc],g[loc])
++            dt=f(np.abs(times[:,:,None]-times[:,None,:])/3600.)
+             s1,s2,s3=weights[0].sigmoid()
+             z=e[loc]
+             r=(z@z.transpose(1,2)-s1*distances.log1p()-s2*dt.log1p()).masked_fill(~valid[:,None,:],-1e5)
+             h=r.softmax(2)@z
+             geo=T.cdist(g[loc],g).log1p()
+             score=(h@w.T-s3*geo-s2*dt[:,-1,:,None].log1p())*valid[:,:,None]
+-            return finish(score.sum(1))
++            return finish(score.sum(1),tr)
+         return train(record+[weights],step)
+     if name in ('TIGER','P5'):
+         # Experimental small generators. No pretrained P5 weights or author TIGER code.
+@@ -91,22 +143,29 @@
+         else:
+             code=T.tensor([[int(c) for c in ('%03d'%i)] for i in range(b)])
+         def step(tr):
++            loc,valid,_=batches[tr]
+             source=token(code[loc]).mean(2)+pos[:-1]
+             prompt=token(T.full((a,1),62 if name=='TIGER' else 61,dtype=T.long))
+             src=T.cat([prompt,source*valid[:,:,None]],1)
++            pad=T.cat([T.zeros(a,1,dtype=T.bool),~valid],1)
++            causal=T.ones(code.shape[1],code.shape[1],dtype=T.bool).triu(1)
+             if tr:
+-                tgt=code[y.clamp(min=0)]
+-                inp=T.cat([prompt,token(tgt[:,:-1])],1)
+-                z=net(src,inp,tgt_mask=T.ones(len(code[0]),len(code[0]),dtype=T.bool).triu(1))
++                users,items=y.nonzero(as_tuple=True)
++                tgt=code[items]
++                inp=T.cat([prompt[users],token(tgt[:,:-1])],1)
++                z=net(src[users],inp,tgt_mask=causal,src_key_padding_mask=pad[users],
++                      memory_key_padding_mask=pad[users])
+                 pred=out(z)
+-                return pred,F.cross_entropy(pred[ok].flatten(0,1),tgt[ok].flatten())
++                loss=F.cross_entropy(pred.transpose(1,2),tgt,reduction='none').mean(1)
++                return pred,(loss*y[users,items]).sum()/ok.sum()
+             # Teacher-force candidate prefixes only, never the evaluation target.
+-            mem=net.encoder(src);scores=[]
++            mem=net.encoder(src,src_key_padding_mask=pad);scores=[]
+             for j in range(0,b,16):
+                 chunk=code[j:j+16];q=len(chunk)
+                 tgt=chunk.repeat(a,1)
+                 inp=T.cat([prompt.repeat_interleave(q,0),token(tgt[:,:-1])],1)
+-                h=net.decoder(inp,mem.repeat_interleave(q,0),tgt_mask=T.ones(len(code[0]),len(code[0]),dtype=T.bool).triu(1))
++                h=net.decoder(inp,mem.repeat_interleave(q,0),tgt_mask=causal,
++                              memory_key_padding_mask=pad.repeat_interleave(q,0))
+                 score=out(h).log_softmax(-1).gather(2,tgt[:,:,None]).sum(1)
+                 scores.append(score.reshape(a,q))
+             return T.cat(scores,1),None
+--- /dev/null
++++ b/scripts/test_prefix_signals.py
+@@ -0,0 +1,172 @@
++"""Small artificial adversarial examples. No sample files or evaluation metrics."""
++import sys
++import unittest
++from pathlib import Path
++import numpy as np
++
++sys.path.insert(0, str(Path(__file__).resolve().parent))
++from test_specialized import events, score
++from probe import inputs
++from core import scoring
++from sequence import views, causal_mask
++
++
++class Signals(unittest.TestCase):
++    def assert_signal(self, values, popularity):
++        self.assertTrue(np.isfinite(values).all())
++        self.assertGreater(np.ptp(values), 1e-10)
++        self.assertFalse(np.allclose(values, popularity))
++
++    def test_prefix_order_and_padding(self):
++        rows = [[0,1,2,8],[2,1,3,7],[1,2,4,0],[1,0,2,9]]
++        a = events(rows)
++        b = events([[0,2,1,8]] + rows[1:])
++        padded = events([[-1,-1]+row for row in rows], [[999,-77,0,1,2,3]]*4)
++        for t, methods in [
++            ('R07','FPMC GRU4Rec Caser SASRec BERT4Rec RepeatNet Markov-1'),
++            ('R08','TIGER P5'),
++            ('R09','NARM SR-GNN'),
++            ('R12','GeoPop STAN')]:
++            pop = score(t,'MostPopular',a)[0]
++            self.assertTrue(np.array_equal(pop,score(t,'MostPopular',b)[0]))
++            for name in methods.split():
++                with self.subTest(method=name):
++                    out = score(t,name,a)[0]
++                    self.assert_signal(out,pop)
++                    self.assertTrue(np.array_equal(out,score(t,name,padded)[0]))
++                    self.assertGreater(np.max(np.abs(out-score(t,name,b)[0])),1e-10)
++
++    def test_session_neighbour_symmetry(self):
++        rows = [[0,1,2,8],[2,1,3,7],[1,2,4,0],[1,0,2,9]]
++        swapped = [[0,2,1,8]] + rows[1:]
++        def result(name, data):
++            return score('R09',name,events(data))[0]
++        # Both neighbours contain both swapped items. Their dot products tie.
++        self.assertTrue(np.allclose(result('V-SKNN',rows),result('V-SKNN',swapped)))
++        rows[2] = swapped[2] = [1,5,4,0]
++        for method in ('SKNN','V-SKNN'):
++            self.assert_signal(result(method,rows),result('MostPopular',rows))
++        self.assertTrue(np.allclose(result('SKNN',rows),result('SKNN',swapped)))
++        # Shared IDs 0 and 1 carry weights (1,2), then (1,3).
++        self.assertAlmostEqual(result('V-SKNN',rows)[4],3/np.sqrt(56))
++        self.assertAlmostEqual(result('V-SKNN',swapped)[4],4/np.sqrt(56))
++
++    def test_training_time_group_mask(self):
++        rows = [[0,2,1,3,4],[1,1,2,0,3]]
++        times = [[1,2,2,3,3],[0,1,2,3,4]]
++        a = events(rows,times)
++        b = events([[0,1,2,4,3],rows[1]],times)
++        d,x,_,_ = inputs('EX','R07',a)
++        batches, labels = views(d,x.shape[1])
++        self.assertEqual(labels[0].nonzero().flatten().tolist(),[1,2])
++        self.assertEqual(labels[0,1].item(),.5)
++        self.assertEqual(batches[1][1][0].sum().item(),1)
++        self.assertEqual(batches[0][1][0].sum().item(),3)
++        mask = causal_mask(batches[0][1])[0]
++        self.assertTrue(mask[-1,:-3].all() and not mask[-1,-3:].any())
++        self.assertTrue(mask[-3,-2:].all() and not mask.all(1).any())
++        for name in ('Markov-1','SASRec','GRU4Rec','BERT4Rec'):
++            self.assertTrue(np.array_equal(score('R07',name,a),score('R07',name,b)))
++        # No known transition before the hidden group. Do not fit on the query.
++        with self.assertRaises(ValueError):
++            score('R07','GRU4Rec',events([[0,1],[1,0]]))
++
++    def test_markov_repeat_and_no_successor(self):
++        data = events([[0,1,0,9],[0,2,0,9],[1,2,3,9]])
++        s = score('R07','Markov-1',data)
++        self.assertTrue(np.allclose(s[0,:4],[0,.5,.5,0]))
++        self.assertFalse(s[2].any())  # no outgoing edge, no popularity fill
++        tied = events([[0,1,2,9],[1,2,0,9]], [[0,1,1,2],[0,0,1,2]])
++        self.assertTrue(np.allclose(score('R07','Markov-1',tied)[:,:3],
++                                    [[1,0,0],[0,.5,.5]]))
++
++    def test_context_time(self):
++        a = events([[0,1,2],[2,3,4]], [[1,2,30000],[1,20000,30000]])
++        self.assertTrue(np.array_equal(score('R12','ContextPop',a)[:,:5],
++                                       [[1,1,1,0,0],[0,0,0,1,0]]))
++        b = events([[0,1,2],[2,3,4]], [[1,2,90000],[1,20000,90000]])
++        self.assertTrue(np.array_equal(score('R12','GeoPop',a),score('R12','GeoPop',b)))
++
++    def test_cold_signals_and_negative_sampling(self):
++        a = events([[i,16+i%2,18+i%2] for i in range(10)])
++        a['V'] = np.eye(2)[np.arange(24)%2]
++        for task, names in [('R05','CohortPop DemoFM LightFM'),
++                            ('R06','GenreCos LightFM SwitchHybrid Two-Tower')]:
++            _,_,pool,_ = inputs('EX',task,a)
++            pop = score(task,'MostPopular',a)
++            for name in names.split():
++                with self.subTest(method=name,task=task):
++                    result = score(task,name,a)
++                    self.assert_signal(result[0,pool[0]],pop[0,pool[0]])
++                    self.assertFalse(np.allclose(result[0,pool[0]],result[1,pool[0]]))
++                    if task=='R06':
++                        changed = dict(a,V=a['V'].copy())
++                        changed['V'][:16] = changed['V'][:16,::-1]
++                        after = score(task,name,changed)
++                        self.assertTrue(np.array_equal(result[:,16:],after[:,16:]))
++                        self.assertFalse(np.allclose(result[:,:16],after[:,:16]))
++
++    def test_basket_signal(self):
++        a = events([[1,2,3]]*6)
++        o = a['orders'] = np.zeros((6,12,24))
++        o[:,-3,6] = 1
++        o[:3,-2,1:3] = 1
++        o[3:,-2,3:5] = 1
++        o[:,-1,[0,2]] = 1
++        for t, methods in [('R10','PersonalFreq LastBasket ItemKNN TIFU-KNN DREAM'),
++                           ('R11','CoVisit Apriori-Lift ItemKNN')]:
++            pop = score(t,'MostPopular',a)[0]
++            for name in methods.split():
++                with self.subTest(method=name,task=t):
++                    out = score(t,name,a)[0]
++                    self.assert_signal(out,pop)
++                    if t=='R11':
++                        self.assertEqual(np.argmax(out),1)
++                        self.assertEqual(out[2],0)
++        self.assertEqual(score('R11','CoVisit',a)[0,1],3)
++        self.assertEqual(score('R11','Apriori-Lift',a)[0,1],4)
++        with self.assertRaises(ValueError):
++            inputs('EX','R10',dict(a,orders=o[:,::-1]))
++
++    def test_chat_ambiguity_and_neighbours(self):
++        a = events([[1,2,3]]*8+[[1,4,5],[0,6,7]])
++        a['response'][:8,2] = a['response'][8,4] = a['response'][9,6] = 1
++        out = score('R19','MentionKNN',a)[0]
++        self.assert_signal(out,score('R19','MostPopular',a)[0])
++        self.assertEqual(out[4],1)
++        self.assertEqual(out[6],0)
++        a['seq'][0] = [1,2,2]
++        a['freq'][0,2:4] = [2,0]
++        a['freq'][1,1] += 1
++        d,x,_,active = inputs('EX','R19',a)
++        self.assertFalse(active[:2].any() or x[:2].any())
++        self.assertNotIn('kg',d)
++        self.assertNotIn('word_context',d)
++
++    def test_rerank_objectives(self):
++        # Equal ItemKNN scores, first two share genre, first is in the head.
++        x = np.zeros((6,12))
++        x[0,11] = 1
++        x[1:,0] = 1
++        x[1:,1] = 1
++        v = np.eye(12)
++        v[1] = v[0]
++        d = dict(mask=x,V=v)
++        def top(name):
++            s = scoring(name,d,x,'R21')[0]
++            self.assert_signal(s,x.sum(0))
++            return np.argsort(-s,kind='stable')[:2].tolist()
++        self.assertEqual(top('OriginalOrder'),[0,1])
++        self.assertEqual(top('MMR'),[0,2])
++        # Head share 2/3. Halving it leaves the second head item tied.
++        self.assertEqual(top('LongTail-xQuAD'),[0,1])
++        # One prior item in each group gives equal initial shares.
++        x[0,10] = 1
++        x[5,:2] = 0
++        x[5,11] = 1
++        x[1:5,6:10] = np.eye(4)
++        self.assertEqual(top('LongTail-xQuAD'),[0,2])
++
++
++if __name__ == '__main__':
++    unittest.main(verbosity=2)
+--- /dev/null
++++ b/scripts/test_specialized.py
+@@ -0,0 +1,154 @@
++"""Artificial contract tests only. Run with python3 -I scripts/test_specialized.py."""
++import sys
++import unittest
++from pathlib import Path
++import numpy as np
++
++sys.path.insert(0, str(Path(__file__).resolve().parent))
++from probe import inputs, cell
++from core import scoring, original
++
++
++def events(rows, times=None, b=24):
++    seq = np.array(rows, dtype=int)
++    clock = np.array(times, dtype=float) if times is not None else np.broadcast_to(
++        np.arange(seq.shape[1], dtype=float), seq.shape).copy()
++    freq = np.zeros((len(seq), b))
++    last = np.zeros_like(freq)
++    for u, row in enumerate(seq):
++        for i, t in zip(row, clock[u]):
++            if i >= 0:
++                freq[u, i] += 1
++                last[u, i] = t
++    mask = (freq > 0).astype(float)
++    return dict(seq=seq, clock=clock, mask=mask, freq=freq, last=last, R=5*mask,
++                response=np.zeros_like(mask), coords=np.arange(2*b).reshape(b, 2)*.01,
++                U=np.eye(2)[np.arange(len(rows))%2], V=np.eye(b), text=np.eye(b))
++
++
++def score(task, name, data):
++    d, x, _, _ = inputs('EX', task, data)
++    return scoring(name, d, x, task)
++
++
++class Contracts(unittest.TestCase):
++    def same(self, a, b):
++        self.assertTrue(np.array_equal(a, b))
++
++    def invariant(self, task, a, b):
++        left, right = inputs('EX', task, a), inputs('EX', task, b)
++        self.assertEqual(left[0].keys(), right[0].keys())
++        for key in left[0]:
++            with self.subTest(field=key):
++                self.same(left[0][key], right[0][key])
++        for x, y in zip(left[1:], right[1:]):
++            self.same(x, y)
++
++    def test_tied_suffix_repeat_and_padding(self):
++        a = events([[1,2,1,3], [3,2,4,1], [-1,-1,0,1]],
++                   [[1,2,3,3], [1,2,3,4], [0,0,1,1]])
++        for t in ('R07','R08','R12'):
++            d, x, pool, active = inputs('EX', t, a)
++            self.same(active, [True,True,False])
++            self.same(d['seq'][0,-2:], [1,2])
++            self.same(d['clock'][0,-2:], [1,2])
++            self.assertTrue(pool.all() and x[0,1] and not x[0,3])
++            self.assertEqual(d['last'][0,1], 1)
++            self.assertEqual(d['freq'][0,1], 1)
++        self.same(a['seq'][0], [1,2,1,3])
++
++    def test_hidden_change(self):
++        a = events([[0,1,2,3],[2,1,0,0],[1,2,3,4]])
++        b = events([[0,1,2,9],[2,1,0,7],[1,2,3,8]])
++        b['clock'][:,-1] += 100000
++        for t in ('R07','R08','R12'):
++            with self.subTest(task=t):
++                self.invariant(t, a, b)
++        for t, names in [('R07','Markov-1 FPMC GRU4Rec Caser SASRec BERT4Rec RepeatNet'),
++                         ('R08','TIGER P5'), ('R12','GeoPop ContextPop STAN')]:
++            for name in names.split():
++                with self.subTest(method=name):
++                    self.same(score(t,name,a), score(t,name,b))
++
++    def test_bad_sequence(self):
++        for ids, times in [([1,-1,2],[1,2,3]), ([1,2,3],[1,3,2]),
++                           ([1,24,2],[1,2,3]), ([1,2,3],[1,np.nan,3]),
++                           ([-2,1,2],[0,1,2])]:
++            a = events([[0,1,2],[3,4,5]])
++            a['seq'][0], a['clock'][0] = ids, times
++            with self.assertRaises(ValueError):
++                inputs('EX','R07',a)
++
++    def test_session_split(self):
++        a = events([[0,1,2,3],[1,0,2,3],[0,1,4,4],[1,0,5,5]])
++        b = events([[0,1,2,9],[1,0,2,8],[0,1,4,4],[1,0,5,5]])
++        self.invariant('R09',a,b)
++        d,x,pool,active = inputs('EX','R09',a)
++        self.same(active,[True,True,False,False])
++        self.assertTrue(pool.all())
++        self.same(score('R09','MostPopular',a)[0], x[2:].sum(0))
++        for name in 'ItemKNN Markov-1 SKNN V-SKNN NARM SR-GNN GRU4Rec SASRec'.split():
++            with self.subTest(method=name):
++                self.same(score('R09',name,a),score('R09',name,b))
++                c = events([[0,1,2,3],[6,7,8,9],[0,1,4,4],[1,0,5,5]])
++                self.same(score('R09',name,a)[0],score('R09',name,c)[0])
++
++    def test_baskets(self):
++        a = events([[1,2,3],[2,1,3]])
++        o = a['orders'] = np.zeros((2,12,24))
++        o[:,-3,1] = o[:,-2,2] = o[:,-1,[1,3]] = 1
++        b = dict(a, orders=o.copy())
++        b['orders'][:,-1,1] = 0
++        b['orders'][:,-1,0] = 1
++        self.invariant('R10',a,b)
++        self.invariant('R11',a,b)
++        self.same(score('R10','LastBasket',a),o[:,-2])
++        self.same(score('R10','PersonalFreq',a),o[:,:-1].sum(1))
++        d,x,pool,active = inputs('EX','R11',a)
++        self.assertTrue(active.all() and not pool[:,3].any() and pool[:,1].all())
++        self.assertFalse(x[:,3].any())
++        self.assertEqual(score('R11','CoVisit',a).sum(),0)
++
++    def test_cold(self):
++        a = events([[i,16+i%2,18+i%3] for i in range(10)])
++        b = events([[i+1,16+i%2,18+i%3] for i in range(10)])
++        self.invariant('R06',a,b)
++        b = events([[12,15,20]]*4 + a['seq'][4:].tolist())
++        self.invariant('R05',a,b)
++        _,x,pool,_ = inputs('EX','R05',a)
++        self.same(pool[0],x.sum(0)>0)
++        self.assertFalse(score('R06','MostPopular',a)[:,:16].any())
++
++    def test_chat(self):
++        a = events([[1,2,3,4]]*10, [[1,2,2,3]]*10)
++        a['response'][:,2:4] = 1
++        b = events([[1,5,6,7]]*8+[[1,2,3,4]]*2, [[1,2,2,3]]*10)
++        b['response'][:8,5:7] = b['response'][8:,2:4] = 1
++        self.invariant('R19',a,b)
++        d,x,_,active = inputs('RD','R19',a)
++        self.assertTrue(active[:8].all() and not d['response'][:8].any())
++        self.assertTrue((x.sum(1)==1).all())
++        self.assertGreater(score('R19','MentionKNN',a)[0,2],0)
++        a['response'][0,1] = 1
++        self.assertFalse(inputs('RD','R19',a)[3][0])
++        for name in ('KBRD','KGSF'):
++            with self.assertRaises(KeyError):
++                cell('RD','R19',name,a)
++
++    def test_rerank(self):
++        a = events([[0,1,2],[1,3,4],[3,5,6]], b=115)
++        b = events([[0,1,7],[1,3,8],[3,5,9]], b=115)
++        self.invariant('R21',a,b)
++        d,x,pool,_ = inputs('EX','R21',a)
++        for u, row in enumerate(original(x)):
++            expected = [i for i in np.argsort(-row,kind='stable') if not d['mask'][u,i]][:100]
++            self.same(np.flatnonzero(pool[u]), sorted(expected))
++            for name in ('OriginalOrder','MMR','LongTail-xQuAD'):
++                top = np.argsort(-score('R21',name,a)[u],kind='stable')[:10]
++                self.assertTrue(set(top)<=set(expected))
++                if name=='OriginalOrder':
++                    self.same(top, expected[:10])
++
++
++if __name__ == '__main__':
++    unittest.main(verbosity=2)

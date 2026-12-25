@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MAG • Управление серией</title><meta name="mag" content="__TOKEN__">
+<link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script><script defer src="/datasets.js"></script></head><body>
+<header><div class="wrap"><div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#2856e8"/><path d="M8 29V11l12 12 12-12v18" stroke="white" fill="none" stroke-width="4" stroke-linejoin="round"/><circle cx="20" cy="11.5" r="3" fill="#90f4df"/></svg>MAG</div>
+<nav><button class="on" data-go="datasets"><i data-i="download"></i>Данные</button><button data-go="series"><i data-i="plot"></i>Эксперимент</button><button data-go="history"><i data-i="clock"></i>История</button><button data-go="details"><i data-i="grid"></i>Протокол</button></nav>
+<div class="line status"><span class="line"><i id="led"></i><b id="connect">Проверка Python</b></span></div></div></header>
+<main class="wrap"><div class="msg" role="alert" id="alert" hidden></div>
+<section id="datasets">
+<div class="intro between flow"><div><div class="line flow"><h1>Данные для проверки кода</h1><span class="tag" id="dataPhase">Подготовка</span></div>
+<p id="dataRuntime">39 файлов · 3,68 ГБ · SHA-256 · работа на CPU</p></div>
+<button class="btn primary" type="button" id="getData" disabled><i data-i="download"></i>Скачать и проверить</button></div>
+<article class="card progress">
+<div class="between flow"><h2 id="dataLead">Проверка локального хранилища</h2><strong id="dataCount">0 / 39</strong></div>
+<progress id="dlProgress" max="39" value="0"></progress>
+<p id="dataMessage" aria-live="polite"></p>
+<div class="dataNumbers"><div><b id="baseN">—</b>Профили с исходными файлами</div><div><b id="readyN">—</b>Проверенные фрагменты</div><div><b id="cellsN">—</b>Ячейки, обеспеченные входами</div></div>
+<div class="actions flow"><button class="btn" type="button" id="verifyData" disabled>Проверить без сети</button>
+<button class="btn" type="button" id="probeData" disabled>Проверить код на фрагментах</button></div>
+<p class="small" id="dataHelp">Загрузка не запускает модели. Для создания фрагментов нужен NumPy. Для технических проб дополнительно нужны SciPy, PyTorch и LightGBM.</p>
+<p class="small" id="dataReport"></p></article>
+<article class="card dataSection"><h2>Открытые вопросы по данным</h2>
+<p>Для семи профилей нет подтверждённого источника в реестре. Для ReDial нужен граф, для KuaiSim — симулятор с весами. Оригинальные файлы не входят в ZIP.</p>
+<p class="small">Вкладка «Эксперимент» управляет шестью методами демонстратора на синтетических данных. Для научной серии потребуется отдельная интеграция.</p>
+<div id="dataErrors"></div><div id="dataList"></div></article>
+</section>
+<section id="series" hidden>
+<div class="intro between"><div><div class="line flow"><h1>Сравнение алгоритмов</h1><span class="tag hold">Синтетика</span></div>
+<p id="description">6 методов · 3 сценария · локальный Python</p></div>
+<div class="actions flow">
+<button id="configure" class="btn"><i data-i="sliders"></i>Параметры</button>
+<button id="start" class="btn primary" disabled><i data-i="play"></i>Запустить серию</button>
+<button id="pause" class="btn primary" hidden>Пауза</button>
+<button id="stop" class="btn" hidden>Остановить</button>
+<button id="resume" class="btn primary" hidden><i data-i="play"></i>Продолжить</button>
+</div></div>
+<article class="card progress">
+<div class="between flow"><div class="line flow"><span class="tag" id="phase" role="status">Подготовка</span><strong id="percent"></strong><span id="steps"></span></div><span class="small" id="rid"></span></div>
+<progress id="progress" max="100" value="0"></progress>
+<div class="between flow"><span class="sub" id="explain">Загрузка контрольной точки…</span><span class="small" id="duration"></span></div>
+</article>
+<div class="between flow panel-title"><div class="line flow"><h2>Результаты</h2><select id="scene" aria-label="Сценарий"></select></div>
+<div class="actions flow"><button class="btn sm" id="svg" disabled><i data-i="download"></i>График SVG</button><button class="btn sm" id="export" disabled><i data-i="download"></i>Выгрузить ZIP</button></div></div>
+<div class="charts">
+<article class="card chart"><div class="between"><h2>Качество ранжирования</h2><select id="metric" aria-label="Метрика"><option value="ndcg">nDCG</option><option value="recall">Recall</option><option value="hr">HR</option></select></div><div id="quality" class="bars"></div><div id="qnote" class="chartnote"></div></article>
+<article class="card chart"><div class="between"><h2>Качество и задержка</h2><span class="tag" id="pcount"></span></div><div id="pareto"></div>
+<div class="chartnote"><span class="dashed"></span>Граница Парето · лучше выше и левее</div></article>
+</div>
+<article class="card"><div class="panelhead between flow"><h2>Все сценарии</h2><span id="tableNote" class="small"></span></div><div id="grid" class="tablewrap"></div></article>
+<details class="card"><summary>Журнал последних операций</summary><pre id="events"></pre></details>
+</section>
+<section id="history" hidden><div class="intro"><h1>История серий</h1><p>Выберите запуск для просмотра или продолжения с сохранённого шага.</p></div><article class="card tablewrap" id="runs"></article></section>
+<section id="details" hidden><div class="intro"><h1>Контрольный протокол</h1></div><article class="card doc">
+<h2>Назначение</h2><p>Это инженерная проверка управления Python. Научные пробы MAG и внешние наборы данных здесь отключены. Показатели синтетических сценариев не подходят для выводов ВКР.</p>
+<h2>Единица сохранения</h2><p>Шаг — один сценарий и одно значение генератора для всех шести алгоритмов. Каждый метод получает 128 профилей, каталог из 480 объектов, историю из 14 объектов и 6 скрытых целей. При равенстве баллов приоритет у меньшего ID. Каждая тройка шагов добавляет один повтор каждого сценария.</p>
+<h2>Остановка и продолжение</h2><p>Пауза и остановка дожидаются конца шага. Обе сохраняют возможность продолжить. Остановленная серия остаётся в истории. Можно запустить другую серию и позже вернуться. Закрытие страницы не останавливает Python. После аварии незавершённый шаг исполняется заново. Если Python перезапущен, обновите страницу.</p>
+<h2>Интерпретация</h2><p>nDCG учитывает позиции правильных рекомендаций, Recall — долю найденных целей, HR — долю профилей хотя бы с одним попаданием. Числа усреднены по завершённым повторам выбранного сценария. Средняя p95 — среднее отдельных 95-х процентилей задержки, а не процентиль объединённых наблюдений. Методы на границе Парето нельзя улучшить одновременно по качеству и задержке без потери по одному из показателей.</p>
+<h2>Выгрузка</h2><p>ZIP фиксирует один срез SQLite с параметрами, событиями, таблицами, индивидуальными выдачами и тепловой картой. Промежуточный срез отмечен текущим состоянием. Результаты контрольной серии нельзя выдавать за исследовательские измерения.</p>
+</article></section>
+<footer>MAG · Проверка данных и демонстратор<span>Научная матрица V2 · 0 допущенных ячеек</span></footer>
+</main>
+<dialog id="config"><form id="form"><div class="between"><h2>Параметры новой серии</h2><button class="square" type="button" id="close" aria-label="Закрыть"><i data-i="x"></i></button></div>
+<label>Повторы каждого сценария<input name="repeats" type="number" min="1" max="1000" required value="10"></label>
+<label>Длина списка Top-K<select name="k"><option>5</option><option selected>10</option><option>20</option></select></label>
+<label>Начальное значение seed<input type="number" name="seed" min="1" max="999999" required value="42"></label>
+<p class="small">Три шага на каждый повтор. Продолжение ранее созданной серии сохраняет её параметры.</p><button class="btn primary">Применить к новой серии</button></form></dialog>
+</body></html>

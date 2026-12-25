@@ -1,0 +1,16 @@
+ML1 R06 MostPopular flat 8 of 8
+ML20 R06 MostPopular flat 8 of 8
+AB R07 Markov-1 flat 4 of 8
+AS R07 ItemKNN flat 1 of 8
+AS R07 Markov-1 flat 8 of 8
+AS R08 ItemKNN flat 1 of 8
+AT R07 Markov-1 flat 2 of 8
+YC R09 Markov-1 flat 2 of 8
+DG R09 ItemKNN flat 3 of 8
+DG R09 Markov-1 flat 7 of 8
+DG R09 SKNN flat 3 of 8
+DG R09 V-SKNN flat 3 of 8
+IC missing 10
+RD R19 MostPopular queries before/after 8 4
+RD R19 MentionKNN queries before/after 8 4
+{'checked': 141, 'changed_scores': 121, 'missing': 10, 'missing_graph': 2}

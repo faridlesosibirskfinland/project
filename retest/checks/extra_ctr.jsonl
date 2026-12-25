@@ -1,0 +1,1 @@
+{"method": "LightGBM", "source": "DeepCTR example 200", "status": "EXAMPLE_ONLY", "queries": 8, "dimensions": [10, 20], "distinct": 28, "output": "11021ccf77196e272b4aea37a2eb8ad5e50a157087b27a10eea9fe2002658447", "scores": "d5b4bb3b11e1d602363f3b7a305e0cde1d165d2a98382286b593bbae96cefbba"}

@@ -1,0 +1,163 @@
+Traceback (most recent call last):
+  File "inspect8/r2/scripts/contracts.py", line 30, in <module>
+    try:r.update(cell('FIXTURE',t,m,data))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "inspect8/r2/scripts/probe.py", line 60, in cell
+    d,x,pool,active=inputs(p,t,data)
+                    ^^^^^^^^^^^^^^^^
+ValueError: noncontiguous orders
+UNIT R10 MostPopular UNIT_FAILED ValueError noncontiguous orders
+Traceback (most recent call last):
+  File "inspect8/r2/scripts/contracts.py", line 30, in <module>
+    try:r.update(cell('FIXTURE',t,m,data))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "inspect8/r2/scripts/probe.py", line 60, in cell
+    d,x,pool,active=inputs(p,t,data)
+                    ^^^^^^^^^^^^^^^^
+ValueError: noncontiguous orders
+UNIT R10 PersonalFreq UNIT_FAILED ValueError noncontiguous orders
+Traceback (most recent call last):
+  File "inspect8/r2/scripts/contracts.py", line 30, in <module>
+    try:r.update(cell('FIXTURE',t,m,data))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "inspect8/r2/scripts/probe.py", line 60, in cell
+    d,x,pool,active=inputs(p,t,data)
+                    ^^^^^^^^^^^^^^^^
+ValueError: noncontiguous orders
+UNIT R10 LastBasket UNIT_FAILED ValueError noncontiguous orders
+Traceback (most recent call last):
+  File "inspect8/r2/scripts/contracts.py", line 30, in <module>
+    try:r.update(cell('FIXTURE',t,m,data))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "inspect8/r2/scripts/probe.py", line 60, in cell
+    d,x,pool,active=inputs(p,t,data)
+                    ^^^^^^^^^^^^^^^^
+ValueError: noncontiguous orders
+UNIT R10 ItemKNN UNIT_FAILED ValueError noncontiguous orders
+Traceback (most recent call last):
+  File "inspect8/r2/scripts/contracts.py", line 30, in <module>
+    try:r.update(cell('FIXTURE',t,m,data))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "inspect8/r2/scripts/probe.py", line 60, in cell
+    d,x,pool,active=inputs(p,t,data)
+                    ^^^^^^^^^^^^^^^^
+ValueError: noncontiguous orders
+UNIT R10 TIFU-KNN UNIT_FAILED ValueError noncontiguous orders
+Traceback (most recent call last):
+  File "inspect8/r2/scripts/contracts.py", line 30, in <module>
+    try:r.update(cell('FIXTURE',t,m,data))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "inspect8/r2/scripts/probe.py", line 60, in cell
+    d,x,pool,active=inputs(p,t,data)
+                    ^^^^^^^^^^^^^^^^
+ValueError: noncontiguous orders
+UNIT R10 DREAM UNIT_FAILED ValueError noncontiguous orders
+Traceback (most recent call last):
+  File "inspect8/r2/scripts/contracts.py", line 30, in <module>
+    try:r.update(cell('FIXTURE',t,m,data))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "inspect8/r2/scripts/probe.py", line 60, in cell
+    d,x,pool,active=inputs(p,t,data)
+                    ^^^^^^^^^^^^^^^^
+ValueError: noncontiguous orders
+UNIT R11 MostPopular UNIT_FAILED ValueError noncontiguous orders
+Traceback (most recent call last):
+  File "inspect8/r2/scripts/contracts.py", line 30, in <module>
+    try:r.update(cell('FIXTURE',t,m,data))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "inspect8/r2/scripts/probe.py", line 60, in cell
+    d,x,pool,active=inputs(p,t,data)
+                    ^^^^^^^^^^^^^^^^
+ValueError: noncontiguous orders
+UNIT R11 ItemKNN UNIT_FAILED ValueError noncontiguous orders
+Traceback (most recent call last):
+  File "inspect8/r2/scripts/contracts.py", line 30, in <module>
+    try:r.update(cell('FIXTURE',t,m,data))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "inspect8/r2/scripts/probe.py", line 60, in cell
+    d,x,pool,active=inputs(p,t,data)
+                    ^^^^^^^^^^^^^^^^
+ValueError: noncontiguous orders
+UNIT R11 CoVisit UNIT_FAILED ValueError noncontiguous orders
+Traceback (most recent call last):
+  File "inspect8/r2/scripts/contracts.py", line 30, in <module>
+    try:r.update(cell('FIXTURE',t,m,data))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "inspect8/r2/scripts/probe.py", line 60, in cell
+    d,x,pool,active=inputs(p,t,data)
+                    ^^^^^^^^^^^^^^^^
+ValueError: noncontiguous orders
+UNIT R11 Apriori-Lift UNIT_FAILED ValueError noncontiguous orders
+UNIT R15 MostPopular UNIT_ONLY 
+UNIT R15 BPR-MF UNIT_ONLY 
+UNIT R15 LightGCN UNIT_ONLY 
+UNIT R15 VBPR UNIT_ONLY 
+UNIT R15 MMGCN UNIT_ONLY 
+UNIT R15 FREEDOM UNIT_ONLY 
+Traceback (most recent call last):
+  File "inspect8/r2/scripts/contracts.py", line 30, in <module>
+    try:r.update(cell('FIXTURE',t,m,data))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "inspect8/r2/scripts/probe.py", line 60, in cell
+    d,x,pool,active=inputs(p,t,data)
+                    ^^^^^^^^^^^^^^^^
+KeyError: 'clock'
+UNIT R19 MostPopular UNIT_FAILED KeyError 'clock'
+Traceback (most recent call last):
+  File "inspect8/r2/scripts/contracts.py", line 30, in <module>
+    try:r.update(cell('FIXTURE',t,m,data))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "inspect8/r2/scripts/probe.py", line 60, in cell
+    d,x,pool,active=inputs(p,t,data)
+                    ^^^^^^^^^^^^^^^^
+KeyError: 'clock'
+UNIT R19 MentionKNN UNIT_FAILED KeyError 'clock'
+Traceback (most recent call last):
+  File "inspect8/r2/scripts/contracts.py", line 30, in <module>
+    try:r.update(cell('FIXTURE',t,m,data))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "inspect8/r2/scripts/probe.py", line 60, in cell
+    d,x,pool,active=inputs(p,t,data)
+                    ^^^^^^^^^^^^^^^^
+KeyError: 'clock'
+UNIT R19 KBRD UNIT_FAILED KeyError 'clock'
+Traceback (most recent call last):
+  File "inspect8/r2/scripts/contracts.py", line 30, in <module>
+    try:r.update(cell('FIXTURE',t,m,data))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "inspect8/r2/scripts/probe.py", line 60, in cell
+    d,x,pool,active=inputs(p,t,data)
+                    ^^^^^^^^^^^^^^^^
+KeyError: 'clock'
+UNIT R19 KGSF UNIT_FAILED KeyError 'clock'
+UNIT R20 Random UNIT_ONLY 
+UNIT R20 PastCTR UNIT_ONLY 
+UNIT R20 TFIDF-Cos UNIT_ONLY 
+UNIT R20 NRMS UNIT_ONLY 
+UNIT R20 NAML UNIT_ONLY 
+UNIT R20 LSTUR UNIT_ONLY 
+UNIT R20 LambdaMART UNIT_ONLY 
+UNIT R22 MostPopular UNIT_ONLY 
+UNIT R22 ItemKNN UNIT_ONLY 
+UNIT R22 PlaylistKNN UNIT_ONLY 
+UNIT R22 TrackCooccur UNIT_ONLY 
+UNIT X02 Bias UNIT_ONLY 
+UNIT X02 BiasedMF UNIT_ONLY 
+UNIT X02 SVD++ UNIT_ONLY 
+UNIT X02 SocialMF UNIT_ONLY 
+UNIT X02 TrustSVD UNIT_ONLY 
+UNIT X05 PriorCTR UNIT_ONLY 
+UNIT X05 LR UNIT_ONLY 
+UNIT X05 FM UNIT_ONLY 
+UNIT X05 FFM UNIT_ONLY 
+UNIT X05 Wide&Deep UNIT_ONLY 
+UNIT X05 DeepFM UNIT_ONLY 
+UNIT X05 DCN-V2 UNIT_ONLY 
+UNIT X05 AutoInt UNIT_ONLY 
+UNIT X05 LightGBM UNIT_ONLY 
+UNIT X06 Bias UNIT_ONLY 
+UNIT X06 MF-Naive UNIT_ONLY 
+UNIT X06 IPS-MF UNIT_ONLY 
+UNIT X08 UniformPolicy UNIT_ONLY 
+UNIT X08 MyopicPolicy UNIT_ONLY 
+UNIT X08 DDPG UNIT_ONLY 

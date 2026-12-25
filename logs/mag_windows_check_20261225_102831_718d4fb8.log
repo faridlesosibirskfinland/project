@@ -1,0 +1,28 @@
+TASK=MAG_CHECK START=2026-12-25T10:28:31+07:00 LOG=logs\mag_windows_check_20261225_102831_718d4fb8.log
+PYTHON 3.13.17 OS win32 SQLITE 3.50.4 UTF8 1 RUNTIME embedded
+FILES_CHECKED 340 SCOPE release
+TASK=MAG_FIELD_EVIDENCE START=2026-12-25T10:28:31+07:00 LOG=logs/verify_field_20261225_102831_d785ce0c.log
+HASHES OK RUN=4b6a8f9386b86e46e0f8ef3578a41dae0121b513020a56aee17029f80f7f93be KIT=39754fd65841548b91635753dac45225a77db2bcd86d222794351d3428544ce5 CODE=50fe9e80046f3d2342b19f0f5e15b2b23e13d1c1f83dc5eb8ebb9a6366ff049a
+STAGES 7 TESTS 37 CONTROLS 16 SECONDS 39
+ARRAYS 354 PROFILES 34
+OWNER_REFERENCE {'CANDIDATE_IO': 486, 'same_scores': 486, 'same_output': 486, 'traced': 92, 'updates': 166, 'BLOCKED': 5, 'outside_reference': 47}
+TESTED_REAL 103 ALL 84 PARTIAL 19 EXAMPLE_ONLY 8 UNIT_ONLY 11 PRIORITY 27
+CROSS_ENV 52 DIFFERENT_OUTPUTS {'R': 43, 'X': 9} DIFFERENT_SCORES 242 PROFILES 18
+METHODS_WITH_DIFFERENCES {'MultiVAE': 11, 'Two-Tower': 10, 'LightFM': 6, 'RecVAE': 5, 'TextEncoder-Cos': 3, 'MMGCN': 2, 'IndNeuMF': 2, 'MONeuMF': 2, 'GC-MC': 1, 'PureSVD': 1, 'CKE': 1, 'KGAT': 1, 'FREEDOM': 1, 'CMF': 1, 'CoNet': 1, 'FM': 1, 'ContextFM': 1, 'NeuCMFi': 1, 'SoftmaxPolicy': 1}
+END=2026-12-25T10:28:31+07:00 STATUS=EVIDENCE_OK EXIT=0 SCIENCE=NOT_EVALUATED INIT=INCOMPLETE
+PASS offline registry, 39 files, 41 profiles, data lock, Unicode path
+PASS independent import, completed partial file and no overwrite
+PASS UTF-8 child interpreter
+PASS reference ranking metrics
+PASS data API and single server lock
+PASS forbidden inputs
+PASS pause PAUSED resume at 2
+PASS stop STOPPED resume at 5
+PASS pause PAUSED resume at 7
+PASS process killed and recovered 9
+PASS committed steps unchanged, all 15 unique
+PASS independent user-level quality and latency recalculation
+PASS exports, 90 rows, 11520 individual lists, 18 comparisons, SVG, reproducibility
+PASS clean server shutdown, history and independent run identifiers
+PASS corrupt step rejected on resume and export, prior run still available
+END=2026-12-25T10:28:47+07:00 STATUS=PASS EXIT=0

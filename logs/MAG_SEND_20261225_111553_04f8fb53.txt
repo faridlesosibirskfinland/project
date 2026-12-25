@@ -1,0 +1,12 @@
+MAG / Issue 1 / Windows
+VERIFIED=32/39
+TARGET=8/15
+AB.csv RESET
+AB_meta.gz RESET
+AS.csv RESET
+AS_meta.gz RESET
+AT.csv RESET
+AT_meta.gz RESET
+GO.gz RESET
+STATUS=PARTIAL
+EXIT=2

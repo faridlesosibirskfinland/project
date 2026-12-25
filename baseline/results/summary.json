@@ -1,0 +1,48 @@
+{
+  "run": "session_20261224_172846_88551712",
+  "stage": "FINISHED",
+  "started": 1798122526.2006612,
+  "deadline": 1798151326.2006612,
+  "updated": "2026-12-24T18:33:54+03:00",
+  "seconds_left": 24742,
+  "code_sha256": "1897eb93b0cd67ec6429d1d5d9287fad771c6c0846a288eeb4462e083a43a992",
+  "python": {
+    "ver": [
+      3,
+      9
+    ],
+    "pip": 1,
+    "numpy": "1.26.4",
+    "torch": "2.5.1+cu124",
+    "scipy": "1.13.1"
+  },
+  "platform": "Linux x86_64",
+  "profiles_with_io": 33,
+  "profiles_listed": 41,
+  "methods_listed": 122,
+  "methods_real": 103,
+  "methods_all_cells": 84,
+  "methods_levels": {
+    "CORE": 67,
+    "REDUCED": 34,
+    "PROTOTYPE": 2
+  },
+  "coverage": {
+    "SOME_IO": 19,
+    "ALL_IO": 84,
+    "UNIT_ONLY": 10,
+    "NO_SUCCESS": 2,
+    "EXAMPLE_ONLY": 7
+  },
+  "method_profile_pairs": 404,
+  "planned": 538,
+  "io_ok": 486,
+  "states": {
+    "IO_OK": 486,
+    "SOURCE_UNCONFIRMED": 47,
+    "BLOCKED": 5
+  },
+  "rounds": 4,
+  "intent": "ENGINEERING_ONLY",
+  "init": "INCOMPLETE"
+}

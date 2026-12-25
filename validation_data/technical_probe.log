@@ -1,0 +1,606 @@
+TASK=MAG_DATA START=2026-12-25T02:50:42+03:00 LOG=logs/mag_data_20261225_025042_bde5d698.log PYTHON=3.12.16
+FILE OB.zip CACHED SHA256
+FILE MS.image CACHED SHA256
+FILE MB.image CACHED SHA256
+FILE YC.zip CACHED SHA256
+FILE ML20.zip CACHED SHA256
+FILE AS_meta.gz CACHED SHA256
+FILE AS.csv CACHED SHA256
+FILE AT_meta.gz CACHED SHA256
+FILE GO.gz CACHED SHA256
+FILE AB_meta.gz CACHED SHA256
+FILE KG.zip CACHED SHA256
+FILE AZ.gz CACHED SHA256
+FILE AB.csv CACHED SHA256
+FILE AT.csv CACHED SHA256
+FILE TM.zip CACHED SHA256
+FILE OR.zip CACHED SHA256
+FILE KS.gz CACHED SHA256
+FILE AZ_meta.gz CACHED SHA256
+FILE TF.zip CACHED SHA256
+FILE MS.text CACHED SHA256
+FILE MB.text CACHED SHA256
+FILE NY.zip CACHED SHA256
+FILE ep_ratings.txt CACHED SHA256
+FILE CRIT.zip CACHED SHA256
+FILE MS.inter CACHED SHA256
+FILE ep_trust.txt CACHED SHA256
+FILE ML1.zip CACHED SHA256
+FILE RD.zip CACHED SHA256
+FILE ML100.zip CACHED SHA256
+FILE MB.inter CACHED SHA256
+FILE WE.zip CACHED SHA256
+FILE LF.zip CACHED SHA256
+FILE CARE.zip CACHED SHA256
+FILE CO.zip CACHED SHA256
+FILE MS.map CACHED SHA256
+FILE MB.map CACHED SHA256
+FILE demoCR.txt CACHED SHA256
+FILE DG.zip CACHED SHA256
+FILE UR.zip CACHED SHA256
+SUPPLEMENT AV MISSING
+SUPPLEMENT CR MISSING
+SUPPLEMENT MI MISSING
+SUPPLEMENT KS MISSING
+SUPPLEMENT MP MISSING
+SUPPLEMENT RD MISSING
+SUPPLEMENT CI MISSING
+SUPPLEMENT IC MISSING
+SUPPLEMENT Y3 MISSING
+NUMPY 2.3.5
+PREPARE ML1
+REUSE ML1
+PROFILE ML1 ARRAYS_OK
+PREPARE ML20
+REUSE ML20
+PROFILE ML20 ARRAYS_OK
+PREPARE ML100
+REUSE ML100
+PROFILE ML100 ARRAYS_OK
+PREPARE OR
+REUSE OR
+PROFILE OR ARRAYS_OK
+PREPARE UR
+REUSE UR
+PROFILE UR ARRAYS_OK
+PREPARE TF
+REUSE TF
+PROFILE TF ARRAYS_OK
+PREPARE LF
+REUSE LF
+PROFILE LF ARRAYS_OK
+PREPARE TM
+REUSE TM
+PROFILE TM ARRAYS_OK
+PREPARE WE
+REUSE WE
+PROFILE WE ARRAYS_OK
+PREPARE NY
+REUSE NY
+PROFILE NY ARRAYS_OK
+PREPARE YC
+REUSE YC
+PROFILE YC ARRAYS_OK
+PREPARE RD
+REUSE RD
+PROFILE RD ARRAYS_OK
+PREPARE OB
+REUSE OB
+PROFILE OB ARRAYS_OK
+PREPARE CO
+REUSE CO
+PROFILE CO ARRAYS_OK
+PREPARE DP
+REUSE DP
+PROFILE DP ARRAYS_OK
+PREPARE TR
+REUSE TR
+PROFILE TR ARRAYS_OK
+PREPARE YM
+REUSE YM
+PROFILE YM ARRAYS_OK
+PREPARE OT
+REUSE OT
+PROFILE OT ARRAYS_OK
+PREPARE KA
+REUSE KA
+PROFILE KA ARRAYS_OK
+PREPARE KL
+REUSE KL
+PROFILE KL ARRAYS_OK
+PREPARE KY
+REUSE KY
+PROFILE KY ARRAYS_OK
+PREPARE TK
+REUSE TK
+PROFILE TK ARRAYS_OK
+PREPARE AB
+REUSE AB
+PROFILE AB ARRAYS_OK
+PREPARE AS
+REUSE AS
+PROFILE AS ARRAYS_OK
+PREPARE AT
+REUSE AT
+PROFILE AT ARRAYS_OK
+PREPARE AZ
+REUSE AZ
+PROFILE AZ ARRAYS_OK
+PREPARE GO
+REUSE GO
+PROFILE GO ARRAYS_OK
+PREPARE KS
+REUSE KS
+PROFILE KS ARRAYS_OK
+PREPARE DG
+REUSE DG
+PROFILE DG ARRAYS_OK
+PREPARE CD
+REUSE CD
+PROFILE CD ARRAYS_OK
+PREPARE DC
+REUSE DC
+PROFILE DC ARRAYS_OK
+PREPARE MB
+REUSE MB
+PROFILE MB ARRAYS_OK
+PREPARE MS
+REUSE MS
+PROFILE MS ARRAYS_OK
+PREPARE EP
+REUSE EP
+PROFILE EP ARRAYS_OK
+TASK=MAG_CHECKED START=2026-12-25T02:50:45+03:00 LOG=logs/mag_checked_20261225_025045_879cb6da.log MODE=ENGINEERING_ONLY
+PACKAGE_SHA256 39754fd65841548b91635753dac45225a77db2bcd86d222794351d3428544ce5 PYTHON 3.12.16
+VERIFIED 266 REFERENCE owner f8321c5e319a075bf78e7824ca1740dae42c058b76197ebb06e1cfb6f434ea23
+TASK=env_probe START=2026-12-25T02:50:45+03:00
+PYREADY={"ver": [3, 12], "pip": 1, "numpy": "2.3.5", "torch": "2.8.0+cpu", "scipy": "1.17.0", "lightgbm": "4.6.0"}
+TASK=env_probe END=2026-12-25T02:50:49+03:00 EXIT=0 SECONDS=4.38
+TASK=test_all START=2026-12-25T02:50:49+03:00
+test_bpr_one_triple (test_basics.BasicMethods.test_bpr_one_triple) ... ok
+test_cluster_scores (test_basics.BasicMethods.test_cluster_scores) ... ok
+test_control_inputs (test_basics.BasicMethods.test_control_inputs) ... ok
+test_controls (test_basics.BasicMethods.test_controls) ... ok
+test_duplicate_seeds (test_basics.BasicMethods.test_duplicate_seeds) ... ok
+test_ials_augmented_least_squares (test_basics.BasicMethods.test_ials_augmented_least_squares) ... ok
+test_input_effect (test_basics.BasicMethods.test_input_effect) ... ok
+test_last_centroid_update (test_basics.BasicMethods.test_last_centroid_update) ... ok
+test_linear (test_basics.BasicMethods.test_linear) ... ok
+test_neighbor_limit (test_basics.BasicMethods.test_neighbor_limit) ... ok
+test_neighbors (test_basics.BasicMethods.test_neighbors) ... ok
+test_scope (test_basics.BasicMethods.test_scope) ... ok
+test_svd (test_basics.BasicMethods.test_svd) ... ok
+test_walks (test_basics.BasicMethods.test_walks) ... ok
+test_bad_sequence (test_specialized.Contracts.test_bad_sequence) ... ok
+test_baskets (test_specialized.Contracts.test_baskets) ... ok
+test_chat (test_specialized.Contracts.test_chat) ... ok
+test_cold (test_specialized.Contracts.test_cold) ... ok
+test_hidden_change (test_specialized.Contracts.test_hidden_change) ... ok
+test_rerank (test_specialized.Contracts.test_rerank) ... ok
+test_session_split (test_specialized.Contracts.test_session_split) ... ok
+test_tied_suffix_repeat_and_padding (test_specialized.Contracts.test_tied_suffix_repeat_and_padding) ... ok
+test_basket_signal (test_prefix_signals.Signals.test_basket_signal) ... ok
+test_chat_ambiguity_and_neighbours (test_prefix_signals.Signals.test_chat_ambiguity_and_neighbours) ... ok
+test_cold_signals_and_negative_sampling (test_prefix_signals.Signals.test_cold_signals_and_negative_sampling) ... ok
+test_context_time (test_prefix_signals.Signals.test_context_time) ... ok
+test_markov_repeat_and_no_successor (test_prefix_signals.Signals.test_markov_repeat_and_no_successor) ... ok
+test_prefix_order_and_padding (test_prefix_signals.Signals.test_prefix_order_and_padding) ... ok
+test_rerank_objectives (test_prefix_signals.Signals.test_rerank_objectives) ... ok
+test_session_neighbour_symmetry (test_prefix_signals.Signals.test_session_neighbour_symmetry) ... ok
+test_training_time_group_mask (test_prefix_signals.Signals.test_training_time_group_mask) ... ok
+test_bad_order_still_fails (test_repairs.Repairs.test_bad_order_still_fails) ... ok
+test_hidden_reply_not_in_word_context (test_repairs.Repairs.test_hidden_reply_not_in_word_context) ... ok
+test_no_update_rejected (test_repairs.Repairs.test_no_update_rejected) ... ok
+test_unaligned_graph_not_fabricated (test_repairs.Repairs.test_unaligned_graph_not_fabricated) ... ok
+test_undated_dialogue_still_fails (test_repairs.Repairs.test_undated_dialogue_still_fails) ... ok
+test_update_observation_does_not_change_results (test_repairs.Repairs.test_update_observation_does_not_change_results) ... ok
+
+----------------------------------------------------------------------
+Ran 37 tests in 3.076s
+
+OK
+TASK=test_all END=2026-12-25T02:50:55+03:00 EXIT=0 SECONDS=6.06
+TASK=checks START=2026-12-25T02:50:55+03:00
+CONTROL_PASS independent_counts
+CONTROL_PASS determinism
+CONTROL_PASS mean_rating
+CONTROL_PASS EASE_ridge
+CONTROL_PASS SVD_truncation
+CONTROL_PASS KMeans_frequency
+CONTROL_PASS KMeans_neighbor
+CONTROL_PASS hidden_catalog
+CONTROL_PASS hidden_users
+CONTROL_PASS no_known_candidates
+CONTROL_PASS nan
+CONTROL_PASS shape
+CONTROL_PASS empty_catalog
+CONTROL_PASS probability
+CONTROL_PASS missing_simulator
+CONTROL_PASS missing_graph
+TASK=checks END=2026-12-25T02:50:56+03:00 EXIT=0 SECONDS=0.36
+TASK=contracts START=2026-12-25T02:50:56+03:00
+UNIT R10 MostPopular UNIT_ONLY
+UNIT R10 PersonalFreq UNIT_ONLY
+UNIT R10 LastBasket UNIT_ONLY
+UNIT R10 ItemKNN UNIT_ONLY
+UNIT R10 TIFU-KNN UNIT_ONLY
+UNIT R10 DREAM UNIT_ONLY
+UNIT R11 MostPopular UNIT_ONLY
+UNIT R11 ItemKNN UNIT_ONLY
+UNIT R11 CoVisit UNIT_ONLY
+UNIT R11 Apriori-Lift UNIT_ONLY
+UNIT R15 MostPopular UNIT_ONLY
+UNIT R15 BPR-MF UNIT_ONLY
+UNIT R15 LightGCN UNIT_ONLY
+UNIT R15 VBPR UNIT_ONLY
+UNIT R15 MMGCN UNIT_ONLY
+UNIT R15 FREEDOM UNIT_ONLY
+UNIT R19 MostPopular UNIT_ONLY
+UNIT R19 MentionKNN UNIT_ONLY
+UNIT R19 KBRD UNIT_ONLY
+UNIT R19 KGSF UNIT_ONLY
+UNIT R20 Random UNIT_ONLY
+UNIT R20 PastCTR UNIT_ONLY
+UNIT R20 TFIDF-Cos UNIT_ONLY
+UNIT R20 NRMS UNIT_ONLY
+UNIT R20 NAML UNIT_ONLY
+UNIT R20 LSTUR UNIT_ONLY
+UNIT R20 LambdaMART UNIT_ONLY
+UNIT R22 MostPopular UNIT_ONLY
+UNIT R22 ItemKNN UNIT_ONLY
+UNIT R22 PlaylistKNN UNIT_ONLY
+UNIT R22 TrackCooccur UNIT_ONLY
+UNIT X02 Bias UNIT_ONLY
+UNIT X02 BiasedMF UNIT_ONLY
+UNIT X02 SVD++ UNIT_ONLY
+UNIT X02 SocialMF UNIT_ONLY
+UNIT X02 TrustSVD UNIT_ONLY
+UNIT X05 PriorCTR UNIT_ONLY
+UNIT X05 LR UNIT_ONLY
+UNIT X05 FM UNIT_ONLY
+UNIT X05 FFM UNIT_ONLY
+UNIT X05 Wide&Deep UNIT_ONLY
+UNIT X05 DeepFM UNIT_ONLY
+UNIT X05 DCN-V2 UNIT_ONLY
+UNIT X05 AutoInt UNIT_ONLY
+UNIT X05 LightGBM UNIT_ONLY
+UNIT X06 Bias UNIT_ONLY
+UNIT X06 MF-Naive UNIT_ONLY
+UNIT X06 IPS-MF UNIT_ONLY
+UNIT X08 UniformPolicy UNIT_ONLY
+UNIT X08 MyopicPolicy UNIT_ONLY
+UNIT X08 DDPG UNIT_ONLY
+TASK=contracts END=2026-12-25T02:51:01+03:00 EXIT=0 SECONDS=5.55
+TASK=extra_ctr START=2026-12-25T02:51:01+03:00
+PriorCTR EXAMPLE_ONLY
+LR EXAMPLE_ONLY
+FM EXAMPLE_ONLY
+FFM EXAMPLE_ONLY
+Wide&Deep EXAMPLE_ONLY
+DeepFM EXAMPLE_ONLY
+DCN-V2 EXAMPLE_ONLY
+AutoInt EXAMPLE_ONLY
+LightGBM EXAMPLE_ONLY
+TASK=extra_ctr END=2026-12-25T02:51:27+03:00 EXIT=0 SECONDS=25.97
+TASK=arrays START=2026-12-25T02:51:27+03:00
+ARRAYS_VS_REVIEW MATCH 34 DIFFERENT 0 MISSING 0
+TASK=arrays END=2026-12-25T02:51:28+03:00 EXIT=0 SECONDS=0.51
+TASK=replay START=2026-12-25T02:51:28+03:00
+DIFFERENT_INPUT ML1
+DIFF ML1 R01 BPR-MF scores
+DIFF ML1 R01 ItemKNN-BM25 scores
+DIFF ML1 R01 AsymKNN distinct,scores
+DIFF ML1 R01 P3α scores
+DIFF ML1 R01 RP3β scores
+DIFF ML1 R01 PureSVD scores
+DIFF ML1 R01 NeuMF distinct,scores
+DIFF ML1 R01 Two-Tower scores,output
+DIFF ML1 R01 MultiDAE distinct,scores
+DIFF ML1 R01 MultiVAE scores,output
+DIFF ML1 R01 RecVAE distinct,scores,output
+DIFF ML1 R01 NGCF distinct,scores
+DIFF ML1 R01 LightGCN scores
+DIFF ML1 R01 SGL distinct,scores
+DIFF ML1 R01 DiffRec scores
+DIFF ML1 R01 IRGAN scores
+DIFF ML1 R03 BPR-MF scores
+DIFF ML1 R03 TFIDF-Cos scores
+DIFF ML1 R03 LightFM scores
+DIFF ML1 R05 DemoFM scores
+DIFF ML1 R05 LightFM scores
+DIFF ML1 R06 LightFM distinct,scores,output
+DIFF ML1 R06 Two-Tower distinct,scores,output
+DIFF ML1 R07 BPR-MF scores
+DIFF ML1 R07 FPMC scores
+DIFF ML1 R07 GRU4Rec distinct,scores
+DIFF ML1 R07 Caser distinct,scores
+DIFF ML1 R07 SASRec distinct,scores
+DIFF ML1 R07 BERT4Rec distinct,scores
+DIFF ML1 R07 RepeatNet distinct,scores
+DIFF ML1 R23 BPR-MF scores
+DIFF ML1 R23 LightGCN scores
+DIFF ML1 R23 MultiVAE scores,output
+DIFF ML1 R23 SASRec distinct,scores
+DIFF ML1 R23 LightFM scores
+DIFF ML1 X01 GC-MC distinct,scores
+REPLAY ML1 81
+DIFFERENT_INPUT ML20
+DIFF ML20 R01 BPR-MF scores
+DIFF ML20 R01 ItemKNN-BM25 scores
+DIFF ML20 R01 AsymKNN distinct,scores
+DIFF ML20 R01 P3α scores
+DIFF ML20 R01 RP3β scores
+DIFF ML20 R01 PureSVD scores
+DIFF ML20 R01 NeuMF distinct,scores
+DIFF ML20 R01 Two-Tower distinct,scores,output
+DIFF ML20 R01 MultiDAE distinct,scores
+DIFF ML20 R01 MultiVAE scores,output
+DIFF ML20 R01 RecVAE distinct,scores,output
+DIFF ML20 R01 NGCF distinct,scores
+DIFF ML20 R01 LightGCN scores
+DIFF ML20 R01 SGL distinct,scores
+DIFF ML20 R01 DiffRec scores
+DIFF ML20 R01 IRGAN scores
+DIFF ML20 R03 BPR-MF scores
+DIFF ML20 R03 TFIDF-Cos distinct,scores
+DIFF ML20 R03 LightFM distinct,scores,output
+DIFF ML20 R06 LightFM scores,output
+DIFF ML20 R06 Two-Tower distinct,scores,output
+DIFF ML20 R23 BPR-MF scores
+DIFF ML20 R23 LightGCN scores
+DIFF ML20 R23 MultiVAE scores,output
+DIFF ML20 R23 SASRec distinct,scores
+DIFF ML20 R23 LightFM distinct,scores,output
+DIFF ML20 X01 GC-MC distinct,scores,output
+REPLAY ML20 66
+DIFFERENT_INPUT ML100
+DIFF ML100 R05 DemoFM distinct,scores
+DIFF ML100 R05 LightFM distinct,scores
+DIFF ML100 X01 GC-MC distinct,scores
+REPLAY ML100 16
+DIFFERENT_INPUT OR
+DIFF OR R01 BPR-MF scores
+DIFF OR R01 ItemKNN-BM25 scores
+DIFF OR R01 AsymKNN distinct,scores
+DIFF OR R01 P3α scores
+DIFF OR R01 RP3β scores
+DIFF OR R01 PureSVD scores
+DIFF OR R01 NeuMF distinct,scores
+DIFF OR R01 Two-Tower distinct,scores,output
+DIFF OR R01 MultiDAE distinct,scores
+DIFF OR R01 MultiVAE distinct,scores,output
+DIFF OR R01 RecVAE distinct,scores,output
+DIFF OR R01 NGCF distinct,scores
+DIFF OR R01 LightGCN distinct,scores
+DIFF OR R01 SGL distinct,scores
+DIFF OR R01 DiffRec distinct,scores
+DIFF OR R01 IRGAN distinct,scores
+DIFF OR R10 DREAM distinct,scores
+REPLAY OR 36
+DIFFERENT_INPUT GO
+DIFF GO R01 BPR-MF scores
+DIFF GO R01 ItemKNN-BM25 distinct,scores
+DIFF GO R01 AsymKNN distinct,scores
+DIFF GO R01 P3α scores
+DIFF GO R01 RP3β distinct,scores
+DIFF GO R01 PureSVD scores
+DIFF GO R01 NeuMF distinct,scores
+DIFF GO R01 Two-Tower distinct,scores,output
+DIFF GO R01 MultiDAE distinct,scores
+DIFF GO R01 MultiVAE scores,output
+DIFF GO R01 RecVAE distinct,scores,output
+DIFF GO R01 NGCF distinct,scores
+DIFF GO R01 LightGCN distinct,scores
+DIFF GO R01 SGL distinct,scores
+DIFF GO R01 DiffRec distinct,scores
+DIFF GO R01 IRGAN scores
+DIFF GO R12 SASRec scores
+DIFF GO R12 STAN scores
+REPLAY GO 32
+DIFFERENT_INPUT AB
+DIFF AB R01 BPR-MF scores
+DIFF AB R01 ItemKNN-BM25 scores
+DIFF AB R01 AsymKNN distinct,scores
+DIFF AB R01 P3α scores
+DIFF AB R01 RP3β distinct,scores
+DIFF AB R01 PureSVD distinct,scores,output
+DIFF AB R01 NeuMF distinct,scores
+DIFF AB R01 Two-Tower distinct,scores,output
+DIFF AB R01 MultiDAE distinct,scores
+DIFF AB R01 MultiVAE distinct,scores,output
+DIFF AB R01 RecVAE distinct,scores,output
+DIFF AB R01 NGCF distinct,scores
+DIFF AB R01 LightGCN distinct,scores
+DIFF AB R01 SGL distinct,scores
+DIFF AB R01 DiffRec distinct,scores
+DIFF AB R01 IRGAN scores
+DIFF AB R04 BPR-MF scores
+DIFF AB R04 TFIDF-Cos distinct,scores
+DIFF AB R04 TextEncoder-Cos scores,output
+DIFF AB R04 LightFM scores
+DIFF AB R04 Two-Tower scores,output
+DIFF AB R07 BPR-MF scores
+DIFF AB R07 GRU4Rec scores
+DIFF AB R07 Caser scores
+DIFF AB R07 SASRec scores
+DIFF AB R07 BERT4Rec distinct,scores
+DIFF AB R07 RepeatNet distinct,scores
+DIFF AB R08 SASRec scores
+DIFF AB R08 TIGER scores
+DIFF AB R08 P5 distinct,scores
+REPLAY AB 49
+DIFFERENT_INPUT AS
+DIFF AS R04 BPR-MF scores
+DIFF AS R04 TFIDF-Cos scores
+DIFF AS R04 TextEncoder-Cos distinct,scores,output
+DIFF AS R04 LightFM scores,output
+DIFF AS R04 Two-Tower scores,output
+DIFF AS R07 BPR-MF scores
+DIFF AS R07 FPMC scores
+DIFF AS R07 GRU4Rec scores
+DIFF AS R07 Caser scores
+DIFF AS R07 SASRec distinct,scores
+DIFF AS R07 BERT4Rec scores
+DIFF AS R07 RepeatNet distinct,scores
+DIFF AS R08 SASRec distinct,scores
+DIFF AS R08 TIGER scores
+DIFF AS R08 P5 distinct,scores
+REPLAY AS 23
+DIFFERENT_INPUT AT
+DIFF AT R07 BPR-MF scores
+DIFF AT R07 GRU4Rec scores
+DIFF AT R07 Caser scores
+DIFF AT R07 SASRec distinct,scores
+DIFF AT R07 BERT4Rec scores
+DIFF AT R07 RepeatNet distinct,scores
+DIFF AT R08 SASRec distinct,scores
+DIFF AT R08 TIGER scores
+DIFF AT R08 P5 distinct,scores
+REPLAY AT 15
+DIFFERENT_INPUT AZ
+DIFF AZ R04 BPR-MF scores
+DIFF AZ R04 TFIDF-Cos distinct,scores
+DIFF AZ R04 TextEncoder-Cos distinct,scores,output
+DIFF AZ R04 LightFM scores,output
+DIFF AZ R04 Two-Tower distinct,scores,output
+REPLAY AZ 8
+DIFFERENT_INPUT LF
+DIFF LF R02 BPR-MF scores
+DIFF LF R02 RP3β distinct,scores
+DIFF LF R02 MultiVAE distinct,scores,output
+DIFF LF R02 LightGCN scores
+REPLAY LF 8
+DIFFERENT_INPUT YC
+DIFF YC R09 NARM scores
+DIFF YC R09 SR-GNN distinct,scores
+DIFF YC R09 GRU4Rec scores
+DIFF YC R09 SASRec scores
+REPLAY YC 9
+DIFFERENT_INPUT DG
+DIFF DG R09 NARM distinct,scores
+DIFF DG R09 SR-GNN distinct,scores
+DIFF DG R09 GRU4Rec scores
+DIFF DG R09 SASRec distinct,scores
+REPLAY DG 9
+DIFFERENT_INPUT TF
+DIFF TF R10 DREAM distinct,scores
+REPLAY TF 10
+DIFFERENT_INPUT NY
+DIFF NY R12 SASRec distinct,scores
+DIFF NY R12 STAN distinct,scores
+REPLAY NY 6
+DIFFERENT_INPUT TK
+DIFF TK R12 SASRec distinct,scores
+DIFF TK R12 STAN distinct,scores
+REPLAY TK 6
+DIFFERENT_INPUT UR
+DIFF UR R13 WeightedUtility scores
+REPLAY UR 5
+DIFFERENT_INPUT KA
+DIFF KA R02 BPR-MF scores
+DIFF KA R02 RP3β distinct,scores
+DIFF KA R02 MultiVAE scores,output
+DIFF KA R02 LightGCN distinct,scores
+DIFF KA R14 BPR-MF scores
+DIFF KA R14 LightGCN distinct,scores
+DIFF KA R14 CKE scores,output
+DIFF KA R14 KGCN distinct,scores
+DIFF KA R14 KGAT scores
+DIFF KA R14 RippleNet distinct,scores
+REPLAY KA 15
+DIFFERENT_INPUT KL
+DIFF KL R02 BPR-MF scores
+DIFF KL R02 RP3β distinct,scores
+DIFF KL R02 MultiVAE distinct,scores,output
+DIFF KL R02 LightGCN scores
+DIFF KL R14 BPR-MF scores
+DIFF KL R14 LightGCN scores
+DIFF KL R14 CKE scores
+DIFF KL R14 KGCN scores
+DIFF KL R14 KGAT distinct,scores
+DIFF KL R14 RippleNet scores
+REPLAY KL 15
+DIFFERENT_INPUT KY
+DIFF KY R02 BPR-MF scores
+DIFF KY R02 RP3β distinct,scores
+DIFF KY R02 MultiVAE distinct,scores,output
+DIFF KY R02 LightGCN scores
+DIFF KY R14 BPR-MF scores
+DIFF KY R14 LightGCN scores
+DIFF KY R14 CKE distinct,scores
+DIFF KY R14 KGCN scores
+DIFF KY R14 KGAT scores,output
+DIFF KY R14 RippleNet scores
+REPLAY KY 15
+DIFFERENT_INPUT MB
+DIFF MB R15 BPR-MF scores
+DIFF MB R15 LightGCN scores
+DIFF MB R15 VBPR distinct,scores
+DIFF MB R15 MMGCN distinct,scores,output
+DIFF MB R15 FREEDOM distinct,scores,output
+REPLAY MB 6
+DIFFERENT_INPUT MS
+DIFF MS R15 BPR-MF scores
+DIFF MS R15 LightGCN distinct,scores
+DIFF MS R15 VBPR scores
+DIFF MS R15 MMGCN scores,output
+DIFF MS R15 FREEDOM distinct,scores
+REPLAY MS 6
+DIFFERENT_INPUT TM
+DIFF TM R16 BPR-MF scores
+DIFF TM R16 AllEvents-BPR scores
+DIFF TM R16 MBGCN scores
+REPLAY TM 4
+DIFFERENT_INPUT CD
+DIFF CD R17 BPR-MF scores
+DIFF CD R17 CMF distinct,scores
+DIFF CD R17 EMCDR scores
+DIFF CD R17 CoNet distinct,scores
+REPLAY CD 5
+DIFFERENT_INPUT DC
+DIFF DC R17 BPR-MF scores
+DIFF DC R17 CMF distinct,scores,output
+DIFF DC R17 EMCDR distinct,scores
+DIFF DC R17 CoNet scores,output
+REPLAY DC 5
+DIFFERENT_INPUT WE
+DIFF WE R18 GroupIM scores
+REPLAY WE 4
+DIFFERENT_INPUT RD
+REPLAY RD 4
+DIFFERENT_INPUT EP
+DIFF EP X02 TrustSVD scores
+REPLAY EP 5
+DIFFERENT_INPUT DP
+DIFF DP X03 FM scores,output
+DIFF DP X03 ContextFM distinct,scores,output
+DIFF DP X03 NeuCMFi distinct,scores,output
+REPLAY DP 5
+DIFFERENT_INPUT TR
+DIFF TR X03 FM scores
+DIFF TR X03 ContextFM scores
+DIFF TR X03 NeuCMFi scores
+REPLAY TR 5
+DIFFERENT_INPUT YM
+DIFF YM X04 IndNeuMF scores,output
+DIFF YM X04 MONeuMF distinct,scores,output
+REPLAY YM 4
+DIFFERENT_INPUT OT
+DIFF OT X04 IndNeuMF scores,output
+DIFF OT X04 MONeuMF distinct,scores,output
+REPLAY OT 4
+DIFFERENT_INPUT CO
+REPLAY CO 3
+DIFFERENT_INPUT OB
+DIFF OB X07 SoftmaxPolicy scores,output
+REPLAY OB 4
+DIFFERENT_INPUT KS
+REPLAY KS 3
+COMPARE {"BLOCKED": 5, "CANDIDATE_IO": 486, "different_cells": 242, "different_samples": 34, "outside_reference": 47, "same_output": 434, "same_scores": 244, "traced": 92, "updates": 166}
+TASK=replay END=2026-12-25T02:51:39+03:00 EXIT=2 SECONDS=11.39
+METHODS REAL_FRAGMENT 103 EXAMPLE_ONLY 8 UNIT_ONLY 11 MISSING 0
+END=2026-12-25T02:51:39+03:00 STATUS=PARTIAL EXIT=2 SCIENCE=NOT_EVALUATED INIT=INCOMPLETE
+SEND_FILE=logs/mag_checked_20261225_025045_879cb6da.zip
+VERIFIED 39 / 39 DOWNLOADED 0 IMPORTED 0 BASE_INPUTS 34 /41 ARRAYS_OK 34 SUPPORTED_KEYS 486 /538
+REPORT=reports/mag_data_20261225_025042_bde5d698/status.json
+END=2026-12-25T02:51:39+03:00 STATUS=PARTIAL SCOPE=PARTIAL SCIENCE=NOT_EVALUATED EXIT=2

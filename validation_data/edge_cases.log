@@ -1,0 +1,13 @@
+TASK=safety25 START=2026-12-25T02:50:01+03:00 LOG=logs/inspect8_safety25_20261225_025001_7de9b62a.log
+PASS HTTP 206 resume
+PASS offline reuse
+PASS CACHE_CONFLICT
+PASS do not replace invalid cache
+PASS DIGEST_MISMATCH
+PASS quarantine invalid payload
+PASS HTTP 200 restart if no range
+PASS HTML_NOT_DATA
+PASS no false qualification
+PASS manual hash error
+PASS new log each run
+END=2026-12-25T02:50:03+03:00 STATUS=PASS EXIT=0

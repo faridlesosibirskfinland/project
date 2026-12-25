@@ -1,0 +1,8 @@
+TASK=before03 START=2026-12-25T02:08:02+03:00 LOG=logs/inspect8_before03_20261225_020802_b8679808.log
+Traceback (most recent call last):
+  File "inspect8/r3/scripts/audit_round03.py", line 70, in <module>
+    audit()
+  File "inspect8/r3/scripts/audit_round03.py", line 22, in audit
+    from learn03 import track_updates
+ModuleNotFoundError: No module named 'learn03'
+END=2026-12-25T02:08:02+03:00 STATUS=CHECK EXIT=1

@@ -1,0 +1,42 @@
+﻿action,cells,extra,files_ok,label,missing,profile,required,sample,source,state,supported
+,81,,True,MovieLens 1M,,ML1,1,—,,FILES_OK,81
+,66,,True,MovieLens 20M,,ML20,1,—,,FILES_OK,66
+,16,,True,MovieLens 100K,,ML100,1,—,,FILES_OK,16
+,36,,True,UCI Online Retail II,,OR,1,—,,FILES_OK,36
+,32,,False,"Gowalla, исходный SNAP",GO.gz,GO,1,—,,INCOMPLETE,0
+,49,,False,"Amazon Beauty, 2014","AB.csv, AB_meta.gz",AB,2,—,,INCOMPLETE,0
+,23,,False,"Amazon Sports and Outdoors, 2014","AS.csv, AS_meta.gz",AS,2,—,,INCOMPLETE,0
+,15,,False,"Amazon Toys and Games, 2014","AT.csv, AT_meta.gz",AT,2,—,,INCOMPLETE,0
+,8,,True,"Amazon Reviews 2023, All_Beauty",,AZ,2,—,,FILES_OK,8
+,8,,True,HetRec 2011 Last.FM,,LF,1,—,,FILES_OK,8
+,9,,True,"YOOCHOOSE, RecSys 2015",,YC,1,—,,FILES_OK,9
+,9,,True,"Diginetica, CIKM Cup 2016",,DG,1,—,,FILES_OK,9
+,10,,True,Ta-Feng,,TF,1,—,,FILES_OK,10
+"Получить размеченные заказы Instacart. Проверить связи пользователей, корзин, товаров и локальный порядок заказов.",10,MISSING,False,Instacart Market Basket Analysis,,IC,0,—,https://www.kaggle.com/competitions/instacart-market-basket-analysis/data,NEEDS_SOURCE,0
+,6,,True,Foursquare NYC,,NY,1,—,,FILES_OK,6
+,6,,True,Foursquare Tokyo,,TK,1,—,,FILES_OK,6
+,5,,True,UCI Restaurant & Consumer,,UR,1,—,,FILES_OK,5
+,15,,True,"Amazon-Book, пакет KGAT",,KA,1,—,,FILES_OK,15
+,15,,True,"Last-FM, пакет KGAT",,KL,1,—,,FILES_OK,15
+,15,,True,"Yelp2018, пакет KGAT",,KY,1,—,,FILES_OK,15
+,6,,True,"Amazon Baby, пакет FREEDOM",,MB,4,—,,FILES_OK,6
+,6,,True,"Amazon Sports, пакет FREEDOM",,MS,4,—,,FILES_OK,6
+,4,,True,"Tmall, пакет MBGCN",,TM,1,—,,FILES_OK,4
+,5,,False,"Amazon 2014, Beauty → Sports","AB.csv, AB_meta.gz, AS.csv, AS_meta.gz",CD,4,—,,INCOMPLETE,0
+,5,,False,"Amazon 2014, Sports → Beauty","AB.csv, AB_meta.gz, AS.csv, AS_meta.gz",DC,4,—,,INCOMPLETE,0
+,4,,True,"Weeplaces, пакет GroupIM",,WE,1,—,,FILES_OK,4
+Согласовать сущности ReDial с внешним графом знаний и ID фильмов. Для KGSF проверить также граф слов и контекст.,4,MISSING,True,"ReDial, пакет CRSLab",,RD,1,—,https://github.com/RUCAIBox/CRSLab,NEEDS_COMPONENT,2
+"Подтвердить условия доступа MIND-small. Проверить новости, показы, метки и историю из train. Сохранить границы показов и отложить dev.",7,MISSING,False,MIND-small,,MI,0,—,https://msnews.github.io/,NEEDS_SOURCE,0
+"Получить разрешённый выпуск Spotify MPD 2018. Проверить ID плейлистов, порядок, позиции и ID треков.",4,MISSING,False,"Spotify Million Playlist Dataset, 2018",,MP,0,—,https://www.aicrowd.com/challenges/spotify-million-playlist-dataset-challenge,NEEDS_SOURCE,0
+Зафиксировать нужный выпуск Ciao из LibRec. Проверить ID при соединении оценок и ориентированного графа доверия.,5,MISSING,False,"Ciao, версия LibRec",,CI,0,—,https://guoguibing.github.io/librec/datasets.html,NEEDS_SOURCE,0
+,5,,True,"Epinions 665K, версия LibRec",,EP,2,—,,FILES_OK,5
+,5,,True,"DePaulMovie, DeepCARSKit",,DP,1,—,,FILES_OK,5
+,5,,True,"TripAdvisor, DeepCARSKit",,TR,1,—,,FILES_OK,5
+,4,,True,"Yahoo!Movies, MCRecKit",,YM,1,—,,FILES_OK,4
+,4,,True,"OpenTable, MCRecKit",,OT,1,—,,FILES_OK,4
+Проверить право доступа и исходную обучающую выборку Criteo DAC. Проверить метки и 39 полей. Пример DeepCTR в покрытие не включать.,9,MISSING,False,Criteo Display Advertising Challenge,,CR,0,—,https://www.kaggle.com/competitions/criteo-display-ad-challenge/data,NEEDS_SOURCE,0
+"Получить разрешённый Avazu CTR train. Проверить метку, время и признаки показа. Сохранить словари для категорий отдельно от Criteo.",9,MISSING,False,Avazu CTR Prediction,,AV,0,—,https://www.kaggle.com/competitions/avazu-ctr-prediction/data,NEEDS_SOURCE,0
+,3,,True,Coat,,CO,1,—,,FILES_OK,3
+Подтвердить выпуск Yahoo! R3 и условия Webscope. Разделить случайно запрошенные и добровольные оценки.,3,MISSING,False,Yahoo! R3,,Y3,0,—,https://webscope.sandbox.yahoo.com/,NEEDS_SOURCE,0
+,4,,True,Open Bandit Dataset,,OB,1,—,,FILES_OK,4
+"Добавить среду KuaiSim и совместимые веса. Проверить состояние, действия, модель отклика и переходы. Одного журнала KuaiRand недостаточно.",3,MISSING,True,KuaiSim на KuaiRand,,KS,1,—,https://github.com/Applied-Machine-Learning-Lab/KuaiSim,NEEDS_COMPONENT,0

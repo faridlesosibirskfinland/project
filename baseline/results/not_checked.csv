@@ -1,0 +1,53 @@
+﻿task,profile,method,group,level,state,queries,unique_scores,list_sha256,scores_sha256,sample_sha256,note
+R10,IC,MostPopular,F01,CORE,SOURCE_UNCONFIRMED,0,,,,,Страница конкурса Kaggle. Нет проверенного архива с метками.
+R10,IC,PersonalFreq,F17,CORE,SOURCE_UNCONFIRMED,0,,,,,Страница конкурса Kaggle. Нет проверенного архива с метками.
+R10,IC,LastBasket,F17,CORE,SOURCE_UNCONFIRMED,0,,,,,Страница конкурса Kaggle. Нет проверенного архива с метками.
+R10,IC,ItemKNN,F02,CORE,SOURCE_UNCONFIRMED,0,,,,,Страница конкурса Kaggle. Нет проверенного архива с метками.
+R10,IC,TIFU-KNN,F17,CORE,SOURCE_UNCONFIRMED,0,,,,,Страница конкурса Kaggle. Нет проверенного архива с метками.
+R10,IC,DREAM,F17,REDUCED,SOURCE_UNCONFIRMED,0,,,,,Страница конкурса Kaggle. Нет проверенного архива с метками.
+R11,IC,MostPopular,F01,CORE,SOURCE_UNCONFIRMED,0,,,,,Страница конкурса Kaggle. Нет проверенного архива с метками.
+R11,IC,ItemKNN,F02,CORE,SOURCE_UNCONFIRMED,0,,,,,Страница конкурса Kaggle. Нет проверенного архива с метками.
+R11,IC,CoVisit,F17,CORE,SOURCE_UNCONFIRMED,0,,,,,Страница конкурса Kaggle. Нет проверенного архива с метками.
+R11,IC,Apriori-Lift,F17,CORE,SOURCE_UNCONFIRMED,0,,,,,Страница конкурса Kaggle. Нет проверенного архива с метками.
+R19,RD,KBRD,F26,PROTOTYPE,BLOCKED,0,,,,0e76a9e850cf715e2103b5a41370d29c653dd003a2af59a17e6f3fa754cf2798,KeyError 'aligned dialogue entities and knowledge graph'
+R19,RD,KGSF,F26,PROTOTYPE,BLOCKED,0,,,,0e76a9e850cf715e2103b5a41370d29c653dd003a2af59a17e6f3fa754cf2798,KeyError 'aligned dialogue entities and knowledge graph'
+R20,MI,Random,F01,CORE,SOURCE_UNCONFIRMED,0,,,,,Для загрузки Microsoft требует принять условия. Действия от имени пользователя не выполнялись.
+R20,MI,PastCTR,F27,CORE,SOURCE_UNCONFIRMED,0,,,,,Для загрузки Microsoft требует принять условия. Действия от имени пользователя не выполнялись.
+R20,MI,TFIDF-Cos,F11,CORE,SOURCE_UNCONFIRMED,0,,,,,Для загрузки Microsoft требует принять условия. Действия от имени пользователя не выполнялись.
+R20,MI,NRMS,F27,REDUCED,SOURCE_UNCONFIRMED,0,,,,,Для загрузки Microsoft требует принять условия. Действия от имени пользователя не выполнялись.
+R20,MI,NAML,F27,REDUCED,SOURCE_UNCONFIRMED,0,,,,,Для загрузки Microsoft требует принять условия. Действия от имени пользователя не выполнялись.
+R20,MI,LSTUR,F27,REDUCED,SOURCE_UNCONFIRMED,0,,,,,Для загрузки Microsoft требует принять условия. Действия от имени пользователя не выполнялись.
+R20,MI,LambdaMART,F27,CORE,SOURCE_UNCONFIRMED,0,,,,,Для загрузки Microsoft требует принять условия. Действия от имени пользователя не выполнялись.
+R22,MP,MostPopular,F01,CORE,SOURCE_UNCONFIRMED,0,,,,,AIcrowd прекратил загрузку. Требуется доступ от Spotify Research.
+R22,MP,ItemKNN,F02,CORE,SOURCE_UNCONFIRMED,0,,,,,AIcrowd прекратил загрузку. Требуется доступ от Spotify Research.
+R22,MP,PlaylistKNN,F29,CORE,SOURCE_UNCONFIRMED,0,,,,,AIcrowd прекратил загрузку. Требуется доступ от Spotify Research.
+R22,MP,TrackCooccur,F29,CORE,SOURCE_UNCONFIRMED,0,,,,,AIcrowd прекратил загрузку. Требуется доступ от Spotify Research.
+X02,CI,Bias,F30,CORE,SOURCE_UNCONFIRMED,0,,,,,Ссылка LibRec ведёт на страницу без подтверждённой выдачи файлов. Уточнить версию Ciao.
+X02,CI,BiasedMF,F30,CORE,SOURCE_UNCONFIRMED,0,,,,,Ссылка LibRec ведёт на страницу без подтверждённой выдачи файлов. Уточнить версию Ciao.
+X02,CI,SVD++,F30,CORE,SOURCE_UNCONFIRMED,0,,,,,Ссылка LibRec ведёт на страницу без подтверждённой выдачи файлов. Уточнить версию Ciao.
+X02,CI,SocialMF,F21,REDUCED,SOURCE_UNCONFIRMED,0,,,,,Ссылка LibRec ведёт на страницу без подтверждённой выдачи файлов. Уточнить версию Ciao.
+X02,CI,TrustSVD,F21,REDUCED,SOURCE_UNCONFIRMED,0,,,,,Ссылка LibRec ведёт на страницу без подтверждённой выдачи файлов. Уточнить версию Ciao.
+X05,CR,PriorCTR,F32,CORE,SOURCE_UNCONFIRMED,0,,,,,Kaggle. Проверить права и получить именно Criteo Display Advertising Challenge.
+X05,CR,LR,F32,CORE,SOURCE_UNCONFIRMED,0,,,,,Kaggle. Проверить права и получить именно Criteo Display Advertising Challenge.
+X05,CR,FM,F32,CORE,SOURCE_UNCONFIRMED,0,,,,,Kaggle. Проверить права и получить именно Criteo Display Advertising Challenge.
+X05,CR,FFM,F32,CORE,SOURCE_UNCONFIRMED,0,,,,,Kaggle. Проверить права и получить именно Criteo Display Advertising Challenge.
+X05,CR,Wide&Deep,F32,CORE,SOURCE_UNCONFIRMED,0,,,,,Kaggle. Проверить права и получить именно Criteo Display Advertising Challenge.
+X05,CR,DeepFM,F32,CORE,SOURCE_UNCONFIRMED,0,,,,,Kaggle. Проверить права и получить именно Criteo Display Advertising Challenge.
+X05,CR,DCN-V2,F32,REDUCED,SOURCE_UNCONFIRMED,0,,,,,Kaggle. Проверить права и получить именно Criteo Display Advertising Challenge.
+X05,CR,AutoInt,F32,CORE,SOURCE_UNCONFIRMED,0,,,,,Kaggle. Проверить права и получить именно Criteo Display Advertising Challenge.
+X05,CR,LightGBM,F32,CORE,SOURCE_UNCONFIRMED,0,,,,,Kaggle. Проверить права и получить именно Criteo Display Advertising Challenge.
+X05,AV,PriorCTR,F32,CORE,SOURCE_UNCONFIRMED,0,,,,,Kaggle. Проверить права и получить именно Avazu CTR Prediction.
+X05,AV,LR,F32,CORE,SOURCE_UNCONFIRMED,0,,,,,Kaggle. Проверить права и получить именно Avazu CTR Prediction.
+X05,AV,FM,F32,CORE,SOURCE_UNCONFIRMED,0,,,,,Kaggle. Проверить права и получить именно Avazu CTR Prediction.
+X05,AV,FFM,F32,CORE,SOURCE_UNCONFIRMED,0,,,,,Kaggle. Проверить права и получить именно Avazu CTR Prediction.
+X05,AV,Wide&Deep,F32,CORE,SOURCE_UNCONFIRMED,0,,,,,Kaggle. Проверить права и получить именно Avazu CTR Prediction.
+X05,AV,DeepFM,F32,CORE,SOURCE_UNCONFIRMED,0,,,,,Kaggle. Проверить права и получить именно Avazu CTR Prediction.
+X05,AV,DCN-V2,F32,REDUCED,SOURCE_UNCONFIRMED,0,,,,,Kaggle. Проверить права и получить именно Avazu CTR Prediction.
+X05,AV,AutoInt,F32,CORE,SOURCE_UNCONFIRMED,0,,,,,Kaggle. Проверить права и получить именно Avazu CTR Prediction.
+X05,AV,LightGBM,F32,CORE,SOURCE_UNCONFIRMED,0,,,,,Kaggle. Проверить права и получить именно Avazu CTR Prediction.
+X06,Y3,Bias,F30,CORE,SOURCE_UNCONFIRMED,0,,,,,Yahoo! Webscope. Доступ и точный выпуск R3 не подтверждены.
+X06,Y3,MF-Naive,F33,CORE,SOURCE_UNCONFIRMED,0,,,,,Yahoo! Webscope. Доступ и точный выпуск R3 не подтверждены.
+X06,Y3,IPS-MF,F33,CORE,SOURCE_UNCONFIRMED,0,,,,,Yahoo! Webscope. Доступ и точный выпуск R3 не подтверждены.
+X08,KS,UniformPolicy,F34,CORE,BLOCKED,0,,,,3228480a48faf40a5e7b0ac8bea5c085998669b4d1acd933ece78304f45e151e,KeyError 'KuaiSim and weights'
+X08,KS,MyopicPolicy,F35,CORE,BLOCKED,0,,,,3228480a48faf40a5e7b0ac8bea5c085998669b4d1acd933ece78304f45e151e,KeyError 'KuaiSim and weights'
+X08,KS,DDPG,F35,PROTOTYPE,BLOCKED,0,,,,3228480a48faf40a5e7b0ac8bea5c085998669b4d1acd933ece78304f45e151e,KeyError 'KuaiSim and weights'

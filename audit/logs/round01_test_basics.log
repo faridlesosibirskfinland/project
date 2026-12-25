@@ -1,0 +1,19 @@
+test_bpr_one_triple (__main__.BasicMethods.test_bpr_one_triple) ... ok
+test_cluster_scores (__main__.BasicMethods.test_cluster_scores) ... ok
+test_control_inputs (__main__.BasicMethods.test_control_inputs) ... ok
+test_controls (__main__.BasicMethods.test_controls) ... ok
+test_duplicate_seeds (__main__.BasicMethods.test_duplicate_seeds) ... ok
+test_ials_augmented_least_squares (__main__.BasicMethods.test_ials_augmented_least_squares) ... ok
+test_input_effect (__main__.BasicMethods.test_input_effect) ... ok
+test_last_centroid_update (__main__.BasicMethods.test_last_centroid_update) ... ok
+test_linear (__main__.BasicMethods.test_linear) ... ok
+test_neighbor_limit (__main__.BasicMethods.test_neighbor_limit) ... ok
+test_neighbors (__main__.BasicMethods.test_neighbors) ... ok
+test_scope (__main__.BasicMethods.test_scope) ... ok
+test_svd (__main__.BasicMethods.test_svd) ... ok
+test_walks (__main__.BasicMethods.test_walks) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.117s
+
+OK

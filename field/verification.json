@@ -1,0 +1,59 @@
+{
+  "coverage": {
+    "CANDIDATE_IO": 486,
+    "same_scores": 486,
+    "same_output": 486,
+    "traced": 92,
+    "updates": 166,
+    "BLOCKED": 5,
+    "outside_reference": 47
+  },
+  "methods": {
+    "real": 103,
+    "example_only": 8,
+    "unit_only": 11,
+    "missing": 0
+  },
+  "methods_all": 84,
+  "methods_partial": 19,
+  "profiles_with_success": 33,
+  "array_signatures": 354,
+  "profile_signatures": 34,
+  "priority_cells": 27,
+  "outstanding": 52,
+  "cross_environment": {
+    "outputs_equal": 434,
+    "scores_equal": 244,
+    "different_by_task_family": {
+      "R": 43,
+      "X": 9
+    },
+    "different_by_method": {
+      "MultiVAE": 11,
+      "Two-Tower": 10,
+      "LightFM": 6,
+      "RecVAE": 5,
+      "TextEncoder-Cos": 3,
+      "MMGCN": 2,
+      "IndNeuMF": 2,
+      "MONeuMF": 2,
+      "GC-MC": 1,
+      "PureSVD": 1,
+      "CKE": 1,
+      "KGAT": 1,
+      "FREEDOM": 1,
+      "CMF": 1,
+      "CoNet": 1,
+      "FM": 1,
+      "ContextFM": 1,
+      "NeuCMFi": 1,
+      "SoftmaxPolicy": 1
+    },
+    "different_profiles": 18,
+    "containers_with_different_hash": 34
+  },
+  "seconds": 39,
+  "mode": "ENGINEERING_ONLY",
+  "init": "INCOMPLETE",
+  "acceptance": "NOT_RECORDED"
+}

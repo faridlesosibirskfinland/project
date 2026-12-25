@@ -1,0 +1,8367 @@
+{
+ "input_sha256": "370725f8f1aff533059bd266c85c6953fb65583f3a76e9edcb67755e8a765868",
+ "execution_allowed": false,
+ "counts": {
+  "groups": 35,
+  "methods": 122,
+  "dataset_profiles": 41,
+  "tasks": 31,
+  "ranking": 23,
+  "pairs": 68,
+  "cells": 538
+ },
+ "code_counts": {
+  "L": 59,
+  "A": 17,
+  "P": 2,
+  "U": 6,
+  "M": 38
+ },
+ "methods": {
+  "Random": {
+   "status": "L",
+   "source": "rb",
+   "group": "F01",
+   "tasks": [
+    "R01",
+    "R05",
+    "R06",
+    "R20"
+   ]
+  },
+  "MostPopular": {
+   "status": "L",
+   "source": "rb",
+   "group": "F01",
+   "tasks": [
+    "R01",
+    "R02",
+    "R03",
+    "R04",
+    "R05",
+    "R06",
+    "R07",
+    "R08",
+    "R09",
+    "R10",
+    "R11",
+    "R12",
+    "R13",
+    "R14",
+    "R15",
+    "R16",
+    "R17",
+    "R18",
+    "R19",
+    "R22",
+    "R23"
+   ]
+  },
+  "AsymKNN": {
+   "status": "L",
+   "source": "rb",
+   "group": "F02",
+   "tasks": [
+    "R01"
+   ]
+  },
+  "ItemKNN": {
+   "status": "L",
+   "source": "rb",
+   "group": "F02",
+   "tasks": [
+    "R01",
+    "R02",
+    "R03",
+    "R04",
+    "R07",
+    "R08",
+    "R09",
+    "R10",
+    "R11",
+    "R22",
+    "R23"
+   ]
+  },
+  "SLIM": {
+   "status": "L",
+   "source": "rb",
+   "group": "F05",
+   "tasks": [
+    "R01"
+   ]
+  },
+  "BPR-MF": {
+   "status": "L",
+   "source": "rb",
+   "group": "F06",
+   "tasks": [
+    "R01",
+    "R02",
+    "R03",
+    "R04",
+    "R07",
+    "R14",
+    "R15",
+    "R16",
+    "R17",
+    "R23"
+   ]
+  },
+  "RecVAE": {
+   "status": "L",
+   "source": "rb",
+   "group": "F08",
+   "tasks": [
+    "R01"
+   ]
+  },
+  "NGCF": {
+   "status": "L",
+   "source": "rb",
+   "group": "F09",
+   "tasks": [
+    "R01"
+   ]
+  },
+  "SGL": {
+   "status": "L",
+   "source": "rb",
+   "group": "F09",
+   "tasks": [
+    "R01"
+   ]
+  },
+  "FPMC": {
+   "status": "L",
+   "source": "rb",
+   "group": "F14",
+   "tasks": [
+    "R07"
+   ]
+  },
+  "Caser": {
+   "status": "L",
+   "source": "rb",
+   "group": "F14",
+   "tasks": [
+    "R07"
+   ]
+  },
+  "RepeatNet": {
+   "status": "L",
+   "source": "rb",
+   "group": "F14",
+   "tasks": [
+    "R07"
+   ]
+  },
+  "NARM": {
+   "status": "L",
+   "source": "rb",
+   "group": "F16",
+   "tasks": [
+    "R09"
+   ]
+  },
+  "CKE": {
+   "status": "L",
+   "source": "rb",
+   "group": "F20",
+   "tasks": [
+    "R14"
+   ]
+  },
+  "KGCN": {
+   "status": "L",
+   "source": "rb",
+   "group": "F20",
+   "tasks": [
+    "R14"
+   ]
+  },
+  "RippleNet": {
+   "status": "L",
+   "source": "rb",
+   "group": "F20",
+   "tasks": [
+    "R14"
+   ]
+  },
+  "LR": {
+   "status": "L",
+   "source": "rb",
+   "group": "F32",
+   "tasks": [
+    "X05"
+   ]
+  },
+  "FM": {
+   "status": "L",
+   "source": "rb",
+   "group": "F32",
+   "tasks": [
+    "X03",
+    "X05"
+   ]
+  },
+  "DeepFM": {
+   "status": "L",
+   "source": "rb",
+   "group": "F32",
+   "tasks": [
+    "X05"
+   ]
+  },
+  "DCN-V2": {
+   "status": "L",
+   "source": "rb",
+   "group": "F32",
+   "tasks": [
+    "X05"
+   ]
+  },
+  "Wide&Deep": {
+   "status": "L",
+   "source": "rb",
+   "group": "F32",
+   "tasks": [
+    "X05"
+   ]
+  },
+  "AutoInt": {
+   "status": "L",
+   "source": "rb",
+   "group": "F32",
+   "tasks": [
+    "X05"
+   ]
+  },
+  "LightGBM": {
+   "status": "L",
+   "source": "rb",
+   "group": "F32",
+   "tasks": [
+    "X05"
+   ]
+  },
+  "EASE": {
+   "status": "L",
+   "source": "rb",
+   "group": "F05",
+   "tasks": [
+    "R01",
+    "R02",
+    "R23"
+   ]
+  },
+  "ItemKNN-BM25": {
+   "status": "L",
+   "source": "nn",
+   "group": "F02",
+   "tasks": [
+    "R01"
+   ]
+  },
+  "iALS": {
+   "status": "L",
+   "source": "nn",
+   "group": "F06",
+   "tasks": [
+    "R01",
+    "R02",
+    "R23"
+   ]
+  },
+  "UserKNN": {
+   "status": "L",
+   "source": "r",
+   "group": "F02",
+   "tasks": [
+    "R01"
+   ]
+  },
+  "P3α": {
+   "status": "L",
+   "source": "r",
+   "group": "F04",
+   "tasks": [
+    "R01"
+   ]
+  },
+  "RP3β": {
+   "status": "L",
+   "source": "r",
+   "group": "F04",
+   "tasks": [
+    "R01",
+    "R02"
+   ]
+  },
+  "PureSVD": {
+   "status": "L",
+   "source": "r",
+   "group": "F06",
+   "tasks": [
+    "R01"
+   ]
+  },
+  "NeuMF": {
+   "status": "A",
+   "source": "ne",
+   "group": "F07",
+   "tasks": [
+    "R01"
+   ]
+  },
+  "MultiDAE": {
+   "status": "A",
+   "source": "va",
+   "group": "F08",
+   "tasks": [
+    "R01"
+   ]
+  },
+  "MultiVAE": {
+   "status": "A",
+   "source": "va",
+   "group": "F08",
+   "tasks": [
+    "R01",
+    "R02",
+    "R23"
+   ]
+  },
+  "LightGCN": {
+   "status": "A",
+   "source": "lg",
+   "group": "F09",
+   "tasks": [
+    "R01",
+    "R02",
+    "R14",
+    "R15",
+    "R23"
+   ]
+  },
+  "DiffRec": {
+   "status": "A",
+   "source": "br",
+   "group": "F10",
+   "tasks": [
+    "R01"
+   ]
+  },
+  "IRGAN": {
+   "status": "A",
+   "source": "ir",
+   "group": "F10",
+   "tasks": [
+    "R01"
+   ]
+  },
+  "LightFM": {
+   "status": "A",
+   "source": "lf",
+   "group": "F13",
+   "tasks": [
+    "R03",
+    "R04",
+    "R05",
+    "R06",
+    "R23"
+   ]
+  },
+  "GRU4Rec": {
+   "status": "A",
+   "source": "gr",
+   "group": "F14",
+   "tasks": [
+    "R07",
+    "R09"
+   ]
+  },
+  "SASRec": {
+   "status": "A",
+   "source": "sa",
+   "group": "F14",
+   "tasks": [
+    "R07",
+    "R08",
+    "R09",
+    "R12",
+    "R23"
+   ]
+  },
+  "BERT4Rec": {
+   "status": "A",
+   "source": "bert",
+   "group": "F14",
+   "tasks": [
+    "R07"
+   ]
+  },
+  "TIGER": {
+   "status": "P",
+   "source": "tig",
+   "group": "F15",
+   "tasks": [
+    "R08"
+   ]
+  },
+  "P5": {
+   "status": "A",
+   "source": "p5",
+   "group": "F15",
+   "tasks": [
+    "R08"
+   ]
+  },
+  "SKNN": {
+   "status": "U",
+   "source": "st",
+   "group": "F16",
+   "tasks": [
+    "R09"
+   ]
+  },
+  "V-SKNN": {
+   "status": "L",
+   "source": "sn",
+   "group": "F16",
+   "tasks": [
+    "R09"
+   ]
+  },
+  "SR-GNN": {
+   "status": "A",
+   "source": "bs",
+   "group": "F16",
+   "tasks": [
+    "R09"
+   ]
+  },
+  "TIFU-KNN": {
+   "status": "A",
+   "source": "tif",
+   "group": "F17",
+   "tasks": [
+    "R10"
+   ]
+  },
+  "DREAM": {
+   "status": "U",
+   "source": "bas",
+   "group": "F17",
+   "tasks": [
+    "R10"
+   ]
+  },
+  "NeuCMFi": {
+   "status": "L",
+   "source": "dp",
+   "group": "F18",
+   "tasks": [
+    "X03"
+   ]
+  },
+  "STAN": {
+   "status": "A",
+   "source": "stn",
+   "group": "F18",
+   "tasks": [
+    "R12"
+   ]
+  },
+  "KGAT": {
+   "status": "A",
+   "source": "kg3",
+   "group": "F20",
+   "tasks": [
+    "R14"
+   ]
+  },
+  "SocialMF": {
+   "status": "L",
+   "source": "lib",
+   "group": "F21",
+   "tasks": [
+    "X02"
+   ]
+  },
+  "TrustSVD": {
+   "status": "L",
+   "source": "lib",
+   "group": "F21",
+   "tasks": [
+    "X02"
+   ]
+  },
+  "VBPR": {
+   "status": "L",
+   "source": "mm",
+   "group": "F22",
+   "tasks": [
+    "R15"
+   ]
+  },
+  "MMGCN": {
+   "status": "L",
+   "source": "mm",
+   "group": "F22",
+   "tasks": [
+    "R15"
+   ]
+  },
+  "FREEDOM": {
+   "status": "L",
+   "source": "mm",
+   "group": "F22",
+   "tasks": [
+    "R15"
+   ]
+  },
+  "MBGCN": {
+   "status": "A",
+   "source": "tm",
+   "group": "F23",
+   "tasks": [
+    "R16"
+   ]
+  },
+  "CMF": {
+   "status": "L",
+   "source": "cd",
+   "group": "F24",
+   "tasks": [
+    "R17"
+   ]
+  },
+  "EMCDR": {
+   "status": "L",
+   "source": "cd",
+   "group": "F24",
+   "tasks": [
+    "R17"
+   ]
+  },
+  "CoNet": {
+   "status": "L",
+   "source": "cd",
+   "group": "F24",
+   "tasks": [
+    "R17"
+   ]
+  },
+  "GroupIM": {
+   "status": "A",
+   "source": "gp",
+   "group": "F25",
+   "tasks": [
+    "R18"
+   ]
+  },
+  "KBRD": {
+   "status": "L",
+   "source": "kbr",
+   "group": "F26",
+   "tasks": [
+    "R19"
+   ]
+  },
+  "KGSF": {
+   "status": "L",
+   "source": "kbr",
+   "group": "F26",
+   "tasks": [
+    "R19"
+   ]
+  },
+  "NRMS": {
+   "status": "L",
+   "source": "lt",
+   "group": "F27",
+   "tasks": [
+    "R20"
+   ]
+  },
+  "NAML": {
+   "status": "L",
+   "source": "lt",
+   "group": "F27",
+   "tasks": [
+    "R20"
+   ]
+  },
+  "LSTUR": {
+   "status": "L",
+   "source": "lt",
+   "group": "F27",
+   "tasks": [
+    "R20"
+   ]
+  },
+  "LambdaMART": {
+   "status": "L",
+   "source": "gb",
+   "group": "F27",
+   "tasks": [
+    "R20"
+   ]
+  },
+  "Bias": {
+   "status": "L",
+   "source": "su",
+   "group": "F30",
+   "tasks": [
+    "X01",
+    "X02",
+    "X03",
+    "X04",
+    "X06"
+   ]
+  },
+  "UserKNN-Means": {
+   "status": "L",
+   "source": "su",
+   "group": "F30",
+   "tasks": [
+    "X01"
+   ]
+  },
+  "ItemKNN-Means": {
+   "status": "L",
+   "source": "su",
+   "group": "F30",
+   "tasks": [
+    "X01"
+   ]
+  },
+  "SlopeOne": {
+   "status": "L",
+   "source": "su",
+   "group": "F30",
+   "tasks": [
+    "X01"
+   ]
+  },
+  "CoClustering": {
+   "status": "L",
+   "source": "su",
+   "group": "F30",
+   "tasks": [
+    "X01"
+   ]
+  },
+  "BiasedMF": {
+   "status": "L",
+   "source": "su",
+   "group": "F30",
+   "tasks": [
+    "R23",
+    "X01",
+    "X02",
+    "X03",
+    "X04"
+   ]
+  },
+  "SVD++": {
+   "status": "L",
+   "source": "su",
+   "group": "F30",
+   "tasks": [
+    "R23",
+    "X01",
+    "X02"
+   ]
+  },
+  "NMF": {
+   "status": "L",
+   "source": "su",
+   "group": "F30",
+   "tasks": [
+    "X01"
+   ]
+  },
+  "BPMF": {
+   "status": "P",
+   "source": "bpm2",
+   "group": "F30",
+   "tasks": [
+    "X01"
+   ]
+  },
+  "GC-MC": {
+   "status": "U",
+   "source": "rb",
+   "group": "F30",
+   "tasks": [
+    "X01"
+   ]
+  },
+  "IndNeuMF": {
+   "status": "L",
+   "source": "mc",
+   "group": "F31",
+   "tasks": [
+    "X04"
+   ]
+  },
+  "MONeuMF": {
+   "status": "L",
+   "source": "mc",
+   "group": "F31",
+   "tasks": [
+    "X04"
+   ]
+  },
+  "FFM": {
+   "status": "L",
+   "source": "cr",
+   "group": "F32",
+   "tasks": [
+    "X05"
+   ]
+  },
+  "IPS-MF": {
+   "status": "U",
+   "source": "co",
+   "group": "F33",
+   "tasks": [
+    "X06"
+   ]
+  },
+  "LinUCB": {
+   "status": "L",
+   "source": "band",
+   "group": "F34",
+   "tasks": [
+    "X07"
+   ]
+  },
+  "DDPG": {
+   "status": "L",
+   "source": "sim",
+   "group": "F35",
+   "tasks": [
+    "X08"
+   ]
+  },
+  "RecentPop": {
+   "status": "M",
+   "source": "-",
+   "group": "F01",
+   "tasks": [
+    "R01"
+   ]
+  },
+  "KMeans-Pop": {
+   "status": "M",
+   "source": "-",
+   "group": "F03",
+   "tasks": [
+    "R01"
+   ]
+  },
+  "KMeans-UserKNN": {
+   "status": "M",
+   "source": "-",
+   "group": "F03",
+   "tasks": [
+    "R01"
+   ]
+  },
+  "GenreCos": {
+   "status": "M",
+   "source": "-",
+   "group": "F11",
+   "tasks": [
+    "R03",
+    "R06",
+    "R23"
+   ]
+  },
+  "TFIDF-Cos": {
+   "status": "M",
+   "source": "-",
+   "group": "F11",
+   "tasks": [
+    "R03",
+    "R04",
+    "R20"
+   ]
+  },
+  "CohortPop": {
+   "status": "M",
+   "source": "-",
+   "group": "F12",
+   "tasks": [
+    "R05"
+   ]
+  },
+  "DemoFM": {
+   "status": "M",
+   "source": "-",
+   "group": "F12",
+   "tasks": [
+    "R05"
+   ]
+  },
+  "CF+CBF": {
+   "status": "M",
+   "source": "-",
+   "group": "F13",
+   "tasks": [
+    "R03",
+    "R04"
+   ]
+  },
+  "SwitchHybrid": {
+   "status": "M",
+   "source": "-",
+   "group": "F13",
+   "tasks": [
+    "R03",
+    "R06"
+   ]
+  },
+  "Markov-1": {
+   "status": "M",
+   "source": "-",
+   "group": "F14",
+   "tasks": [
+    "R07",
+    "R09",
+    "R12"
+   ]
+  },
+  "PersonalFreq": {
+   "status": "M",
+   "source": "-",
+   "group": "F17",
+   "tasks": [
+    "R10"
+   ]
+  },
+  "LastBasket": {
+   "status": "M",
+   "source": "-",
+   "group": "F17",
+   "tasks": [
+    "R10"
+   ]
+  },
+  "CoVisit": {
+   "status": "M",
+   "source": "-",
+   "group": "F17",
+   "tasks": [
+    "R11"
+   ]
+  },
+  "Apriori-Lift": {
+   "status": "M",
+   "source": "-",
+   "group": "F17",
+   "tasks": [
+    "R11"
+   ]
+  },
+  "ContextPop": {
+   "status": "M",
+   "source": "-",
+   "group": "F18",
+   "tasks": [
+    "R12"
+   ]
+  },
+  "ContextFM": {
+   "status": "M",
+   "source": "-",
+   "group": "F18",
+   "tasks": [
+    "X03"
+   ]
+  },
+  "GeoPop": {
+   "status": "M",
+   "source": "-",
+   "group": "F18",
+   "tasks": [
+    "R12"
+   ]
+  },
+  "FeasiblePop": {
+   "status": "M",
+   "source": "-",
+   "group": "F19",
+   "tasks": [
+    "R13"
+   ]
+  },
+  "CaseKNN": {
+   "status": "M",
+   "source": "-",
+   "group": "F19",
+   "tasks": [
+    "R13"
+   ]
+  },
+  "WeightedUtility": {
+   "status": "M",
+   "source": "-",
+   "group": "F19",
+   "tasks": [
+    "R13"
+   ]
+  },
+  "RuleFilter": {
+   "status": "M",
+   "source": "-",
+   "group": "F19",
+   "tasks": [
+    "R13"
+   ]
+  },
+  "AllEvents-BPR": {
+   "status": "M",
+   "source": "-",
+   "group": "F23",
+   "tasks": [
+    "R16"
+   ]
+  },
+  "MeanGroup": {
+   "status": "M",
+   "source": "-",
+   "group": "F25",
+   "tasks": [
+    "R18"
+   ]
+  },
+  "LeastMisery": {
+   "status": "M",
+   "source": "-",
+   "group": "F25",
+   "tasks": [
+    "R18"
+   ]
+  },
+  "MentionKNN": {
+   "status": "M",
+   "source": "-",
+   "group": "F26",
+   "tasks": [
+    "R19"
+   ]
+  },
+  "PastCTR": {
+   "status": "M",
+   "source": "-",
+   "group": "F27",
+   "tasks": [
+    "R20"
+   ]
+  },
+  "OriginalOrder": {
+   "status": "M",
+   "source": "-",
+   "group": "F28",
+   "tasks": [
+    "R21"
+   ]
+  },
+  "MMR": {
+   "status": "M",
+   "source": "-",
+   "group": "F28",
+   "tasks": [
+    "R21"
+   ]
+  },
+  "LongTail-xQuAD": {
+   "status": "M",
+   "source": "-",
+   "group": "F28",
+   "tasks": [
+    "R21"
+   ]
+  },
+  "PlaylistKNN": {
+   "status": "M",
+   "source": "-",
+   "group": "F29",
+   "tasks": [
+    "R22"
+   ]
+  },
+  "TrackCooccur": {
+   "status": "M",
+   "source": "-",
+   "group": "F29",
+   "tasks": [
+    "R22"
+   ]
+  },
+  "GlobalMean": {
+   "status": "M",
+   "source": "-",
+   "group": "F30",
+   "tasks": [
+    "X01"
+   ]
+  },
+  "PriorCTR": {
+   "status": "M",
+   "source": "-",
+   "group": "F32",
+   "tasks": [
+    "X05"
+   ]
+  },
+  "MF-Naive": {
+   "status": "M",
+   "source": "-",
+   "group": "F33",
+   "tasks": [
+    "X06"
+   ]
+  },
+  "UniformPolicy": {
+   "status": "M",
+   "source": "-",
+   "group": "F34",
+   "tasks": [
+    "X07",
+    "X08"
+   ]
+  },
+  "GreedyPolicy": {
+   "status": "M",
+   "source": "-",
+   "group": "F34",
+   "tasks": [
+    "X07"
+   ]
+  },
+  "SoftmaxPolicy": {
+   "status": "M",
+   "source": "-",
+   "group": "F34",
+   "tasks": [
+    "X07"
+   ]
+  },
+  "MyopicPolicy": {
+   "status": "M",
+   "source": "-",
+   "group": "F35",
+   "tasks": [
+    "X08"
+   ]
+  },
+  "Two-Tower": {
+   "status": "U",
+   "source": "S35",
+   "group": "F07",
+   "tasks": [
+    "R01",
+    "R04",
+    "R06"
+   ]
+  },
+  "TextEncoder-Cos": {
+   "status": "U",
+   "source": "S53",
+   "group": "F11",
+   "tasks": [
+    "R04"
+   ]
+  }
+ },
+ "tasks": {
+  "R01": {
+   "level": "B",
+   "reason": "Разделить бинарную историю и динамику. RecentPop требует времени, Random является контролем. Уточнить нормировку и веса iALS, objective Two-Tower, вариант IRGAN. Указать долю новых целей вне каталога."
+  },
+  "R02": {
+   "level": "A",
+   "reason": "Реконструкция, без причинных и временных выводов. Нужна маска гарантированно известных вершин. Готовые тестовые связи нельзя использовать в графе или при negative sampling."
+  },
+  "R03": {
+   "level": "B",
+   "reason": "TFIDF по названию и жанрам не равен анализу описания. Определить компоненты CF+CBF. Сравнить с каждой по отдельности. SwitchHybrid может не переключаться при отсечении холодных пользователей."
+  },
+  "R04": {
+   "level": "B",
+   "reason": "Для переноса из R01 проверить снимок текста и отсутствие самих целевых отзывов. Задать версию энкодера и время предобучения. Без дат только отдельная статическая задача."
+  },
+  "R05": {
+   "level": "B",
+   "reason": "Отключить ненаблюдавшиеся identity embeddings. Для DemoFM убрать ID нового пользователя. Зафиксировать словарь групп и режим неизвестного профиля. Разделить вклад возраста и популярности."
+  },
+  "R06": {
+   "level": "B",
+   "reason": "MostPopular при полностью скрытых объектах превращается в порядок ничьих. Не считать вторым независимым контролем при совпадении Random. SwitchHybrid может стать чистой CBF. Нужен энкодер объектов без обученного ID."
+  },
+  "R07": {
+   "level": "B",
+   "reason": "Для пакетных оценок с одинаковым временем нет однозначной следующей позиции. Исключить неоднозначные переходы с отчётом потерь или выделить next-set. Повторяемость проверить до включения RepeatNet."
+  },
+  "R08": {
+   "level": "B",
+   "reason": "Семантические ID TIGER обучать без теста. P5 ограничить одной задачей и допустимым словарём. Общий K, бюджет декодирования, обработка коллизий. Разделить влияние контента и генерации."
+  },
+  "R09": {
+   "level": "A",
+   "reason": "Удалить идентификацию по будущим кликам. Для SASRec определить анонимный режим, одинаковое усечение истории. Зафиксировать вес длинных сессий."
+  },
+  "R10": {
+   "level": "A",
+   "reason": "Отделить повторные цели от новых. У LastBasket задать порядок товаров и заполнение коротких списков. Разделить достижимую и полную корзину, указать долю неизвестных товаров."
+  },
+  "R11": {
+   "level": "A",
+   "reason": "Задать закон маски, минимальную корзину, поддержку и агрегацию правил. CoVisit может совпасть с ненормированным ItemKNN. Сравнить формулы."
+  },
+  "R12": {
+   "level": "B",
+   "reason": "У STAN проверить использование времени целевого события. Выделить вариант с заданным временем запроса или модификацию без него. Общая задача следующего места не даёт знать время прибытия."
+  },
+  "R13": {
+   "level": "C",
+   "reason": "Вынести MostPopular без фильтра из соревнования по качеству. Разделить проверку ограничений и порядок допустимых объектов. Нет эталона обязательности правил. При малом числе размеченных кандидатов K=10 может исчерпать пул."
+  },
+  "R14": {
+   "level": "B",
+   "reason": "Контроль с отключёнными связями в одной архитектуре необходим для атрибуции эффекта. Разрешить общий OOV для отсутствующих сущностей. Источник рёбер проверять отдельно."
+  },
+  "R15": {
+   "level": "B",
+   "reason": "Для VBPR уточнить visual-only или конкатенацию признаков. Для каждого многомодального метода добавить отключение каждой модальности. Отдельно оценить стоимость внешних эмбеддингов."
+  },
+  "R16": {
+   "level": "C",
+   "reason": "Без времени нельзя доказать предшествование просмотров покупке. Требовать версию с временными метками или отдельно согласовать статическую задачу."
+  },
+  "R17": {
+   "level": "B",
+   "reason": "Только пользователи с известным прошлым к срезу. Отдельно перенос с нулевой и ненулевой целевой историей. Для нулевой истории BPR требует явного запасного правила."
+  },
+  "R18": {
+   "level": "B",
+   "reason": "По одним членствам сравнивать агрегаторы общего скорера. Строить группы без целевого чекина. При пересечении участников учитывать зависимость либо ограничиться описанием."
+  },
+  "R19": {
+   "level": "B",
+   "reason": "Определить разметку предложений в ответе, исключить простые упоминания, сохранить контекст до ответа. Не трактовать факт предложения как принятие фильма."
+  },
+  "R20": {
+   "level": "B",
+   "reason": "Ранжировать внутри показа. Сравнить NAML с доступными полями без недоступного тела новости. PastCTR вычислять на строго предшествующих показах. Определить обработку групп одного класса и MRR с несколькими кликами."
+  },
+  "R21": {
+   "level": "A",
+   "reason": "Фиксировать исходный список и достижимый потолок. Выбрать функцию разнообразия и порог хвоста. Считать также nDCG с полным знаменателем, а не только среди попавших в пул."
+  },
+  "R22": {
+   "level": "C",
+   "reason": "Канал выдачи данных закрыт. В режиме только названия все ID-контроли лишены начальных треков. Добавить текстовый контроль, отдельно скрывать продолжение и случайные треки."
+  },
+  "R23": {
+   "level": "B",
+   "reason": "Системное сравнение допустимо. Развести оценки, бинарные входы, время и признаки. Для BiasedMF и SVD++ запретить произвольное округление оценок до ранжирования. Совпадающие результаты R01 не считать повторным свидетельством."
+  },
+  "X01": {
+   "level": "C",
+   "reason": "Проверить шкалу рейтингов и реализацию GC-MC с многоклассовой реконструкцией. Одноимённый implicit GCMC не годится автоматически. Указать клиппинг прогнозов и холодные ID."
+  },
+  "X02": {
+   "level": "B",
+   "reason": "Доверие направленное. Не выводить причинную пользу социальной связи по статическому графу. Добавить контроль той же модели без доверия."
+  },
+  "X03": {
+   "level": "B",
+   "reason": "FM должен предсказывать рейтинг, не вероятность клика. Зафиксировать регрессионную потерю. Исключить контекст, известный только после события."
+  },
+  "X04": {
+   "level": "A",
+   "reason": "Для общей оценки единая шкала и маска. Сравнение аспектов только на общей подвыборке между моделями с соответствующим выходом."
+  },
+  "X05": {
+   "level": "A",
+   "reason": "LogLoss и AUC по размеченным строкам. Без групп показов не строить nDCG. Нужны единые правила пропусков, хеширования и калибровки."
+  },
+  "X06": {
+   "level": "C",
+   "reason": "S71 посвящён implicit pairwise. Для MSE нужен IPS для рейтингов, общий базовый MF, известная или отдельно оценённая вероятность наблюдения и анализ чувствительности. Случайный тест оставить закрытым."
+  },
+  "X07": {
+   "level": "C",
+   "reason": "Лог одной позиции допускает оценку замороженного правила при поддержке и корректных вероятностях. Проверить влияние других позиций. Не оценивать по нему траекторию обучения LinUCB."
+  },
+  "X08": {
+   "level": "B",
+   "reason": "Для DDPG задать отображение непрерывного действия в список. Уравнять множество действий, горизонты, бюджет взаимодействий и сценарии. Общий симулятор ограничивает перенос вывода."
+  }
+ },
+ "profiles": {
+  "ML1": "Оценки и жанры подходят для кино. ML20 не источник демографии. Проверить набор пользователей на временной границе и массовые оценки. Общая платформа, возможное пересечение. [movie]",
+  "ML20": "Оценки и жанры подходят для кино. ML20 не источник демографии. Проверить набор пользователей на временной границе и массовые оценки. Общая платформа, возможное пересечение. [movie]",
+  "ML100": "Оценки и жанры подходят для кино. ML20 не источник демографии. Проверить набор пользователей на временной границе и массовые оценки. Общая платформа, возможное пересечение. [movie]",
+  "OR": "Счёт задаёт естественную корзину. Исключить отмену как положительную цель, не отменять прошлое задним числом. Отделить опт от розницы при наличии признака.",
+  "GO": "Время и география подходят для посещений. Высокая кардинальность мест. Заранее измерить долю новых мест вне каталога. [go]",
+  "AB": "Категории отзывов, не покупок. Сравнить сырой и отфильтрованный выпуск раздельно. 5-core по всему будущему влияет на отбор. Перекрытие пользователей и одновременные отзывы. [ab]",
+  "AS": "Категории отзывов, не покупок. Сравнить сырой и отфильтрованный выпуск раздельно. 5-core по всему будущему влияет на отбор. Перекрытие пользователей и одновременные отзывы. [ab]",
+  "AT": "Категории отзывов, не покупок. Сравнить сырой и отфильтрованный выпуск раздельно. 5-core по всему будущему влияет на отбор. Перекрытие пользователей и одновременные отзывы. [ab]",
+  "AZ": "Уточнить parent_asin против asin. Не переносить соответствие ID из 2014. Нужен снимок описания без будущих агрегатов.",
+  "LF": "Счётчики артистов пригодны для статического CF и счётной модели, не для последовательностей. Не подменять LFM-1b.",
+  "YC": "Анонимные клики. Подтвердить первичный выпуск, событие view, границы сессий, единицы смещения DG. Пакет с готовыми последовательностями может потерять глобальные даты. [bs]",
+  "DG": "Анонимные клики. Подтвердить первичный выпуск, событие view, границы сессий, единицы смещения DG. Пакет с готовыми последовательностями может потерять глобальные даты. [bs]",
+  "TF": "При отсутствии номера заказа клиент-день является прокси корзины. Измерить эффект объединения заказов, исключить внутренний порядок.",
+  "IC": "Локальный номер заказа пригоден для следующей корзины. Не назначать единую календарную границу. Использовать только размеченные заказы.",
+  "NY": "Городские траектории. Два среза одной платформы. Проверить часовой пояс, отбор пользователей, временные поля и право использования координат. [stn]",
+  "TK": "Городские траектории. Два среза одной платформы. Проверить часовой пояс, отбор пользователей, временные поля и право использования координат. [stn]",
+  "UR": "Есть профили и оценки ресторанов. Жёсткость ограничений не размечена. Нужна отдельная спецификация синтетических требований. [ur]",
+  "KA": "Пакет KGAT предоставляет три подготовленных графа. Зафиксировать train/test, соответствие ID и происхождение связей. Нельзя приравнивать их к сырым Amazon, Last.fm и Yelp. [kg2]",
+  "KL": "Пакет KGAT предоставляет три подготовленных графа. Зафиксировать train/test, соответствие ID и происхождение связей. Нельзя приравнивать их к сырым Amazon, Last.fm и Yelp. [kg2]",
+  "KY": "Пакет KGAT предоставляет три подготовленных графа. Зафиксировать train/test, соответствие ID и происхождение связей. Нельзя приравнивать их к сырым Amazon, Last.fm и Yelp. [kg2]",
+  "MB": "Пакеты с заранее извлечёнными признаками пригодны для сравнения при одном кодировщике. Проверить покрытие, порядок векторов, возможное пересечение MS и AS. [mm]",
+  "MS": "Пакеты с заранее извлечёнными признаками пригодны для сравнения при одном кодировщике. Проверить покрытие, порядок векторов, возможное пересечение MS и AS. [mm]",
+  "TM": "Код и каталог Tmall существуют. Наличие времён всех типов событий из этого не следует. [tm]",
+  "CD": "Производные AB и AS. Проверить стабильность reviewerID, вести единый учёт пользователей и исключить дубли товаров. Два направления дают связанные оценки. [cd]",
+  "DC": "Производные AB и AS. Проверить стабильность reviewerID, вести единый учёт пользователей и исключить дубли товаров. Два направления дают связанные оценки. [cd]",
+  "WE": "Проверить способ конструирования групп и доступность состава до прогноза. Цель не должна одновременно определять признаки участников. [gp]",
+  "RD": "Диалоги на уровне реплик, разделение по целым диалогам. Проверить разметку предложений и версию внешнего графа. [kbr]",
+  "MI": "MIND-small содержит train и dev. Предложено закрыть dev, отделить валидацию внутри train, проверить порядок времени и повтор пользователей. Локальный результат не равен официальному test. [mi]",
+  "MP": "AIcrowd прямо указывает прекращение загрузки. Локальное право и наличие файлов не подтверждены. Не подменять другой коллекцией автоматически. [mp]",
+  "CI": "Графы доверия и явные рейтинги. Проверить точный выпуск, направления, дубли и пропуски дат. [lib]",
+  "EP": "Графы доверия и явные рейтинги. Проверить точный выпуск, направления, дубли и пропуски дат. [lib]",
+  "DP": "DeepCARSKit указывает оба набора. Проверить смысл каждого контекстного поля на момент предсказания. [dp]",
+  "TR": "DeepCARSKit указывает оба набора. Проверить смысл каждого контекстного поля на момент предсказания. [dp]",
+  "YM": "MCRecKit перечисляет оба набора. Требуется словарь аспектов и проверка независимости целевой общей оценки от признаков. [mc]",
+  "OT": "MCRecKit перечисляет оба набора. Требуется словарь аспектов и проверка независимости целевой общей оценки от признаков. [mc]",
+  "CR": "Табличный CTR. Уточнить конкурсный релиз и доступность меток, исключить скрытый конкурсный test. Для AV проверить временное разделение. [cr]",
+  "AV": "Табличный CTR. Уточнить конкурсный релиз и доступность меток, исключить скрытый конкурсный test. Для AV проверить временное разделение. [cr]",
+  "CO": "Случайная часть годится для проверки на другом механизме отбора. Развести случайный показ и наблюдаемый ответ. Проверить лицензию Webscope и общность пользователей. [ev]",
+  "Y3": "Случайная часть годится для проверки на другом механизме отбора. Развести случайный показ и наблюдаемый ответ. Проверить лицензию Webscope и общность пользователей. [ev]",
+  "OB": "Нужен журнал с корректной склонностью выбора для конкретной позиции и политики. Показать поддержку, эффективный размер и максимальные веса. [obo]",
+  "KS": "Разделить версию KuaiRand, веса отклика и код KuaiSim. Отсутствие хотя бы одного артефакта блокирует воспроизведение. [sim]"
+ },
+ "repeated": [
+  {
+   "profile": "ML1",
+   "method": "MostPopular",
+   "tasks": [
+    "R01",
+    "R03",
+    "R05",
+    "R06",
+    "R07",
+    "R23"
+   ]
+  },
+  {
+   "profile": "ML1",
+   "method": "ItemKNN",
+   "tasks": [
+    "R01",
+    "R03",
+    "R07",
+    "R23"
+   ]
+  },
+  {
+   "profile": "ML1",
+   "method": "iALS",
+   "tasks": [
+    "R01",
+    "R23"
+   ]
+  },
+  {
+   "profile": "ML1",
+   "method": "BPR-MF",
+   "tasks": [
+    "R01",
+    "R03",
+    "R07",
+    "R23"
+   ]
+  },
+  {
+   "profile": "ML1",
+   "method": "Random",
+   "tasks": [
+    "R01",
+    "R05",
+    "R06"
+   ]
+  },
+  {
+   "profile": "ML1",
+   "method": "EASE",
+   "tasks": [
+    "R01",
+    "R23"
+   ]
+  },
+  {
+   "profile": "ML1",
+   "method": "Two-Tower",
+   "tasks": [
+    "R01",
+    "R06"
+   ]
+  },
+  {
+   "profile": "ML1",
+   "method": "MultiVAE",
+   "tasks": [
+    "R01",
+    "R23"
+   ]
+  },
+  {
+   "profile": "ML1",
+   "method": "LightGCN",
+   "tasks": [
+    "R01",
+    "R23"
+   ]
+  },
+  {
+   "profile": "ML20",
+   "method": "MostPopular",
+   "tasks": [
+    "R01",
+    "R03",
+    "R06",
+    "R23"
+   ]
+  },
+  {
+   "profile": "ML20",
+   "method": "ItemKNN",
+   "tasks": [
+    "R01",
+    "R03",
+    "R23"
+   ]
+  },
+  {
+   "profile": "ML20",
+   "method": "iALS",
+   "tasks": [
+    "R01",
+    "R23"
+   ]
+  },
+  {
+   "profile": "ML20",
+   "method": "BPR-MF",
+   "tasks": [
+    "R01",
+    "R03",
+    "R23"
+   ]
+  },
+  {
+   "profile": "ML20",
+   "method": "Random",
+   "tasks": [
+    "R01",
+    "R06"
+   ]
+  },
+  {
+   "profile": "ML20",
+   "method": "EASE",
+   "tasks": [
+    "R01",
+    "R23"
+   ]
+  },
+  {
+   "profile": "ML20",
+   "method": "Two-Tower",
+   "tasks": [
+    "R01",
+    "R06"
+   ]
+  },
+  {
+   "profile": "ML20",
+   "method": "MultiVAE",
+   "tasks": [
+    "R01",
+    "R23"
+   ]
+  },
+  {
+   "profile": "ML20",
+   "method": "LightGCN",
+   "tasks": [
+    "R01",
+    "R23"
+   ]
+  },
+  {
+   "profile": "AB",
+   "method": "MostPopular",
+   "tasks": [
+    "R01",
+    "R04",
+    "R07",
+    "R08"
+   ]
+  },
+  {
+   "profile": "AB",
+   "method": "ItemKNN",
+   "tasks": [
+    "R01",
+    "R04",
+    "R07",
+    "R08"
+   ]
+  },
+  {
+   "profile": "AB",
+   "method": "BPR-MF",
+   "tasks": [
+    "R01",
+    "R04",
+    "R07"
+   ]
+  },
+  {
+   "profile": "AB",
+   "method": "Two-Tower",
+   "tasks": [
+    "R01",
+    "R04"
+   ]
+  },
+  {
+   "profile": "OR",
+   "method": "MostPopular",
+   "tasks": [
+    "R01",
+    "R10",
+    "R11"
+   ]
+  },
+  {
+   "profile": "OR",
+   "method": "ItemKNN",
+   "tasks": [
+    "R01",
+    "R10",
+    "R11"
+   ]
+  },
+  {
+   "profile": "GO",
+   "method": "MostPopular",
+   "tasks": [
+    "R01",
+    "R12"
+   ]
+  },
+  {
+   "profile": "KA",
+   "method": "MostPopular",
+   "tasks": [
+    "R02",
+    "R14"
+   ]
+  },
+  {
+   "profile": "KA",
+   "method": "BPR-MF",
+   "tasks": [
+    "R02",
+    "R14"
+   ]
+  },
+  {
+   "profile": "KA",
+   "method": "LightGCN",
+   "tasks": [
+    "R02",
+    "R14"
+   ]
+  },
+  {
+   "profile": "KL",
+   "method": "MostPopular",
+   "tasks": [
+    "R02",
+    "R14"
+   ]
+  },
+  {
+   "profile": "KL",
+   "method": "BPR-MF",
+   "tasks": [
+    "R02",
+    "R14"
+   ]
+  },
+  {
+   "profile": "KL",
+   "method": "LightGCN",
+   "tasks": [
+    "R02",
+    "R14"
+   ]
+  },
+  {
+   "profile": "KY",
+   "method": "MostPopular",
+   "tasks": [
+    "R02",
+    "R14"
+   ]
+  },
+  {
+   "profile": "KY",
+   "method": "BPR-MF",
+   "tasks": [
+    "R02",
+    "R14"
+   ]
+  },
+  {
+   "profile": "KY",
+   "method": "LightGCN",
+   "tasks": [
+    "R02",
+    "R14"
+   ]
+  },
+  {
+   "profile": "ML1",
+   "method": "GenreCos",
+   "tasks": [
+    "R03",
+    "R06",
+    "R23"
+   ]
+  },
+  {
+   "profile": "ML1",
+   "method": "LightFM",
+   "tasks": [
+    "R03",
+    "R05",
+    "R06",
+    "R23"
+   ]
+  },
+  {
+   "profile": "ML1",
+   "method": "SwitchHybrid",
+   "tasks": [
+    "R03",
+    "R06"
+   ]
+  },
+  {
+   "profile": "ML20",
+   "method": "GenreCos",
+   "tasks": [
+    "R03",
+    "R06",
+    "R23"
+   ]
+  },
+  {
+   "profile": "ML20",
+   "method": "LightFM",
+   "tasks": [
+    "R03",
+    "R06",
+    "R23"
+   ]
+  },
+  {
+   "profile": "ML20",
+   "method": "SwitchHybrid",
+   "tasks": [
+    "R03",
+    "R06"
+   ]
+  },
+  {
+   "profile": "AS",
+   "method": "MostPopular",
+   "tasks": [
+    "R04",
+    "R07",
+    "R08"
+   ]
+  },
+  {
+   "profile": "AS",
+   "method": "ItemKNN",
+   "tasks": [
+    "R04",
+    "R07",
+    "R08"
+   ]
+  },
+  {
+   "profile": "AS",
+   "method": "BPR-MF",
+   "tasks": [
+    "R04",
+    "R07"
+   ]
+  },
+  {
+   "profile": "ML1",
+   "method": "SASRec",
+   "tasks": [
+    "R07",
+    "R23"
+   ]
+  },
+  {
+   "profile": "AB",
+   "method": "SASRec",
+   "tasks": [
+    "R07",
+    "R08"
+   ]
+  },
+  {
+   "profile": "AS",
+   "method": "SASRec",
+   "tasks": [
+    "R07",
+    "R08"
+   ]
+  },
+  {
+   "profile": "AT",
+   "method": "MostPopular",
+   "tasks": [
+    "R07",
+    "R08"
+   ]
+  },
+  {
+   "profile": "AT",
+   "method": "ItemKNN",
+   "tasks": [
+    "R07",
+    "R08"
+   ]
+  },
+  {
+   "profile": "AT",
+   "method": "SASRec",
+   "tasks": [
+    "R07",
+    "R08"
+   ]
+  },
+  {
+   "profile": "TF",
+   "method": "MostPopular",
+   "tasks": [
+    "R10",
+    "R11"
+   ]
+  },
+  {
+   "profile": "TF",
+   "method": "ItemKNN",
+   "tasks": [
+    "R10",
+    "R11"
+   ]
+  },
+  {
+   "profile": "IC",
+   "method": "MostPopular",
+   "tasks": [
+    "R10",
+    "R11"
+   ]
+  },
+  {
+   "profile": "IC",
+   "method": "ItemKNN",
+   "tasks": [
+    "R10",
+    "R11"
+   ]
+  },
+  {
+   "profile": "ML1",
+   "method": "BiasedMF",
+   "tasks": [
+    "R23",
+    "X01"
+   ]
+  },
+  {
+   "profile": "ML1",
+   "method": "SVD++",
+   "tasks": [
+    "R23",
+    "X01"
+   ]
+  },
+  {
+   "profile": "ML20",
+   "method": "BiasedMF",
+   "tasks": [
+    "R23",
+    "X01"
+   ]
+  },
+  {
+   "profile": "ML20",
+   "method": "SVD++",
+   "tasks": [
+    "R23",
+    "X01"
+   ]
+  }
+ ],
+ "only_X": [
+  "F21",
+  "F31",
+  "F32",
+  "F33",
+  "F34",
+  "F35"
+ ],
+ "one_task": [
+  "AsymKNN",
+  "SLIM",
+  "RecVAE",
+  "NGCF",
+  "SGL",
+  "FPMC",
+  "Caser",
+  "RepeatNet",
+  "NARM",
+  "CKE",
+  "KGCN",
+  "RippleNet",
+  "LR",
+  "DeepFM",
+  "DCN-V2",
+  "Wide&Deep",
+  "AutoInt",
+  "LightGBM",
+  "ItemKNN-BM25",
+  "UserKNN",
+  "P3α",
+  "PureSVD",
+  "NeuMF",
+  "MultiDAE",
+  "DiffRec",
+  "IRGAN",
+  "BERT4Rec",
+  "TIGER",
+  "P5",
+  "SKNN",
+  "V-SKNN",
+  "SR-GNN",
+  "TIFU-KNN",
+  "DREAM",
+  "NeuCMFi",
+  "STAN",
+  "KGAT",
+  "SocialMF",
+  "TrustSVD",
+  "VBPR",
+  "MMGCN",
+  "FREEDOM",
+  "MBGCN",
+  "CMF",
+  "EMCDR",
+  "CoNet",
+  "GroupIM",
+  "KBRD",
+  "KGSF",
+  "NRMS",
+  "NAML",
+  "LSTUR",
+  "LambdaMART",
+  "UserKNN-Means",
+  "ItemKNN-Means",
+  "SlopeOne",
+  "CoClustering",
+  "NMF",
+  "BPMF",
+  "GC-MC",
+  "IndNeuMF",
+  "MONeuMF",
+  "FFM",
+  "IPS-MF",
+  "LinUCB",
+  "DDPG",
+  "RecentPop",
+  "KMeans-Pop",
+  "KMeans-UserKNN",
+  "CohortPop",
+  "DemoFM",
+  "PersonalFreq",
+  "LastBasket",
+  "CoVisit",
+  "Apriori-Lift",
+  "ContextPop",
+  "ContextFM",
+  "GeoPop",
+  "FeasiblePop",
+  "CaseKNN",
+  "WeightedUtility",
+  "RuleFilter",
+  "AllEvents-BPR",
+  "MeanGroup",
+  "LeastMisery",
+  "MentionKNN",
+  "PastCTR",
+  "OriginalOrder",
+  "MMR",
+  "LongTail-xQuAD",
+  "PlaylistKNN",
+  "TrackCooccur",
+  "GlobalMean",
+  "PriorCTR",
+  "MF-Naive",
+  "GreedyPolicy",
+  "SoftmaxPolicy",
+  "MyopicPolicy",
+  "TextEncoder-Cos"
+ ],
+ "cells": [
+  {
+   "task": "R01",
+   "dataset": "ML1",
+   "group": "F01",
+   "method": "MostPopular",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "ML1",
+   "group": "F02",
+   "method": "ItemKNN",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "ML1",
+   "group": "F06",
+   "method": "iALS",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "ML1",
+   "group": "F06",
+   "method": "BPR-MF",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "ML1",
+   "group": "F01",
+   "method": "Random",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "ML1",
+   "group": "F01",
+   "method": "RecentPop",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "ML1",
+   "group": "F02",
+   "method": "UserKNN",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "ML1",
+   "group": "F02",
+   "method": "ItemKNN-BM25",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "ML1",
+   "group": "F02",
+   "method": "AsymKNN",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "ML1",
+   "group": "F03",
+   "method": "KMeans-Pop",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "ML1",
+   "group": "F03",
+   "method": "KMeans-UserKNN",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "ML1",
+   "group": "F04",
+   "method": "P3α",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "ML1",
+   "group": "F04",
+   "method": "RP3β",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "ML1",
+   "group": "F05",
+   "method": "SLIM",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "ML1",
+   "group": "F05",
+   "method": "EASE",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "ML1",
+   "group": "F06",
+   "method": "PureSVD",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "ML1",
+   "group": "F07",
+   "method": "NeuMF",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "ML1",
+   "group": "F07",
+   "method": "Two-Tower",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "U",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "ML1",
+   "group": "F08",
+   "method": "MultiDAE",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "ML1",
+   "group": "F08",
+   "method": "MultiVAE",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "ML1",
+   "group": "F08",
+   "method": "RecVAE",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "ML1",
+   "group": "F09",
+   "method": "NGCF",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "ML1",
+   "group": "F09",
+   "method": "LightGCN",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "ML1",
+   "group": "F09",
+   "method": "SGL",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "ML1",
+   "group": "F10",
+   "method": "DiffRec",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "ML1",
+   "group": "F10",
+   "method": "IRGAN",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "ML20",
+   "group": "F01",
+   "method": "MostPopular",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "ML20",
+   "group": "F02",
+   "method": "ItemKNN",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "ML20",
+   "group": "F06",
+   "method": "iALS",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "ML20",
+   "group": "F06",
+   "method": "BPR-MF",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "ML20",
+   "group": "F01",
+   "method": "Random",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "ML20",
+   "group": "F01",
+   "method": "RecentPop",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "ML20",
+   "group": "F02",
+   "method": "UserKNN",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "ML20",
+   "group": "F02",
+   "method": "ItemKNN-BM25",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "ML20",
+   "group": "F02",
+   "method": "AsymKNN",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "ML20",
+   "group": "F03",
+   "method": "KMeans-Pop",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "ML20",
+   "group": "F03",
+   "method": "KMeans-UserKNN",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "ML20",
+   "group": "F04",
+   "method": "P3α",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "ML20",
+   "group": "F04",
+   "method": "RP3β",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "ML20",
+   "group": "F05",
+   "method": "SLIM",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "ML20",
+   "group": "F05",
+   "method": "EASE",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "ML20",
+   "group": "F06",
+   "method": "PureSVD",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "ML20",
+   "group": "F07",
+   "method": "NeuMF",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "ML20",
+   "group": "F07",
+   "method": "Two-Tower",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "U",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "ML20",
+   "group": "F08",
+   "method": "MultiDAE",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "ML20",
+   "group": "F08",
+   "method": "MultiVAE",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "ML20",
+   "group": "F08",
+   "method": "RecVAE",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "ML20",
+   "group": "F09",
+   "method": "NGCF",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "ML20",
+   "group": "F09",
+   "method": "LightGCN",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "ML20",
+   "group": "F09",
+   "method": "SGL",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "ML20",
+   "group": "F10",
+   "method": "DiffRec",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "ML20",
+   "group": "F10",
+   "method": "IRGAN",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "AB",
+   "group": "F01",
+   "method": "MostPopular",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "AB",
+   "group": "F02",
+   "method": "ItemKNN",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "AB",
+   "group": "F06",
+   "method": "iALS",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "AB",
+   "group": "F06",
+   "method": "BPR-MF",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "AB",
+   "group": "F01",
+   "method": "Random",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "AB",
+   "group": "F01",
+   "method": "RecentPop",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "AB",
+   "group": "F02",
+   "method": "UserKNN",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "AB",
+   "group": "F02",
+   "method": "ItemKNN-BM25",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "AB",
+   "group": "F02",
+   "method": "AsymKNN",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "AB",
+   "group": "F03",
+   "method": "KMeans-Pop",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "AB",
+   "group": "F03",
+   "method": "KMeans-UserKNN",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "AB",
+   "group": "F04",
+   "method": "P3α",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "AB",
+   "group": "F04",
+   "method": "RP3β",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "AB",
+   "group": "F05",
+   "method": "SLIM",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "AB",
+   "group": "F05",
+   "method": "EASE",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "AB",
+   "group": "F06",
+   "method": "PureSVD",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "AB",
+   "group": "F07",
+   "method": "NeuMF",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "AB",
+   "group": "F07",
+   "method": "Two-Tower",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "U",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "AB",
+   "group": "F08",
+   "method": "MultiDAE",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "AB",
+   "group": "F08",
+   "method": "MultiVAE",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "AB",
+   "group": "F08",
+   "method": "RecVAE",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "AB",
+   "group": "F09",
+   "method": "NGCF",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "AB",
+   "group": "F09",
+   "method": "LightGCN",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "AB",
+   "group": "F09",
+   "method": "SGL",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "AB",
+   "group": "F10",
+   "method": "DiffRec",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "AB",
+   "group": "F10",
+   "method": "IRGAN",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "OR",
+   "group": "F01",
+   "method": "MostPopular",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "OR",
+   "group": "F02",
+   "method": "ItemKNN",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "OR",
+   "group": "F06",
+   "method": "iALS",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "OR",
+   "group": "F06",
+   "method": "BPR-MF",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "OR",
+   "group": "F01",
+   "method": "Random",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "OR",
+   "group": "F01",
+   "method": "RecentPop",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "OR",
+   "group": "F02",
+   "method": "UserKNN",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "OR",
+   "group": "F02",
+   "method": "ItemKNN-BM25",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "OR",
+   "group": "F02",
+   "method": "AsymKNN",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "OR",
+   "group": "F03",
+   "method": "KMeans-Pop",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "OR",
+   "group": "F03",
+   "method": "KMeans-UserKNN",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "OR",
+   "group": "F04",
+   "method": "P3α",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "OR",
+   "group": "F04",
+   "method": "RP3β",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "OR",
+   "group": "F05",
+   "method": "SLIM",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "OR",
+   "group": "F05",
+   "method": "EASE",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "OR",
+   "group": "F06",
+   "method": "PureSVD",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "OR",
+   "group": "F07",
+   "method": "NeuMF",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "OR",
+   "group": "F07",
+   "method": "Two-Tower",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "U",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "OR",
+   "group": "F08",
+   "method": "MultiDAE",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "OR",
+   "group": "F08",
+   "method": "MultiVAE",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "OR",
+   "group": "F08",
+   "method": "RecVAE",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "OR",
+   "group": "F09",
+   "method": "NGCF",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "OR",
+   "group": "F09",
+   "method": "LightGCN",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "OR",
+   "group": "F09",
+   "method": "SGL",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "OR",
+   "group": "F10",
+   "method": "DiffRec",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "OR",
+   "group": "F10",
+   "method": "IRGAN",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "GO",
+   "group": "F01",
+   "method": "MostPopular",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "GO",
+   "group": "F02",
+   "method": "ItemKNN",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "GO",
+   "group": "F06",
+   "method": "iALS",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "GO",
+   "group": "F06",
+   "method": "BPR-MF",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "GO",
+   "group": "F01",
+   "method": "Random",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "GO",
+   "group": "F01",
+   "method": "RecentPop",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "GO",
+   "group": "F02",
+   "method": "UserKNN",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "GO",
+   "group": "F02",
+   "method": "ItemKNN-BM25",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "GO",
+   "group": "F02",
+   "method": "AsymKNN",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "GO",
+   "group": "F03",
+   "method": "KMeans-Pop",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "GO",
+   "group": "F03",
+   "method": "KMeans-UserKNN",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "GO",
+   "group": "F04",
+   "method": "P3α",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "GO",
+   "group": "F04",
+   "method": "RP3β",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "GO",
+   "group": "F05",
+   "method": "SLIM",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "GO",
+   "group": "F05",
+   "method": "EASE",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "GO",
+   "group": "F06",
+   "method": "PureSVD",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "GO",
+   "group": "F07",
+   "method": "NeuMF",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "GO",
+   "group": "F07",
+   "method": "Two-Tower",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "U",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "GO",
+   "group": "F08",
+   "method": "MultiDAE",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "GO",
+   "group": "F08",
+   "method": "MultiVAE",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "GO",
+   "group": "F08",
+   "method": "RecVAE",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "GO",
+   "group": "F09",
+   "method": "NGCF",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "GO",
+   "group": "F09",
+   "method": "LightGCN",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "GO",
+   "group": "F09",
+   "method": "SGL",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "GO",
+   "group": "F10",
+   "method": "DiffRec",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R01",
+   "dataset": "GO",
+   "group": "F10",
+   "method": "IRGAN",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R02",
+   "dataset": "LF",
+   "group": "F01",
+   "method": "MostPopular",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R02",
+   "dataset": "LF",
+   "group": "F02",
+   "method": "ItemKNN",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R02",
+   "dataset": "LF",
+   "group": "F06",
+   "method": "BPR-MF",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R02",
+   "dataset": "LF",
+   "group": "F06",
+   "method": "iALS",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R02",
+   "dataset": "LF",
+   "group": "F05",
+   "method": "EASE",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R02",
+   "dataset": "LF",
+   "group": "F04",
+   "method": "RP3β",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R02",
+   "dataset": "LF",
+   "group": "F08",
+   "method": "MultiVAE",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R02",
+   "dataset": "LF",
+   "group": "F09",
+   "method": "LightGCN",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R02",
+   "dataset": "KA",
+   "group": "F01",
+   "method": "MostPopular",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R02",
+   "dataset": "KA",
+   "group": "F02",
+   "method": "ItemKNN",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R02",
+   "dataset": "KA",
+   "group": "F06",
+   "method": "BPR-MF",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R02",
+   "dataset": "KA",
+   "group": "F06",
+   "method": "iALS",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R02",
+   "dataset": "KA",
+   "group": "F05",
+   "method": "EASE",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R02",
+   "dataset": "KA",
+   "group": "F04",
+   "method": "RP3β",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R02",
+   "dataset": "KA",
+   "group": "F08",
+   "method": "MultiVAE",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R02",
+   "dataset": "KA",
+   "group": "F09",
+   "method": "LightGCN",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R02",
+   "dataset": "KL",
+   "group": "F01",
+   "method": "MostPopular",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R02",
+   "dataset": "KL",
+   "group": "F02",
+   "method": "ItemKNN",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R02",
+   "dataset": "KL",
+   "group": "F06",
+   "method": "BPR-MF",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R02",
+   "dataset": "KL",
+   "group": "F06",
+   "method": "iALS",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R02",
+   "dataset": "KL",
+   "group": "F05",
+   "method": "EASE",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R02",
+   "dataset": "KL",
+   "group": "F04",
+   "method": "RP3β",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R02",
+   "dataset": "KL",
+   "group": "F08",
+   "method": "MultiVAE",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R02",
+   "dataset": "KL",
+   "group": "F09",
+   "method": "LightGCN",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R02",
+   "dataset": "KY",
+   "group": "F01",
+   "method": "MostPopular",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R02",
+   "dataset": "KY",
+   "group": "F02",
+   "method": "ItemKNN",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R02",
+   "dataset": "KY",
+   "group": "F06",
+   "method": "BPR-MF",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R02",
+   "dataset": "KY",
+   "group": "F06",
+   "method": "iALS",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R02",
+   "dataset": "KY",
+   "group": "F05",
+   "method": "EASE",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R02",
+   "dataset": "KY",
+   "group": "F04",
+   "method": "RP3β",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R02",
+   "dataset": "KY",
+   "group": "F08",
+   "method": "MultiVAE",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R02",
+   "dataset": "KY",
+   "group": "F09",
+   "method": "LightGCN",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R03",
+   "dataset": "ML1",
+   "group": "F01",
+   "method": "MostPopular",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R03",
+   "dataset": "ML1",
+   "group": "F02",
+   "method": "ItemKNN",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R03",
+   "dataset": "ML1",
+   "group": "F06",
+   "method": "BPR-MF",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R03",
+   "dataset": "ML1",
+   "group": "F11",
+   "method": "GenreCos",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R03",
+   "dataset": "ML1",
+   "group": "F11",
+   "method": "TFIDF-Cos",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R03",
+   "dataset": "ML1",
+   "group": "F13",
+   "method": "LightFM",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R03",
+   "dataset": "ML1",
+   "group": "F13",
+   "method": "CF+CBF",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R03",
+   "dataset": "ML1",
+   "group": "F13",
+   "method": "SwitchHybrid",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R03",
+   "dataset": "ML20",
+   "group": "F01",
+   "method": "MostPopular",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R03",
+   "dataset": "ML20",
+   "group": "F02",
+   "method": "ItemKNN",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R03",
+   "dataset": "ML20",
+   "group": "F06",
+   "method": "BPR-MF",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R03",
+   "dataset": "ML20",
+   "group": "F11",
+   "method": "GenreCos",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R03",
+   "dataset": "ML20",
+   "group": "F11",
+   "method": "TFIDF-Cos",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R03",
+   "dataset": "ML20",
+   "group": "F13",
+   "method": "LightFM",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R03",
+   "dataset": "ML20",
+   "group": "F13",
+   "method": "CF+CBF",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R03",
+   "dataset": "ML20",
+   "group": "F13",
+   "method": "SwitchHybrid",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R04",
+   "dataset": "AB",
+   "group": "F01",
+   "method": "MostPopular",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R04",
+   "dataset": "AB",
+   "group": "F02",
+   "method": "ItemKNN",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R04",
+   "dataset": "AB",
+   "group": "F06",
+   "method": "BPR-MF",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R04",
+   "dataset": "AB",
+   "group": "F11",
+   "method": "TFIDF-Cos",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R04",
+   "dataset": "AB",
+   "group": "F11",
+   "method": "TextEncoder-Cos",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "U",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R04",
+   "dataset": "AB",
+   "group": "F13",
+   "method": "LightFM",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R04",
+   "dataset": "AB",
+   "group": "F13",
+   "method": "CF+CBF",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R04",
+   "dataset": "AB",
+   "group": "F07",
+   "method": "Two-Tower",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "U",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R04",
+   "dataset": "AS",
+   "group": "F01",
+   "method": "MostPopular",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R04",
+   "dataset": "AS",
+   "group": "F02",
+   "method": "ItemKNN",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R04",
+   "dataset": "AS",
+   "group": "F06",
+   "method": "BPR-MF",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R04",
+   "dataset": "AS",
+   "group": "F11",
+   "method": "TFIDF-Cos",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R04",
+   "dataset": "AS",
+   "group": "F11",
+   "method": "TextEncoder-Cos",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "U",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R04",
+   "dataset": "AS",
+   "group": "F13",
+   "method": "LightFM",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R04",
+   "dataset": "AS",
+   "group": "F13",
+   "method": "CF+CBF",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R04",
+   "dataset": "AS",
+   "group": "F07",
+   "method": "Two-Tower",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "U",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R04",
+   "dataset": "AZ",
+   "group": "F01",
+   "method": "MostPopular",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R04",
+   "dataset": "AZ",
+   "group": "F02",
+   "method": "ItemKNN",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R04",
+   "dataset": "AZ",
+   "group": "F06",
+   "method": "BPR-MF",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R04",
+   "dataset": "AZ",
+   "group": "F11",
+   "method": "TFIDF-Cos",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R04",
+   "dataset": "AZ",
+   "group": "F11",
+   "method": "TextEncoder-Cos",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "U",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R04",
+   "dataset": "AZ",
+   "group": "F13",
+   "method": "LightFM",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R04",
+   "dataset": "AZ",
+   "group": "F13",
+   "method": "CF+CBF",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R04",
+   "dataset": "AZ",
+   "group": "F07",
+   "method": "Two-Tower",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "U",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R05",
+   "dataset": "ML100",
+   "group": "F01",
+   "method": "MostPopular",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R05",
+   "dataset": "ML100",
+   "group": "F01",
+   "method": "Random",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R05",
+   "dataset": "ML100",
+   "group": "F12",
+   "method": "CohortPop",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R05",
+   "dataset": "ML100",
+   "group": "F12",
+   "method": "DemoFM",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R05",
+   "dataset": "ML100",
+   "group": "F13",
+   "method": "LightFM",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R05",
+   "dataset": "ML1",
+   "group": "F01",
+   "method": "MostPopular",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R05",
+   "dataset": "ML1",
+   "group": "F01",
+   "method": "Random",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R05",
+   "dataset": "ML1",
+   "group": "F12",
+   "method": "CohortPop",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R05",
+   "dataset": "ML1",
+   "group": "F12",
+   "method": "DemoFM",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R05",
+   "dataset": "ML1",
+   "group": "F13",
+   "method": "LightFM",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R06",
+   "dataset": "ML1",
+   "group": "F01",
+   "method": "Random",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R06",
+   "dataset": "ML1",
+   "group": "F01",
+   "method": "MostPopular",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R06",
+   "dataset": "ML1",
+   "group": "F11",
+   "method": "GenreCos",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R06",
+   "dataset": "ML1",
+   "group": "F13",
+   "method": "LightFM",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R06",
+   "dataset": "ML1",
+   "group": "F13",
+   "method": "SwitchHybrid",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R06",
+   "dataset": "ML1",
+   "group": "F07",
+   "method": "Two-Tower",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "U",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R06",
+   "dataset": "ML20",
+   "group": "F01",
+   "method": "Random",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R06",
+   "dataset": "ML20",
+   "group": "F01",
+   "method": "MostPopular",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R06",
+   "dataset": "ML20",
+   "group": "F11",
+   "method": "GenreCos",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R06",
+   "dataset": "ML20",
+   "group": "F13",
+   "method": "LightFM",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R06",
+   "dataset": "ML20",
+   "group": "F13",
+   "method": "SwitchHybrid",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R06",
+   "dataset": "ML20",
+   "group": "F07",
+   "method": "Two-Tower",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "U",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R07",
+   "dataset": "ML1",
+   "group": "F01",
+   "method": "MostPopular",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R07",
+   "dataset": "ML1",
+   "group": "F02",
+   "method": "ItemKNN",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R07",
+   "dataset": "ML1",
+   "group": "F14",
+   "method": "Markov-1",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R07",
+   "dataset": "ML1",
+   "group": "F06",
+   "method": "BPR-MF",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R07",
+   "dataset": "ML1",
+   "group": "F14",
+   "method": "FPMC",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R07",
+   "dataset": "ML1",
+   "group": "F14",
+   "method": "GRU4Rec",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R07",
+   "dataset": "ML1",
+   "group": "F14",
+   "method": "Caser",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R07",
+   "dataset": "ML1",
+   "group": "F14",
+   "method": "SASRec",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R07",
+   "dataset": "ML1",
+   "group": "F14",
+   "method": "BERT4Rec",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R07",
+   "dataset": "ML1",
+   "group": "F14",
+   "method": "RepeatNet",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R07",
+   "dataset": "AB",
+   "group": "F01",
+   "method": "MostPopular",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R07",
+   "dataset": "AB",
+   "group": "F02",
+   "method": "ItemKNN",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R07",
+   "dataset": "AB",
+   "group": "F14",
+   "method": "Markov-1",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R07",
+   "dataset": "AB",
+   "group": "F06",
+   "method": "BPR-MF",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R07",
+   "dataset": "AB",
+   "group": "F14",
+   "method": "FPMC",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R07",
+   "dataset": "AB",
+   "group": "F14",
+   "method": "GRU4Rec",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R07",
+   "dataset": "AB",
+   "group": "F14",
+   "method": "Caser",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R07",
+   "dataset": "AB",
+   "group": "F14",
+   "method": "SASRec",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R07",
+   "dataset": "AB",
+   "group": "F14",
+   "method": "BERT4Rec",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R07",
+   "dataset": "AB",
+   "group": "F14",
+   "method": "RepeatNet",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R07",
+   "dataset": "AS",
+   "group": "F01",
+   "method": "MostPopular",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R07",
+   "dataset": "AS",
+   "group": "F02",
+   "method": "ItemKNN",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R07",
+   "dataset": "AS",
+   "group": "F14",
+   "method": "Markov-1",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R07",
+   "dataset": "AS",
+   "group": "F06",
+   "method": "BPR-MF",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R07",
+   "dataset": "AS",
+   "group": "F14",
+   "method": "FPMC",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R07",
+   "dataset": "AS",
+   "group": "F14",
+   "method": "GRU4Rec",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R07",
+   "dataset": "AS",
+   "group": "F14",
+   "method": "Caser",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R07",
+   "dataset": "AS",
+   "group": "F14",
+   "method": "SASRec",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R07",
+   "dataset": "AS",
+   "group": "F14",
+   "method": "BERT4Rec",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R07",
+   "dataset": "AS",
+   "group": "F14",
+   "method": "RepeatNet",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R07",
+   "dataset": "AT",
+   "group": "F01",
+   "method": "MostPopular",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R07",
+   "dataset": "AT",
+   "group": "F02",
+   "method": "ItemKNN",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R07",
+   "dataset": "AT",
+   "group": "F14",
+   "method": "Markov-1",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R07",
+   "dataset": "AT",
+   "group": "F06",
+   "method": "BPR-MF",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R07",
+   "dataset": "AT",
+   "group": "F14",
+   "method": "FPMC",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R07",
+   "dataset": "AT",
+   "group": "F14",
+   "method": "GRU4Rec",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R07",
+   "dataset": "AT",
+   "group": "F14",
+   "method": "Caser",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R07",
+   "dataset": "AT",
+   "group": "F14",
+   "method": "SASRec",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R07",
+   "dataset": "AT",
+   "group": "F14",
+   "method": "BERT4Rec",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R07",
+   "dataset": "AT",
+   "group": "F14",
+   "method": "RepeatNet",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R08",
+   "dataset": "AB",
+   "group": "F01",
+   "method": "MostPopular",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R08",
+   "dataset": "AB",
+   "group": "F02",
+   "method": "ItemKNN",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R08",
+   "dataset": "AB",
+   "group": "F14",
+   "method": "SASRec",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R08",
+   "dataset": "AB",
+   "group": "F15",
+   "method": "TIGER",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "P",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R08",
+   "dataset": "AB",
+   "group": "F15",
+   "method": "P5",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R08",
+   "dataset": "AS",
+   "group": "F01",
+   "method": "MostPopular",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R08",
+   "dataset": "AS",
+   "group": "F02",
+   "method": "ItemKNN",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R08",
+   "dataset": "AS",
+   "group": "F14",
+   "method": "SASRec",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R08",
+   "dataset": "AS",
+   "group": "F15",
+   "method": "TIGER",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "P",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R08",
+   "dataset": "AS",
+   "group": "F15",
+   "method": "P5",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R08",
+   "dataset": "AT",
+   "group": "F01",
+   "method": "MostPopular",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R08",
+   "dataset": "AT",
+   "group": "F02",
+   "method": "ItemKNN",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R08",
+   "dataset": "AT",
+   "group": "F14",
+   "method": "SASRec",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R08",
+   "dataset": "AT",
+   "group": "F15",
+   "method": "TIGER",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "P",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R08",
+   "dataset": "AT",
+   "group": "F15",
+   "method": "P5",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R09",
+   "dataset": "YC",
+   "group": "F01",
+   "method": "MostPopular",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R09",
+   "dataset": "YC",
+   "group": "F02",
+   "method": "ItemKNN",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R09",
+   "dataset": "YC",
+   "group": "F14",
+   "method": "Markov-1",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R09",
+   "dataset": "YC",
+   "group": "F16",
+   "method": "SKNN",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "U",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R09",
+   "dataset": "YC",
+   "group": "F16",
+   "method": "V-SKNN",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R09",
+   "dataset": "YC",
+   "group": "F16",
+   "method": "NARM",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R09",
+   "dataset": "YC",
+   "group": "F16",
+   "method": "SR-GNN",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R09",
+   "dataset": "YC",
+   "group": "F14",
+   "method": "GRU4Rec",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R09",
+   "dataset": "YC",
+   "group": "F14",
+   "method": "SASRec",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R09",
+   "dataset": "DG",
+   "group": "F01",
+   "method": "MostPopular",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R09",
+   "dataset": "DG",
+   "group": "F02",
+   "method": "ItemKNN",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R09",
+   "dataset": "DG",
+   "group": "F14",
+   "method": "Markov-1",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R09",
+   "dataset": "DG",
+   "group": "F16",
+   "method": "SKNN",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "U",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R09",
+   "dataset": "DG",
+   "group": "F16",
+   "method": "V-SKNN",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R09",
+   "dataset": "DG",
+   "group": "F16",
+   "method": "NARM",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R09",
+   "dataset": "DG",
+   "group": "F16",
+   "method": "SR-GNN",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R09",
+   "dataset": "DG",
+   "group": "F14",
+   "method": "GRU4Rec",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R09",
+   "dataset": "DG",
+   "group": "F14",
+   "method": "SASRec",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R10",
+   "dataset": "OR",
+   "group": "F01",
+   "method": "MostPopular",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R10",
+   "dataset": "OR",
+   "group": "F17",
+   "method": "PersonalFreq",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R10",
+   "dataset": "OR",
+   "group": "F17",
+   "method": "LastBasket",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R10",
+   "dataset": "OR",
+   "group": "F02",
+   "method": "ItemKNN",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R10",
+   "dataset": "OR",
+   "group": "F17",
+   "method": "TIFU-KNN",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R10",
+   "dataset": "OR",
+   "group": "F17",
+   "method": "DREAM",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "U",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R10",
+   "dataset": "TF",
+   "group": "F01",
+   "method": "MostPopular",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R10",
+   "dataset": "TF",
+   "group": "F17",
+   "method": "PersonalFreq",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R10",
+   "dataset": "TF",
+   "group": "F17",
+   "method": "LastBasket",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R10",
+   "dataset": "TF",
+   "group": "F02",
+   "method": "ItemKNN",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R10",
+   "dataset": "TF",
+   "group": "F17",
+   "method": "TIFU-KNN",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R10",
+   "dataset": "TF",
+   "group": "F17",
+   "method": "DREAM",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "U",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R10",
+   "dataset": "IC",
+   "group": "F01",
+   "method": "MostPopular",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R10",
+   "dataset": "IC",
+   "group": "F17",
+   "method": "PersonalFreq",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R10",
+   "dataset": "IC",
+   "group": "F17",
+   "method": "LastBasket",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R10",
+   "dataset": "IC",
+   "group": "F02",
+   "method": "ItemKNN",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R10",
+   "dataset": "IC",
+   "group": "F17",
+   "method": "TIFU-KNN",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R10",
+   "dataset": "IC",
+   "group": "F17",
+   "method": "DREAM",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "U",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R11",
+   "dataset": "OR",
+   "group": "F01",
+   "method": "MostPopular",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R11",
+   "dataset": "OR",
+   "group": "F02",
+   "method": "ItemKNN",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R11",
+   "dataset": "OR",
+   "group": "F17",
+   "method": "CoVisit",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R11",
+   "dataset": "OR",
+   "group": "F17",
+   "method": "Apriori-Lift",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R11",
+   "dataset": "TF",
+   "group": "F01",
+   "method": "MostPopular",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R11",
+   "dataset": "TF",
+   "group": "F02",
+   "method": "ItemKNN",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R11",
+   "dataset": "TF",
+   "group": "F17",
+   "method": "CoVisit",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R11",
+   "dataset": "TF",
+   "group": "F17",
+   "method": "Apriori-Lift",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R11",
+   "dataset": "IC",
+   "group": "F01",
+   "method": "MostPopular",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R11",
+   "dataset": "IC",
+   "group": "F02",
+   "method": "ItemKNN",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R11",
+   "dataset": "IC",
+   "group": "F17",
+   "method": "CoVisit",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R11",
+   "dataset": "IC",
+   "group": "F17",
+   "method": "Apriori-Lift",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R12",
+   "dataset": "NY",
+   "group": "F01",
+   "method": "MostPopular",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R12",
+   "dataset": "NY",
+   "group": "F14",
+   "method": "Markov-1",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R12",
+   "dataset": "NY",
+   "group": "F14",
+   "method": "SASRec",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R12",
+   "dataset": "NY",
+   "group": "F18",
+   "method": "ContextPop",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R12",
+   "dataset": "NY",
+   "group": "F18",
+   "method": "GeoPop",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R12",
+   "dataset": "NY",
+   "group": "F18",
+   "method": "STAN",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R12",
+   "dataset": "TK",
+   "group": "F01",
+   "method": "MostPopular",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R12",
+   "dataset": "TK",
+   "group": "F14",
+   "method": "Markov-1",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R12",
+   "dataset": "TK",
+   "group": "F14",
+   "method": "SASRec",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R12",
+   "dataset": "TK",
+   "group": "F18",
+   "method": "ContextPop",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R12",
+   "dataset": "TK",
+   "group": "F18",
+   "method": "GeoPop",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R12",
+   "dataset": "TK",
+   "group": "F18",
+   "method": "STAN",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R12",
+   "dataset": "GO",
+   "group": "F01",
+   "method": "MostPopular",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R12",
+   "dataset": "GO",
+   "group": "F14",
+   "method": "Markov-1",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R12",
+   "dataset": "GO",
+   "group": "F14",
+   "method": "SASRec",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R12",
+   "dataset": "GO",
+   "group": "F18",
+   "method": "ContextPop",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R12",
+   "dataset": "GO",
+   "group": "F18",
+   "method": "GeoPop",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R12",
+   "dataset": "GO",
+   "group": "F18",
+   "method": "STAN",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R13",
+   "dataset": "UR",
+   "group": "F19",
+   "method": "FeasiblePop",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "C",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R13",
+   "dataset": "UR",
+   "group": "F01",
+   "method": "MostPopular",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "C",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R13",
+   "dataset": "UR",
+   "group": "F19",
+   "method": "RuleFilter",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "C",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R13",
+   "dataset": "UR",
+   "group": "F19",
+   "method": "CaseKNN",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "C",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R13",
+   "dataset": "UR",
+   "group": "F19",
+   "method": "WeightedUtility",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "C",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R14",
+   "dataset": "KA",
+   "group": "F01",
+   "method": "MostPopular",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R14",
+   "dataset": "KA",
+   "group": "F06",
+   "method": "BPR-MF",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R14",
+   "dataset": "KA",
+   "group": "F09",
+   "method": "LightGCN",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R14",
+   "dataset": "KA",
+   "group": "F20",
+   "method": "CKE",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R14",
+   "dataset": "KA",
+   "group": "F20",
+   "method": "KGCN",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R14",
+   "dataset": "KA",
+   "group": "F20",
+   "method": "KGAT",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R14",
+   "dataset": "KA",
+   "group": "F20",
+   "method": "RippleNet",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R14",
+   "dataset": "KL",
+   "group": "F01",
+   "method": "MostPopular",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R14",
+   "dataset": "KL",
+   "group": "F06",
+   "method": "BPR-MF",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R14",
+   "dataset": "KL",
+   "group": "F09",
+   "method": "LightGCN",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R14",
+   "dataset": "KL",
+   "group": "F20",
+   "method": "CKE",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R14",
+   "dataset": "KL",
+   "group": "F20",
+   "method": "KGCN",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R14",
+   "dataset": "KL",
+   "group": "F20",
+   "method": "KGAT",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R14",
+   "dataset": "KL",
+   "group": "F20",
+   "method": "RippleNet",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R14",
+   "dataset": "KY",
+   "group": "F01",
+   "method": "MostPopular",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R14",
+   "dataset": "KY",
+   "group": "F06",
+   "method": "BPR-MF",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R14",
+   "dataset": "KY",
+   "group": "F09",
+   "method": "LightGCN",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R14",
+   "dataset": "KY",
+   "group": "F20",
+   "method": "CKE",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R14",
+   "dataset": "KY",
+   "group": "F20",
+   "method": "KGCN",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R14",
+   "dataset": "KY",
+   "group": "F20",
+   "method": "KGAT",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R14",
+   "dataset": "KY",
+   "group": "F20",
+   "method": "RippleNet",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R15",
+   "dataset": "MB",
+   "group": "F01",
+   "method": "MostPopular",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R15",
+   "dataset": "MB",
+   "group": "F06",
+   "method": "BPR-MF",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R15",
+   "dataset": "MB",
+   "group": "F09",
+   "method": "LightGCN",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R15",
+   "dataset": "MB",
+   "group": "F22",
+   "method": "VBPR",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R15",
+   "dataset": "MB",
+   "group": "F22",
+   "method": "MMGCN",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R15",
+   "dataset": "MB",
+   "group": "F22",
+   "method": "FREEDOM",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R15",
+   "dataset": "MS",
+   "group": "F01",
+   "method": "MostPopular",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R15",
+   "dataset": "MS",
+   "group": "F06",
+   "method": "BPR-MF",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R15",
+   "dataset": "MS",
+   "group": "F09",
+   "method": "LightGCN",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R15",
+   "dataset": "MS",
+   "group": "F22",
+   "method": "VBPR",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R15",
+   "dataset": "MS",
+   "group": "F22",
+   "method": "MMGCN",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R15",
+   "dataset": "MS",
+   "group": "F22",
+   "method": "FREEDOM",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R16",
+   "dataset": "TM",
+   "group": "F01",
+   "method": "MostPopular",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "C",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R16",
+   "dataset": "TM",
+   "group": "F06",
+   "method": "BPR-MF",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "C",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R16",
+   "dataset": "TM",
+   "group": "F23",
+   "method": "AllEvents-BPR",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "C",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R16",
+   "dataset": "TM",
+   "group": "F23",
+   "method": "MBGCN",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "C",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R17",
+   "dataset": "CD",
+   "group": "F01",
+   "method": "MostPopular",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R17",
+   "dataset": "CD",
+   "group": "F06",
+   "method": "BPR-MF",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R17",
+   "dataset": "CD",
+   "group": "F24",
+   "method": "CMF",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R17",
+   "dataset": "CD",
+   "group": "F24",
+   "method": "EMCDR",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R17",
+   "dataset": "CD",
+   "group": "F24",
+   "method": "CoNet",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R17",
+   "dataset": "DC",
+   "group": "F01",
+   "method": "MostPopular",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R17",
+   "dataset": "DC",
+   "group": "F06",
+   "method": "BPR-MF",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R17",
+   "dataset": "DC",
+   "group": "F24",
+   "method": "CMF",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R17",
+   "dataset": "DC",
+   "group": "F24",
+   "method": "EMCDR",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R17",
+   "dataset": "DC",
+   "group": "F24",
+   "method": "CoNet",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R18",
+   "dataset": "WE",
+   "group": "F01",
+   "method": "MostPopular",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R18",
+   "dataset": "WE",
+   "group": "F25",
+   "method": "MeanGroup",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R18",
+   "dataset": "WE",
+   "group": "F25",
+   "method": "LeastMisery",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R18",
+   "dataset": "WE",
+   "group": "F25",
+   "method": "GroupIM",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R19",
+   "dataset": "RD",
+   "group": "F01",
+   "method": "MostPopular",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R19",
+   "dataset": "RD",
+   "group": "F26",
+   "method": "MentionKNN",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R19",
+   "dataset": "RD",
+   "group": "F26",
+   "method": "KBRD",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R19",
+   "dataset": "RD",
+   "group": "F26",
+   "method": "KGSF",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R20",
+   "dataset": "MI",
+   "group": "F01",
+   "method": "Random",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R20",
+   "dataset": "MI",
+   "group": "F27",
+   "method": "PastCTR",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R20",
+   "dataset": "MI",
+   "group": "F11",
+   "method": "TFIDF-Cos",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R20",
+   "dataset": "MI",
+   "group": "F27",
+   "method": "NRMS",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R20",
+   "dataset": "MI",
+   "group": "F27",
+   "method": "NAML",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R20",
+   "dataset": "MI",
+   "group": "F27",
+   "method": "LSTUR",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R20",
+   "dataset": "MI",
+   "group": "F27",
+   "method": "LambdaMART",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R21",
+   "dataset": "ML1",
+   "group": "F28",
+   "method": "OriginalOrder",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R21",
+   "dataset": "ML1",
+   "group": "F28",
+   "method": "MMR",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R21",
+   "dataset": "ML1",
+   "group": "F28",
+   "method": "LongTail-xQuAD",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R21",
+   "dataset": "ML20",
+   "group": "F28",
+   "method": "OriginalOrder",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R21",
+   "dataset": "ML20",
+   "group": "F28",
+   "method": "MMR",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R21",
+   "dataset": "ML20",
+   "group": "F28",
+   "method": "LongTail-xQuAD",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R22",
+   "dataset": "MP",
+   "group": "F01",
+   "method": "MostPopular",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "C",
+   "code": "L",
+   "access": "CHANNEL_CLOSED"
+  },
+  {
+   "task": "R22",
+   "dataset": "MP",
+   "group": "F02",
+   "method": "ItemKNN",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "C",
+   "code": "L",
+   "access": "CHANNEL_CLOSED"
+  },
+  {
+   "task": "R22",
+   "dataset": "MP",
+   "group": "F29",
+   "method": "PlaylistKNN",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "C",
+   "code": "M",
+   "access": "CHANNEL_CLOSED"
+  },
+  {
+   "task": "R22",
+   "dataset": "MP",
+   "group": "F29",
+   "method": "TrackCooccur",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "C",
+   "code": "M",
+   "access": "CHANNEL_CLOSED"
+  },
+  {
+   "task": "R23",
+   "dataset": "ML1",
+   "group": "F01",
+   "method": "MostPopular",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R23",
+   "dataset": "ML1",
+   "group": "F02",
+   "method": "ItemKNN",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R23",
+   "dataset": "ML1",
+   "group": "F06",
+   "method": "iALS",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R23",
+   "dataset": "ML1",
+   "group": "F06",
+   "method": "BPR-MF",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R23",
+   "dataset": "ML1",
+   "group": "F05",
+   "method": "EASE",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R23",
+   "dataset": "ML1",
+   "group": "F09",
+   "method": "LightGCN",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R23",
+   "dataset": "ML1",
+   "group": "F08",
+   "method": "MultiVAE",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R23",
+   "dataset": "ML1",
+   "group": "F30",
+   "method": "BiasedMF",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R23",
+   "dataset": "ML1",
+   "group": "F30",
+   "method": "SVD++",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R23",
+   "dataset": "ML1",
+   "group": "F14",
+   "method": "SASRec",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R23",
+   "dataset": "ML1",
+   "group": "F11",
+   "method": "GenreCos",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R23",
+   "dataset": "ML1",
+   "group": "F13",
+   "method": "LightFM",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R23",
+   "dataset": "ML20",
+   "group": "F01",
+   "method": "MostPopular",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R23",
+   "dataset": "ML20",
+   "group": "F02",
+   "method": "ItemKNN",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R23",
+   "dataset": "ML20",
+   "group": "F06",
+   "method": "iALS",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R23",
+   "dataset": "ML20",
+   "group": "F06",
+   "method": "BPR-MF",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R23",
+   "dataset": "ML20",
+   "group": "F05",
+   "method": "EASE",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R23",
+   "dataset": "ML20",
+   "group": "F09",
+   "method": "LightGCN",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R23",
+   "dataset": "ML20",
+   "group": "F08",
+   "method": "MultiVAE",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R23",
+   "dataset": "ML20",
+   "group": "F30",
+   "method": "BiasedMF",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R23",
+   "dataset": "ML20",
+   "group": "F30",
+   "method": "SVD++",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R23",
+   "dataset": "ML20",
+   "group": "F14",
+   "method": "SASRec",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R23",
+   "dataset": "ML20",
+   "group": "F11",
+   "method": "GenreCos",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "R23",
+   "dataset": "ML20",
+   "group": "F13",
+   "method": "LightFM",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "A",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X01",
+   "dataset": "ML100",
+   "group": "F30",
+   "method": "GlobalMean",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "C",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X01",
+   "dataset": "ML100",
+   "group": "F30",
+   "method": "Bias",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "C",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X01",
+   "dataset": "ML100",
+   "group": "F30",
+   "method": "BiasedMF",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "C",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X01",
+   "dataset": "ML100",
+   "group": "F30",
+   "method": "UserKNN-Means",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "C",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X01",
+   "dataset": "ML100",
+   "group": "F30",
+   "method": "ItemKNN-Means",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "C",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X01",
+   "dataset": "ML100",
+   "group": "F30",
+   "method": "SlopeOne",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "C",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X01",
+   "dataset": "ML100",
+   "group": "F30",
+   "method": "CoClustering",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "C",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X01",
+   "dataset": "ML100",
+   "group": "F30",
+   "method": "SVD++",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "C",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X01",
+   "dataset": "ML100",
+   "group": "F30",
+   "method": "NMF",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "C",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X01",
+   "dataset": "ML100",
+   "group": "F30",
+   "method": "BPMF",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "C",
+   "code": "P",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X01",
+   "dataset": "ML100",
+   "group": "F30",
+   "method": "GC-MC",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "C",
+   "code": "U",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X01",
+   "dataset": "ML1",
+   "group": "F30",
+   "method": "GlobalMean",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "C",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X01",
+   "dataset": "ML1",
+   "group": "F30",
+   "method": "Bias",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "C",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X01",
+   "dataset": "ML1",
+   "group": "F30",
+   "method": "BiasedMF",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "C",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X01",
+   "dataset": "ML1",
+   "group": "F30",
+   "method": "UserKNN-Means",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "C",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X01",
+   "dataset": "ML1",
+   "group": "F30",
+   "method": "ItemKNN-Means",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "C",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X01",
+   "dataset": "ML1",
+   "group": "F30",
+   "method": "SlopeOne",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "C",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X01",
+   "dataset": "ML1",
+   "group": "F30",
+   "method": "CoClustering",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "C",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X01",
+   "dataset": "ML1",
+   "group": "F30",
+   "method": "SVD++",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "C",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X01",
+   "dataset": "ML1",
+   "group": "F30",
+   "method": "NMF",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "C",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X01",
+   "dataset": "ML1",
+   "group": "F30",
+   "method": "BPMF",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "C",
+   "code": "P",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X01",
+   "dataset": "ML1",
+   "group": "F30",
+   "method": "GC-MC",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "C",
+   "code": "U",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X01",
+   "dataset": "ML20",
+   "group": "F30",
+   "method": "GlobalMean",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "C",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X01",
+   "dataset": "ML20",
+   "group": "F30",
+   "method": "Bias",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "C",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X01",
+   "dataset": "ML20",
+   "group": "F30",
+   "method": "BiasedMF",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "C",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X01",
+   "dataset": "ML20",
+   "group": "F30",
+   "method": "UserKNN-Means",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "C",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X01",
+   "dataset": "ML20",
+   "group": "F30",
+   "method": "ItemKNN-Means",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "C",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X01",
+   "dataset": "ML20",
+   "group": "F30",
+   "method": "SlopeOne",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "C",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X01",
+   "dataset": "ML20",
+   "group": "F30",
+   "method": "CoClustering",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "C",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X01",
+   "dataset": "ML20",
+   "group": "F30",
+   "method": "SVD++",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "C",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X01",
+   "dataset": "ML20",
+   "group": "F30",
+   "method": "NMF",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "C",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X01",
+   "dataset": "ML20",
+   "group": "F30",
+   "method": "BPMF",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "C",
+   "code": "P",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X01",
+   "dataset": "ML20",
+   "group": "F30",
+   "method": "GC-MC",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "C",
+   "code": "U",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X02",
+   "dataset": "CI",
+   "group": "F30",
+   "method": "Bias",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X02",
+   "dataset": "CI",
+   "group": "F30",
+   "method": "BiasedMF",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X02",
+   "dataset": "CI",
+   "group": "F30",
+   "method": "SVD++",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X02",
+   "dataset": "CI",
+   "group": "F21",
+   "method": "SocialMF",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X02",
+   "dataset": "CI",
+   "group": "F21",
+   "method": "TrustSVD",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X02",
+   "dataset": "EP",
+   "group": "F30",
+   "method": "Bias",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X02",
+   "dataset": "EP",
+   "group": "F30",
+   "method": "BiasedMF",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X02",
+   "dataset": "EP",
+   "group": "F30",
+   "method": "SVD++",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X02",
+   "dataset": "EP",
+   "group": "F21",
+   "method": "SocialMF",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X02",
+   "dataset": "EP",
+   "group": "F21",
+   "method": "TrustSVD",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X03",
+   "dataset": "DP",
+   "group": "F30",
+   "method": "Bias",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X03",
+   "dataset": "DP",
+   "group": "F30",
+   "method": "BiasedMF",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X03",
+   "dataset": "DP",
+   "group": "F32",
+   "method": "FM",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X03",
+   "dataset": "DP",
+   "group": "F18",
+   "method": "ContextFM",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X03",
+   "dataset": "DP",
+   "group": "F18",
+   "method": "NeuCMFi",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X03",
+   "dataset": "TR",
+   "group": "F30",
+   "method": "Bias",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X03",
+   "dataset": "TR",
+   "group": "F30",
+   "method": "BiasedMF",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X03",
+   "dataset": "TR",
+   "group": "F32",
+   "method": "FM",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X03",
+   "dataset": "TR",
+   "group": "F18",
+   "method": "ContextFM",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X03",
+   "dataset": "TR",
+   "group": "F18",
+   "method": "NeuCMFi",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X04",
+   "dataset": "YM",
+   "group": "F30",
+   "method": "Bias",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X04",
+   "dataset": "YM",
+   "group": "F30",
+   "method": "BiasedMF",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X04",
+   "dataset": "YM",
+   "group": "F31",
+   "method": "IndNeuMF",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X04",
+   "dataset": "YM",
+   "group": "F31",
+   "method": "MONeuMF",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X04",
+   "dataset": "OT",
+   "group": "F30",
+   "method": "Bias",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X04",
+   "dataset": "OT",
+   "group": "F30",
+   "method": "BiasedMF",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X04",
+   "dataset": "OT",
+   "group": "F31",
+   "method": "IndNeuMF",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X04",
+   "dataset": "OT",
+   "group": "F31",
+   "method": "MONeuMF",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X05",
+   "dataset": "CR",
+   "group": "F32",
+   "method": "PriorCTR",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X05",
+   "dataset": "CR",
+   "group": "F32",
+   "method": "LR",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X05",
+   "dataset": "CR",
+   "group": "F32",
+   "method": "FM",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X05",
+   "dataset": "CR",
+   "group": "F32",
+   "method": "FFM",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X05",
+   "dataset": "CR",
+   "group": "F32",
+   "method": "Wide&Deep",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X05",
+   "dataset": "CR",
+   "group": "F32",
+   "method": "DeepFM",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X05",
+   "dataset": "CR",
+   "group": "F32",
+   "method": "DCN-V2",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X05",
+   "dataset": "CR",
+   "group": "F32",
+   "method": "AutoInt",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X05",
+   "dataset": "CR",
+   "group": "F32",
+   "method": "LightGBM",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X05",
+   "dataset": "AV",
+   "group": "F32",
+   "method": "PriorCTR",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X05",
+   "dataset": "AV",
+   "group": "F32",
+   "method": "LR",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X05",
+   "dataset": "AV",
+   "group": "F32",
+   "method": "FM",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X05",
+   "dataset": "AV",
+   "group": "F32",
+   "method": "FFM",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X05",
+   "dataset": "AV",
+   "group": "F32",
+   "method": "Wide&Deep",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X05",
+   "dataset": "AV",
+   "group": "F32",
+   "method": "DeepFM",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X05",
+   "dataset": "AV",
+   "group": "F32",
+   "method": "DCN-V2",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X05",
+   "dataset": "AV",
+   "group": "F32",
+   "method": "AutoInt",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X05",
+   "dataset": "AV",
+   "group": "F32",
+   "method": "LightGBM",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "A",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X06",
+   "dataset": "CO",
+   "group": "F30",
+   "method": "Bias",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "C",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X06",
+   "dataset": "CO",
+   "group": "F33",
+   "method": "MF-Naive",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "C",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X06",
+   "dataset": "CO",
+   "group": "F33",
+   "method": "IPS-MF",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "C",
+   "code": "U",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X06",
+   "dataset": "Y3",
+   "group": "F30",
+   "method": "Bias",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "C",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X06",
+   "dataset": "Y3",
+   "group": "F33",
+   "method": "MF-Naive",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "C",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X06",
+   "dataset": "Y3",
+   "group": "F33",
+   "method": "IPS-MF",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "C",
+   "code": "U",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X07",
+   "dataset": "OB",
+   "group": "F34",
+   "method": "UniformPolicy",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "C",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X07",
+   "dataset": "OB",
+   "group": "F34",
+   "method": "GreedyPolicy",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "C",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X07",
+   "dataset": "OB",
+   "group": "F34",
+   "method": "SoftmaxPolicy",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "C",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X07",
+   "dataset": "OB",
+   "group": "F34",
+   "method": "LinUCB",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "C",
+   "code": "L",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X08",
+   "dataset": "KS",
+   "group": "F34",
+   "method": "UniformPolicy",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X08",
+   "dataset": "KS",
+   "group": "F35",
+   "method": "MyopicPolicy",
+   "role": "control",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "M",
+   "access": "UNVERIFIED"
+  },
+  {
+   "task": "X08",
+   "dataset": "KS",
+   "group": "F35",
+   "method": "DDPG",
+   "role": "candidate",
+   "eligibility": "UNVERIFIED",
+   "execution_allowed": false,
+   "level": "B",
+   "code": "L",
+   "access": "UNVERIFIED"
+  }
+ ],
+ "references": {
+  "sur": "https://link.springer.com/book/10.1007/978-1-0716-2197-4",
+  "rb": "https://recbole.io/docs/user_guide/model_intro.html",
+  "su": "https://surprise.readthedocs.io/en/stable/prediction_algorithms_package.html",
+  "cr": "https://github.com/recsearch/FuxiCTR",
+  "mm": "https://github.com/enoche/MMRec",
+  "cd": "https://github.com/RUCAIBox/RecBole-CDR",
+  "dp": "https://github.com/irecsys/DeepCARSKit",
+  "mc": "https://github.com/irecsys/MCRecKit",
+  "tm": "https://github.com/tsinghua-fib-lab/MBGCN",
+  "st": "https://github.com/rn5l/session-rec",
+  "p5": "https://github.com/jeykigung/P5/blob/main/README.md",
+  "go": "https://snap.stanford.edu/data/loc-Gowalla.html",
+  "ur": "https://archive.ics.uci.edu/dataset/232/restaurant%2Bconsumer%2Bdata",
+  "kg2": "https://github.com/xiangwang1223/knowledge_graph_attention_network/blob/master/Data/README.md?plain=1",
+  "mi": "https://github.com/msnews/msnews.github.io/blob/master/assets/doc/introduction.md?plain=1",
+  "mp": "https://www.aicrowd.com/challenges/spotify-million-playlist-dataset-challenge",
+  "tig": "https://github.com/NonameUntitled/tiger",
+  "ab": "https://cseweb.ucsd.edu/~jmcauley/datasets/amazon/links.html",
+  "bundle": "https://github.com/cjx0525/BGCN",
+  "recip": "https://github.com/zhengbw0324/ReSeq",
+  "r": "https://github.com/MaurizioFD/RecSys2019_DeepLearning_Evaluation",
+  "lf": "https://github.com/lyst/lightfm",
+  "co": "https://github.com/usaito/unbiased-pairwise-rec",
+  "bas": "https://github.com/9270123a/A-Next-Basket-Recommendation-Reality-Check",
+  "lt": "https://github.com/recommenders-team/recommenders/blob/main/examples/00_quick_start/README.md",
+  "sn": "https://github.com/rn5l/session-rec/blob/master/algorithms/knn/vsknn.py",
+  "sim": "https://github.com/Applied-Machine-Learning-Lab/KuaiSim",
+  "kbr": "https://github.com/RUCAIBox/CRSLab",
+  "gp": "https://github.com/CrowdDynamicsLab/GroupIM",
+  "nn": "https://github.com/benfred/implicit",
+  "obo": "https://github.com/st-tech/zr-obp",
+  "stn": "https://github.com/yingtaoluo/Spatial-Temporal-Attention-Network-for-POI-Recommendation/blob/master/README.md",
+  "cm": "https://github.com/RUCAIBox/CRRS",
+  "lib": "https://github.com/guoguibing/librec",
+  "band": "https://zr-obp.readthedocs.io/en/latest/_autosummary/obp.policy.linear.html",
+  "ev": "https://proceedings.mlr.press/v48/schnabel16.pdf#page=2",
+  "br": "https://github.com/yiyanxu/diffrec",
+  "bs": "https://github.com/CRIPAC-DIG/SR-GNN",
+  "movie": "https://files.grouplens.org/datasets/movielens/ml-20m-README.html",
+  "ap": "https://arxiv.org/abs/1709.05135",
+  "ll": "https://github.com/RUCAIBox/LLMRank",
+  "field": "https://github.com/chongminggao/KuaiRand/blob/main/README.md",
+  "gr": "https://github.com/hidasib/GRU4Rec/blob/master/README.md?plain=1",
+  "ne": "https://github.com/hexiangnan/neural_collaborative_filtering",
+  "lg": "https://github.com/kuandeng/LightGCN",
+  "va": "https://github.com/dawenl/vae_cf",
+  "sa": "https://github.com/kang205/SASRec/blob/master/README.md?plain=1",
+  "tif": "https://github.com/HaojiHu/TIFUKNN",
+  "ir": "https://github.com/geek-ai/irgan",
+  "h": "https://github.com/JiachengLi1995/TiSASRec",
+  "pm": "https://arxiv.org/abs/1311.1704",
+  "d": "https://cornac.readthedocs.io/en/v2.3.0/_modules/cornac/models/ctr/recom_ctr.html",
+  "c": "https://github.com/david-cortes/hpfrec/blob/master/README.md",
+  "em": "https://arxiv.org/abs/1603.04259",
+  "e": "https://github.com/mjugo/StreamingRec",
+  "rps": "https://github.com/gtshs2/Autorec",
+  "srv": "https://arxiv.org/abs/2010.11060",
+  "ltm": "https://arxiv.org/abs/2309.11723",
+  "bert": "https://github.com/FeiSun/BERT4Rec",
+  "gb": "https://lightgbm.readthedocs.io/en/latest/pythonapi/lightgbm.LGBMRanker.html",
+  "bpm2": "https://github.com/LoryPack/BPMF",
+  "kg3": "https://github.com/xiangwang1223/knowledge_graph_attention_network"
+ }
+}

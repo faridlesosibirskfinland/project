@@ -1,0 +1,399 @@
+{
+  "files": {
+    "ML1.zip": {
+      "url": "https://files.grouplens.org/datasets/movielens/ml-1m.zip",
+      "size": 5917549,
+      "sha": "a6898adb50b9ca05aa231689da44c217cb524e7ebd39d264c56e2832f2c54e20"
+    },
+    "ML100.zip": {
+      "url": "https://files.grouplens.org/datasets/movielens/ml-100k.zip",
+      "size": 4924029,
+      "sha": "50d2a982c66986937beb9ffb3aa76efe955bf3d5c6b761f4e3a7cd717c6a3229"
+    },
+    "ML20.zip": {
+      "url": "https://files.grouplens.org/datasets/movielens/ml-20m.zip",
+      "size": 198702078,
+      "sha": "96f243c338a8665f6bcc89c53edf6ee39162a846940de6b7c8c48aeada765ff3"
+    },
+    "OR.zip": {
+      "url": "https://archive.ics.uci.edu/static/public/502/online+retail+ii.zip",
+      "size": 45622418,
+      "sha": "572e36277c2390fbfde10664750731e0a86f55e33470d91919085f0408e67bfb"
+    },
+    "UR.zip": {
+      "url": "https://archive.ics.uci.edu/static/public/232/restaurant+consumer+data.zip",
+      "size": 39674,
+      "sha": "dc61ec3779db8d3bd2cde8d65abf87dc07e9b22ae94f9b9ad6375d57f627e333"
+    },
+    "GO.gz": {
+      "url": "https://snap.stanford.edu/data/loc-gowalla_totalCheckins.txt.gz",
+      "size": 105470044,
+      "sha": "c1c3e19effba649b6c89aeab3c1f9459fad88cfdc2b460fc70fd54e295d83ea0"
+    },
+    "LF.zip": {
+      "url": "https://files.grouplens.org/datasets/hetrec2011/hetrec2011-lastfm-2k.zip",
+      "size": 2589075,
+      "sha": "6738f48195667ff03caaab4d32ca9a3133d8cc026b7c3cdaf6ce1010e913c59c"
+    },
+    "CARE.zip": {
+      "url": "https://codeload.github.com/irecsys/DeepCARSKit/zip/refs/heads/main",
+      "size": 694078,
+      "sha": "d47e86a9d0f2e7d4ed0330abbbc7771cddabe2c74d4adfabb5e31970d8f89207",
+      "revision": "9bad653b197d62c71d320f297e3cdbc0aacae924"
+    },
+    "CRIT.zip": {
+      "url": "https://codeload.github.com/irecsys/MCRecKit/zip/refs/heads/main",
+      "size": 8448783,
+      "sha": "f561e0ef53c991cc1d5b4f4be296d872db155e2373e18f46cba4af9dce0aae18",
+      "revision": "9150b1222b1d4ba82ef514aa68ed403f5db247ba"
+    },
+    "WE.zip": {
+      "url": "https://codeload.github.com/CrowdDynamicsLab/GroupIM/zip/refs/heads/master",
+      "size": 2868863,
+      "sha": "98e5d47cf849a0565caea3eed7c6ab7b3509c257ee29d25b0d43eea6cc1a4e8a",
+      "revision": "899890e3c2486ffe40b202718e99cd37b8a85502"
+    },
+    "TM.zip": {
+      "url": "https://codeload.github.com/tsinghua-fib-lab/MBGCN/zip/refs/heads/main",
+      "size": 47040373,
+      "sha": "9d9a5baa4cf738f1bd6e672ab3b7d4ec6e0f6baa1d3cadf954f6fa79fa2ccc8b",
+      "revision": "a674f2a6aad84c50597a0a2c00bc0fc13d47f151"
+    },
+    "KG.zip": {
+      "url": "https://codeload.github.com/xiangwang1223/knowledge_graph_attention_network/zip/refs/heads/master",
+      "size": 104360564,
+      "sha": "0a77eb29661565822d9097d633f8bdac651c0bd0a2e4dd614416d5e2a6be06cd",
+      "revision": "c03737be46ac26a0b5431efe149828e982ffbbfb"
+    },
+    "AB.csv": {
+      "url": "https://snap.stanford.edu/data/amazon/productGraph/categoryFiles/ratings_Beauty.csv",
+      "size": 82432164,
+      "sha": "17d5232b90444beecfe758ce1446e5300230491f3a88ac802992ca95fc4c150f"
+    },
+    "AB_meta.gz": {
+      "url": "https://snap.stanford.edu/data/amazon/productGraph/categoryFiles/meta_Beauty.json.gz",
+      "size": 99156148,
+      "sha": "c7977dc0e0ead14ac7df8c1c6de74da00e4bebfad87a0f0c5763d4c5bc9b53a0"
+    },
+    "AS.csv": {
+      "url": "https://snap.stanford.edu/data/amazon/productGraph/categoryFiles/ratings_Sports_and_Outdoors.csv",
+      "size": 133182998,
+      "sha": "a31a27e2f0cd85b50acd002378cf1a23a0b3f2659484defb3225a836118252d4"
+    },
+    "AS_meta.gz": {
+      "url": "https://snap.stanford.edu/data/amazon/productGraph/categoryFiles/meta_Sports_and_Outdoors.json.gz",
+      "size": 183143051,
+      "sha": "677108a0fe0f47cce08885a348879a5a89dd69e75fbc5d66410ae436750df086"
+    },
+    "AT.csv": {
+      "url": "https://snap.stanford.edu/data/amazon/productGraph/categoryFiles/ratings_Toys_and_Games.csv",
+      "size": 91781923,
+      "sha": "e28a342ca89a79036a9a840c0385a3a3342a08d3d3450ea3eaf3d544cd65d3af"
+    },
+    "AT_meta.gz": {
+      "url": "https://snap.stanford.edu/data/amazon/productGraph/categoryFiles/meta_Toys_and_Games.json.gz",
+      "size": 145043023,
+      "sha": "beffb81f3632050b28d8b0acb1ee27f0ddc2142e9a6abba293357a5312f5e876"
+    },
+    "AZ.gz": {
+      "url": "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/raw/review_categories/All_Beauty.jsonl.gz",
+      "size": 94441517,
+      "sha": "ee00e66835567c3f12fde6a482f8d7055c22cac2d0924f677263affdd8a0e349"
+    },
+    "AZ_meta.gz": {
+      "url": "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/raw/meta_categories/meta_All_Beauty.jsonl.gz",
+      "size": 39871253,
+      "sha": "51f8255c2794afd60e274c10d3e2d09dc1f671eba4ba35f74f748d8631216d05"
+    },
+    "CO.zip": {
+      "url": "https://www.cs.cornell.edu/~schnabts/mnar/coat.zip",
+      "size": 537499,
+      "sha": "6073d0b515ed1f6e830e4fead66dc76ad7991a7553eaa58e228b234a9d19daed"
+    },
+    "RD.zip": {
+      "url": "https://codeload.github.com/ReDialData/website/zip/refs/heads/data",
+      "size": 5765946,
+      "sha": "b168112d919aab15c707af35af8680ed6d9bac0584c0d2d68e1ab87996e3dab5",
+      "revision": "27ae7ac0c212af62ca6b873cd5f08a469eda411e"
+    },
+    "OB.zip": {
+      "url": "https://research.zozo.com/data_release/open_bandit_dataset.zip",
+      "size": 412931917,
+      "sha": "e8ec18196582a5937381a1776382ca940689b90a18d2dcd1fb635be6df614d78"
+    },
+    "KS.gz": {
+      "url": "https://zenodo.org/records/10439422/files/KuaiRand-Pure.tar.gz",
+      "size": 47432272,
+      "sha": "c814bf6f3624c0cfae83c57de3df26b2ed206e5c57bab4c4dcbfabbabe20cbf0"
+    },
+    "TF.zip": {
+      "url": "https://www.kaggle.com/api/v1/datasets/download/chiranjivdas09/ta-feng-grocery-dataset",
+      "size": 14172990,
+      "sha": "aacd37a048aa6e5b814d7c5301a27ad6fad7a478c6116b6e24eaeb6ac618516a"
+    },
+    "NY.zip": {
+      "url": "https://www.kaggle.com/api/v1/datasets/download/chetanism/foursquare-nyc-and-tokyo-checkin-dataset",
+      "size": 24139216,
+      "sha": "c9486cfe06da977fff652381b1514381ba9b72da7c55bc18ddf95ca862bb011f"
+    },
+    "YC.zip": {
+      "url": "https://www.kaggle.com/api/v1/datasets/download/chadgostopp/recsys-challenge-2015",
+      "size": 881608230,
+      "sha": "551e685377d8c08a5eab24496b2882438ca86d1cc3d9cb2f97bf5f25672ff7be"
+    },
+    "DG.zip": {
+      "url": "https://static.preferred.ai/cornac/datasets/diginetica/v2/train.zip",
+      "size": 50047,
+      "sha": "3c70a1fa57080ee9322a5d790eb9898c6d3e05912c4ef075e38092b8738af140"
+    },
+    "MB.inter": {
+      "size": 4362239,
+      "sha": "e0abb033ea5cc538bb2becd8c3dc50b619f28f7974ba61f5ed11ce27cf405940",
+      "url": "https://drive.usercontent.google.com/download?id=1i2IB2bdxu_jMSxr2IvZ04MG54ySgI2JN&export=download"
+    },
+    "MB.image": {
+      "size": 231014528,
+      "sha": "36c3be592b98506189a7d5de71b21577cf626f0293b539d861534673b3e9fd70",
+      "url": "https://drive.usercontent.google.com/download?id=103Pxo73naIwmKI6CR71d3t7A5k-lpk9c&export=download"
+    },
+    "MB.text": {
+      "size": 10828928,
+      "sha": "6667f2ad655c9ecc97cb3383f58988864ef51ec0b39c158b15986c66769f2dc4",
+      "url": "https://drive.usercontent.google.com/download?id=1EP-Ro9Lq-RQV_Urrh8Xpa-mvr635tytj&export=download"
+    },
+    "MB.map": {
+      "size": 111702,
+      "sha": "c56ff96cd1f703b6dc8ac4469856a856019ec1577ac243508e3d253f80878bb6",
+      "url": "https://drive.usercontent.google.com/download?id=1eagqR_X3H6zFjw1lFXjLLX7fB7AoTxtG&export=download"
+    },
+    "MS.inter": {
+      "size": 8278383,
+      "sha": "b8a43979c7984a01a8ab9713ea29a3cf13a65b1784dbadc2162fa932daf1c6a0",
+      "url": "https://drive.usercontent.google.com/download?id=1K19wIN63-jrTFag7D-dlw2ql0C0_YP2j&export=download"
+    },
+    "MS.image": {
+      "size": 601522304,
+      "sha": "222f924a0694b6c7e2bc26ea4bc2ef4ec89f7045aa5105ef463af8455c7a7695",
+      "url": "https://drive.usercontent.google.com/download?id=1Ggd3c-Tysm7z8f7R0n_ZWR6S5MNEydtV&export=download"
+    },
+    "MS.text": {
+      "size": 28196480,
+      "sha": "27d6087f0d8644b8245c60052425530c6446dffe61024b8126db0009ad94de84",
+      "url": "https://drive.usercontent.google.com/download?id=1xyegrwI8J9expuPU5ZB6A1_fg-EoUzaX&export=download"
+    },
+    "MS.map": {
+      "size": 300971,
+      "sha": "ac28223c94dbd08106253000c751b1835c479f291eb5b1d6c532457464669e70",
+      "url": "https://drive.usercontent.google.com/download?id=1tgHlRPT6uWfBDSMRUx3MdjMM0CCYDRQW&export=download"
+    },
+    "ep_ratings.txt": {
+      "size": 8650128,
+      "sha": "6da14f79369cf882911a271efd5f4575bc4292d0497ccf3190b6421a6d198e42",
+      "url": "https://raw.githubusercontent.com/npxiaoying/Social-Recommendation/master/dataset/Epinions/ratings_data.txt"
+    },
+    "ep_trust.txt": {
+      "size": 6357397,
+      "sha": "7562075fdcc27d04cd1d88d592e04f4fa57e5d7043246187789d0ccc3e1985f0",
+      "url": "https://raw.githubusercontent.com/npxiaoying/Social-Recommendation/master/dataset/Epinions/trust_data.txt"
+    },
+    "demoCR.txt": {
+      "sha": "08b84f12a22438fb534e989a5e4fa245726b2bda001983556bc2aea2f094f724",
+      "size": 52518,
+      "url": "https://raw.githubusercontent.com/shenweichen/DeepCTR/master/examples/criteo_sample.txt"
+    }
+  },
+  "profiles": {
+    "ML1": [
+      "ML1.zip"
+    ],
+    "ML20": [
+      "ML20.zip"
+    ],
+    "ML100": [
+      "ML100.zip"
+    ],
+    "OR": [
+      "OR.zip"
+    ],
+    "UR": [
+      "UR.zip"
+    ],
+    "TF": [
+      "TF.zip"
+    ],
+    "LF": [
+      "LF.zip"
+    ],
+    "TM": [
+      "TM.zip"
+    ],
+    "WE": [
+      "WE.zip"
+    ],
+    "NY": [
+      "NY.zip"
+    ],
+    "YC": [
+      "YC.zip"
+    ],
+    "RD": [
+      "RD.zip"
+    ],
+    "OB": [
+      "OB.zip"
+    ],
+    "CO": [
+      "CO.zip"
+    ],
+    "DP": [
+      "CARE.zip"
+    ],
+    "TR": [
+      "CARE.zip"
+    ],
+    "YM": [
+      "CRIT.zip"
+    ],
+    "OT": [
+      "CRIT.zip"
+    ],
+    "KA": [
+      "KG.zip"
+    ],
+    "KL": [
+      "KG.zip"
+    ],
+    "KY": [
+      "KG.zip"
+    ],
+    "TK": [
+      "NY.zip"
+    ],
+    "AB": [
+      "AB.csv",
+      "AB_meta.gz"
+    ],
+    "AS": [
+      "AS.csv",
+      "AS_meta.gz"
+    ],
+    "AT": [
+      "AT.csv",
+      "AT_meta.gz"
+    ],
+    "AZ": [
+      "AZ.gz",
+      "AZ_meta.gz"
+    ],
+    "GO": [
+      "GO.gz"
+    ],
+    "KS": [
+      "KS.gz"
+    ],
+    "DG": [
+      "DG.zip"
+    ],
+    "CD": [
+      "AB.csv",
+      "AB_meta.gz",
+      "AS.csv",
+      "AS_meta.gz"
+    ],
+    "DC": [
+      "AB.csv",
+      "AB_meta.gz",
+      "AS.csv",
+      "AS_meta.gz"
+    ],
+    "MB": [
+      "MB.inter",
+      "MB.image",
+      "MB.text",
+      "MB.map"
+    ],
+    "MS": [
+      "MS.inter",
+      "MS.image",
+      "MS.text",
+      "MS.map"
+    ],
+    "EP": [
+      "ep_ratings.txt",
+      "ep_trust.txt"
+    ]
+  },
+  "pending": {
+    "IC": "Страница конкурса Kaggle. Нет проверенного архива с метками.",
+    "MI": "Для загрузки Microsoft требует принять условия. Действия от имени пользователя не выполнялись.",
+    "MP": "AIcrowd прекратил загрузку. Требуется доступ от Spotify Research.",
+    "CI": "Ссылка LibRec ведёт на страницу без подтверждённой выдачи файлов. Уточнить версию Ciao.",
+    "CR": "Kaggle. Проверить права и получить именно Criteo Display Advertising Challenge.",
+    "AV": "Kaggle. Проверить права и получить именно Avazu CTR Prediction.",
+    "Y3": "Yahoo! Webscope. Доступ и точный выпуск R3 не подтверждены."
+  },
+  "repack": {
+    "OR.zip": {
+      "online_retail_II.xlsx": {
+        "sha": "bcbe73b35f5b7babf197fb0cb983a11f5d9ff929078d4aa53d171b1f2df2e980",
+        "size": 45622278
+      }
+    },
+    "UR.zip": {
+      "chefmozaccepts.csv": {
+        "sha": "c60001bd0009826c8d8fe29a692c57249960b05d2569ffdba222f0fbcd83e8f7",
+        "size": 22678
+      },
+      "chefmozcuisine.csv": {
+        "sha": "70fb1c59250039f00792b49d1c38e64c424935288f10564c463797dc828d533a",
+        "size": 15214
+      },
+      "chefmozhours4.csv": {
+        "sha": "daee9dd9fee854f93ca6ef3a34c92fb85bef1eaa6337baf3934bbb194d510aca",
+        "size": 73336
+      },
+      "chefmozparking.csv": {
+        "sha": "ac9c536476334d9aa4d6093690bcedde22e9c9a85bf885d4a80cf2c3ce880902",
+        "size": 8744
+      },
+      "geoplaces2.csv": {
+        "sha": "b92bbd60eb0660d6580e0a0c945dd5668ba8d39eef7959997e34ee0eb9912220",
+        "size": 30248
+      },
+      "rating_final.csv": {
+        "sha": "fc994ea4e872365fc63e7f0bc970b36f86edeb4e80218d6a674a3d0e51181901",
+        "size": 22108
+      },
+      "README": {
+        "sha": "140cf9ba199ea79365e2d426544ff9207efa634d8904ffb2010147a77404aba9",
+        "size": 6507
+      },
+      "usercuisine.csv": {
+        "sha": "2cb93a2c5432ccd0d2ece72e60ec0f79fd08339a78006ed8c945fd1100e90e80",
+        "size": 5062
+      },
+      "userpayment.csv": {
+        "sha": "92b25576fd7582109e0ff12db60811cb8b4d1e01c102079c905ba9ffb138c696",
+        "size": 2323
+      },
+      "userprofile.csv": {
+        "sha": "9ac765bf4731d7ce322580f33b472b4fa96409cc626390286affee097152bfb3",
+        "size": 21338
+      }
+    },
+    "RD.zip": {
+      "movies_with_mentions.csv": {
+        "sha": "0d408daa474ac95b959a739a261dddd997dd800f5ea585da15a434a26187dbb0",
+        "size": 226703
+      },
+      "test_data.jsonl": {
+        "sha": "d7781750787d104ac005e829cc7e6277d25b14644a223b0c2445aaaded6b19ac",
+        "size": 3790112
+      },
+      "train_data.jsonl": {
+        "sha": "53dff9d8e3e175adf542635933ea1657d0108846ffb076cc54910e2497f4a89d",
+        "size": 28762643
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+﻿profile,label,keys,methods,untested,action
+AV,Avazu CTR Prediction,9,8,AutoInt · DCN-V2 · DeepFM · FFM · LR · LightGBM · PriorCTR · Wide&Deep,"Получить разрешённый Avazu CTR train. Проверить метку, время и признаки показа. Сохранить словари для категорий отдельно от Criteo."
+CR,Criteo Display Advertising Challenge,9,8,AutoInt · DCN-V2 · DeepFM · FFM · LR · LightGBM · PriorCTR · Wide&Deep,Проверить право доступа и исходную обучающую выборку Criteo DAC. Проверить метки и 39 полей. Пример DeepCTR в покрытие не включать.
+MI,MIND-small,7,5,LSTUR · LambdaMART · NAML · NRMS · PastCTR,"Подтвердить условия доступа MIND-small. Проверить новости, показы, метки и историю из train. Сохранить границы показов и отложить dev."
+KS,KuaiSim на KuaiRand,3,2,DDPG · MyopicPolicy,"Добавить среду KuaiSim и совместимые веса. Проверить состояние, действия, модель отклика и переходы. Одного журнала KuaiRand недостаточно."
+MP,"Spotify Million Playlist Dataset, 2018",4,2,PlaylistKNN · TrackCooccur,"Получить разрешённый выпуск Spotify MPD 2018. Проверить ID плейлистов, порядок, позиции и ID треков."
+RD,"ReDial, пакет CRSLab",2,2,KBRD · KGSF,Согласовать сущности ReDial с внешним графом знаний и ID фильмов. Для KGSF проверить также граф слов и контекст.
+CI,"Ciao, версия LibRec",5,0,,Зафиксировать нужный выпуск Ciao из LibRec. Проверить ID при соединении оценок и ориентированного графа доверия.
+IC,Instacart Market Basket Analysis,10,0,,"Получить размеченные заказы Instacart. Проверить связи пользователей, корзин, товаров и локальный порядок заказов."
+Y3,Yahoo! R3,3,0,,Подтвердить выпуск Yahoo! R3 и условия Webscope. Разделить случайно запрошенные и добровольные оценки.

@@ -1,0 +1,13 @@
+test_bad_sequence (__main__.Contracts.test_bad_sequence) ... ok
+test_baskets (__main__.Contracts.test_baskets) ... ok
+test_chat (__main__.Contracts.test_chat) ... ok
+test_cold (__main__.Contracts.test_cold) ... ok
+test_hidden_change (__main__.Contracts.test_hidden_change) ... ok
+test_rerank (__main__.Contracts.test_rerank) ... ok
+test_session_split (__main__.Contracts.test_session_split) ... ok
+test_tied_suffix_repeat_and_padding (__main__.Contracts.test_tied_suffix_repeat_and_padding) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 3.009s
+
+OK

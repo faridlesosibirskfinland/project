@@ -1,0 +1,4 @@
+{"task": "R19", "profile": "RD", "method": "MostPopular", "queries": 8, "dimensions": [64, 160], "distinct": 11, "output": "f12c459cda9c560cbc09a9c3fa70940dba8198779c65950a3aa1c9de3e025f2a", "scores": "bf8ceed7ce280cfaf3a489c9821c2c70bd605f302d18f555bdfe3207b909cfca", "status": "IO_OK", "wall": 0.00128}
+{"task": "R19", "profile": "RD", "method": "MentionKNN", "queries": 8, "dimensions": [64, 160], "distinct": 322, "output": "ed220b95826344a839dfbda579774d5fef84731a9dc75c6df4ddb2bebaf2edff", "scores": "20c9f40c0e1063f1b427bd0577b9484b512b3739ffd49e9a8e1e48856554b5c7", "status": "IO_OK", "wall": 0.00184}
+{"task": "R19", "profile": "RD", "method": "KBRD", "status": "BLOCKED", "error": "KeyError 'aligned dialogue entities and knowledge graph'", "wall": 4e-05}
+{"task": "R19", "profile": "RD", "method": "KGSF", "status": "BLOCKED", "error": "KeyError 'aligned dialogue entities and knowledge graph'", "wall": 4e-05}

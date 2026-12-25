@@ -1,0 +1,65 @@
+{
+  "context": "Separate build verification, offline Linux CPU, no Codex. Only ML1 and the DeepCTR sample cached.",
+  "cpu_sha256": "3f61efa35caf655ec81d30fc99a1631ff7e9a0a11c84427013a277c8ee625567",
+  "tested_at": "2026-12-24T17:53:10+03:00",
+  "python": {
+    "ver": [
+      3,
+      12
+    ],
+    "pip": 1,
+    "numpy": "2.3.5",
+    "torch": "2.8.0+cpu",
+    "scipy": "1.17.0",
+    "lightgbm": "4.6.0"
+  },
+  "real_profile": "ML1",
+  "io_ok": 81,
+  "auxiliary_failed": 0,
+  "unit": 51,
+  "examples": 9,
+  "global_status": "PARTIAL",
+  "probes": [
+    {
+      "method": "LambdaMART",
+      "task": "R20",
+      "input": "ARTIFICIAL",
+      "status": "UNIT_ONLY",
+      "queries": 8,
+      "dimensions": [
+        12,
+        24
+      ],
+      "distinct": 45,
+      "output": "661fd389d85d52f49231afdf8218dbf8a3c46c6049b2df3ce20359ad3478faa6",
+      "scores": "eb6ab90b574f6b136289fcf8d78e04200d50f43cb4ba3e41ab4f6258bd689db7"
+    },
+    {
+      "method": "LightGBM",
+      "task": "X05",
+      "input": "ARTIFICIAL",
+      "status": "UNIT_ONLY",
+      "queries": 8,
+      "dimensions": [
+        12,
+        24
+      ],
+      "distinct": 15,
+      "output": "58f9d985e6a9810889ee1b21b2f4854178be5eb5d0b1908719e09f9b7e8add06",
+      "scores": "1fb124ae7b2d21644e6faa10fbb45dce78b6a836358befdb2a16e4850c7bef6e"
+    },
+    {
+      "method": "LightGBM",
+      "source": "DeepCTR example 200",
+      "status": "EXAMPLE_ONLY",
+      "queries": 8,
+      "dimensions": [
+        10,
+        20
+      ],
+      "distinct": 28,
+      "output": "11021ccf77196e272b4aea37a2eb8ad5e50a157087b27a10eea9fe2002658447",
+      "scores": "d5b4bb3b11e1d602363f3b7a305e0cde1d165d2a98382286b593bbae96cefbba"
+    }
+  ]
+}

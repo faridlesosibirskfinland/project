@@ -1,0 +1,169 @@
+--- a/__main__.py
++++ b/__main__.py
+@@ -36,7 +36,12 @@
+             with app.open('xb') as f:f.write(src)
+         if app.is_symlink() or app.read_bytes()!=src:raise ValueError('local bundle mismatch')
+         say('VERIFIED',str(home),sha(src))
+-        cmd=[sys.executable,'-I',str(home/'scripts'/'run.py'),str(start),*sys.argv[1:]]
++        args=sys.argv[1:]
++        if '--fetch' in args:
++            args.remove('--fetch')
++        else:
++            args.append('--offline')
++        cmd=[sys.executable,'-I',str(home/'scripts'/'run.py'),str(start),'--no-codex',*args]
+         rc=subprocess.call(cmd,stdin=subprocess.DEVNULL)
+     except KeyboardInterrupt:rc=130
+     except Exception:
+--- a/scripts/contracts.py
++++ b/scripts/contracts.py
+@@ -18,6 +18,7 @@
+         action=np.eye(m)[rng.integers(m,size=n)],immediate=f(size=(n,m)),reward=f(size=n),simulator='FIXTURE',
+         text=ones(m,9),V=ones(m,12),prop=np.full((n,m),.5),orders=(rng.random((n,12,m))<.09).astype(float))
+ if __name__=='__main__':
++    failures=0
+     data=fixture();scope=json.loads((Path(__file__).resolve().parents[1]/'scope.json').read_text())
+     more={'R10','R11','R15','R19','R20','R22','X02','X05','X06','X08'}
+     done=set()
+@@ -29,6 +30,9 @@
+             r=dict(method=m,task=t,input='ARTIFICIAL',status='UNIT_ONLY')
+             try:r.update(cell('FIXTURE',t,m,data))
+             except Exception as e:
++                failures+=1
+                 r.update(status='UNIT_FAILED',error=type(e).__name__+' '+str(e)[:165]);traceback.print_exc(limit=2)
+             print('UNIT',t,m,r['status'],r.get('error',''),flush=True)
+             out.write(json.dumps(r,ensure_ascii=False)+'\n');out.flush()
++
++    if failures:sys.exit(2)
+--- /dev/null
++++ b/scripts/env_probe.py
+@@ -0,0 +1,19 @@
++"""Probe packages from a script file, without the Conda python -c pip lookup."""
++import importlib, importlib.metadata, json, sys
++from pathlib import Path
++sys.path.insert(0, str(Path(__file__).resolve().parent))
++from mag_numeric import load_booster
++
++out = dict(ver=list(sys.version_info[:2]), pip=0)
++try:
++    importlib.metadata.version("pip")
++    out["pip"] = 1
++except importlib.metadata.PackageNotFoundError:
++    pass
++for key in ("numpy", "torch", "scipy", "lightgbm"):
++    try:
++        lib = load_booster() if key == "lightgbm" else importlib.import_module(key)
++        out[key] = lib.__version__
++    except Exception as exc:
++        print("IMPORT_ERROR", key, type(exc).__name__)
++print("PYREADY=" + json.dumps(out))
+--- a/scripts/extra_ctr.py
++++ b/scripts/extra_ctr.py
+@@ -15,10 +15,14 @@
+         seen={};fields.append([seen.setdefault(x[h],len(seen)) for x in dat])
+     d=dict(R=labels,clicks=labels,mask=np.ones_like(labels),fields=np.array(fields).T.reshape(10,20,-1))
+     scope=json.loads((Path(__file__).resolve().parents[1]/'scope.json').read_text())
++    failures=0
+     with open(report,'x',encoding='utf-8') as out:
+         for m in scope['groups']['F32']['methods']:
+             r=dict(method=m,source='DeepCTR example 200',status='EXAMPLE_ONLY')
+             try:r.update(cell('EXAMPLE','X05',m,d))
+-            except Exception as e:r.update(status='EXAMPLE_ERROR',error=str(e)[:90])
++            except Exception as e:
++                failures+=1
++                r.update(status='EXAMPLE_ERROR',error=str(e)[:90])
+             out.write(json.dumps(r)+'\n');print(m,r['status'],r.get('error',''))
+-if __name__=='__main__':run(*sys.argv[1:])
++    return 2 if failures else 0
++if __name__=='__main__':sys.exit(run(*sys.argv[1:]))
+--- /dev/null
++++ b/scripts/mag_numeric.py
+@@ -0,0 +1,19 @@
++"""Native NumPy input. Confine the optional import filter to this CPU process."""
++import sys
++
++class NumericOnly:
++    """Optional integrations are unavailable solely during this worker's LightGBM import."""
++    def find_spec(self, fullname, path=None, target=None):
++        if fullname.split('.')[0] in ('dask', 'distributed', 'sklearn', 'pandas', 'pyarrow'):
++            raise ModuleNotFoundError('Numeric worker excludes ' + fullname, name=fullname)
++        return None
++
++
++def load_booster():
++    guard = NumericOnly()
++    sys.meta_path.insert(0, guard)
++    try:
++        import lightgbm
++        return lightgbm
++    finally:
++        sys.meta_path.remove(guard)
+--- a/scripts/run.py
++++ b/scripts/run.py
+@@ -114,13 +114,7 @@
+             emit('END='+now()+' STATUS='+('OK' if code==0 else 'FAILED')+' EXIT='+str(code))
+     return code,'\n'.join(output)
+ def envcheck(p):
+-    text="""import sys,json,importlib,importlib.util
+-d={'ver':list(sys.version_info[:2]),'pip':int(importlib.util.find_spec('pip') is not None)}
+-for m in ['numpy','torch','scipy','lightgbm']:
+- try:d[m]=importlib.import_module(m).__version__
+- except Exception:pass
+-print('PYREADY='+json.dumps(d))"""
+-    rc,msg=launch('env',[p,'-I','-c',text],65)
++    rc,msg=launch('env',[p,'-I',SRC/'env_probe.py'],65)
+     if rc==0:
+         for l in msg.splitlines():
+             if l.startswith('PYREADY='):return json.loads(l.split('=',1)[1])
+@@ -194,7 +188,8 @@
+         methods.append(dict(method=m,group=cells[0]['group'],level=TIERS[m],observed=len(ready),planned=len(cells),
+             real_profiles=' '.join(sorted(set(r['profile'] for r in ready))),unit_check=int(unit),external_example=int(example),
+             coverage='ALL_IO' if len(ready)==len(cells) else 'SOME_IO' if ready else 'EXAMPLE_ONLY' if example else 'UNIT_ONLY' if unit else 'NO_SUCCESS'))
+-    stats=dict(run=job.name,stage=stage,started=state['started'],deadline=state['deadline'],updated=now(),seconds_left=max(0,int(left())),
++    failed_checks=sum(v.get('status')!='UNIT_ONLY' for v in fixtures)+sum(v.get('status')!='EXAMPLE_ONLY' for v in examples)
++    stats=dict(auxiliary_failed=failed_checks,run=job.name,stage=stage,started=state['started'],deadline=state['deadline'],updated=now(),seconds_left=max(0,int(left())),
+         code_sha256=sha(APP.read_bytes()),python=ENVINFO,platform=platform.system()+' '+platform.machine(),
+         profiles_with_io=len({r['profile'] for r in ok}),profiles_listed=41,methods_listed=len(by),
+         methods_real=sum(bool(r['observed']) for r in methods),methods_all_cells=sum(r['coverage']=='ALL_IO' for r in methods),
+@@ -260,7 +255,12 @@
+                 fn='demoCR.txt';sources[fn]=available(fn)
+                 if 'path' not in sources[fn]:continue
+                 rc,_=launch('ctr_example',[PY,'-I',SRC/'extra_ctr.py',sources[fn]['path'],dest],180)
+-            if rc==0:write(job/(k+'.complete'),'1')
++            expected='UNIT_ONLY' if k=='unit' else 'EXAMPLE_ONLY'
++            checks=list(lines(dest))
++            if rc==0 and checks and all(r.get('status')==expected for r in checks):
++                write(job/(k+'.complete'),'1')
++            else:
++                print('AUXILIARY_CHECK_INCOMPLETE', k, 'EXIT', rc)
+     for p in order:
+         if halted():return
+         needed=INPUTS['profiles'][p]
+@@ -377,6 +377,7 @@
+     parser.add_argument('--minutes',type=int,choices=range(1,481),default=480,metavar='1..480')
+     parser.add_argument('--cache',type=Path,default=Path('data/mag_verified_cache'))
+     args=parser.parse_args(sys.argv[2:])
++    args.no_codex=True
+     started=float(sys.argv[1])
+     os.umask(0o077)
+     ENV=dict(os.environ)
+@@ -439,7 +440,7 @@
+         paused=STOP or (job/'STOP').exists()
+         stage='STOPPED' if paused else 'TIME_LIMIT' if halted() else 'FINISHED'
+         summary=report(stage)
+-        code=130 if paused else 0 if summary['io_ok']==538 else 2
++        code=130 if paused else 0 if summary['io_ok']==538 and not summary['auxiliary_failed'] else 2
+         state['done']=not paused;state['code']=code
+         stats=archive(stage)
+         write(job/'archive.sha256',sha((job/'MAG_RESULT.zip').read_bytes()))
+--- a/scripts/special.py
++++ b/scripts/special.py
+@@ -79,7 +79,8 @@
+         return train([token,topicvec,att,hist,pool,conv,gru,u],step)
+     if m=='PastCTR':return ((f(d['history_clicks'])+1)/(f(d['impressions'])+2)).expand(a,b).numpy()
+     if m in ('LightGBM','LambdaMART'):
+-        import lightgbm as gb
++        from mag_numeric import load_booster
++        gb=load_booster()
+         X=d['fields'].reshape(a*b,-1);y=d['clicks'].ravel().astype(int)
+         rank=m=='LambdaMART'
+         dataset=gb.Dataset(X,label=y,group=([b]*a if rank else None))

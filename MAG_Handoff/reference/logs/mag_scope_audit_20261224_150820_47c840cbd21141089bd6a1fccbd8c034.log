@@ -1,0 +1,7 @@
+2026-12-24 15:08:20.144515+03:00 logs/mag_scope_audit_20261224_150820_47c840cbd21141089bd6a1fccbd8c034.log INIT INCOMPLETE, TODO unassigned, проверка JSON и генерация таблиц, без экспериментов
+JSON/MD + journal PASS {'groups': 35, 'methods': 122, 'dataset_profiles': 41, 'tasks': 31, 'ranking': 23, 'pairs': 68, 'cells': 538}
+code {'L': 59, 'A': 17, 'P': 2, 'U': 6, 'M': 38} one_task 99 only_X ['F21', 'F31', 'F32', 'F33', 'F34', 'F35'] repeated_excess 84 pair_slots 2927
+platform_snapshot ['MemTotal:       16097000 kB', 'MemFree:          504644 kB', 'MemAvailable:   10219908 kB'] free_disk_GiB 80.2
+research/MAG_SCOPE_V2_AUDIT_TABLES.json 9bfa7a1fcdfe7fb0e6ec35d1f8a99f5fc2ffaf7da69d46348f952ee16a1e4406
+research/MAG_SCOPE_V2_AUDIT_TABLES.md 7b910fa48e77b135d8c74ebe6d67d5f8eea1f0a02d131d0c67cdf94ffddda856
+2026-12-24 15:08:20.173382+03:00 PASS exit 0

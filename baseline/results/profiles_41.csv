@@ -1,0 +1,42 @@
+﻿profile,name,planned,passed,state,comment
+ML1,MovieLens 1M,81,81,LOADED,
+ML20,MovieLens 20M,66,66,LOADED,
+ML100,MovieLens 100K,16,16,LOADED,
+OR,UCI Online Retail II,36,36,LOADED,
+GO,"Gowalla, исходный SNAP",32,32,LOADED,
+AB,"Amazon Beauty, 2014",49,49,LOADED,
+AS,"Amazon Sports and Outdoors, 2014",23,23,LOADED,
+AT,"Amazon Toys and Games, 2014",15,15,LOADED,
+AZ,"Amazon Reviews 2023, All_Beauty",8,8,LOADED,
+LF,HetRec 2011 Last.FM,8,8,LOADED,
+YC,"YOOCHOOSE, RecSys 2015",9,9,LOADED,
+DG,"Diginetica, CIKM Cup 2016",9,9,LOADED,
+TF,Ta-Feng,10,10,LOADED,
+IC,Instacart Market Basket Analysis,10,0,SOURCE_UNCONFIRMED,Страница конкурса Kaggle. Нет проверенного архива с метками.
+NY,Foursquare NYC,6,6,LOADED,
+TK,Foursquare Tokyo,6,6,LOADED,
+UR,UCI Restaurant & Consumer,5,5,LOADED,
+KA,"Amazon-Book, пакет KGAT",15,15,LOADED,
+KL,"Last-FM, пакет KGAT",15,15,LOADED,
+KY,"Yelp2018, пакет KGAT",15,15,LOADED,
+MB,"Amazon Baby, пакет FREEDOM",6,6,LOADED,
+MS,"Amazon Sports, пакет FREEDOM",6,6,LOADED,
+TM,"Tmall, пакет MBGCN",4,4,LOADED,
+CD,"Amazon 2014, Beauty → Sports",5,5,LOADED,
+DC,"Amazon 2014, Sports → Beauty",5,5,LOADED,
+WE,"Weeplaces, пакет GroupIM",4,4,LOADED,
+RD,"ReDial, пакет CRSLab",4,2,LOADED,
+MI,MIND-small,7,0,SOURCE_UNCONFIRMED,Для загрузки Microsoft требует принять условия. Действия от имени пользователя не выполнялись.
+MP,"Spotify Million Playlist Dataset, 2018",4,0,SOURCE_UNCONFIRMED,AIcrowd прекратил загрузку. Требуется доступ от Spotify Research.
+CI,"Ciao, версия LibRec",5,0,SOURCE_UNCONFIRMED,Ссылка LibRec ведёт на страницу без подтверждённой выдачи файлов. Уточнить версию Ciao.
+EP,"Epinions 665K, версия LibRec",5,5,LOADED,
+DP,"DePaulMovie, DeepCARSKit",5,5,LOADED,
+TR,"TripAdvisor, DeepCARSKit",5,5,LOADED,
+YM,"Yahoo!Movies, MCRecKit",4,4,LOADED,
+OT,"OpenTable, MCRecKit",4,4,LOADED,
+CR,Criteo Display Advertising Challenge,9,0,SOURCE_UNCONFIRMED,Kaggle. Проверить права и получить именно Criteo Display Advertising Challenge.
+AV,Avazu CTR Prediction,9,0,SOURCE_UNCONFIRMED,Kaggle. Проверить права и получить именно Avazu CTR Prediction.
+CO,Coat,3,3,LOADED,
+Y3,Yahoo! R3,3,0,SOURCE_UNCONFIRMED,Yahoo! Webscope. Доступ и точный выпуск R3 не подтверждены.
+OB,Open Bandit Dataset,4,4,LOADED,
+KS,KuaiSim на KuaiRand,3,0,LOADED,

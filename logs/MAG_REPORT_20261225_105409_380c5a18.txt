@@ -1,0 +1,4 @@
+MAG Windows / base/partial / Python 3.13
+mode=network phase=ERROR checked=39/39 verified=24/39
+NETWORK_gaierror AB.csv, AB_meta.gz, AS.csv, AS_meta.gz, AT.csv, AT_meta.gz, GO.gz, MB.image, MS.image, YC.zip
+TLS_CERTIFICATE CO.zip, LF.zip, ML1.zip, ML100.zip, ML20.zip

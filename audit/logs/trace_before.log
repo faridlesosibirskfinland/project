@@ -1,0 +1,112 @@
+CELL {"key": "NeuMF/R01/ML1", "s": "eb0118a630c938a54e94482665c64a603f5763e8cc42e7abc9f945dd2eb0054c", "top": "b2f9cf3ce1813d351b5f6d724c3ab7a76df8eb293554ffdf802cf9a1f4b1f5d7", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "Two-Tower/R01/ML1", "s": "0c50d0e3cd0ddbf892abddb7623ab424fef3478c612e0a8ae49a9a94f15ea60a", "top": "07a1c7d3d573feef706e4899027f72781bcf4b46a3aca0827fc71e7c050bf28a", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "MultiDAE/R01/ML1", "s": "6d6f70c74da8f2370a540b50109234540197554c34047f97515610719564a0cd", "top": "fd322f7dff5722677da2e375b231a315c0a4833de84f9ed06652a9c568ed2a50", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "MultiVAE/R01/ML1", "s": "7ec8affbe8aa54ecd6308a5ddbd29ad009c41f670b1d67a0bd170c80411bc564", "top": "f0f86b5090a90358d5aa47bada0c82d1b504827ea15ef1a880496b59dac4be67", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "RecVAE/R01/ML1", "s": "7c050ebbda7c09a9467734fc7983a983a2650d5f5e4ff4167a299092d784a155", "top": "27719ec0554ce153cb1efce3134742222a7b671ba5bd46789e18d727834f9649", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "NGCF/R01/ML1", "s": "6432efaf469d2798ae0a0b6a04de5c64cb350b5fa46f94e4c3a4802ed9dc15cf", "top": "90acb3ee5d70bb07462b412b51680779914279090520f6202ac439af5393a0d2", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "LightGCN/R01/ML1", "s": "344d8d74cb7f68fc606824a35d927355f3b568f653edcfc0e05b7a9682572a40", "top": "6288650becdcabe0cd7590585caf8725497fd5481a090a98edf0edf8d1d5de99", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "SGL/R01/ML1", "s": "b40760b25e1cb877e8cf79bfabbc1fbe3272d7ae64ff844f465e40bc35250393", "top": "6288650becdcabe0cd7590585caf8725497fd5481a090a98edf0edf8d1d5de99", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "DiffRec/R01/ML1", "s": "e7cb793e572057092f5a0eca7847d905dd67016b546438f4c4e8d55c07d690b4", "top": "3400fdeb9fdf18bcdb1b49ead675821d513510f4c149f6beee5bd9e8d1384f6e", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "IRGAN/R01/ML1", "s": "f26b38bf4e4a12c4621ac5612448f5fbe2b33e559f5ea105291e984a9b8101de", "top": "e27f1773c687b37028a9377c58fb1cb50b26ea86ebf7d6e02618ff1ee39ec411", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "NeuMF/R01/ML20", "s": "f882e5cb686250a14374b67847f68b843224d5bfddfa31a21d02d95939f5d90a", "top": "d54a6609a67af354de9caecb548b95eed3a0916e6c3623a5401f5517e6df0b4f", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "Two-Tower/R01/ML20", "s": "1a376c7512ff173f0c96147842cd6c1f15aef67accb97504070b8694d8eb0d49", "top": "2444d4918523cc2f5f9449b9b4726b1048d2a5dadabed05f0c8a9afda3208616", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "MultiDAE/R01/ML20", "s": "58fa9fe2a129250d60ff30faccb8b2d2439527833c4d2478d322d3028b185589", "top": "e846a5fbc72ee4fa42ac27846c6d3f7b765ae61aba39f03945f4f93b660db248", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "MultiVAE/R01/ML20", "s": "127a394a774aacd3696b1b9e10e72a0efedd7f1847fd25b31bd88375696e7532", "top": "0ba67ea2e8925567c020120ac099b267ff9ea467c161a3c7ee5cb4c299e55d67", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "RecVAE/R01/ML20", "s": "afc3236255704bb40b0eab3ed1699d6fd81a03d77e8de80fb29d514309459165", "top": "82bc11b2fece7fa14113153cbe2aad5e123ed6e9e53a296161a40e2ccdca4392", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "NGCF/R01/ML20", "s": "ab199c4e9d8c9c1be019b344350adf414677bb388d83272471e61b3b71d5e431", "top": "2d62dfe476fd0ebc38c71b8e4f1f7474254082d934564fcc686ac02d3f1b8a96", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "LightGCN/R01/ML20", "s": "0b44e3f5133f4e02558021e061094f127556df5f0b4cec1e05a32eed09ec4ffe", "top": "befc51d75e9a87340e959ccbce1f6ab1cc25de7b36df0a2b02603e41c10ad743", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "SGL/R01/ML20", "s": "deb6c596a9b16502b420d3b9f37f0b8f2e31e1f3a0765df7f0ef56ad87207c1c", "top": "befc51d75e9a87340e959ccbce1f6ab1cc25de7b36df0a2b02603e41c10ad743", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "DiffRec/R01/ML20", "s": "6d36354ef5025a03f7dc6208b55a7e30be890673c3ad544371939bcd4c64a114", "top": "d08ad544f3fa9f58edbcd8d5727b1df6ce822a6e4ac1cd076819df72993ffe4a", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "IRGAN/R01/ML20", "s": "72209dd6dbc15e4059362fe64e0dd06e55d70f53b376bc7f4a86095eadd474cf", "top": "50c5824fb45a89136db190b94cb12429bd9fb0f346c753c49c98670e519073ba", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "NeuMF/R01/AB", "s": "b85b44e45b83719eef679aacb7fedf0527aa2ad46a411a5f198146e0582f846b", "top": "7435fb8bd63904aacfea331a533bd17ab1ef55d306e4a79547bbf7cb87da508a", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "Two-Tower/R01/AB", "s": "95c91cf0188e6d77dbe2a524930700efded969f7acd6f7870d92a5b7ac51b819", "top": "fdad4e119ca543b55fdd04d249cc0e5e3ef9490dc38fd7ec2c0570068a18a1d8", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "MultiDAE/R01/AB", "s": "d2134c53ee20c6db089724e6c4e651d357c5f702df7a650c798524415de42e26", "top": "27746f328f701e47d60dc7cc56618c0f7c835e80b173b48ef1c3081dd6dee646", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "MultiVAE/R01/AB", "s": "ba5611bcc5b17c2993d20156e55e786c1f6ba03baf687f23713c396a8e2a59ca", "top": "02cf84b7772c3f25b53e22535f9fd505d94bc88916068961f1812a120bee0f50", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "RecVAE/R01/AB", "s": "6594c8e264de7946f1ac4877c649a3bfcb23c61aed498b9444d3a470bd891f49", "top": "02cf84b7772c3f25b53e22535f9fd505d94bc88916068961f1812a120bee0f50", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "NGCF/R01/AB", "s": "b9bada8cea7de029657ef0417b23e8d1876eaed72e5b99aca59042d39314a7ae", "top": "64ffe05fdda1ade05edd9cdbdf5801166f8aa64673d2c4e2b02643b91b0ff3e2", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "LightGCN/R01/AB", "s": "0e191b8d293a24499cbd4b23b78098f47e4aeb725749dedacfa6acedeaeb8f42", "top": "2edf05c57a7c9151ed4a7c9903f08f849225e30314261a8c9eace8ab1449f5ee", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "SGL/R01/AB", "s": "4ba12b4a4ad88b5a55e5fedaa992d97c4435f096760a44bff3cf6543ce4b892b", "top": "2edf05c57a7c9151ed4a7c9903f08f849225e30314261a8c9eace8ab1449f5ee", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "DiffRec/R01/AB", "s": "36ba4901da8381fafe786480701bce2e9ed9f8774e3e15869213d7a6143a8de2", "top": "d7c5106e1673dfde4cd5ed5493df70f9598a1430f00a2244537aaf9805f1bcd7", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "IRGAN/R01/AB", "s": "06cac46b844b95de3ae5d75213834bdb47658a92b5ed918aacec31617029398d", "top": "e70a5808a4473215c78d3a049ff9293ecadf47ee263a1d6bf8e2b0c0a0bde3b7", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "NeuMF/R01/OR", "s": "ea9c25dc0ceae309cdc40ba0ad1f3a9bcf69a4dd063d49ad3069efdac11bc21f", "top": "1a246729dd78dc75624520c09d58003badbf11567d70928425c47d6c07a3d1c4", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "Two-Tower/R01/OR", "s": "c24a48c6b8fbfee903d8a058feb496708482a83e4a37847ab6c774b7c359b969", "top": "6ad5408ce9ea2c8286dc72ce72b33c8563dd2c0a4c9028a7bd5f8628e4e40db7", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "MultiDAE/R01/OR", "s": "0693a43ca8c186a3a8ed4d17e5ad6e74febdf53190dc0f29300a9a17b87e1b4a", "top": "2d64c8c61b05f5cf0860f0bbf4cbd43d52dec8456484941aa46b34caba8b0075", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "MultiVAE/R01/OR", "s": "e88a772f60d76e6908076549dcf5924bdc1f4dad21639d08503c05e0865b636d", "top": "b05876bc5fc0188766779afb87f1b1d0df1503dddb6c918502cc262fc987103f", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "RecVAE/R01/OR", "s": "842d6e675e1b5b633df84dadf085b4db29cdcf3a6f8d39cdce82120bbae6a4c7", "top": "b05876bc5fc0188766779afb87f1b1d0df1503dddb6c918502cc262fc987103f", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "NGCF/R01/OR", "s": "0847a244e8836152434233b63395b55261498642981c7c5ce335d0a970276c7a", "top": "d20acf5dbf25a00eba36d0a8b1aa6e8578d17316c85c5503a07fc515908ff530", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "LightGCN/R01/OR", "s": "e1eb8b6ede582b2d13378953229ebd8cac5587372b0c653621e698a0c759dd80", "top": "2a424067931652a20883f4400d50369808a149cf4df743298cfa60ec59bba9cc", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "SGL/R01/OR", "s": "d026a486b635bd1294a519c0be3940c604fb4ed6840f6dc56b965e4c62374a13", "top": "2a424067931652a20883f4400d50369808a149cf4df743298cfa60ec59bba9cc", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "DiffRec/R01/OR", "s": "c72ab5c6c536140cc26be342eebc02717e32a73413449b954709efa0ca736ff3", "top": "c09b0352164565f396470d281c73e96c9c629e0717f6e6408d0f76aa58ba803f", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "IRGAN/R01/OR", "s": "5175d8b6f16c1d86e057b9470ee2bb3af48f5794573203d5ab6d1fc032f18497", "top": "773708cbf02f7f29ec0fc9f1014cad87139e55547a51fc7c9688eeeed5f4c460", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "NeuMF/R01/GO", "s": "17aa26797d6f5ff5c55ffa86d8e671ea7a435eb833e5bc6ed68d8e988c2a53f0", "top": "8a79287477b2e24ed0cd6acf8c1f5e130768bf68246b1c9cbc49cb80111ae5d3", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "Two-Tower/R01/GO", "s": "36e64b339b928047e2d2b2a1c5b0ad7512cd5062e548cd66562503c449beb109", "top": "0589994b32d42cd34e4e8ad2a6ea8fb3d672669db79953e603971ae82c3c2dda", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "MultiDAE/R01/GO", "s": "4b6f3c56179d2c6908689925ba2f187c845ba0bed2eafd5bd308888d3d006f5c", "top": "303ded30e31aa2abee534da18f86f17ae3059c42bcbb88bb7353ec1d3649ec18", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "MultiVAE/R01/GO", "s": "64c256980e95a491b202814d64a8af3fa2f256fb255a1cf4c3756d31f2fab597", "top": "1e7f32d98798b508ca3f7ab518a323caec76a83a5c5ca3723aa46802dec0bc15", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "RecVAE/R01/GO", "s": "7be0cb951975b2111d824002db5f62022d1c45689dcc83a5feb4fc3269068371", "top": "9a1c96bf8b351ced017e196798a941c6bf6301a094b3e118bd7915b6a2178bb9", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "NGCF/R01/GO", "s": "2b0e71e12b81825ac7c26852b1610828f5a8123c025870f55d0303ef716be900", "top": "580e52f2540a140acdea50312df76cbff76a339853518347d53c1da57877e66c", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "LightGCN/R01/GO", "s": "a8922d11bd04712cd33957d15d1b5b719532a52c8f319af0161e64fcf019d4b4", "top": "8e9fb1e740e26c6f81439ed0a2001963052766763d0d28d66179d3db0ae67e0a", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "SGL/R01/GO", "s": "f26bf7a7c799c2f3b14e9e3a0aebc160cecf8aa20bd35d80b1a8882967738b7a", "top": "8e9fb1e740e26c6f81439ed0a2001963052766763d0d28d66179d3db0ae67e0a", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "DiffRec/R01/GO", "s": "86425bb91fd9dd8980eeef651fb4d34a9e2b9e046639e40c163238d3d641afce", "top": "2f0f8dfdc2f078095ab53914fb4862c098b4996a32767f948b7f44c713fcc48e", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "IRGAN/R01/GO", "s": "6b335f1d0558472c21559042901afa429eafe2fc18234608de77933d9d7b4636", "top": "aa39e3f7267208f40f10d98f5adfed3629b9de128ac861ce345f1ba29f1ee37c", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "MultiVAE/R02/LF", "s": "85eb6872520b6fb80b044169cca808e24f3fda778d34b3169e7daafd6fa27f28", "top": "335f3e168ef3a139697816fc38d83518c2fde848187c6ff1eacfc8fc081324d5", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "LightGCN/R02/LF", "s": "f3d5bd26373ea37cc59fdafc0254f957d395d23ef0ea05e7597b615d2f120bc8", "top": "8f230d0fc374821ae74e8b7238fe65ce4ebfd812a9ae7ac7e2faa64914ee471d", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "MultiVAE/R02/KA", "s": "01871ddc462cfaa2838d11d5fa04cc00d6f38799918a4235bbeee9b5597bc8c7", "top": "b1333f4dcb34ccafafc8181c00b0785630457b8bcfe77492df41955485eee561", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "LightGCN/R02/KA", "s": "bd9e5323015069536326796300ddbc8462d8f9ef73cb72be38b44e1542d10580", "top": "de17a467ce0f158ff22b968d604895372005193346a891f6b89cb014026f8224", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "MultiVAE/R02/KL", "s": "cde0edd5db1e1d156ee807e70ce6dbb8017d08aaff0f79eae97c861761a2b78a", "top": "a706cb37249f9a54db539ff2ebb2611335f8e8f2d793b995920d72d209e4b479", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "LightGCN/R02/KL", "s": "cb061e40b556a214fde3183d74f3db7f24edf4f87128ca72d7280d53418acb00", "top": "c73c319b80a0979340a01b28e4eb0c48dde98f73a604c26e9a79623b0980cfdc", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "MultiVAE/R02/KY", "s": "f7b005cbc9fb4e37e028dd5fe72e897755d4f58fd12408b05db86722405f56d2", "top": "30d9171e1e5fb0df23770b4b1bef6298840947bcc023e5d497f4d29d763e0921", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "LightGCN/R02/KY", "s": "455751d321ad6367fe80ffe3a380fa75c6b8105e6d362c21727601cc248422e6", "top": "3f18f26909f9a1f004f9046be7d9e05c70ac58c366b78218ab9c56567c5edbca", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "LightFM/R03/ML1", "s": "63c1284c2443f1f794aabddf1d9ee020696c1ab518c9564a8238dd75b47097ae", "top": "e58c461ebd3df6951c19b1b0f32b82ce365eed02ff95df81316262d488c06696", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "CF+CBF/R03/ML1", "s": "46664add6dec2c08dee765de4423ebd7435c2956dcb37c4699ffdaf821158f7a", "top": "2ab5563a78c399a617ecdba21f3da2d04c6212f17910a3a04e93448797794eee", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "SwitchHybrid/R03/ML1", "s": "39a51154bc2392c815823a8fd4467ac30da74dbf32ec56415f7ac5a462070529", "top": "71cbac73b9a15ca55e606bf7d8ca058c50c553bd0fa970fadb17a1bae984f7a9", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "LightFM/R03/ML20", "s": "57571abfea6c3c23801ac94c5f229b226597180d975449afdf5ee2af70311313", "top": "743fd2acac459c0e33fc03acb3195c44d3b81cd6454d6abee643902c20fe6841", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "CF+CBF/R03/ML20", "s": "e22101372b4004ac154cb0054b8b81da58a1d95cbe80942b6ab70700d0e7fce4", "top": "12f4569dee64ade1e10970b42f95fdbd06fa039724454c6e55a1f24c4c7c7fc7", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "SwitchHybrid/R03/ML20", "s": "2547663b12f075cce0aaf98be671b77655facb11fea58cc1de4cea736fd5ddf2", "top": "a8d643404b55567c675210d42bb75960b592d22ebfe97a686b960e30a44169d1", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "LightFM/R04/AB", "s": "b9c07d04d0bb73bce0cf1c3ca08073c25245439a6510e81845cf19c091be5d73", "top": "62d5bc7888c5998a5cf4c576ce2badd005b6da00f5104b3ff7a30cd939256c8f", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "CF+CBF/R04/AB", "s": "97a1117b79f6fbbf988be7a8c645c79097a281610e7793f332c024d8d9c05a9e", "top": "fdca06c50ae1edd4a3badc3c21bee364acf3ecc0a3c41f10d491fe9ed4514e38", "flat": 1, "pop_top": false, "updates": []}
+CELL {"key": "Two-Tower/R04/AB", "s": "1e9364d1c09767d3e8423a913ae2569148c84aeaa94d92d22e0540c63d3b01b6", "top": "7bc1b75adbc44f1edf9add7e3be2fa470addbc666e4da2f04af89ce5a650befb", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "LightFM/R04/AS", "s": "d107d84d404dff685c6d4ad27efb7cd5f3824c156b088ab6a8781b3adb02c79a", "top": "8c50a7e5992280b5a91b07896b9763827ab0a61e29a97ba141ffc4ab04a8e778", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "CF+CBF/R04/AS", "s": "8d6e0c35345916072d8d67e493a1ee7975e87e70abab86978a4149e4c12d3b1d", "top": "95323ff7a172e92048d6e60ddd6de116bca543c43a8b649e2263e79881de0049", "flat": 1, "pop_top": false, "updates": []}
+CELL {"key": "Two-Tower/R04/AS", "s": "59820698dc20fc2a3f6ee0a3812376cec203d36e371312f18d78de916976cf9e", "top": "b5a68e7a3c32ae4f80d970f28057279ecdcd26bb401db6e57b751197db98935f", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "LightFM/R04/AZ", "s": "428a29a8ffc8069a86fe9fd6b653af37c97a4957fc3c36a58c82e009d5731c40", "top": "4ea70935aef15cff62f7271f182a47bc5ffcd07bb5398deb436bb4d5e3eb4dd9", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "CF+CBF/R04/AZ", "s": "b2004e5f89405a2cd6bd180309f4674828c87e09d26945bb72e294e9923e2bb9", "top": "d4440262ccb6b82348f1ac71e3bd2d41624d41422187329234608d7b745483f4", "flat": 5, "pop_top": false, "updates": []}
+CELL {"key": "Two-Tower/R04/AZ", "s": "e9fe46f827e43748252074aaecbd1969493d11f413c62b8731937dce4e5f036d", "top": "697e60dafe4e012b5f920024f53084ac5e6f99c6d355830d1dafcfc41ccabdc1", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "LightFM/R05/ML100", "s": "fe521351e9892c49896179ce75ca2d6663797711d45339d4b53f6eb9243b948d", "top": "b6d2e2b856f8b10ab26fe4649c229ce750a8bdb84da54967c16778523aefbcc8", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "LightFM/R05/ML1", "s": "7c29d2b8b82992e7a0fbbdf016e08e911cb0901e550d144ac25d11690a89aad4", "top": "2490cede9296b18f39dafcd83e4c0cb65cbaa9d629100e1b2867a3967bf6c90d", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "LightFM/R06/ML1", "s": "7e09742c04e08c379442a83ffd9630288cedc6ba67cea3458473b4eb494b4f12", "top": "f8245fb3bdbc830b3454a0b411f6727252e4edf477bf7fa09e62f2064aeb495b", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "SwitchHybrid/R06/ML1", "s": "db812a715c8eab72aa2d23bbce91178dcc5a04528721223ae961eb64b73abbf9", "top": "6d21919196f2fd18619162fc5068bf7d78ab4be5bb584c655bc56cb009cd295f", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "Two-Tower/R06/ML1", "s": "1e690492777ac329b17339262272e6095cb02bd1a5137217dff2c51e4606831a", "top": "d543907fbf2c4ef9045e2fe1d348077080a3fae02279f801f5a1c2342e97034a", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "LightFM/R06/ML20", "s": "25908cfc7a2bce1334fd7bd46a969a8a99f9385789edf38604e219841647fce6", "top": "c4824e00700b87c47683c222f4917fdc526fcec77a8296a6bd9e803e07e21ce2", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "SwitchHybrid/R06/ML20", "s": "ddba70522f6a921c10fe2e7ba9e6fc25f4c0ddaea84466c7cd3333e0efccd060", "top": "2b4dea2c085db669d4f0975d752176c8d0a893b4811527bceff4283b5bc92602", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "Two-Tower/R06/ML20", "s": "fc0906ac916c50415730ec3632c9884b348bca747b9e92e64d46468653d8b793", "top": "24b0651f5995d331c7674b11007c492911e569da2b8d6f740f3c6b738f2207c5", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "LightGCN/R14/KA", "s": "bd9e5323015069536326796300ddbc8462d8f9ef73cb72be38b44e1542d10580", "top": "de17a467ce0f158ff22b968d604895372005193346a891f6b89cb014026f8224", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "LightGCN/R14/KL", "s": "cb061e40b556a214fde3183d74f3db7f24edf4f87128ca72d7280d53418acb00", "top": "c73c319b80a0979340a01b28e4eb0c48dde98f73a604c26e9a79623b0980cfdc", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "LightGCN/R14/KY", "s": "455751d321ad6367fe80ffe3a380fa75c6b8105e6d362c21727601cc248422e6", "top": "3f18f26909f9a1f004f9046be7d9e05c70ac58c366b78218ab9c56567c5edbca", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "LightGCN/R15/MB", "s": "5d1eae32bcd9c9aed2b50e263bfffa27dc303a691d7c040d7f16ff8e5e83506f", "top": "b29b695b14a38934b60e23a61e8a878756a6ff076766ff422665afb9865f9962", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "LightGCN/R15/MS", "s": "7ff7e0f0fde7385525e4e812ea1d4815034063211efb5213ba68acbbf9f50fc2", "top": "83556673a8c9ec4a279bedc99b2ca25613473249f29c222e1c99519506a44777", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "LightGCN/R23/ML1", "s": "344d8d74cb7f68fc606824a35d927355f3b568f653edcfc0e05b7a9682572a40", "top": "6288650becdcabe0cd7590585caf8725497fd5481a090a98edf0edf8d1d5de99", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "MultiVAE/R23/ML1", "s": "7ec8affbe8aa54ecd6308a5ddbd29ad009c41f670b1d67a0bd170c80411bc564", "top": "f0f86b5090a90358d5aa47bada0c82d1b504827ea15ef1a880496b59dac4be67", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "LightFM/R23/ML1", "s": "63c1284c2443f1f794aabddf1d9ee020696c1ab518c9564a8238dd75b47097ae", "top": "e58c461ebd3df6951c19b1b0f32b82ce365eed02ff95df81316262d488c06696", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "LightGCN/R23/ML20", "s": "0b44e3f5133f4e02558021e061094f127556df5f0b4cec1e05a32eed09ec4ffe", "top": "befc51d75e9a87340e959ccbce1f6ab1cc25de7b36df0a2b02603e41c10ad743", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "MultiVAE/R23/ML20", "s": "127a394a774aacd3696b1b9e10e72a0efedd7f1847fd25b31bd88375696e7532", "top": "0ba67ea2e8925567c020120ac099b267ff9ea467c161a3c7ee5cb4c299e55d67", "flat": 0, "pop_top": false, "updates": []}
+CELL {"key": "LightFM/R23/ML20", "s": "57571abfea6c3c23801ac94c5f229b226597180d975449afdf5ee2af70311313", "top": "743fd2acac459c0e33fc03acb3195c44d3b81cd6454d6abee643902c20fe6841", "flat": 0, "pop_top": false, "updates": []}
+SUMMARY NeuMF {'cells': 5, 'flat': 0, 'pop_top': 0}
+SUMMARY Two-Tower {'cells': 10, 'flat': 0, 'pop_top': 0}
+SUMMARY MultiDAE {'cells': 5, 'flat': 0, 'pop_top': 0}
+SUMMARY MultiVAE {'cells': 11, 'flat': 0, 'pop_top': 0}
+SUMMARY RecVAE {'cells': 5, 'flat': 0, 'pop_top': 0}
+SUMMARY NGCF {'cells': 5, 'flat': 0, 'pop_top': 0}
+SUMMARY LightGCN {'cells': 16, 'flat': 0, 'pop_top': 0}
+SUMMARY SGL {'cells': 5, 'flat': 0, 'pop_top': 0}
+SUMMARY DiffRec {'cells': 5, 'flat': 0, 'pop_top': 0}
+SUMMARY IRGAN {'cells': 5, 'flat': 0, 'pop_top': 0}
+SUMMARY LightFM {'cells': 11, 'flat': 0, 'pop_top': 0}
+SUMMARY CF+CBF {'cells': 5, 'flat': 7, 'pop_top': 0}
+SUMMARY SwitchHybrid {'cells': 4, 'flat': 0, 'pop_top': 0}
+MATCH top LightGCN/R01/ML1 SGL/R01/ML1
+MATCH top LightGCN/R01/ML20 SGL/R01/ML20
+MATCH top MultiVAE/R01/AB RecVAE/R01/AB
+MATCH top LightGCN/R01/AB SGL/R01/AB
+MATCH top MultiVAE/R01/OR RecVAE/R01/OR
+MATCH top LightGCN/R01/OR SGL/R01/OR
+MATCH top LightGCN/R01/GO SGL/R01/GO

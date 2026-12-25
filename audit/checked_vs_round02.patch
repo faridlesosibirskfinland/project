@@ -1,0 +1,657 @@
+--- /dev/null
++++ b/scripts/arrays.py
+@@ -0,0 +1,30 @@
++"""Fingerprint prepared arrays separately from NPZ container and compression."""
++import hashlib
++import json
++from pathlib import Path
++import numpy as np
++import sys
++import re
++
++def fingerprints(samples, profiles):
++    out={}
++    for p in sorted(profiles):
++        if not re.fullmatch('[A-Z0-9]+',p): raise ValueError('bad profile')
++        f=samples/(p+'.npz')
++        if not f.is_file():continue
++        with np.load(f,allow_pickle=False) as pack:
++            out[p]={}
++            for k in sorted(pack.files):
++                a=pack[k]
++                out[p][k]=[a.dtype.str,list(a.shape),hashlib.sha256(a.tobytes(order='C')).hexdigest()]
++    return out
++
++if __name__=='__main__':
++    samples,reference,output=map(Path,sys.argv[1:])
++    expected=json.loads(reference.read_text(encoding='utf-8'))
++    actual=fingerprints(samples,expected)
++    diff={p:[k for k in sorted(set(expected[p])|set(actual[p])) if expected[p].get(k)!=actual[p].get(k)] for p in actual}
++    mismatch={p:v for p,v in diff.items() if v}
++    print('ARRAYS_VS_REVIEW','MATCH',len(actual)-len(mismatch),'DIFFERENT',len(mismatch),'MISSING',len(expected)-len(actual))
++    with output.open('x',encoding='utf-8') as out:
++        json.dump(dict(different=mismatch,missing=sorted(set(expected)-set(actual)),profiles=actual),out,indent=2)
+--- a/scripts/audit_prefixes.py
++++ /dev/null
+@@ -1,69 +0,0 @@
+-"""Aggregate diagnostics only. Reproduce flat candidate scores without printing data.
+-
+-Run from the copy root with python3 -I scripts/audit_prefixes.py. This is
+-separate from the fixed checker. No artificial inputs, training series or metrics.
+-"""
+-import json
+-from collections import Counter
+-from pathlib import Path
+-import sys
+-import numpy as np
+-
+-sys.path.insert(0, str(Path(__file__).resolve().parent))
+-from probe import inputs, verify
+-from core import scoring
+-
+-TASKS = set('R05 R06 R07 R08 R09 R10 R11 R12 R19 R21'.split())
+-
+-
+-def audit():
+-    scope = json.loads(Path('scope.json').read_text())
+-    with Path('logs/candidate_01.jsonl').open() as stream:
+-        old = {(r['profile'],r['task'],r['method']): r for r in map(json.loads,stream)}
+-    totals = Counter()
+-    for profile in scope['dataset_profiles']:
+-        rows = [r for r in scope['cells'] if r['dataset']==profile and r['task'] in TASKS]
+-        if not rows:
+-            continue
+-        path = Path('samples') / (profile+'.npz')
+-        if not path.is_file():
+-            totals['missing'] += len(rows)
+-            print(profile,'missing',len(rows))
+-            continue
+-        with np.load(path,allow_pickle=False) as pack:
+-            data = dict(pack)
+-        for row in rows:
+-            task, method = row['task'],row['method']
+-            prev = old[profile,task,method]
+-            if method in ('KBRD','KGSF') and 'kg' not in data:
+-                totals['missing_graph'] += 1
+-                continue
+-            d,x,pool,active = inputs(profile,task,data)
+-            scores = scoring(method,d,x,task)
+-            rec = verify(scores,x,pool,active,task,method,d)
+-            totals['checked'] += 1
+-            if prev['scores'] != rec['scores']:
+-                totals['changed_scores'] += 1
+-            if prev['queries'] != rec['queries']:
+-                print(profile,task,method,'queries before/after',prev['queries'],rec['queries'])
+-            requests = np.flatnonzero(active & (pool.sum(1)>=5))[:8]
+-            flat = sum(np.ptp(scores[u,pool[u]]) < 1e-10 for u in requests)
+-            if flat:
+-                print(profile,task,method,'flat',flat,'of',len(requests))
+-            if task in ('R07','R09','R12') and method=='Markov-1':
+-                # Check that a flat zero is explained by missing outgoing
+-                # edges from all items in the final visible group.
+-                sources = set()
+-                for u in np.flatnonzero(d.get('train_rows',np.ones(len(x),bool))):
+-                    valid = (d['seq'][u]>=0) & (d['clock'][u]<d['clock'][u,-1])
+-                    sources.update(d['seq'][u,valid])
+-                for u in requests:
+-                    end = (d['seq'][u]>=0) & (d['clock'][u]==d['clock'][u,-1])
+-                    missing = sources.isdisjoint(d['seq'][u,end])
+-                    if missing != (not scores[u].any()):
+-                        raise AssertionError('unexplained transition result')
+-    print(dict(totals))
+-
+-
+-if __name__ == '__main__':
+-    audit()
+--- /dev/null
++++ b/scripts/audit_round03.py
+@@ -0,0 +1,74 @@
++"""Technical comparisons only. Run before and after edits, passing the first log as argv[1]."""
++import json
++import sys
++from pathlib import Path
++from collections import Counter, defaultdict
++from itertools import combinations
++import numpy as np
++
++sys.path.insert(0, str(Path(__file__).resolve().parent))
++from probe import inputs, scoring, verify
++
++
++def audit():
++    scope = json.loads(Path('scope.json').read_text())
++    methods = {m for g in 'F07 F08 F09 F10 F13'.split() for m in scope['groups'][g]['methods']}
++    previous = {}
++    if len(sys.argv) > 1:
++        for line in Path(sys.argv[1]).read_text().splitlines():
++            if line.startswith('CELL '):
++                r = json.loads(line[5:])
++                if r['key'] in previous: raise ValueError('duplicate cell')
++                previous[r['key']] = r
++        if not previous: raise ValueError('empty audit file')
++        from learn03 import track_updates
++    counts = defaultdict(Counter)
++    groups = defaultdict(list)
++    for c in scope['cells']:
++        m,t,p = c['method'],c['task'],c['dataset']
++        if m not in methods:
++            continue
++        key = '/'.join((m,t,p))
++        with np.load('samples/'+p+'.npz',allow_pickle=False) as pack:
++            d,x,pool,active = inputs(p,t,dict(pack))
++        trace = []
++        if previous:
++            with track_updates(trace):
++                s = scoring(m,d,x,t)
++            if m not in ('CF+CBF','SwitchHybrid'):
++                if len(trace) != 2 or not all(v > 0 and np.isfinite(v) for _,v in trace): raise ValueError(key)
++                counts[m]['trained'] += 1
++            elif trace: raise ValueError('unexpected updates '+key)
++        else:
++            s = scoring(m,d,x,t)
++        z = verify(s,x,pool,active,t,m,d)
++        pop = scoring('MostPopular',d,x,t)
++        popular = verify(pop,x,pool,active,t,m,d)
++        eligible = pool[active & (pool.sum(1)>=5)]
++        scores = s[active & (pool.sum(1)>=5)]
++        flat = sum(np.ptp(row[mask]) < 1e-10 for row,mask in zip(scores,eligible))
++        record = dict(key=key,s=z['scores'],top=z['output'],flat=int(flat),
++                      pop_top=z['output']==popular['output'],updates=trace)
++        print('CELL',json.dumps(record))
++        groups[t,p].append(record)
++        counts[m].update(cells=1,flat=int(flat),pop_top=int(record['pop_top']))
++        if previous:
++            old = previous[key]
++            counts[m].update(scores_changed=int(record['s']!=old['s']),
++                             top_changed=int(record['top']!=old['top']))
++            if flat>old['flat'] or (record['pop_top'] and not old['pop_top']):
++                print('REGRESSION',key)
++    if previous:
++        if len(previous)!=sum(v['cells'] for v in counts.values()): raise ValueError('incomplete')
++        if any(v['scores_changed'] or v['top_changed'] for v in counts.values()): raise ValueError('changed results')
++    for m,c in counts.items():
++        print('SUMMARY',m,dict(c))
++    for group,records in groups.items():
++        for a,b in combinations(records,2):
++            for field in ('s','top'):
++                if a[field]==b[field]:
++                    print('MATCH',field,a['key'],b['key'])
++
++
++if __name__ == '__main__':
++    audit()
+--- a/scripts/candidate.py
++++ /dev/null
+@@ -1,43 +0,0 @@
+-"""Rerun the selected candidate, using locally prepared real inputs only. No scientific runs."""
+-import sys,os,traceback,datetime,hashlib,json,uuid,time
+-from pathlib import Path
+-src=Path(__file__).resolve().parent
+-sys.path.insert(0,str(src))
+-import numpy as np
+-from probe import cell
+-def now():return datetime.datetime.now().astimezone().isoformat(timespec='seconds')
+-root=src.parent;logdir=root/'logs';logdir.mkdir(exist_ok=True)
+-tag=sys.argv[1]
+-if not tag.isdigit():raise ValueError('numeric round')
+-prefix=logdir/('candidate_'+tag)
+-if prefix.with_suffix('.log').exists():
+-    prefix=logdir/('candidate_'+tag+'_'+datetime.datetime.now().strftime('%Y%m%d_%H%M%S_')+uuid.uuid4().hex[:8])
+-scope=json.loads((root/'scope.json').read_text())
+-rc=1
+-with prefix.with_suffix('.log').open('x') as log, prefix.with_suffix('.jsonl').open('x') as out:
+-    def emit(msg):print(msg,flush=True);print(msg,file=log,flush=True)
+-    emit('TASK=CANDIDATE_'+tag+' START='+now())
+-    count=fail=blocked=0
+-    try:
+-        version=hashlib.sha256(b''.join(p.read_bytes() for p in sorted(src.glob('*.py')))).hexdigest()
+-        for p in scope['dataset_profiles']:
+-            file=root/'samples'/(p+'.npz')
+-            if not file.is_file():continue
+-            with np.load(file,allow_pickle=False) as pack:data=dict(pack)
+-            dataset=hashlib.sha256(file.read_bytes()).hexdigest()
+-            for row in scope['cells']:
+-                if row['dataset']!=p:continue
+-                t,m=row['task'],row['method']
+-                rec=dict(task=t,profile=p,method=m,code=version,sample=dataset)
+-                try:rec.update(cell(p,t,m,data));rec['status']='CANDIDATE_IO';count+=1
+-                except (KeyError,ImportError,NotImplementedError) as e:
+-                    rec.update(status='BLOCKED',error=str(e)[:120]);blocked+=1
+-                except Exception as e:
+-                    rec.update(status='CANDIDATE_ERROR',error=str(e)[:120]);fail+=1
+-                    emit('ERROR '+str((p,t,m,type(e).__name__)))
+-                out.write(json.dumps(rec,ensure_ascii=False)+'\n');out.flush()
+-        emit('CANDIDATE_IO=%d BLOCKED=%d ERROR=%d'%(count,blocked,fail))
+-        rc=1 if fail or not count else 2 if blocked or count<len(scope['cells']) else 0
+-    except Exception:emit(traceback.format_exc())
+-    finally:emit('END='+now()+' STATUS='+('OK' if rc==0 else 'PARTIAL' if rc==2 else 'ERROR')+' EXIT='+str(rc))
+-sys.exit(rc)
+--- a/scripts/contracts.py
++++ b/scripts/contracts.py
+@@ -17,7 +17,36 @@
+         impressions=rng.integers(8,30,size=m),state=f(size=(n,5)),nextstate=f(size=(n,5)),
+         action=np.eye(m)[rng.integers(m,size=n)],immediate=f(size=(n,m)),reward=f(size=n),simulator='FIXTURE',
+         text=ones(m,9),V=ones(m,12),prop=np.full((n,m),.5),orders=(rng.random((n,12,m))<.09).astype(float))
++def for_task(task, original):
++    """Build only artificial test inputs. Do not repair invalid real records here."""
++    if task in ('R10','R11'):
++        orders = original['orders'].copy()
++        n, width, count = orders.shape
++        # The adapters expect contiguous, nonempty baskets, with a visible suffix in R11.
++        for user in range(n):
++            for j in range(width):
++                item = (3*user + j) % count
++                orders[user, j, item] = 1
++                orders[user, j, (item+1) % count] = 1
++        return dict(original, orders=orders)
++    if task == 'R19':
++        n, count = original['mask'].shape
++        users = np.arange(n)
++        seq = np.column_stack((users % 4, 4+users % 4, 8+users % 4, 12+users % 4))
++        clock = np.broadcast_to(np.arange(4, dtype=float), seq.shape).copy()
++        mask = np.zeros((n,count))
++        mask[users[:,None],seq] = 1
++        response = np.zeros_like(mask)
++        response[users,seq[:,2]] = 1
++        # This synthetic dictionary describes items, never the hidden answer.
++        dictionary = np.eye(len(original['word_graph']))[np.arange(count)%len(original['word_graph'])]
++        return dict(mask=mask, seq=seq, clock=clock, freq=mask.copy(), response=response,
++                    kg=original['kg'], word_graph=original['word_graph'], item_words=dictionary)
++    return original
++
++
+ if __name__=='__main__':
++    failures=0
+     data=fixture();scope=json.loads((Path(__file__).resolve().parents[1]/'scope.json').read_text())
+     more={'R10','R11','R15','R19','R20','R22','X02','X05','X06','X08'}
+     done=set()
+@@ -27,8 +56,11 @@
+             if t not in more or (t,m) in done:continue
+             done.add((t,m))
+             r=dict(method=m,task=t,input='ARTIFICIAL',status='UNIT_ONLY')
+-            try:r.update(cell('FIXTURE',t,m,data))
++            try:r.update(cell('FIXTURE',t,m,for_task(t,data)))
+             except Exception as e:
++                failures+=1
+                 r.update(status='UNIT_FAILED',error=type(e).__name__+' '+str(e)[:165]);traceback.print_exc(limit=2)
+             print('UNIT',t,m,r['status'],r.get('error',''),flush=True)
+             out.write(json.dumps(r,ensure_ascii=False)+'\n');out.flush()
++
++    if failures:sys.exit(2)
+--- /dev/null
++++ b/scripts/env_probe.py
+@@ -0,0 +1,19 @@
++"""Probe packages from a script file, without the Conda python -c pip lookup."""
++import importlib, importlib.metadata, json, sys
++from pathlib import Path
++sys.path.insert(0, str(Path(__file__).resolve().parent))
++from mag_numeric import load_booster
++
++out = dict(ver=list(sys.version_info[:2]), pip=0)
++try:
++    importlib.metadata.version("pip")
++    out["pip"] = 1
++except importlib.metadata.PackageNotFoundError:
++    pass
++for key in ("numpy", "torch", "scipy", "lightgbm"):
++    try:
++        lib = load_booster() if key == "lightgbm" else importlib.import_module(key)
++        out[key] = lib.__version__
++    except Exception as exc:
++        print("IMPORT_ERROR", key, type(exc).__name__)
++print("PYREADY=" + json.dumps(out))
+--- a/scripts/extra_ctr.py
++++ b/scripts/extra_ctr.py
+@@ -15,10 +15,14 @@
+         seen={};fields.append([seen.setdefault(x[h],len(seen)) for x in dat])
+     d=dict(R=labels,clicks=labels,mask=np.ones_like(labels),fields=np.array(fields).T.reshape(10,20,-1))
+     scope=json.loads((Path(__file__).resolve().parents[1]/'scope.json').read_text())
++    failures=0
+     with open(report,'x',encoding='utf-8') as out:
+         for m in scope['groups']['F32']['methods']:
+             r=dict(method=m,source='DeepCTR example 200',status='EXAMPLE_ONLY')
+             try:r.update(cell('EXAMPLE','X05',m,d))
+-            except Exception as e:r.update(status='EXAMPLE_ERROR',error=str(e)[:90])
++            except Exception as e:
++                failures+=1
++                r.update(status='EXAMPLE_ERROR',error=str(e)[:90])
+             out.write(json.dumps(r)+'\n');print(m,r['status'],r.get('error',''))
+-if __name__=='__main__':run(*sys.argv[1:])
++    return 2 if failures else 0
++if __name__=='__main__':sys.exit(run(*sys.argv[1:]))
+--- /dev/null
++++ b/scripts/learn03.py
+@@ -0,0 +1,31 @@
++"""Measure actual parameter displacement in the two CPU optimiser steps."""
++import math
++from contextlib import contextmanager
++from contextvars import ContextVar
++
++_trace = ContextVar('mag_update_trace', default=None)
++
++@contextmanager
++def track_updates(trace):
++    token = _trace.set(trace)
++    try:
++        yield
++    finally:
++        _trace.reset(token)
++
++def snapshot(params):
++    if _trace.get() is None:
++        return None
++    return [t.detach().clone() for t in params]
++
++def record_step(params, before):
++    log = _trace.get()
++    if log is None:
++        return
++    if not before or len(before) != len(params):
++        raise ValueError('missing or incomplete parameter snapshot')
++    size = math.sqrt(sum((a.detach().double()-b.double()).square().sum().item()
++                         for a,b in zip(params,before)))
++    if not math.isfinite(size) or size <= 0:
++        raise ValueError('no finite parameter update')
++    log.append((len(log)+1,size))
+--- /dev/null
++++ b/scripts/mag_numeric.py
+@@ -0,0 +1,19 @@
++"""Native NumPy input. Confine the optional import filter to this CPU process."""
++import sys
++
++class NumericOnly:
++    """Optional integrations are unavailable solely during this worker's LightGBM import."""
++    def find_spec(self, fullname, path=None, target=None):
++        if fullname.split('.')[0] in ('dask', 'distributed', 'sklearn', 'pandas', 'pyarrow'):
++            raise ModuleNotFoundError('Numeric worker excludes ' + fullname, name=fullname)
++        return None
++
++
++def load_booster():
++    guard = NumericOnly()
++    sys.meta_path.insert(0, guard)
++    try:
++        import lightgbm
++        return lightgbm
++    finally:
++        sys.meta_path.remove(guard)
+--- a/scripts/neural.py
++++ b/scripts/neural.py
+@@ -25,6 +25,7 @@
+     for p in parts:
+         if isinstance(p,nn.Module):params.extend(p.parameters())
+         else:params.append(p)
++    from learn03 import snapshot, record_step
+     for _ in range(2):
+         for p in params:p.grad=None
+         y,loss=fn(True)
+@@ -34,8 +35,10 @@
+             raise ValueError('no optimization signal')
+         nn.utils.clip_grad_norm_(params,5.,error_if_nonfinite=True)
+         with T.no_grad():
++            before = snapshot(params)
+             for z in params:
+                 if z.grad is not None:z.add_(z.grad,alpha=-.04)
++            record_step(params, before)
+     for p in parts:
+         if isinstance(p,nn.Module):p.eval()
+     with T.no_grad():out=fn(False)[0]
+--- a/scripts/prefixes.py
++++ b/scripts/prefixes.py
+@@ -135,6 +135,11 @@
+     for key in ('kg', 'word_graph'):
+         if key in data:
+             d[key] = data[key]
++    if 'item_words' in data:
++        dictionary = np.asarray(data['item_words'], dtype=float)
++        if dictionary.ndim != 2 or dictionary.shape[0] != x.shape[1] or not np.isfinite(dictionary).all():
++            raise ValueError('invalid item words')
++        d['word_context'] = x @ dictionary
+     return d, x, x == 0, query & keep.any(1)
+ 
+ 
+--- /dev/null
++++ b/scripts/replay.py
+@@ -0,0 +1,91 @@
++"""Offline CPU regression. Only compare cells covered by a reference record."""
++import hashlib
++import json
++import sys
++import re
++import collections
++from pathlib import Path
++import numpy as np
++sys.path.insert(0,str(Path(__file__).resolve().parent))
++from probe import cell
++from learn03 import track_updates
++
++def digest(data):
++    return hashlib.sha256(data).hexdigest()
++
++def validate(samples, reference, output):
++    scope = json.loads((Path(__file__).resolve().parents[1]/'scope.json').read_text(encoding='utf-8'))
++    tracked = {m for g in 'F07 F08 F09 F10 F13'.split() for m in scope['groups'][g]['methods']}
++    allowed = {(r['dataset'],r['task'],r['method']) for r in scope['cells']}
++    seen = set()
++    jobs = collections.defaultdict(list)
++    for line in reference.read_text(encoding='utf-8').splitlines():
++        rec = json.loads(line)
++        key = rec['profile'],rec['task'],rec['method']
++        if key in seen or key not in allowed or not re.fullmatch('[A-Z0-9]+',key[0]):
++            raise ValueError('bad reference key '+str(key))
++        seen.add(key)
++        jobs[key[0]].append(rec)
++    if len(seen)!=491 or len(jobs)!=34 or len(allowed)!=538:
++        raise ValueError('incomplete reference')
++    code = digest(b''.join(p.read_bytes() for p in sorted(Path(__file__).resolve().parent.glob('*.py'))))
++    stats = collections.Counter()
++    with output.open('x',encoding='utf-8') as out:
++        for p, rows in jobs.items():
++            path = samples/(p+'.npz')
++            if not path.is_file():
++                stats['missing']+=len(rows)
++                print('NO_FILE',p,len(rows),flush=True)
++                continue
++            sha = digest(path.read_bytes())
++            if {r['sample'] for r in rows}!={sha}:
++                print('DIFFERENT_INPUT',p,flush=True)
++                stats['different_samples']+=1
++            with np.load(path,allow_pickle=False) as pack:
++                data = dict(pack)
++            for ref in rows:
++                t,m = ref['task'],ref['method']
++                rec = dict(task=t,profile=p,method=m,code=code,sample=sha)
++                trace = []
++                try:
++                    if m in tracked:
++                        with track_updates(trace):
++                            values = cell(p,t,m,data)
++                        target = 0 if m in ('CF+CBF','SwitchHybrid') else 2
++                        if len(trace)!=target:
++                            raise ValueError('unexpected parameter step count')
++                        stats['traced']+=1
++                        stats['updates']+=len(trace)
++                        rec['updates']=trace
++                    else:
++                        values = cell(p,t,m,data)
++                    rec.update(values,status='CANDIDATE_IO')
++                except KeyError as exc:
++                    expected = ((t,p,m) in [('R19','RD','KBRD'),('R19','RD','KGSF')] and exc.args==('aligned dialogue entities and knowledge graph',)) or (
++                                (t,p)==('X08','KS') and exc.args==('KuaiSim and weights',))
++                    rec.update(status='BLOCKED' if expected else 'ERROR',error=str(exc)[:120])
++                except Exception as exc:
++                    rec.update(status='ERROR',error=type(exc).__name__+' '+str(exc)[:120])
++                stats[rec['status']]+=1
++                keys = ['status','queries','dimensions','distinct','scores','output','error']
++                diff = [k for k in keys if rec.get(k)!=ref.get(k)]
++                rec['diff']=diff
++                if diff:
++                    print('DIFF',p,t,m,','.join(diff),rec.get('error',''),flush=True)
++                    stats['different_cells']+=1
++                if rec['status']=='CANDIDATE_IO':
++                    for k in ('scores','output'):
++                        stats['same_'+k]+=int(rec[k]==ref.get(k))
++                out.write(json.dumps(rec,ensure_ascii=False)+'\n')
++                out.flush()
++            print('REPLAY',p,len(rows),flush=True)
++    stats['outside_reference']=len(allowed)-len(seen)
++    print('COMPARE',json.dumps(dict(stats),sort_keys=True))
++    output.with_suffix('.json').open('x',encoding='utf-8').write(json.dumps(dict(stats),indent=2)+'\n')
++    if stats['ERROR']:return 1
++    if stats['missing'] or stats['different_samples'] or stats['different_cells']:return 2
++    if (stats['CANDIDATE_IO'],stats['BLOCKED'],stats['traced'],stats['updates'])!=(486,5,92,166):return 1
++    return 0
++
++if __name__=='__main__':
++    sys.exit(validate(*(Path(x) for x in sys.argv[1:])))
+--- a/scripts/review.py
++++ /dev/null
+@@ -1,40 +0,0 @@
+-"""Verify archive evidence from the original controller without executing any candidate code."""
+-import sys,hashlib,zipfile,csv,io,json,collections
+-from pathlib import Path
+-def demand(ok,msg):
+-    if not ok:raise ValueError(msg)
+-def verify(path):
+-    with zipfile.ZipFile(path) as z:
+-        def table(n):return list(csv.DictReader(io.StringIO(z.read('results/'+n+'.csv').decode('utf-8-sig'))))
+-        demand(z.testzip() is None,'damaged container')
+-        names=z.namelist()
+-        demand(len(names)==len(set(names)),'repeated file')
+-        hashes={line.split('  ',1)[1]:line.split('  ',1)[0] for line in z.read('SHA256SUMS').decode().splitlines()}
+-        demand(set(hashes)==set(names)-{'SHA256SUMS'},'manifest keys')
+-        for k,v in hashes.items():demand(hashlib.sha256(z.read(k)).hexdigest()==v,'wrong sha '+k)
+-        scope=json.loads(z.read('scope.json'))
+-        keys={(a['task'],a['dataset'],a['method']) for a in scope['cells']}
+-        rows=table('cells_538');methods=table('methods_122');stats=json.loads(z.read('results/summary.json'))
+-        key=lambda r:(r['task'],r['profile'],r['method'])
+-        demand(len(rows)==len(keys)==538 and keys=={key(r) for r in rows},'scope')
+-        demand({a['method'] for a in rows}=={a['method'] for a in methods} and len(methods)==122,'methods')
+-        ok=[r for r in rows if r['state']=='IO_OK']
+-        demand(len(ok)==stats['io_ok'] and len({r['method'] for r in ok})==stats['methods_real'],'count')
+-        demand(stats['code_sha256']==hashes['MAG_8H.zip'],'release hash')
+-        demand(stats['states']==dict(collections.Counter(r['state'] for r in rows)),'status count')
+-        expected=collections.Counter(r['method'] for r in ok)
+-        demand(all(expected[r['method']]==int(r['observed']) for r in methods),'method counts')
+-        log={}
+-        for name in sorted(k for k in names if k.startswith('progress/')):
+-            for line in z.read(name).splitlines():
+-                try:r=json.loads(line)
+-                except ValueError:continue
+-                if r.get('status')=='IO_OK':log.setdefault(key(r),r)
+-        for r in ok:
+-            evidence=log[key(r)]
+-            demand(evidence['output']==r['list_sha256'] and evidence['scores']==r['scores_sha256'] and int(r['queries'])>0 and len(r['sample_sha256'])==64,'evidence')
+-        demand({key(r) for r in ok}==set(log),'missing record')
+-        demand({key(r) for r in rows if r['state']!='IO_OK'}=={key(r) for r in table('not_checked')},'residual list')
+-        return stats
+-if __name__=='__main__':
+-    print(json.dumps(verify(sys.argv[1]),ensure_ascii=False))
+--- a/scripts/special.py
++++ b/scripts/special.py
+@@ -41,6 +41,8 @@
+     if m in ('KBRD','KGSF'):
+         triples=ids(d['kg']);h=triples[:,0];_,r=triples[:,1].unique(return_inverse=True);_,t=triples[:,2].unique(return_inverse=True)
+         w=init(int(t.max())+1);rel=init(int(r.max())+1,k*k);att=nn.Linear(k,1)
++        fit=T.as_tensor(d['train_rows'],dtype=T.bool) & f(d['response']).any(1)
++        if not fit.any():raise ValueError('no training replies')
+         params=[v,w,rel,att]
+         if m=='KGSF':
+             graph=f(d['word_graph']);words=init(len(graph));gate=nn.Linear(2*k,1);params.extend([words,gate])
+@@ -51,10 +53,10 @@
+             z=alpha@entities;reg=0
+             if m=='KGSF':
+                 q=normalize(f(d['word_context']))@(normalize(graph)@words)
+-                reg=F.cross_entropy(unit(z)@unit(q).T,T.arange(a))
++                reg=F.cross_entropy(unit(z[fit])@unit(q[fit]).T,T.arange(int(fit.sum())))
+                 g=gate(T.cat([z,q],1)).sigmoid();z=z*g+q*(1-g)
+             score=z@entities.T
+-            return score,F.binary_cross_entropy_with_logits(score,f(d['response']))+.05*reg
++            return score,F.binary_cross_entropy_with_logits(score[fit],f(d['response'])[fit])+.05*reg
+         return train(params,step)
+     if m in ('NRMS','NAML','LSTUR'):
+         title=ids(d['title']);extra=ids(d['abstract']);topic=ids(d['topic'])
+@@ -79,7 +81,8 @@
+         return train([token,topicvec,att,hist,pool,conv,gru,u],step)
+     if m=='PastCTR':return ((f(d['history_clicks'])+1)/(f(d['impressions'])+2)).expand(a,b).numpy()
+     if m in ('LightGBM','LambdaMART'):
+-        import lightgbm as gb
++        from mag_numeric import load_booster
++        gb=load_booster()
+         X=d['fields'].reshape(a*b,-1);y=d['clicks'].ravel().astype(int)
+         rank=m=='LambdaMART'
+         dataset=gb.Dataset(X,label=y,group=([b]*a if rank else None))
+--- /dev/null
++++ b/scripts/test_all.py
+@@ -0,0 +1,10 @@
++"""Contract suite with test-count and skip checks."""
++import sys
++import unittest
++from pathlib import Path
++sys.path.insert(0,str(Path(__file__).resolve().parent))
++suite=unittest.defaultTestLoader.loadTestsFromNames(
++    ['test_basics','test_specialized','test_prefix_signals','test_repairs'])
++result=unittest.TextTestRunner(verbosity=2).run(suite)
++if result.testsRun!=37 or result.skipped or not result.wasSuccessful():
++    raise SystemExit(1)
+--- /dev/null
++++ b/scripts/test_repairs.py
+@@ -0,0 +1,58 @@
++import sys
++import unittest
++from pathlib import Path
++import numpy as np
++sys.path.insert(0,str(Path(__file__).resolve().parent))
++import torch
++from contracts import fixture,for_task
++from probe import cell,inputs,scoring
++from learn03 import track_updates, snapshot, record_step
++
++class Repairs(unittest.TestCase):
++    def test_bad_order_still_fails(self):
++        d=for_task('R11',fixture())
++        d['orders'][0,4,:]=0
++        with self.assertRaises(ValueError):
++            cell('FIXTURE','R11','CoVisit',d)
++    def test_undated_dialogue_still_fails(self):
++        d=for_task('R19',fixture())
++        del d['clock']
++        with self.assertRaises(KeyError):
++            cell('FIXTURE','R19','MentionKNN',d)
++    def test_hidden_reply_not_in_word_context(self):
++        a=for_task('R19',fixture())
++        b=for_task('R19',fixture())
++        b['seq'][:8,2]+=8
++        b['response'][:8]=np.roll(b['response'][:8],8,axis=1)
++        for u in range(8):
++            b['mask'][u]=0
++            b['mask'][u,b['seq'][u]]=1
++        b['freq']=b['mask'].copy()
++        b['word_context']=np.ones((12,9))
++        x,y=[inputs('FIXTURE','R19',val) for val in (a,b)]
++        self.assertTrue(np.array_equal(x[0]['word_context'],y[0]['word_context']))
++        self.assertTrue(x[3].sum()==8)
++        self.assertFalse(x[0]['response'][:8].any())
++        for method in ('KBRD','KGSF'):
++            self.assertTrue(np.array_equal(scoring(method,x[0],x[1],'R19'),scoring(method,y[0],y[1],'R19')))
++    def test_unaligned_graph_not_fabricated(self):
++        d=for_task('R19',fixture())
++        del d['item_words']
++        with self.assertRaises(KeyError):
++            cell('FIXTURE','R19','KGSF',d)
++    def test_no_update_rejected(self):
++        value=[torch.ones(2)]
++        with track_updates([]), self.assertRaises(ValueError):
++            record_step(value,snapshot(value))
++        self.assertIsNone(snapshot(value))
++    def test_update_observation_does_not_change_results(self):
++        d=fixture()
++        s=scoring('MultiVAE',d,d['mask'],'R01')
++        trace=[]
++        with track_updates(trace):
++            r=scoring('MultiVAE',d,d['mask'],'R01')
++        self.assertTrue(np.array_equal(s,r))
++        self.assertEqual(len(trace),2)
++        self.assertTrue(all(v>0 for _,v in trace))
++if __name__=='__main__':
++    unittest.main(verbosity=2)

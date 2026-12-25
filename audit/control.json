@@ -1,0 +1,18 @@
+[
+  "independent_counts",
+  "determinism",
+  "mean_rating",
+  "EASE_ridge",
+  "SVD_truncation",
+  "KMeans_frequency",
+  "KMeans_neighbor",
+  "hidden_catalog",
+  "hidden_users",
+  "no_known_candidates",
+  "nan",
+  "shape",
+  "empty_catalog",
+  "probability",
+  "missing_simulator",
+  "missing_graph"
+]

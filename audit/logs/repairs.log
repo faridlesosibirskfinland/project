@@ -1,0 +1,135 @@
+TASK=regression START=2026-12-25T02:09:29+03:00 LOG=logs/inspect8_regression_20261225_020929_b1638834.log
+test_bad_order_still_fails (__main__.Repairs.test_bad_order_still_fails) ... ok
+test_hidden_reply_not_in_word_context (__main__.Repairs.test_hidden_reply_not_in_word_context) ... ok
+test_no_update_rejected (__main__.Repairs.test_no_update_rejected) ... ok
+test_unaligned_graph_not_fabricated (__main__.Repairs.test_unaligned_graph_not_fabricated) ... ok
+test_undated_dialogue_still_fails (__main__.Repairs.test_undated_dialogue_still_fails) ... ok
+test_update_observation_does_not_change_results (__main__.Repairs.test_update_observation_does_not_change_results) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.147s
+
+OK
+test_bpr_one_triple (__main__.BasicMethods.test_bpr_one_triple) ... ok
+test_cluster_scores (__main__.BasicMethods.test_cluster_scores) ... ok
+test_control_inputs (__main__.BasicMethods.test_control_inputs) ... ok
+test_controls (__main__.BasicMethods.test_controls) ... ok
+test_duplicate_seeds (__main__.BasicMethods.test_duplicate_seeds) ... ok
+test_ials_augmented_least_squares (__main__.BasicMethods.test_ials_augmented_least_squares) ... ok
+test_input_effect (__main__.BasicMethods.test_input_effect) ... ok
+test_last_centroid_update (__main__.BasicMethods.test_last_centroid_update) ... ok
+test_linear (__main__.BasicMethods.test_linear) ... ok
+test_neighbor_limit (__main__.BasicMethods.test_neighbor_limit) ... ok
+test_neighbors (__main__.BasicMethods.test_neighbors) ... ok
+test_scope (__main__.BasicMethods.test_scope) ... ok
+test_svd (__main__.BasicMethods.test_svd) ... ok
+test_walks (__main__.BasicMethods.test_walks) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.115s
+
+OK
+test_bad_sequence (__main__.Contracts.test_bad_sequence) ... ok
+test_baskets (__main__.Contracts.test_baskets) ... ok
+test_chat (__main__.Contracts.test_chat) ... ok
+test_cold (__main__.Contracts.test_cold) ... ok
+test_hidden_change (__main__.Contracts.test_hidden_change) ... ok
+test_rerank (__main__.Contracts.test_rerank) ... ok
+test_session_split (__main__.Contracts.test_session_split) ... ok
+test_tied_suffix_repeat_and_padding (__main__.Contracts.test_tied_suffix_repeat_and_padding) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 3.305s
+
+OK
+test_basket_signal (__main__.Signals.test_basket_signal) ... ok
+test_chat_ambiguity_and_neighbours (__main__.Signals.test_chat_ambiguity_and_neighbours) ... ok
+test_cold_signals_and_negative_sampling (__main__.Signals.test_cold_signals_and_negative_sampling) ... ok
+test_context_time (__main__.Signals.test_context_time) ... ok
+test_markov_repeat_and_no_successor (__main__.Signals.test_markov_repeat_and_no_successor) ... ok
+test_prefix_order_and_padding (__main__.Signals.test_prefix_order_and_padding) ... ok
+test_rerank_objectives (__main__.Signals.test_rerank_objectives) ... ok
+test_session_neighbour_symmetry (__main__.Signals.test_session_neighbour_symmetry) ... ok
+test_training_time_group_mask (__main__.Signals.test_training_time_group_mask) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 1.554s
+
+OK
+CONTROL_PASS independent_counts
+CONTROL_PASS determinism
+CONTROL_PASS mean_rating
+CONTROL_PASS EASE_ridge
+CONTROL_PASS SVD_truncation
+CONTROL_PASS KMeans_frequency
+CONTROL_PASS KMeans_neighbor
+CONTROL_PASS hidden_catalog
+CONTROL_PASS hidden_users
+CONTROL_PASS no_known_candidates
+CONTROL_PASS nan
+CONTROL_PASS shape
+CONTROL_PASS empty_catalog
+CONTROL_PASS probability
+CONTROL_PASS missing_simulator
+CONTROL_PASS missing_graph
+UNIT R10 MostPopular UNIT_ONLY 
+UNIT R10 PersonalFreq UNIT_ONLY 
+UNIT R10 LastBasket UNIT_ONLY 
+UNIT R10 ItemKNN UNIT_ONLY 
+UNIT R10 TIFU-KNN UNIT_ONLY 
+UNIT R10 DREAM UNIT_ONLY 
+UNIT R11 MostPopular UNIT_ONLY 
+UNIT R11 ItemKNN UNIT_ONLY 
+UNIT R11 CoVisit UNIT_ONLY 
+UNIT R11 Apriori-Lift UNIT_ONLY 
+UNIT R15 MostPopular UNIT_ONLY 
+UNIT R15 BPR-MF UNIT_ONLY 
+UNIT R15 LightGCN UNIT_ONLY 
+UNIT R15 VBPR UNIT_ONLY 
+UNIT R15 MMGCN UNIT_ONLY 
+UNIT R15 FREEDOM UNIT_ONLY 
+UNIT R19 MostPopular UNIT_ONLY 
+UNIT R19 MentionKNN UNIT_ONLY 
+UNIT R19 KBRD UNIT_ONLY 
+UNIT R19 KGSF UNIT_ONLY 
+UNIT R20 Random UNIT_ONLY 
+UNIT R20 PastCTR UNIT_ONLY 
+UNIT R20 TFIDF-Cos UNIT_ONLY 
+UNIT R20 NRMS UNIT_ONLY 
+UNIT R20 NAML UNIT_ONLY 
+UNIT R20 LSTUR UNIT_ONLY 
+UNIT R20 LambdaMART UNIT_ONLY 
+UNIT R22 MostPopular UNIT_ONLY 
+UNIT R22 ItemKNN UNIT_ONLY 
+UNIT R22 PlaylistKNN UNIT_ONLY 
+UNIT R22 TrackCooccur UNIT_ONLY 
+UNIT X02 Bias UNIT_ONLY 
+UNIT X02 BiasedMF UNIT_ONLY 
+UNIT X02 SVD++ UNIT_ONLY 
+UNIT X02 SocialMF UNIT_ONLY 
+UNIT X02 TrustSVD UNIT_ONLY 
+UNIT X05 PriorCTR UNIT_ONLY 
+UNIT X05 LR UNIT_ONLY 
+UNIT X05 FM UNIT_ONLY 
+UNIT X05 FFM UNIT_ONLY 
+UNIT X05 Wide&Deep UNIT_ONLY 
+UNIT X05 DeepFM UNIT_ONLY 
+UNIT X05 DCN-V2 UNIT_ONLY 
+UNIT X05 AutoInt UNIT_ONLY 
+UNIT X05 LightGBM UNIT_ONLY 
+UNIT X06 Bias UNIT_ONLY 
+UNIT X06 MF-Naive UNIT_ONLY 
+UNIT X06 IPS-MF UNIT_ONLY 
+UNIT X08 UniformPolicy UNIT_ONLY 
+UNIT X08 MyopicPolicy UNIT_ONLY 
+UNIT X08 DDPG UNIT_ONLY 
+PriorCTR EXAMPLE_ONLY 
+LR EXAMPLE_ONLY 
+FM EXAMPLE_ONLY 
+FFM EXAMPLE_ONLY 
+Wide&Deep EXAMPLE_ONLY 
+DeepFM EXAMPLE_ONLY 
+DCN-V2 EXAMPLE_ONLY 
+AutoInt EXAMPLE_ONLY 
+LightGBM EXAMPLE_ONLY 
+END=2026-12-25T02:10:10+03:00 STATUS=PASS EXIT=0

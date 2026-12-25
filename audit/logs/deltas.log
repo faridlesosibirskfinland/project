@@ -1,0 +1,11 @@
+TASK=deltas START=2026-12-25T02:13:04+03:00 LOG=logs/inspect8_deltas_20261225_021304_a710a13c.log
+1 9a28d7ca0d730816350c0b83dbf50d1e398e9164d505597f9a59f1d016d2ce99
+2 70034fa8a7d601d1fb659c6bf6830c11c508c20d094de4a639465415d008dda6
+{'base_owner1': {'scores': 4, 'output': 0, 'queries': 0}, 'owner1_owner2': {'scores': 123, 'output': 118, 'queries': 2}, 'owner1_replay1': {'scores': 244, 'output': 52, 'queries': 0}, 'owner2_replay2': {'scores': 242, 'output': 52, 'queries': 0}, 'replay2_checked': {'scores': 0, 'output': 0, 'queries': 0}}
+DETAIL base owner1 Counter({'KMeans-UserKNN': 4})
+DETAIL owner1 owner2 Counter({'MostPopular': 17, 'SASRec': 14, 'ItemKNN': 13, 'Markov-1': 9, 'GRU4Rec': 6, 'RepeatNet': 4, 'BPR-MF': 4, 'Caser': 4, 'FPMC': 4, 'BERT4Rec': 4, 'STAN': 3, 'GeoPop': 3, 'P5': 3, 'ContextPop': 3, 'TIGER': 3, 'MMR': 2, 'LightFM': 2, 'NARM': 2, 'SKNN': 2, 'TIFU-KNN': 2, 'OriginalOrder': 2, 'V-SKNN': 2, 'CohortPop': 2, 'Two-Tower': 2, 'LongTail-xQuAD': 2, 'SR-GNN': 2, 'LastBasket': 2, 'PersonalFreq': 2, 'DREAM': 2, 'MentionKNN': 1})
+STATUS_INVARIANT 491
+UNIT_FAILURES Counter({'R10': 6, 'R11': 4, 'R19': 4})
+RAW_SOURCES 39 Counter({'HASH_MATCH': 36, 'MEMBERS_MATCH': 3})
+NPZ_CONTROL 0 34
+END=2026-12-25T02:13:04+03:00 STATUS=PASS EXIT=0

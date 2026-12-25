@@ -1,0 +1,15 @@
+{
+  "source_sha256": "1897eb93b0cd67ec6429d1d5d9287fad771c6c0846a288eeb4462e083a43a992",
+  "sample_sha256": "08b84f12a22438fb534e989a5e4fa245726b2bda001983556bc2aea2f094f724",
+  "checks": {
+    "R20_LambdaMART_UNIT": true,
+    "X05_LightGBM_UNIT": true,
+    "X05_LightGBM_EXAMPLE": true
+  },
+  "exit_code": 0,
+  "worker_exit": 0,
+  "official_profiles_tested": [],
+  "mode": "TECHNICAL_ONLY",
+  "real_cells_added": 0,
+  "baseline_modified": false
+}

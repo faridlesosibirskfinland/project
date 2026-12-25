@@ -1,0 +1,6 @@
+TASK=MAG_WEB START=2026-12-25T10:29:05+07:00 LOG=logs\mag_windows_web_20261225_102905_1e512cac.log
+PYTHON 3.13.17 OS win32 SQLITE 3.50.4 UTF8 1 RUNTIME embedded
+FILES_CHECKED 57 SCOPE startup
+Keep this window open. Press Ctrl+C here to stop the server.
+MAG_URL=http://127.0.0.1:29519/
+END=2026-12-25T12:09:36+07:00 STATUS=PASS EXIT=0

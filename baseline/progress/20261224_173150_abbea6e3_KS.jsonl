@@ -1,0 +1,3 @@
+{"task": "X08", "profile": "KS", "method": "UniformPolicy", "status": "BLOCKED", "error": "KeyError 'KuaiSim and weights'", "wall": 1e-05}
+{"task": "X08", "profile": "KS", "method": "MyopicPolicy", "status": "BLOCKED", "error": "KeyError 'KuaiSim and weights'", "wall": 1e-05}
+{"task": "X08", "profile": "KS", "method": "DDPG", "status": "BLOCKED", "error": "KeyError 'KuaiSim and weights'", "wall": 2e-05}

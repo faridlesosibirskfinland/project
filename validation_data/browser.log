@@ -1,0 +1,12 @@
+TASK=webtest25 START=2026-12-25T02:47:44+03:00 LOG=logs/inspect8_webtest25_20261225_024744_5cc8be78.log
+TASK=mag_web START=2026-12-25T02:47:45+03:00 LOG=logs/mag_web_20261225_024745_D04xQBFZ.log
+PYTHON 3.12.16 env8/bin/python
+MAG_URL=http://127.0.0.1:46053/
+READY Python 3.12.16 · 38 входных файлов и 1 пример · 3,68 ГБ · SHA-256
+FETCH_STARTED
+DOWNLOADED Подготовлены фрагменты 34 профилей. Для 52 ячеек ещё нужны данные или компоненты. Можно проверить код на готовых входах.
+COUNTS 39 34 1 486
+WIDTH 375
+PROBE Проверка кода завершилась с различиями. Смотрите архив SEND_FILE в журнале. Это техническая проверка.
+WEB_TEST_PASS
+END=2026-12-25T02:49:32+03:00 STATUS=PASS EXIT=0

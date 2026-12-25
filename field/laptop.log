@@ -1,0 +1,174 @@
+TASK=MAG_CHECKED START=2026-12-25T02:21:43+03:00 LOG=logs/mag_checked_20261225_022143_46a32eff.log MODE=ENGINEERING_ONLY
+PACKAGE_SHA256 39754fd65841548b91635753dac45225a77db2bcd86d222794351d3428544ce5 PYTHON 3.9.12
+VERIFIED 266 REFERENCE owner f8321c5e319a075bf78e7824ca1740dae42c058b76197ebb06e1cfb6f434ea23
+TASK=env_probe START=2026-12-25T02:21:43+03:00
+PYREADY={"ver": [3, 9], "pip": 1, "numpy": "1.26.4", "torch": "2.5.1+cu124", "scipy": "1.13.1", "lightgbm": "4.6.0"}
+TASK=env_probe END=2026-12-25T02:21:46+03:00 EXIT=0 SECONDS=2.77
+TASK=test_all START=2026-12-25T02:21:46+03:00
+test_bpr_one_triple (test_basics.BasicMethods) ... ok
+test_cluster_scores (test_basics.BasicMethods) ... ok
+test_control_inputs (test_basics.BasicMethods) ... ok
+test_controls (test_basics.BasicMethods) ... ok
+test_duplicate_seeds (test_basics.BasicMethods) ... ok
+test_ials_augmented_least_squares (test_basics.BasicMethods) ... ok
+test_input_effect (test_basics.BasicMethods) ... ok
+test_last_centroid_update (test_basics.BasicMethods) ... ok
+test_linear (test_basics.BasicMethods) ... ok
+test_neighbor_limit (test_basics.BasicMethods) ... ok
+test_neighbors (test_basics.BasicMethods) ... ok
+test_scope (test_basics.BasicMethods) ... ok
+test_svd (test_basics.BasicMethods) ... ok
+test_walks (test_basics.BasicMethods) ... ok
+test_bad_sequence (test_specialized.Contracts) ... ok
+test_baskets (test_specialized.Contracts) ... ok
+test_chat (test_specialized.Contracts) ... ok
+test_cold (test_specialized.Contracts) ... ok
+test_hidden_change (test_specialized.Contracts) ... ok
+test_rerank (test_specialized.Contracts) ... ok
+test_session_split (test_specialized.Contracts) ... ok
+test_tied_suffix_repeat_and_padding (test_specialized.Contracts) ... ok
+test_basket_signal (test_prefix_signals.Signals) ... ok
+test_chat_ambiguity_and_neighbours (test_prefix_signals.Signals) ... ok
+test_cold_signals_and_negative_sampling (test_prefix_signals.Signals) ... ok
+test_context_time (test_prefix_signals.Signals) ... ok
+test_markov_repeat_and_no_successor (test_prefix_signals.Signals) ... ok
+test_prefix_order_and_padding (test_prefix_signals.Signals) ... ok
+test_rerank_objectives (test_prefix_signals.Signals) ... ok
+test_session_neighbour_symmetry (test_prefix_signals.Signals) ... ok
+test_training_time_group_mask (test_prefix_signals.Signals) ... ok
+test_bad_order_still_fails (test_repairs.Repairs) ... ok
+test_hidden_reply_not_in_word_context (test_repairs.Repairs) ... ok
+test_no_update_rejected (test_repairs.Repairs) ... ok
+test_unaligned_graph_not_fabricated (test_repairs.Repairs) ... ok
+test_undated_dialogue_still_fails (test_repairs.Repairs) ... ok
+test_update_observation_does_not_change_results (test_repairs.Repairs) ... ok
+
+----------------------------------------------------------------------
+Ran 37 tests in 1.524s
+
+OK
+TASK=test_all END=2026-12-25T02:21:49+03:00 EXIT=0 SECONDS=3.20
+TASK=checks START=2026-12-25T02:21:49+03:00
+CONTROL_PASS independent_counts
+CONTROL_PASS determinism
+CONTROL_PASS mean_rating
+CONTROL_PASS EASE_ridge
+CONTROL_PASS SVD_truncation
+CONTROL_PASS KMeans_frequency
+CONTROL_PASS KMeans_neighbor
+CONTROL_PASS hidden_catalog
+CONTROL_PASS hidden_users
+CONTROL_PASS no_known_candidates
+CONTROL_PASS nan
+CONTROL_PASS shape
+CONTROL_PASS empty_catalog
+CONTROL_PASS probability
+CONTROL_PASS missing_simulator
+CONTROL_PASS missing_graph
+TASK=checks END=2026-12-25T02:21:49+03:00 EXIT=0 SECONDS=0.15
+TASK=contracts START=2026-12-25T02:21:49+03:00
+UNIT R10 MostPopular UNIT_ONLY
+UNIT R10 PersonalFreq UNIT_ONLY
+UNIT R10 LastBasket UNIT_ONLY
+UNIT R10 ItemKNN UNIT_ONLY
+UNIT R10 TIFU-KNN UNIT_ONLY
+UNIT R10 DREAM UNIT_ONLY
+UNIT R11 MostPopular UNIT_ONLY
+UNIT R11 ItemKNN UNIT_ONLY
+UNIT R11 CoVisit UNIT_ONLY
+UNIT R11 Apriori-Lift UNIT_ONLY
+UNIT R15 MostPopular UNIT_ONLY
+UNIT R15 BPR-MF UNIT_ONLY
+UNIT R15 LightGCN UNIT_ONLY
+UNIT R15 VBPR UNIT_ONLY
+UNIT R15 MMGCN UNIT_ONLY
+UNIT R15 FREEDOM UNIT_ONLY
+UNIT R19 MostPopular UNIT_ONLY
+UNIT R19 MentionKNN UNIT_ONLY
+UNIT R19 KBRD UNIT_ONLY
+UNIT R19 KGSF UNIT_ONLY
+UNIT R20 Random UNIT_ONLY
+UNIT R20 PastCTR UNIT_ONLY
+UNIT R20 TFIDF-Cos UNIT_ONLY
+UNIT R20 NRMS UNIT_ONLY
+UNIT R20 NAML UNIT_ONLY
+UNIT R20 LSTUR UNIT_ONLY
+UNIT R20 LambdaMART UNIT_ONLY
+UNIT R22 MostPopular UNIT_ONLY
+UNIT R22 ItemKNN UNIT_ONLY
+UNIT R22 PlaylistKNN UNIT_ONLY
+UNIT R22 TrackCooccur UNIT_ONLY
+UNIT X02 Bias UNIT_ONLY
+UNIT X02 BiasedMF UNIT_ONLY
+UNIT X02 SVD++ UNIT_ONLY
+UNIT X02 SocialMF UNIT_ONLY
+UNIT X02 TrustSVD UNIT_ONLY
+UNIT X05 PriorCTR UNIT_ONLY
+UNIT X05 LR UNIT_ONLY
+UNIT X05 FM UNIT_ONLY
+UNIT X05 FFM UNIT_ONLY
+UNIT X05 Wide&Deep UNIT_ONLY
+UNIT X05 DeepFM UNIT_ONLY
+UNIT X05 DCN-V2 UNIT_ONLY
+UNIT X05 AutoInt UNIT_ONLY
+UNIT X05 LightGBM UNIT_ONLY
+UNIT X06 Bias UNIT_ONLY
+UNIT X06 MF-Naive UNIT_ONLY
+UNIT X06 IPS-MF UNIT_ONLY
+UNIT X08 UniformPolicy UNIT_ONLY
+UNIT X08 MyopicPolicy UNIT_ONLY
+UNIT X08 DDPG UNIT_ONLY
+TASK=contracts END=2026-12-25T02:21:52+03:00 EXIT=0 SECONDS=2.71
+TASK=extra_ctr START=2026-12-25T02:21:52+03:00
+PriorCTR EXAMPLE_ONLY
+LR EXAMPLE_ONLY
+FM EXAMPLE_ONLY
+FFM EXAMPLE_ONLY
+Wide&Deep EXAMPLE_ONLY
+DeepFM EXAMPLE_ONLY
+DCN-V2 EXAMPLE_ONLY
+AutoInt EXAMPLE_ONLY
+LightGBM EXAMPLE_ONLY
+TASK=extra_ctr END=2026-12-25T02:22:14+03:00 EXIT=0 SECONDS=22.43
+TASK=arrays START=2026-12-25T02:22:14+03:00
+ARRAYS_VS_REVIEW MATCH 34 DIFFERENT 0 MISSING 0
+TASK=arrays END=2026-12-25T02:22:15+03:00 EXIT=0 SECONDS=0.35
+TASK=replay START=2026-12-25T02:22:15+03:00
+REPLAY ML1 81
+REPLAY ML20 66
+REPLAY ML100 16
+REPLAY OR 36
+REPLAY GO 32
+REPLAY AB 49
+REPLAY AS 23
+REPLAY AT 15
+REPLAY AZ 8
+REPLAY LF 8
+REPLAY YC 9
+REPLAY DG 9
+REPLAY TF 10
+REPLAY NY 6
+REPLAY TK 6
+REPLAY UR 5
+REPLAY KA 15
+REPLAY KL 15
+REPLAY KY 15
+REPLAY MB 6
+REPLAY MS 6
+REPLAY TM 4
+REPLAY CD 5
+REPLAY DC 5
+REPLAY WE 4
+REPLAY RD 4
+REPLAY EP 5
+REPLAY DP 5
+REPLAY TR 5
+REPLAY YM 4
+REPLAY OT 4
+REPLAY CO 3
+REPLAY OB 4
+REPLAY KS 3
+COMPARE {"BLOCKED": 5, "CANDIDATE_IO": 486, "outside_reference": 47, "same_output": 486, "same_scores": 486, "traced": 92, "updates": 166}
+TASK=replay END=2026-12-25T02:22:22+03:00 EXIT=0 SECONDS=7.35
+METHODS REAL_FRAGMENT 103 EXAMPLE_ONLY 8 UNIT_ONLY 11 MISSING 0
+END=2026-12-25T02:22:22+03:00 STATUS=REGRESSION_OK EXIT=0 SCIENCE=NOT_EVALUATED INIT=INCOMPLETE

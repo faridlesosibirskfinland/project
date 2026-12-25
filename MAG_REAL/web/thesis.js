@@ -14,7 +14,7 @@
     cell(tr,x.method+' · '+x.tier);cell(tr,x.tasks);cell(tr,x.metric_cells+' / '+x.cells);
     let c=cell(tr,x.check),d=document.createElement('details'),s=document.createElement('summary');
     s.textContent='Свидетельства · '+x.group;d.append(s);
-    for(const text of [x.family,x.code,'Повторяемость '+x.repeat+'/'+x.cells+' · разные входы '+(x.cells-x.same_input)+' · разные выходы при том же входе '+x.different_output,
+    for(const text of [x.family,x.code,"Новые проверки компонентов — "+(x.components.join(", ")||"нет"),'Повторяемость '+x.repeat+'/'+x.cells+' · разные входы '+(x.cells-x.same_input)+' · разные выходы при том же входе '+x.different_output,
        'Проверка формулы: '+(x.formula_error===null?'нет отдельного теста':'макс. ошибка '+x.formula_error),'Изменение оценок при инверсии меток в R20/X05: '+x.changed_labels]){
         const p=document.createElement('p');p.textContent=text;d.append(p)
     }c.append(d)
@@ -27,7 +27,7 @@
     if(!rows.length){rows=await api('thesis-methods');show()}
     const s=state=await api('thesis'),blocked=s.state==='BLOCKED';
     el('Title').textContent=blocked?'Запуск заблокирован':s.state+' · '+s.id;
-    el('Why').textContent=blocked?'Нужны научный допуск всех 122 методов и утверждённый протокол. Частичный запуск отключён.':s.active||s.error||'Сохранение после каждого шага';
+    el('Why').textContent=blocked?'Основа протокола согласована. Требуется допуск 122 методов по всем 538 сочетаниям. Частичный запуск отключён.':s.active||s.error||'Сохранение после каждого шага';
     el('Progress').max=blocked?122:s.total;el('Progress').value=blocked?s.qualified:s.done;
     el('Count').textContent=blocked?s.qualified+' / 122 допущено':s.done+' / '+s.total;
     el('Start').disabled=s.state!=='READY';

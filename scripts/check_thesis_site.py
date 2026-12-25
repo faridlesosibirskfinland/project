@@ -100,6 +100,8 @@ with sync_playwright() as pw:
         page.wait_for_function(
             "document.querySelectorAll('#vRows tr').length===122", timeout=12000
         )
+        assert page.locator("#vStage").is_visible()
+        assert "coreq.json" in page.locator("#vRows").text_content()
         assert page.locator("#vStart").is_disabled()
         assert page.locator("#vResume").is_disabled()
         page.locator("#vFind").fill("PureSVD")
@@ -117,10 +119,19 @@ with sync_playwright() as pw:
             io.BytesIO(page.request.get(url + "api/thesis.zip").body())
         ) as z:
             assert z.testzip() is None and len(json.loads(z.read("queue.json"))) == 1214
+            assert len(json.loads(z.read("stage.json"))["cells"]) == 538
+            assert len(json.loads(z.read("blind.json"))) == 25
             assert "results.json" not in z.namelist()
-            assert {"PROTOCOL.md","README_RU.md","methods.csv","cells.csv","tasks.csv"} <= set(z.namelist())
-            if len(sys.argv)>1:
-                with Path(sys.argv[1]).open("xb") as out:out.write(z.fp.getvalue())
+            assert {
+                "PROTOCOL.md",
+                "README_RU.md",
+                "methods.csv",
+                "cells.csv",
+                "tasks.csv",
+            } <= set(z.namelist())
+            if len(sys.argv) > 1:
+                with Path(sys.argv[1]).open("xb") as out:
+                    out.write(z.fp.getvalue())
         page.locator('[data-go="real"]').click()
         assert page.locator("#thesis").is_hidden()
         assert not errors, errors

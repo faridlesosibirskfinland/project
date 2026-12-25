@@ -1,0 +1,11 @@
+TASK=thesis_q START=2026-12-25T12:29:49+03:00 LOG=logs/thesis_q_20261225_122949_Neqwab.log
+THESIS 2026-12-25T12:29:49+03:00 a485eba295ca4d14b48ada20d413c85f 0 split · R01 · AB
+THESIS_END 2026-12-25T12:29:49+03:00 a485eba295ca4d14b48ada20d413c85f PAUSED
+THESIS 2026-12-25T12:29:49+03:00 a485eba295ca4d14b48ada20d413c85f 1 split · R01 · GO
+THESIS_END 2026-12-25T12:29:49+03:00 a485eba295ca4d14b48ada20d413c85f STOPPED
+PASS 1214 planned operations, gate 0 and 121, no release, pause, reopen, resume, stop, corruption rejected; test markers only
+PASS deleted final step rejected
+THESIS 2026-12-25T12:29:49+03:00 4efd0ca6b0d54cce8d530a7360ec23e4 0 split · R01 · AB
+THESIS_END 2026-12-25T12:29:49+03:00 4efd0ca6b0d54cce8d530a7360ec23e4 STOPPED
+PASS mid-step cancellation and 1214 committed markers, same id
+END=2026-12-25T12:29:50+03:00 STATUS=PASS EXIT=0

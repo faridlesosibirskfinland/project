@@ -69,6 +69,22 @@ class Study:
     def __init__(self, state, scope, env):
         self.rows = read(BASE / "methods.json")
         self.plan = compile_plan(scope)
+        stage = read(BASE / "stage.json")
+        ledger = {
+            (r["task"], r["dataset"], r["method"]): r["component"]
+            for r in stage["cells"]
+        }
+        need(
+            len(ledger) == len(stage["cells"]) == 538
+            and set(ledger) == {tuple(j[1:]) for j in self.plan if j[0] == "test"},
+            "VKR_STAGE",
+        )
+        for r in self.rows:
+            r["components"] = [
+                f"{t} · {d} · {v}"
+                for (t, d, m), v in ledger.items()
+                if m == r["method"] and v
+            ]
         self.release = approved_release()
         self.env = env
         self.path = state / "thesis.sqlite3"

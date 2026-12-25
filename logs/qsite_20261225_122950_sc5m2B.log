@@ -1,0 +1,10 @@
+TASK=qsite START=2026-12-25T12:29:50+03:00 LOG=logs/qsite_20261225_122950_sc5m2B.log
+TASK=MAG_WEB START=2026-12-25T12:29:52+03:00 LOG=logs/mag_windows_web_20261225_122952_a2eb7b18.log
+TASK=SITE_REAL START=2026-12-25T12:29:52+03:00 LOG=logs/site_real_20261225_122952_971aa02d.log
+LIBS {'numpy': '2.3.5', 'scipy': '1.17.0', 'torch': '2.8.0+cpu', 'lightgbm': '4.6.0', 'pyarrow': '25.0.1'}
+Запуск ВКР закрыт до научного допуска всех 122 методов и проверки всех 538 сочетаний
+Запуск ВКР закрыт до научного допуска всех 122 методов и проверки всех 538 сочетаний
+PASS 122 rows, search, server denial start/resume, ZIP, navigation
+END=2026-12-25T12:29:59+03:00 STATUS=PASS EXIT=0
+END=2026-12-25T12:29:59+03:00 STATUS=PASS EXIT=0
+END=2026-12-25T12:30:01+03:00 STATUS=PASS EXIT=0

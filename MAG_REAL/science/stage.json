@@ -6,14 +6,32 @@
     "MAG_REAL/science/windows.json": "ea67f6b2de0eecbe78395cb973e56533d1826b36f30cced243d6add1acc1959b",
     "MAG_REAL/science/origins.json": "5485a7d223e7361c0441815813ca146515a9624823888cd38501cc6f85c0b8bb",
     "MAG_REAL/scripts/heldout.py": "7e6522d7d7700462cf11cd3fb9af5b9445a6fc3d4cb1b0f6365ef0c5328c8692",
-    "MAG_REAL/scripts/ranking_core.py": "03b85143d668df4de5529bd060d48dda4e917a22cfc2ed1314f7b27074f080ec"
+    "MAG_REAL/scripts/ranking_core.py": "03b85143d668df4de5529bd060d48dda4e917a22cfc2ed1314f7b27074f080ec",
+    "MAG_REAL/science/graph.json": "3335c89ecd827c1e7252534459ede0ed73908ee27be91a9adab5d930b5e49cdb",
+    "MAG_REAL/science/ratings.json": "6d32541320830d1d7397fc00f06f24b1fdca31580215328bc0500e532e1d7d44",
+    "MAG_REAL/science/prefix.json": "83906b61e189e1553e6c4ad7250cab57a0f2dd1a60b9cbbb16fbcc544a00bde2",
+    "MAG_REAL/science/lists.json": "ad2237232512b2f1e5d7f926114e965b7fc8536d67802a6f772cfad400a794cf",
+    "MAG_REAL/science/policy.json": "afb5df00d1161512c1b3e04c2914eb2db2b9ca1b7619541b61d585e5f69cf99a",
+    "MAG_REAL/science/neural.json": "a45acbc4c0477358735c16a918eb35a2f4a3349d71ecc06cf394cb52334cc794",
+    "MAG_REAL/science/bandit.json": "63483d896be30d32ae9d035e402cf90d51c6a91d0f211fc1ce9326fb84bfe41d",
+    "MAG_REAL/science/target.json": "d59c63ee2a29a7abdc8f2894735367bdb91b6942c04252c776f436fbd7b3fc4d",
+    "MAG_REAL/science/contracts538.json": "89a14af273b3a9f5c895994ad3b45f00cf84ae448b06a671d04ad994af97ed9d",
+    "MAG_REAL/scripts/bandit_core.py": "ffd4c1901548f6756397094bdc91391b412b465931c7fd5c4d9052130678882e",
+    "MAG_REAL/scripts/explicit_core.py": "21b563dcfbcaa320b616ab590180a973c2f14d9be39dcc0a11f4e8de0e967d80",
+    "MAG_REAL/scripts/graph_core.py": "68c74af11912b76fb2e07367d3f80b43d1added91bff52b76e5282fde8736675",
+    "MAG_REAL/scripts/list_core.py": "313aa9d552699081509b4a2887f2c8c719b391c25def179bd828e30fbebd4f28",
+    "MAG_REAL/scripts/neural_core.py": "50b9fcb120c824add96c3238c3fb0f19f7554f01da89c6bbbe14defb9dbc348b",
+    "MAG_REAL/scripts/playlist_core.py": "1f6bb21bab897f9726bd68dfd58205f3209eb875adcd037f87307397e8150f12",
+    "MAG_REAL/scripts/policy_core.py": "9f7956c6ba3a39f7673c2b1d8b948aaafef5cf273a1ce2d932062d014f17d890",
+    "MAG_REAL/scripts/prefix_core.py": "e9869df9e2034832a3ea3e43da73d123abe5a06e1c154deaedca1dbd0f47a604",
+    "MAG_REAL/scripts/target_core.py": "864cac9485a68915439f2138d5aeef7705344d42e6950a7d0597df3a6a0a8961"
   },
   "cells": [
     {
       "task": "R01",
       "dataset": "AB",
       "method": "AsymKNN",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R01",
@@ -49,25 +67,25 @@
       "task": "R01",
       "dataset": "AB",
       "method": "ItemKNN-BM25",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R01",
       "dataset": "AB",
       "method": "KMeans-Pop",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R01",
       "dataset": "AB",
       "method": "KMeans-UserKNN",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R01",
       "dataset": "AB",
       "method": "LightGCN",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R01",
@@ -79,13 +97,13 @@
       "task": "R01",
       "dataset": "AB",
       "method": "MultiDAE",
-      "component": null
+      "component": "neural.json"
     },
     {
       "task": "R01",
       "dataset": "AB",
       "method": "MultiVAE",
-      "component": null
+      "component": "neural.json"
     },
     {
       "task": "R01",
@@ -97,13 +115,13 @@
       "task": "R01",
       "dataset": "AB",
       "method": "NeuMF",
-      "component": null
+      "component": "neural.json"
     },
     {
       "task": "R01",
       "dataset": "AB",
       "method": "P3α",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R01",
@@ -115,13 +133,13 @@
       "task": "R01",
       "dataset": "AB",
       "method": "RP3β",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R01",
       "dataset": "AB",
       "method": "Random",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R01",
@@ -133,7 +151,7 @@
       "task": "R01",
       "dataset": "AB",
       "method": "RecentPop",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R01",
@@ -169,7 +187,7 @@
       "task": "R01",
       "dataset": "GO",
       "method": "AsymKNN",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R01",
@@ -205,25 +223,25 @@
       "task": "R01",
       "dataset": "GO",
       "method": "ItemKNN-BM25",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R01",
       "dataset": "GO",
       "method": "KMeans-Pop",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R01",
       "dataset": "GO",
       "method": "KMeans-UserKNN",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R01",
       "dataset": "GO",
       "method": "LightGCN",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R01",
@@ -235,13 +253,13 @@
       "task": "R01",
       "dataset": "GO",
       "method": "MultiDAE",
-      "component": null
+      "component": "neural.json"
     },
     {
       "task": "R01",
       "dataset": "GO",
       "method": "MultiVAE",
-      "component": null
+      "component": "neural.json"
     },
     {
       "task": "R01",
@@ -253,13 +271,13 @@
       "task": "R01",
       "dataset": "GO",
       "method": "NeuMF",
-      "component": null
+      "component": "neural.json"
     },
     {
       "task": "R01",
       "dataset": "GO",
       "method": "P3α",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R01",
@@ -271,13 +289,13 @@
       "task": "R01",
       "dataset": "GO",
       "method": "RP3β",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R01",
       "dataset": "GO",
       "method": "Random",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R01",
@@ -289,7 +307,7 @@
       "task": "R01",
       "dataset": "GO",
       "method": "RecentPop",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R01",
@@ -325,7 +343,7 @@
       "task": "R01",
       "dataset": "ML1",
       "method": "AsymKNN",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R01",
@@ -361,25 +379,25 @@
       "task": "R01",
       "dataset": "ML1",
       "method": "ItemKNN-BM25",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R01",
       "dataset": "ML1",
       "method": "KMeans-Pop",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R01",
       "dataset": "ML1",
       "method": "KMeans-UserKNN",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R01",
       "dataset": "ML1",
       "method": "LightGCN",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R01",
@@ -391,13 +409,13 @@
       "task": "R01",
       "dataset": "ML1",
       "method": "MultiDAE",
-      "component": null
+      "component": "neural.json"
     },
     {
       "task": "R01",
       "dataset": "ML1",
       "method": "MultiVAE",
-      "component": null
+      "component": "neural.json"
     },
     {
       "task": "R01",
@@ -409,13 +427,13 @@
       "task": "R01",
       "dataset": "ML1",
       "method": "NeuMF",
-      "component": null
+      "component": "neural.json"
     },
     {
       "task": "R01",
       "dataset": "ML1",
       "method": "P3α",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R01",
@@ -427,13 +445,13 @@
       "task": "R01",
       "dataset": "ML1",
       "method": "RP3β",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R01",
       "dataset": "ML1",
       "method": "Random",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R01",
@@ -445,7 +463,7 @@
       "task": "R01",
       "dataset": "ML1",
       "method": "RecentPop",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R01",
@@ -481,7 +499,7 @@
       "task": "R01",
       "dataset": "ML20",
       "method": "AsymKNN",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R01",
@@ -517,25 +535,25 @@
       "task": "R01",
       "dataset": "ML20",
       "method": "ItemKNN-BM25",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R01",
       "dataset": "ML20",
       "method": "KMeans-Pop",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R01",
       "dataset": "ML20",
       "method": "KMeans-UserKNN",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R01",
       "dataset": "ML20",
       "method": "LightGCN",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R01",
@@ -547,13 +565,13 @@
       "task": "R01",
       "dataset": "ML20",
       "method": "MultiDAE",
-      "component": null
+      "component": "neural.json"
     },
     {
       "task": "R01",
       "dataset": "ML20",
       "method": "MultiVAE",
-      "component": null
+      "component": "neural.json"
     },
     {
       "task": "R01",
@@ -565,13 +583,13 @@
       "task": "R01",
       "dataset": "ML20",
       "method": "NeuMF",
-      "component": null
+      "component": "neural.json"
     },
     {
       "task": "R01",
       "dataset": "ML20",
       "method": "P3α",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R01",
@@ -583,13 +601,13 @@
       "task": "R01",
       "dataset": "ML20",
       "method": "RP3β",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R01",
       "dataset": "ML20",
       "method": "Random",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R01",
@@ -601,7 +619,7 @@
       "task": "R01",
       "dataset": "ML20",
       "method": "RecentPop",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R01",
@@ -637,7 +655,7 @@
       "task": "R01",
       "dataset": "OR",
       "method": "AsymKNN",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R01",
@@ -673,25 +691,25 @@
       "task": "R01",
       "dataset": "OR",
       "method": "ItemKNN-BM25",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R01",
       "dataset": "OR",
       "method": "KMeans-Pop",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R01",
       "dataset": "OR",
       "method": "KMeans-UserKNN",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R01",
       "dataset": "OR",
       "method": "LightGCN",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R01",
@@ -703,13 +721,13 @@
       "task": "R01",
       "dataset": "OR",
       "method": "MultiDAE",
-      "component": null
+      "component": "neural.json"
     },
     {
       "task": "R01",
       "dataset": "OR",
       "method": "MultiVAE",
-      "component": null
+      "component": "neural.json"
     },
     {
       "task": "R01",
@@ -721,13 +739,13 @@
       "task": "R01",
       "dataset": "OR",
       "method": "NeuMF",
-      "component": null
+      "component": "neural.json"
     },
     {
       "task": "R01",
       "dataset": "OR",
       "method": "P3α",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R01",
@@ -739,13 +757,13 @@
       "task": "R01",
       "dataset": "OR",
       "method": "RP3β",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R01",
       "dataset": "OR",
       "method": "Random",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R01",
@@ -757,7 +775,7 @@
       "task": "R01",
       "dataset": "OR",
       "method": "RecentPop",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R01",
@@ -793,199 +811,199 @@
       "task": "R02",
       "dataset": "KA",
       "method": "BPR-MF",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R02",
       "dataset": "KA",
       "method": "EASE",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R02",
       "dataset": "KA",
       "method": "ItemKNN",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R02",
       "dataset": "KA",
       "method": "LightGCN",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R02",
       "dataset": "KA",
       "method": "MostPopular",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R02",
       "dataset": "KA",
       "method": "MultiVAE",
-      "component": null
+      "component": "neural.json"
     },
     {
       "task": "R02",
       "dataset": "KA",
       "method": "RP3β",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R02",
       "dataset": "KA",
       "method": "iALS",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R02",
       "dataset": "KL",
       "method": "BPR-MF",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R02",
       "dataset": "KL",
       "method": "EASE",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R02",
       "dataset": "KL",
       "method": "ItemKNN",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R02",
       "dataset": "KL",
       "method": "LightGCN",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R02",
       "dataset": "KL",
       "method": "MostPopular",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R02",
       "dataset": "KL",
       "method": "MultiVAE",
-      "component": null
+      "component": "neural.json"
     },
     {
       "task": "R02",
       "dataset": "KL",
       "method": "RP3β",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R02",
       "dataset": "KL",
       "method": "iALS",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R02",
       "dataset": "KY",
       "method": "BPR-MF",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R02",
       "dataset": "KY",
       "method": "EASE",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R02",
       "dataset": "KY",
       "method": "ItemKNN",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R02",
       "dataset": "KY",
       "method": "LightGCN",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R02",
       "dataset": "KY",
       "method": "MostPopular",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R02",
       "dataset": "KY",
       "method": "MultiVAE",
-      "component": null
+      "component": "neural.json"
     },
     {
       "task": "R02",
       "dataset": "KY",
       "method": "RP3β",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R02",
       "dataset": "KY",
       "method": "iALS",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R02",
       "dataset": "LF",
       "method": "BPR-MF",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R02",
       "dataset": "LF",
       "method": "EASE",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R02",
       "dataset": "LF",
       "method": "ItemKNN",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R02",
       "dataset": "LF",
       "method": "LightGCN",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R02",
       "dataset": "LF",
       "method": "MostPopular",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R02",
       "dataset": "LF",
       "method": "MultiVAE",
-      "component": null
+      "component": "neural.json"
     },
     {
       "task": "R02",
       "dataset": "LF",
       "method": "RP3β",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R02",
       "dataset": "LF",
       "method": "iALS",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R03",
       "dataset": "ML1",
       "method": "BPR-MF",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R03",
@@ -997,13 +1015,13 @@
       "task": "R03",
       "dataset": "ML1",
       "method": "GenreCos",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R03",
       "dataset": "ML1",
       "method": "ItemKNN",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R03",
@@ -1015,7 +1033,7 @@
       "task": "R03",
       "dataset": "ML1",
       "method": "MostPopular",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R03",
@@ -1033,7 +1051,7 @@
       "task": "R03",
       "dataset": "ML20",
       "method": "BPR-MF",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R03",
@@ -1045,13 +1063,13 @@
       "task": "R03",
       "dataset": "ML20",
       "method": "GenreCos",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R03",
       "dataset": "ML20",
       "method": "ItemKNN",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R03",
@@ -1063,7 +1081,7 @@
       "task": "R03",
       "dataset": "ML20",
       "method": "MostPopular",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R03",
@@ -1081,7 +1099,7 @@
       "task": "R04",
       "dataset": "AB",
       "method": "BPR-MF",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R04",
@@ -1093,7 +1111,7 @@
       "task": "R04",
       "dataset": "AB",
       "method": "ItemKNN",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R04",
@@ -1105,7 +1123,7 @@
       "task": "R04",
       "dataset": "AB",
       "method": "MostPopular",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R04",
@@ -1129,7 +1147,7 @@
       "task": "R04",
       "dataset": "AS",
       "method": "BPR-MF",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R04",
@@ -1141,7 +1159,7 @@
       "task": "R04",
       "dataset": "AS",
       "method": "ItemKNN",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R04",
@@ -1153,7 +1171,7 @@
       "task": "R04",
       "dataset": "AS",
       "method": "MostPopular",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R04",
@@ -1177,7 +1195,7 @@
       "task": "R04",
       "dataset": "AZ",
       "method": "BPR-MF",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R04",
@@ -1189,7 +1207,7 @@
       "task": "R04",
       "dataset": "AZ",
       "method": "ItemKNN",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R04",
@@ -1201,7 +1219,7 @@
       "task": "R04",
       "dataset": "AZ",
       "method": "MostPopular",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R04",
@@ -1243,13 +1261,13 @@
       "task": "R05",
       "dataset": "ML1",
       "method": "MostPopular",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R05",
       "dataset": "ML1",
       "method": "Random",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R05",
@@ -1273,19 +1291,19 @@
       "task": "R05",
       "dataset": "ML100",
       "method": "MostPopular",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R05",
       "dataset": "ML100",
       "method": "Random",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R06",
       "dataset": "ML1",
       "method": "GenreCos",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R06",
@@ -1297,13 +1315,13 @@
       "task": "R06",
       "dataset": "ML1",
       "method": "MostPopular",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R06",
       "dataset": "ML1",
       "method": "Random",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R06",
@@ -1321,7 +1339,7 @@
       "task": "R06",
       "dataset": "ML20",
       "method": "GenreCos",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R06",
@@ -1333,13 +1351,13 @@
       "task": "R06",
       "dataset": "ML20",
       "method": "MostPopular",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R06",
       "dataset": "ML20",
       "method": "Random",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R06",
@@ -1381,25 +1399,25 @@
       "task": "R07",
       "dataset": "AB",
       "method": "GRU4Rec",
-      "component": null
+      "component": "neural.json"
     },
     {
       "task": "R07",
       "dataset": "AB",
       "method": "ItemKNN",
-      "component": null
+      "component": "prefix.json"
     },
     {
       "task": "R07",
       "dataset": "AB",
       "method": "Markov-1",
-      "component": null
+      "component": "prefix.json"
     },
     {
       "task": "R07",
       "dataset": "AB",
       "method": "MostPopular",
-      "component": null
+      "component": "prefix.json"
     },
     {
       "task": "R07",
@@ -1411,7 +1429,7 @@
       "task": "R07",
       "dataset": "AB",
       "method": "SASRec",
-      "component": null
+      "component": "neural.json"
     },
     {
       "task": "R07",
@@ -1441,25 +1459,25 @@
       "task": "R07",
       "dataset": "AS",
       "method": "GRU4Rec",
-      "component": null
+      "component": "neural.json"
     },
     {
       "task": "R07",
       "dataset": "AS",
       "method": "ItemKNN",
-      "component": null
+      "component": "prefix.json"
     },
     {
       "task": "R07",
       "dataset": "AS",
       "method": "Markov-1",
-      "component": null
+      "component": "prefix.json"
     },
     {
       "task": "R07",
       "dataset": "AS",
       "method": "MostPopular",
-      "component": null
+      "component": "prefix.json"
     },
     {
       "task": "R07",
@@ -1471,7 +1489,7 @@
       "task": "R07",
       "dataset": "AS",
       "method": "SASRec",
-      "component": null
+      "component": "neural.json"
     },
     {
       "task": "R07",
@@ -1501,25 +1519,25 @@
       "task": "R07",
       "dataset": "AT",
       "method": "GRU4Rec",
-      "component": null
+      "component": "neural.json"
     },
     {
       "task": "R07",
       "dataset": "AT",
       "method": "ItemKNN",
-      "component": null
+      "component": "prefix.json"
     },
     {
       "task": "R07",
       "dataset": "AT",
       "method": "Markov-1",
-      "component": null
+      "component": "prefix.json"
     },
     {
       "task": "R07",
       "dataset": "AT",
       "method": "MostPopular",
-      "component": null
+      "component": "prefix.json"
     },
     {
       "task": "R07",
@@ -1531,7 +1549,7 @@
       "task": "R07",
       "dataset": "AT",
       "method": "SASRec",
-      "component": null
+      "component": "neural.json"
     },
     {
       "task": "R07",
@@ -1561,25 +1579,25 @@
       "task": "R07",
       "dataset": "ML1",
       "method": "GRU4Rec",
-      "component": null
+      "component": "neural.json"
     },
     {
       "task": "R07",
       "dataset": "ML1",
       "method": "ItemKNN",
-      "component": null
+      "component": "prefix.json"
     },
     {
       "task": "R07",
       "dataset": "ML1",
       "method": "Markov-1",
-      "component": null
+      "component": "prefix.json"
     },
     {
       "task": "R07",
       "dataset": "ML1",
       "method": "MostPopular",
-      "component": null
+      "component": "prefix.json"
     },
     {
       "task": "R07",
@@ -1591,19 +1609,19 @@
       "task": "R07",
       "dataset": "ML1",
       "method": "SASRec",
-      "component": null
+      "component": "neural.json"
     },
     {
       "task": "R08",
       "dataset": "AB",
       "method": "ItemKNN",
-      "component": null
+      "component": "prefix.json"
     },
     {
       "task": "R08",
       "dataset": "AB",
       "method": "MostPopular",
-      "component": null
+      "component": "prefix.json"
     },
     {
       "task": "R08",
@@ -1615,7 +1633,7 @@
       "task": "R08",
       "dataset": "AB",
       "method": "SASRec",
-      "component": null
+      "component": "neural.json"
     },
     {
       "task": "R08",
@@ -1627,13 +1645,13 @@
       "task": "R08",
       "dataset": "AS",
       "method": "ItemKNN",
-      "component": null
+      "component": "prefix.json"
     },
     {
       "task": "R08",
       "dataset": "AS",
       "method": "MostPopular",
-      "component": null
+      "component": "prefix.json"
     },
     {
       "task": "R08",
@@ -1645,7 +1663,7 @@
       "task": "R08",
       "dataset": "AS",
       "method": "SASRec",
-      "component": null
+      "component": "neural.json"
     },
     {
       "task": "R08",
@@ -1657,13 +1675,13 @@
       "task": "R08",
       "dataset": "AT",
       "method": "ItemKNN",
-      "component": null
+      "component": "prefix.json"
     },
     {
       "task": "R08",
       "dataset": "AT",
       "method": "MostPopular",
-      "component": null
+      "component": "prefix.json"
     },
     {
       "task": "R08",
@@ -1675,7 +1693,7 @@
       "task": "R08",
       "dataset": "AT",
       "method": "SASRec",
-      "component": null
+      "component": "neural.json"
     },
     {
       "task": "R08",
@@ -1687,25 +1705,25 @@
       "task": "R09",
       "dataset": "DG",
       "method": "GRU4Rec",
-      "component": null
+      "component": "neural.json"
     },
     {
       "task": "R09",
       "dataset": "DG",
       "method": "ItemKNN",
-      "component": null
+      "component": "prefix.json"
     },
     {
       "task": "R09",
       "dataset": "DG",
       "method": "Markov-1",
-      "component": null
+      "component": "prefix.json"
     },
     {
       "task": "R09",
       "dataset": "DG",
       "method": "MostPopular",
-      "component": null
+      "component": "prefix.json"
     },
     {
       "task": "R09",
@@ -1717,13 +1735,13 @@
       "task": "R09",
       "dataset": "DG",
       "method": "SASRec",
-      "component": null
+      "component": "neural.json"
     },
     {
       "task": "R09",
       "dataset": "DG",
       "method": "SKNN",
-      "component": null
+      "component": "prefix.json"
     },
     {
       "task": "R09",
@@ -1735,31 +1753,31 @@
       "task": "R09",
       "dataset": "DG",
       "method": "V-SKNN",
-      "component": null
+      "component": "prefix.json"
     },
     {
       "task": "R09",
       "dataset": "YC",
       "method": "GRU4Rec",
-      "component": null
+      "component": "neural.json"
     },
     {
       "task": "R09",
       "dataset": "YC",
       "method": "ItemKNN",
-      "component": null
+      "component": "prefix.json"
     },
     {
       "task": "R09",
       "dataset": "YC",
       "method": "Markov-1",
-      "component": null
+      "component": "prefix.json"
     },
     {
       "task": "R09",
       "dataset": "YC",
       "method": "MostPopular",
-      "component": null
+      "component": "prefix.json"
     },
     {
       "task": "R09",
@@ -1771,13 +1789,13 @@
       "task": "R09",
       "dataset": "YC",
       "method": "SASRec",
-      "component": null
+      "component": "neural.json"
     },
     {
       "task": "R09",
       "dataset": "YC",
       "method": "SKNN",
-      "component": null
+      "component": "prefix.json"
     },
     {
       "task": "R09",
@@ -1789,7 +1807,7 @@
       "task": "R09",
       "dataset": "YC",
       "method": "V-SKNN",
-      "component": null
+      "component": "prefix.json"
     },
     {
       "task": "R10",
@@ -1801,31 +1819,31 @@
       "task": "R10",
       "dataset": "IC",
       "method": "ItemKNN",
-      "component": null
+      "component": "prefix.json"
     },
     {
       "task": "R10",
       "dataset": "IC",
       "method": "LastBasket",
-      "component": null
+      "component": "prefix.json"
     },
     {
       "task": "R10",
       "dataset": "IC",
       "method": "MostPopular",
-      "component": null
+      "component": "prefix.json"
     },
     {
       "task": "R10",
       "dataset": "IC",
       "method": "PersonalFreq",
-      "component": null
+      "component": "prefix.json"
     },
     {
       "task": "R10",
       "dataset": "IC",
       "method": "TIFU-KNN",
-      "component": null
+      "component": "prefix.json"
     },
     {
       "task": "R10",
@@ -1837,31 +1855,31 @@
       "task": "R10",
       "dataset": "OR",
       "method": "ItemKNN",
-      "component": null
+      "component": "prefix.json"
     },
     {
       "task": "R10",
       "dataset": "OR",
       "method": "LastBasket",
-      "component": null
+      "component": "prefix.json"
     },
     {
       "task": "R10",
       "dataset": "OR",
       "method": "MostPopular",
-      "component": null
+      "component": "prefix.json"
     },
     {
       "task": "R10",
       "dataset": "OR",
       "method": "PersonalFreq",
-      "component": null
+      "component": "prefix.json"
     },
     {
       "task": "R10",
       "dataset": "OR",
       "method": "TIFU-KNN",
-      "component": null
+      "component": "prefix.json"
     },
     {
       "task": "R10",
@@ -1873,103 +1891,103 @@
       "task": "R10",
       "dataset": "TF",
       "method": "ItemKNN",
-      "component": null
+      "component": "prefix.json"
     },
     {
       "task": "R10",
       "dataset": "TF",
       "method": "LastBasket",
-      "component": null
+      "component": "prefix.json"
     },
     {
       "task": "R10",
       "dataset": "TF",
       "method": "MostPopular",
-      "component": null
+      "component": "prefix.json"
     },
     {
       "task": "R10",
       "dataset": "TF",
       "method": "PersonalFreq",
-      "component": null
+      "component": "prefix.json"
     },
     {
       "task": "R10",
       "dataset": "TF",
       "method": "TIFU-KNN",
-      "component": null
+      "component": "prefix.json"
     },
     {
       "task": "R11",
       "dataset": "IC",
       "method": "Apriori-Lift",
-      "component": null
+      "component": "prefix.json"
     },
     {
       "task": "R11",
       "dataset": "IC",
       "method": "CoVisit",
-      "component": null
+      "component": "prefix.json"
     },
     {
       "task": "R11",
       "dataset": "IC",
       "method": "ItemKNN",
-      "component": null
+      "component": "prefix.json"
     },
     {
       "task": "R11",
       "dataset": "IC",
       "method": "MostPopular",
-      "component": null
+      "component": "prefix.json"
     },
     {
       "task": "R11",
       "dataset": "OR",
       "method": "Apriori-Lift",
-      "component": null
+      "component": "prefix.json"
     },
     {
       "task": "R11",
       "dataset": "OR",
       "method": "CoVisit",
-      "component": null
+      "component": "prefix.json"
     },
     {
       "task": "R11",
       "dataset": "OR",
       "method": "ItemKNN",
-      "component": null
+      "component": "prefix.json"
     },
     {
       "task": "R11",
       "dataset": "OR",
       "method": "MostPopular",
-      "component": null
+      "component": "prefix.json"
     },
     {
       "task": "R11",
       "dataset": "TF",
       "method": "Apriori-Lift",
-      "component": null
+      "component": "prefix.json"
     },
     {
       "task": "R11",
       "dataset": "TF",
       "method": "CoVisit",
-      "component": null
+      "component": "prefix.json"
     },
     {
       "task": "R11",
       "dataset": "TF",
       "method": "ItemKNN",
-      "component": null
+      "component": "prefix.json"
     },
     {
       "task": "R11",
       "dataset": "TF",
       "method": "MostPopular",
-      "component": null
+      "component": "prefix.json"
     },
     {
       "task": "R12",
@@ -1987,19 +2005,19 @@
       "task": "R12",
       "dataset": "GO",
       "method": "Markov-1",
-      "component": null
+      "component": "prefix.json"
     },
     {
       "task": "R12",
       "dataset": "GO",
       "method": "MostPopular",
-      "component": null
+      "component": "prefix.json"
     },
     {
       "task": "R12",
       "dataset": "GO",
       "method": "SASRec",
-      "component": null
+      "component": "neural.json"
     },
     {
       "task": "R12",
@@ -2023,19 +2041,19 @@
       "task": "R12",
       "dataset": "NY",
       "method": "Markov-1",
-      "component": null
+      "component": "prefix.json"
     },
     {
       "task": "R12",
       "dataset": "NY",
       "method": "MostPopular",
-      "component": null
+      "component": "prefix.json"
     },
     {
       "task": "R12",
       "dataset": "NY",
       "method": "SASRec",
-      "component": null
+      "component": "neural.json"
     },
     {
       "task": "R12",
@@ -2059,19 +2077,19 @@
       "task": "R12",
       "dataset": "TK",
       "method": "Markov-1",
-      "component": null
+      "component": "prefix.json"
     },
     {
       "task": "R12",
       "dataset": "TK",
       "method": "MostPopular",
-      "component": null
+      "component": "prefix.json"
     },
     {
       "task": "R12",
       "dataset": "TK",
       "method": "SASRec",
-      "component": null
+      "component": "neural.json"
     },
     {
       "task": "R12",
@@ -2089,19 +2107,19 @@
       "task": "R13",
       "dataset": "UR",
       "method": "FeasiblePop",
-      "component": null
+      "component": "lists.json"
     },
     {
       "task": "R13",
       "dataset": "UR",
       "method": "MostPopular",
-      "component": null
+      "component": "lists.json"
     },
     {
       "task": "R13",
       "dataset": "UR",
       "method": "RuleFilter",
-      "component": null
+      "component": "lists.json"
     },
     {
       "task": "R13",
@@ -2113,7 +2131,7 @@
       "task": "R14",
       "dataset": "KA",
       "method": "BPR-MF",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R14",
@@ -2137,13 +2155,13 @@
       "task": "R14",
       "dataset": "KA",
       "method": "LightGCN",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R14",
       "dataset": "KA",
       "method": "MostPopular",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R14",
@@ -2155,7 +2173,7 @@
       "task": "R14",
       "dataset": "KL",
       "method": "BPR-MF",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R14",
@@ -2179,13 +2197,13 @@
       "task": "R14",
       "dataset": "KL",
       "method": "LightGCN",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R14",
       "dataset": "KL",
       "method": "MostPopular",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R14",
@@ -2197,7 +2215,7 @@
       "task": "R14",
       "dataset": "KY",
       "method": "BPR-MF",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R14",
@@ -2221,13 +2239,13 @@
       "task": "R14",
       "dataset": "KY",
       "method": "LightGCN",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R14",
       "dataset": "KY",
       "method": "MostPopular",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R14",
@@ -2239,7 +2257,7 @@
       "task": "R15",
       "dataset": "MB",
       "method": "BPR-MF",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R15",
@@ -2251,7 +2269,7 @@
       "task": "R15",
       "dataset": "MB",
       "method": "LightGCN",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R15",
@@ -2263,7 +2281,7 @@
       "task": "R15",
       "dataset": "MB",
       "method": "MostPopular",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R15",
@@ -2275,7 +2293,7 @@
       "task": "R15",
       "dataset": "MS",
       "method": "BPR-MF",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R15",
@@ -2287,7 +2305,7 @@
       "task": "R15",
       "dataset": "MS",
       "method": "LightGCN",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R15",
@@ -2299,7 +2317,7 @@
       "task": "R15",
       "dataset": "MS",
       "method": "MostPopular",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R15",
@@ -2317,7 +2335,7 @@
       "task": "R16",
       "dataset": "TM",
       "method": "BPR-MF",
-      "component": null
+      "component": "target.json"
     },
     {
       "task": "R16",
@@ -2329,13 +2347,13 @@
       "task": "R16",
       "dataset": "TM",
       "method": "MostPopular",
-      "component": null
+      "component": "target.json"
     },
     {
       "task": "R17",
       "dataset": "CD",
       "method": "BPR-MF",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R17",
@@ -2359,13 +2377,13 @@
       "task": "R17",
       "dataset": "CD",
       "method": "MostPopular",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R17",
       "dataset": "DC",
       "method": "BPR-MF",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R17",
@@ -2389,7 +2407,7 @@
       "task": "R17",
       "dataset": "DC",
       "method": "MostPopular",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R18",
@@ -2401,13 +2419,13 @@
       "task": "R18",
       "dataset": "WE",
       "method": "LeastMisery",
-      "component": null
+      "component": "lists.json"
     },
     {
       "task": "R18",
       "dataset": "WE",
       "method": "MeanGroup",
-      "component": null
+      "component": "lists.json"
     },
     {
       "task": "R18",
@@ -2431,13 +2449,13 @@
       "task": "R19",
       "dataset": "RD",
       "method": "MentionKNN",
-      "component": null
+      "component": "target.json"
     },
     {
       "task": "R19",
       "dataset": "RD",
       "method": "MostPopular",
-      "component": null
+      "component": "target.json"
     },
     {
       "task": "R20",
@@ -2485,67 +2503,67 @@
       "task": "R21",
       "dataset": "ML1",
       "method": "LongTail-xQuAD",
-      "component": null
+      "component": "lists.json"
     },
     {
       "task": "R21",
       "dataset": "ML1",
       "method": "MMR",
-      "component": null
+      "component": "lists.json"
     },
     {
       "task": "R21",
       "dataset": "ML1",
       "method": "OriginalOrder",
-      "component": null
+      "component": "lists.json"
     },
     {
       "task": "R21",
       "dataset": "ML20",
       "method": "LongTail-xQuAD",
-      "component": null
+      "component": "lists.json"
     },
     {
       "task": "R21",
       "dataset": "ML20",
       "method": "MMR",
-      "component": null
+      "component": "lists.json"
     },
     {
       "task": "R21",
       "dataset": "ML20",
       "method": "OriginalOrder",
-      "component": null
+      "component": "lists.json"
     },
     {
       "task": "R22",
       "dataset": "MP",
       "method": "ItemKNN",
-      "component": null
+      "component": "policy.json"
     },
     {
       "task": "R22",
       "dataset": "MP",
       "method": "MostPopular",
-      "component": null
+      "component": "policy.json"
     },
     {
       "task": "R22",
       "dataset": "MP",
       "method": "PlaylistKNN",
-      "component": null
+      "component": "policy.json"
     },
     {
       "task": "R22",
       "dataset": "MP",
       "method": "TrackCooccur",
-      "component": null
+      "component": "policy.json"
     },
     {
       "task": "R23",
       "dataset": "ML1",
       "method": "BPR-MF",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R23",
@@ -2557,19 +2575,19 @@
       "task": "R23",
       "dataset": "ML1",
       "method": "EASE",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R23",
       "dataset": "ML1",
       "method": "GenreCos",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R23",
       "dataset": "ML1",
       "method": "ItemKNN",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R23",
@@ -2581,25 +2599,25 @@
       "task": "R23",
       "dataset": "ML1",
       "method": "LightGCN",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R23",
       "dataset": "ML1",
       "method": "MostPopular",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R23",
       "dataset": "ML1",
       "method": "MultiVAE",
-      "component": null
+      "component": "neural.json"
     },
     {
       "task": "R23",
       "dataset": "ML1",
       "method": "SASRec",
-      "component": null
+      "component": "neural.json"
     },
     {
       "task": "R23",
@@ -2611,13 +2629,13 @@
       "task": "R23",
       "dataset": "ML1",
       "method": "iALS",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R23",
       "dataset": "ML20",
       "method": "BPR-MF",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R23",
@@ -2629,19 +2647,19 @@
       "task": "R23",
       "dataset": "ML20",
       "method": "EASE",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R23",
       "dataset": "ML20",
       "method": "GenreCos",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R23",
       "dataset": "ML20",
       "method": "ItemKNN",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R23",
@@ -2653,25 +2671,25 @@
       "task": "R23",
       "dataset": "ML20",
       "method": "LightGCN",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R23",
       "dataset": "ML20",
       "method": "MostPopular",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "R23",
       "dataset": "ML20",
       "method": "MultiVAE",
-      "component": null
+      "component": "neural.json"
     },
     {
       "task": "R23",
       "dataset": "ML20",
       "method": "SASRec",
-      "component": null
+      "component": "neural.json"
     },
     {
       "task": "R23",
@@ -2683,7 +2701,7 @@
       "task": "R23",
       "dataset": "ML20",
       "method": "iALS",
-      "component": null
+      "component": "graph.json"
     },
     {
       "task": "X01",
@@ -2695,13 +2713,13 @@
       "task": "X01",
       "dataset": "ML1",
       "method": "Bias",
-      "component": null
+      "component": "ratings.json"
     },
     {
       "task": "X01",
       "dataset": "ML1",
       "method": "BiasedMF",
-      "component": null
+      "component": "ratings.json"
     },
     {
       "task": "X01",
@@ -2719,13 +2737,13 @@
       "task": "X01",
       "dataset": "ML1",
       "method": "GlobalMean",
-      "component": null
+      "component": "ratings.json"
     },
     {
       "task": "X01",
       "dataset": "ML1",
       "method": "ItemKNN-Means",
-      "component": null
+      "component": "ratings.json"
     },
     {
       "task": "X01",
@@ -2737,19 +2755,19 @@
       "task": "X01",
       "dataset": "ML1",
       "method": "SVD++",
-      "component": null
+      "component": "ratings.json"
     },
     {
       "task": "X01",
       "dataset": "ML1",
       "method": "SlopeOne",
-      "component": null
+      "component": "ratings.json"
     },
     {
       "task": "X01",
       "dataset": "ML1",
       "method": "UserKNN-Means",
-      "component": null
+      "component": "ratings.json"
     },
     {
       "task": "X01",
@@ -2761,13 +2779,13 @@
       "task": "X01",
       "dataset": "ML100",
       "method": "Bias",
-      "component": null
+      "component": "ratings.json"
     },
     {
       "task": "X01",
       "dataset": "ML100",
       "method": "BiasedMF",
-      "component": null
+      "component": "ratings.json"
     },
     {
       "task": "X01",
@@ -2785,13 +2803,13 @@
       "task": "X01",
       "dataset": "ML100",
       "method": "GlobalMean",
-      "component": null
+      "component": "ratings.json"
     },
     {
       "task": "X01",
       "dataset": "ML100",
       "method": "ItemKNN-Means",
-      "component": null
+      "component": "ratings.json"
     },
     {
       "task": "X01",
@@ -2803,19 +2821,19 @@
       "task": "X01",
       "dataset": "ML100",
       "method": "SVD++",
-      "component": null
+      "component": "ratings.json"
     },
     {
       "task": "X01",
       "dataset": "ML100",
       "method": "SlopeOne",
-      "component": null
+      "component": "ratings.json"
     },
     {
       "task": "X01",
       "dataset": "ML100",
       "method": "UserKNN-Means",
-      "component": null
+      "component": "ratings.json"
     },
     {
       "task": "X01",
@@ -2827,13 +2845,13 @@
       "task": "X01",
       "dataset": "ML20",
       "method": "Bias",
-      "component": null
+      "component": "ratings.json"
     },
     {
       "task": "X01",
       "dataset": "ML20",
       "method": "BiasedMF",
-      "component": null
+      "component": "ratings.json"
     },
     {
       "task": "X01",
@@ -2851,13 +2869,13 @@
       "task": "X01",
       "dataset": "ML20",
       "method": "GlobalMean",
-      "component": null
+      "component": "ratings.json"
     },
     {
       "task": "X01",
       "dataset": "ML20",
       "method": "ItemKNN-Means",
-      "component": null
+      "component": "ratings.json"
     },
     {
       "task": "X01",
@@ -2869,37 +2887,37 @@
       "task": "X01",
       "dataset": "ML20",
       "method": "SVD++",
-      "component": null
+      "component": "ratings.json"
     },
     {
       "task": "X01",
       "dataset": "ML20",
       "method": "SlopeOne",
-      "component": null
+      "component": "ratings.json"
     },
     {
       "task": "X01",
       "dataset": "ML20",
       "method": "UserKNN-Means",
-      "component": null
+      "component": "ratings.json"
     },
     {
       "task": "X02",
       "dataset": "CI",
       "method": "Bias",
-      "component": null
+      "component": "ratings.json"
     },
     {
       "task": "X02",
       "dataset": "CI",
       "method": "BiasedMF",
-      "component": null
+      "component": "ratings.json"
     },
     {
       "task": "X02",
       "dataset": "CI",
       "method": "SVD++",
-      "component": null
+      "component": "ratings.json"
     },
     {
       "task": "X02",
@@ -2917,19 +2935,19 @@
       "task": "X02",
       "dataset": "EP",
       "method": "Bias",
-      "component": null
+      "component": "ratings.json"
     },
     {
       "task": "X02",
       "dataset": "EP",
       "method": "BiasedMF",
-      "component": null
+      "component": "ratings.json"
     },
     {
       "task": "X02",
       "dataset": "EP",
       "method": "SVD++",
-      "component": null
+      "component": "ratings.json"
     },
     {
       "task": "X02",
@@ -2947,109 +2965,109 @@
       "task": "X03",
       "dataset": "DP",
       "method": "Bias",
-      "component": null
+      "component": "ratings.json"
     },
     {
       "task": "X03",
       "dataset": "DP",
       "method": "BiasedMF",
-      "component": null
+      "component": "ratings.json"
     },
     {
       "task": "X03",
       "dataset": "DP",
       "method": "ContextFM",
-      "component": null
+      "component": "ratings.json"
     },
     {
       "task": "X03",
       "dataset": "DP",
       "method": "FM",
-      "component": null
+      "component": "ratings.json"
     },
     {
       "task": "X03",
       "dataset": "DP",
       "method": "NeuCMFi",
-      "component": null
+      "component": "ratings.json"
     },
     {
       "task": "X03",
       "dataset": "TR",
       "method": "Bias",
-      "component": null
+      "component": "ratings.json"
     },
     {
       "task": "X03",
       "dataset": "TR",
       "method": "BiasedMF",
-      "component": null
+      "component": "ratings.json"
     },
     {
       "task": "X03",
       "dataset": "TR",
       "method": "ContextFM",
-      "component": null
+      "component": "ratings.json"
     },
     {
       "task": "X03",
       "dataset": "TR",
       "method": "FM",
-      "component": null
+      "component": "ratings.json"
     },
     {
       "task": "X03",
       "dataset": "TR",
       "method": "NeuCMFi",
-      "component": null
+      "component": "ratings.json"
     },
     {
       "task": "X04",
       "dataset": "OT",
       "method": "Bias",
-      "component": null
+      "component": "ratings.json"
     },
     {
       "task": "X04",
       "dataset": "OT",
       "method": "BiasedMF",
-      "component": null
+      "component": "ratings.json"
     },
     {
       "task": "X04",
       "dataset": "OT",
       "method": "IndNeuMF",
-      "component": null
+      "component": "ratings.json"
     },
     {
       "task": "X04",
       "dataset": "OT",
       "method": "MONeuMF",
-      "component": null
+      "component": "ratings.json"
     },
     {
       "task": "X04",
       "dataset": "YM",
       "method": "Bias",
-      "component": null
+      "component": "ratings.json"
     },
     {
       "task": "X04",
       "dataset": "YM",
       "method": "BiasedMF",
-      "component": null
+      "component": "ratings.json"
     },
     {
       "task": "X04",
       "dataset": "YM",
       "method": "IndNeuMF",
-      "component": null
+      "component": "ratings.json"
     },
     {
       "task": "X04",
       "dataset": "YM",
       "method": "MONeuMF",
-      "component": null
+      "component": "ratings.json"
     },
     {
       "task": "X05",
@@ -3163,67 +3181,67 @@
       "task": "X06",
       "dataset": "CO",
       "method": "Bias",
-      "component": null
+      "component": "target.json"
     },
     {
       "task": "X06",
       "dataset": "CO",
       "method": "IPS-MF",
-      "component": null
+      "component": "target.json"
     },
     {
       "task": "X06",
       "dataset": "CO",
       "method": "MF-Naive",
-      "component": null
+      "component": "target.json"
     },
     {
       "task": "X06",
       "dataset": "Y3",
       "method": "Bias",
-      "component": null
+      "component": "target.json"
     },
     {
       "task": "X06",
       "dataset": "Y3",
       "method": "IPS-MF",
-      "component": null
+      "component": "target.json"
     },
     {
       "task": "X06",
       "dataset": "Y3",
       "method": "MF-Naive",
-      "component": null
+      "component": "target.json"
     },
     {
       "task": "X07",
       "dataset": "OB",
       "method": "GreedyPolicy",
-      "component": null
+      "component": "bandit.json"
     },
     {
       "task": "X07",
       "dataset": "OB",
       "method": "LinUCB",
-      "component": null
+      "component": "bandit.json"
     },
     {
       "task": "X07",
       "dataset": "OB",
       "method": "SoftmaxPolicy",
-      "component": null
+      "component": "bandit.json"
     },
     {
       "task": "X07",
       "dataset": "OB",
       "method": "UniformPolicy",
-      "component": null
+      "component": "bandit.json"
     },
     {
       "task": "X08",
       "dataset": "KS",
       "method": "DDPG",
-      "component": null
+      "component": "policy.json"
     },
     {
       "task": "X08",

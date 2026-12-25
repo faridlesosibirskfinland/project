@@ -1,0 +1,812 @@
+[
+  {
+    "task": "X01",
+    "profile": "ML100",
+    "method": "GlobalMean",
+    "resume": false,
+    "parts": [
+      3049,
+      1017,
+      1017
+    ],
+    "pairs": [
+      3049,
+      1017,
+      1017
+    ],
+    "columns": 1,
+    "invariant": true
+  },
+  {
+    "task": "X01",
+    "profile": "ML100",
+    "method": "Bias",
+    "resume": false,
+    "parts": [
+      3049,
+      1017,
+      1017
+    ],
+    "pairs": [
+      3049,
+      1017,
+      1017
+    ],
+    "columns": 1,
+    "invariant": true
+  },
+  {
+    "task": "X01",
+    "profile": "ML100",
+    "method": "BiasedMF",
+    "resume": true,
+    "parts": [
+      3049,
+      1017,
+      1017
+    ],
+    "pairs": [
+      3049,
+      1017,
+      1017
+    ],
+    "columns": 1,
+    "invariant": true
+  },
+  {
+    "task": "X01",
+    "profile": "ML100",
+    "method": "UserKNN-Means",
+    "resume": false,
+    "parts": [
+      3049,
+      1017,
+      1017
+    ],
+    "pairs": [
+      3049,
+      1017,
+      1017
+    ],
+    "columns": 1,
+    "invariant": true
+  },
+  {
+    "task": "X01",
+    "profile": "ML100",
+    "method": "ItemKNN-Means",
+    "resume": false,
+    "parts": [
+      3049,
+      1017,
+      1017
+    ],
+    "pairs": [
+      3049,
+      1017,
+      1017
+    ],
+    "columns": 1,
+    "invariant": true
+  },
+  {
+    "task": "X01",
+    "profile": "ML100",
+    "method": "SlopeOne",
+    "resume": false,
+    "parts": [
+      3049,
+      1017,
+      1017
+    ],
+    "pairs": [
+      3049,
+      1017,
+      1017
+    ],
+    "columns": 1,
+    "invariant": true
+  },
+  {
+    "task": "X01",
+    "profile": "ML100",
+    "method": "SVD++",
+    "resume": true,
+    "parts": [
+      3049,
+      1017,
+      1017
+    ],
+    "pairs": [
+      3049,
+      1017,
+      1017
+    ],
+    "columns": 1,
+    "invariant": true
+  },
+  {
+    "task": "X01",
+    "profile": "ML1",
+    "method": "GlobalMean",
+    "resume": false,
+    "parts": [
+      3645,
+      1215,
+      1216
+    ],
+    "pairs": [
+      3645,
+      1215,
+      1216
+    ],
+    "columns": 1,
+    "invariant": true
+  },
+  {
+    "task": "X01",
+    "profile": "ML1",
+    "method": "Bias",
+    "resume": false,
+    "parts": [
+      3645,
+      1215,
+      1216
+    ],
+    "pairs": [
+      3645,
+      1215,
+      1216
+    ],
+    "columns": 1,
+    "invariant": true
+  },
+  {
+    "task": "X01",
+    "profile": "ML1",
+    "method": "BiasedMF",
+    "resume": false,
+    "parts": [
+      3645,
+      1215,
+      1216
+    ],
+    "pairs": [
+      3645,
+      1215,
+      1216
+    ],
+    "columns": 1,
+    "invariant": true
+  },
+  {
+    "task": "X01",
+    "profile": "ML1",
+    "method": "UserKNN-Means",
+    "resume": false,
+    "parts": [
+      3645,
+      1215,
+      1216
+    ],
+    "pairs": [
+      3645,
+      1215,
+      1216
+    ],
+    "columns": 1,
+    "invariant": true
+  },
+  {
+    "task": "X01",
+    "profile": "ML1",
+    "method": "ItemKNN-Means",
+    "resume": false,
+    "parts": [
+      3645,
+      1215,
+      1216
+    ],
+    "pairs": [
+      3645,
+      1215,
+      1216
+    ],
+    "columns": 1,
+    "invariant": true
+  },
+  {
+    "task": "X01",
+    "profile": "ML1",
+    "method": "SlopeOne",
+    "resume": false,
+    "parts": [
+      3645,
+      1215,
+      1216
+    ],
+    "pairs": [
+      3645,
+      1215,
+      1216
+    ],
+    "columns": 1,
+    "invariant": true
+  },
+  {
+    "task": "X01",
+    "profile": "ML1",
+    "method": "SVD++",
+    "resume": false,
+    "parts": [
+      3645,
+      1215,
+      1216
+    ],
+    "pairs": [
+      3645,
+      1215,
+      1216
+    ],
+    "columns": 1,
+    "invariant": true
+  },
+  {
+    "task": "X01",
+    "profile": "ML20",
+    "method": "GlobalMean",
+    "resume": false,
+    "parts": [
+      3142,
+      1048,
+      1048
+    ],
+    "pairs": [
+      3142,
+      1048,
+      1048
+    ],
+    "columns": 1,
+    "invariant": true
+  },
+  {
+    "task": "X01",
+    "profile": "ML20",
+    "method": "Bias",
+    "resume": false,
+    "parts": [
+      3142,
+      1048,
+      1048
+    ],
+    "pairs": [
+      3142,
+      1048,
+      1048
+    ],
+    "columns": 1,
+    "invariant": true
+  },
+  {
+    "task": "X01",
+    "profile": "ML20",
+    "method": "BiasedMF",
+    "resume": false,
+    "parts": [
+      3142,
+      1048,
+      1048
+    ],
+    "pairs": [
+      3142,
+      1048,
+      1048
+    ],
+    "columns": 1,
+    "invariant": true
+  },
+  {
+    "task": "X01",
+    "profile": "ML20",
+    "method": "UserKNN-Means",
+    "resume": false,
+    "parts": [
+      3142,
+      1048,
+      1048
+    ],
+    "pairs": [
+      3142,
+      1048,
+      1048
+    ],
+    "columns": 1,
+    "invariant": true
+  },
+  {
+    "task": "X01",
+    "profile": "ML20",
+    "method": "ItemKNN-Means",
+    "resume": false,
+    "parts": [
+      3142,
+      1048,
+      1048
+    ],
+    "pairs": [
+      3142,
+      1048,
+      1048
+    ],
+    "columns": 1,
+    "invariant": true
+  },
+  {
+    "task": "X01",
+    "profile": "ML20",
+    "method": "SlopeOne",
+    "resume": false,
+    "parts": [
+      3142,
+      1048,
+      1048
+    ],
+    "pairs": [
+      3142,
+      1048,
+      1048
+    ],
+    "columns": 1,
+    "invariant": true
+  },
+  {
+    "task": "X01",
+    "profile": "ML20",
+    "method": "SVD++",
+    "resume": false,
+    "parts": [
+      3142,
+      1048,
+      1048
+    ],
+    "pairs": [
+      3142,
+      1048,
+      1048
+    ],
+    "columns": 1,
+    "invariant": true
+  },
+  {
+    "task": "X02",
+    "profile": "CI",
+    "method": "Bias",
+    "resume": false,
+    "parts": [
+      991,
+      331,
+      331
+    ],
+    "pairs": [
+      991,
+      331,
+      331
+    ],
+    "columns": 1,
+    "invariant": true
+  },
+  {
+    "task": "X02",
+    "profile": "CI",
+    "method": "BiasedMF",
+    "resume": false,
+    "parts": [
+      991,
+      331,
+      331
+    ],
+    "pairs": [
+      991,
+      331,
+      331
+    ],
+    "columns": 1,
+    "invariant": true
+  },
+  {
+    "task": "X02",
+    "profile": "CI",
+    "method": "SVD++",
+    "resume": false,
+    "parts": [
+      991,
+      331,
+      331
+    ],
+    "pairs": [
+      991,
+      331,
+      331
+    ],
+    "columns": 1,
+    "invariant": true
+  },
+  {
+    "task": "X02",
+    "profile": "EP",
+    "method": "Bias",
+    "resume": false,
+    "parts": [
+      1157,
+      386,
+      386
+    ],
+    "pairs": [
+      1157,
+      386,
+      386
+    ],
+    "columns": 1,
+    "invariant": true
+  },
+  {
+    "task": "X02",
+    "profile": "EP",
+    "method": "BiasedMF",
+    "resume": false,
+    "parts": [
+      1157,
+      386,
+      386
+    ],
+    "pairs": [
+      1157,
+      386,
+      386
+    ],
+    "columns": 1,
+    "invariant": true
+  },
+  {
+    "task": "X02",
+    "profile": "EP",
+    "method": "SVD++",
+    "resume": false,
+    "parts": [
+      1157,
+      386,
+      386
+    ],
+    "pairs": [
+      1157,
+      386,
+      386
+    ],
+    "columns": 1,
+    "invariant": true
+  },
+  {
+    "task": "X03",
+    "profile": "DP",
+    "method": "Bias",
+    "resume": false,
+    "parts": [
+      2625,
+      861,
+      869
+    ],
+    "pairs": [
+      681,
+      227,
+      227
+    ],
+    "columns": 1,
+    "invariant": true
+  },
+  {
+    "task": "X03",
+    "profile": "DP",
+    "method": "BiasedMF",
+    "resume": false,
+    "parts": [
+      2625,
+      861,
+      869
+    ],
+    "pairs": [
+      681,
+      227,
+      227
+    ],
+    "columns": 1,
+    "invariant": true
+  },
+  {
+    "task": "X03",
+    "profile": "DP",
+    "method": "FM",
+    "resume": false,
+    "parts": [
+      2625,
+      861,
+      869
+    ],
+    "pairs": [
+      681,
+      227,
+      227
+    ],
+    "columns": 1,
+    "invariant": true
+  },
+  {
+    "task": "X03",
+    "profile": "DP",
+    "method": "ContextFM",
+    "resume": true,
+    "parts": [
+      2625,
+      861,
+      869
+    ],
+    "pairs": [
+      681,
+      227,
+      227
+    ],
+    "columns": 1,
+    "invariant": true
+  },
+  {
+    "task": "X03",
+    "profile": "DP",
+    "method": "NeuCMFi",
+    "resume": true,
+    "parts": [
+      2625,
+      861,
+      869
+    ],
+    "pairs": [
+      681,
+      227,
+      227
+    ],
+    "columns": 1,
+    "invariant": true
+  },
+  {
+    "task": "X03",
+    "profile": "TR",
+    "method": "Bias",
+    "resume": false,
+    "parts": [
+      278,
+      100,
+      92
+    ],
+    "pairs": [
+      262,
+      88,
+      88
+    ],
+    "columns": 1,
+    "invariant": true
+  },
+  {
+    "task": "X03",
+    "profile": "TR",
+    "method": "BiasedMF",
+    "resume": false,
+    "parts": [
+      278,
+      100,
+      92
+    ],
+    "pairs": [
+      262,
+      88,
+      88
+    ],
+    "columns": 1,
+    "invariant": true
+  },
+  {
+    "task": "X03",
+    "profile": "TR",
+    "method": "FM",
+    "resume": false,
+    "parts": [
+      278,
+      100,
+      92
+    ],
+    "pairs": [
+      262,
+      88,
+      88
+    ],
+    "columns": 1,
+    "invariant": true
+  },
+  {
+    "task": "X03",
+    "profile": "TR",
+    "method": "ContextFM",
+    "resume": false,
+    "parts": [
+      278,
+      100,
+      92
+    ],
+    "pairs": [
+      262,
+      88,
+      88
+    ],
+    "columns": 1,
+    "invariant": true
+  },
+  {
+    "task": "X03",
+    "profile": "TR",
+    "method": "NeuCMFi",
+    "resume": false,
+    "parts": [
+      278,
+      100,
+      92
+    ],
+    "pairs": [
+      262,
+      88,
+      88
+    ],
+    "columns": 1,
+    "invariant": true
+  },
+  {
+    "task": "X04",
+    "profile": "YM",
+    "method": "Bias",
+    "resume": false,
+    "parts": [
+      1386,
+      462,
+      463
+    ],
+    "pairs": [
+      1386,
+      462,
+      463
+    ],
+    "columns": 1,
+    "invariant": true
+  },
+  {
+    "task": "X04",
+    "profile": "YM",
+    "method": "BiasedMF",
+    "resume": false,
+    "parts": [
+      1386,
+      462,
+      463
+    ],
+    "pairs": [
+      1386,
+      462,
+      463
+    ],
+    "columns": 1,
+    "invariant": true
+  },
+  {
+    "task": "X04",
+    "profile": "YM",
+    "method": "IndNeuMF",
+    "resume": true,
+    "parts": [
+      1386,
+      462,
+      463
+    ],
+    "pairs": [
+      1386,
+      462,
+      463
+    ],
+    "columns": 5,
+    "invariant": true
+  },
+  {
+    "task": "X04",
+    "profile": "YM",
+    "method": "MONeuMF",
+    "resume": true,
+    "parts": [
+      1386,
+      462,
+      463
+    ],
+    "pairs": [
+      1386,
+      462,
+      463
+    ],
+    "columns": 5,
+    "invariant": true
+  },
+  {
+    "task": "X04",
+    "profile": "OT",
+    "method": "Bias",
+    "resume": false,
+    "parts": [
+      8589,
+      2824,
+      2910
+    ],
+    "pairs": [
+      1290,
+      430,
+      431
+    ],
+    "columns": 1,
+    "invariant": true
+  },
+  {
+    "task": "X04",
+    "profile": "OT",
+    "method": "BiasedMF",
+    "resume": false,
+    "parts": [
+      8589,
+      2824,
+      2910
+    ],
+    "pairs": [
+      1290,
+      430,
+      431
+    ],
+    "columns": 1,
+    "invariant": true
+  },
+  {
+    "task": "X04",
+    "profile": "OT",
+    "method": "IndNeuMF",
+    "resume": false,
+    "parts": [
+      8589,
+      2824,
+      2910
+    ],
+    "pairs": [
+      1290,
+      430,
+      431
+    ],
+    "columns": 5,
+    "invariant": true
+  },
+  {
+    "task": "X04",
+    "profile": "OT",
+    "method": "MONeuMF",
+    "resume": false,
+    "parts": [
+      8589,
+      2824,
+      2910
+    ],
+    "pairs": [
+      1290,
+      430,
+      431
+    ],
+    "columns": 5,
+    "invariant": true
+  }
+]

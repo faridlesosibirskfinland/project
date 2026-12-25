@@ -29,6 +29,26 @@ for fn in ["blind.json", "coreq.json"]:
             assert r["hidden_labels"] == "INVARIANT" and min(r["groups"]) > 0
         joined[key] = fn
 assert len(joined) == 60 and len(set(k[2] for k in joined)) == 23
+extra = [
+    "graph.json",
+    "ratings.json",
+    "prefix.json",
+    "lists.json",
+    "policy.json",
+    "neural.json",
+    "bandit.json",
+    "target.json",
+]
+for fn in extra:
+    for r in load(fn):
+        key = (r["task"], r["profile"], r["method"])
+        assert key in keys and key not in joined, key
+        assert r.get("invariant") is True or r.get("check") or r.get("checks")
+        joined[key] = fn
+calls = load("contracts538.json")
+contracts = {(r["task"], r["profile"], r["method"]): r for r in calls}
+assert len(calls) == 538 and set(contracts) == keys
+assert all("error" not in r and len(r["output"]) == 64 for r in calls)
 assert len(load("origins.json")) == 8
 for d, r in load("windows.json").items():
     assert 0 < r["validation"]["eligible"] <= r["validation"]["active_positive"]
@@ -42,6 +62,41 @@ for d, r in load("windows.json").items():
 files = [
     p / n for n in ("blind.json", "coreq.json", "windows.json", "origins.json")
 ] + [p.parent / "scripts" / n for n in ("heldout.py", "ranking_core.py")]
+files += [p / n for n in extra + ["contracts538.json"]]
+files += sorted(f for f in (p.parent / "scripts").glob("*_core.py") if f not in files)
+import csv
+
+with (p / "coverage.csv").open("w", encoding="utf-8-sig", newline="") as fh:
+    w = csv.writer(fh, lineterminator="\n")
+    w.writerow(
+        [
+            "task",
+            "profile",
+            "method",
+            "contract",
+            "component",
+            "split_technical",
+            "boundary_ties",
+            "empty",
+            "remaining_method_check",
+            "admission",
+        ]
+    )
+    methods = {r["method"]: r for r in load("methods.json")}
+    for key in sorted(keys):
+        call = contracts[key]
+        w.writerow(
+            [
+                *key,
+                "OUTPUT_CHECKED",
+                joined.get(key, ""),
+                call["split"],
+                call.get("boundary_ties", ""),
+                call.get("empty", ""),
+                methods[key[2]]["check"],
+                methods[key[2]]["admission"],
+            ]
+        )
 record = dict(
     status="COMPONENT_ONLY",
     pins={f.as_posix(): hashlib.sha256(f.read_bytes()).hexdigest() for f in files},
@@ -53,4 +108,12 @@ record = dict(
 (p / "stage.json").write_text(
     json.dumps(record, ensure_ascii=False, indent=2) + "\n", encoding="utf8"
 )
-print("COMPONENT_ONLY 60/538 23/122 qualified=0")
+print(
+    "COMPONENT_ONLY",
+    len(joined),
+    len(set(k[2] for k in joined)),
+    "tasks",
+    len(set(k[0] for k in joined)),
+    "profiles",
+    len(set(k[1] for k in joined)),
+)

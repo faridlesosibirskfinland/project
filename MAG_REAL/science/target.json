@@ -1,0 +1,64 @@
+[
+  {
+    "profile": "CO",
+    "task": "X06",
+    "method": "Bias",
+    "check": "TRAIN_ONLY"
+  },
+  {
+    "profile": "CO",
+    "task": "X06",
+    "method": "MF-Naive",
+    "check": "NORMAL_EQUATION_ONLY"
+  },
+  {
+    "profile": "CO",
+    "task": "X06",
+    "method": "IPS-MF",
+    "check": "NORMAL_EQUATION_ONLY"
+  },
+  {
+    "profile": "Y3",
+    "task": "X06",
+    "method": "Bias",
+    "check": "TRAIN_ONLY"
+  },
+  {
+    "profile": "Y3",
+    "task": "X06",
+    "method": "MF-Naive",
+    "check": "NORMAL_EQUATION_ONLY"
+  },
+  {
+    "profile": "Y3",
+    "task": "X06",
+    "method": "IPS-MF",
+    "check": "NORMAL_EQUATION_ONLY"
+  },
+  {
+    "profile": "TM",
+    "task": "R16",
+    "method": "MostPopular",
+    "check": "PURCHASE_ONLY_NO_TIMESTAMPS"
+  },
+  {
+    "profile": "TM",
+    "task": "R16",
+    "method": "BPR-MF",
+    "check": "PURCHASE_ONLY_NO_TIMESTAMPS"
+  },
+  {
+    "profile": "RD",
+    "task": "R19",
+    "method": "MostPopular",
+    "check": "SUGGESTED_RESPONDENT_PREFIX",
+    "requests": 100
+  },
+  {
+    "profile": "RD",
+    "task": "R19",
+    "method": "MentionKNN",
+    "check": "SUGGESTED_RESPONDENT_PREFIX",
+    "requests": 100
+  }
+]

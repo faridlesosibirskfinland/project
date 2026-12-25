@@ -1,0 +1,45 @@
+[
+  {
+    "task": "X08",
+    "profile": "KS",
+    "method": "DDPG",
+    "check": "BELLMAN_AND_TARGET_ONLY",
+    "actual_terminals": false
+  },
+  {
+    "task": "R22",
+    "profile": "MP",
+    "method": "MostPopular",
+    "check": "PREFIX_ONLY",
+    "requests": 200,
+    "reachable": 191,
+    "items": 29027
+  },
+  {
+    "task": "R22",
+    "profile": "MP",
+    "method": "ItemKNN",
+    "check": "PREFIX_ONLY",
+    "requests": 200,
+    "reachable": 191,
+    "items": 29027
+  },
+  {
+    "task": "R22",
+    "profile": "MP",
+    "method": "PlaylistKNN",
+    "check": "PREFIX_ONLY",
+    "requests": 200,
+    "reachable": 191,
+    "items": 29027
+  },
+  {
+    "task": "R22",
+    "profile": "MP",
+    "method": "TrackCooccur",
+    "check": "PREFIX_ONLY",
+    "requests": 200,
+    "reachable": 191,
+    "items": 29027
+  }
+]

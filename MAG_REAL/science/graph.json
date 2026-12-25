@@ -1,0 +1,1066 @@
+[
+  {
+    "task": "R01",
+    "profile": "ML1",
+    "method": "Random",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R01"
+  },
+  {
+    "task": "R01",
+    "profile": "ML1",
+    "method": "RecentPop",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R01"
+  },
+  {
+    "task": "R01",
+    "profile": "ML1",
+    "method": "ItemKNN-BM25",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R01"
+  },
+  {
+    "task": "R01",
+    "profile": "ML1",
+    "method": "AsymKNN",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R01"
+  },
+  {
+    "task": "R01",
+    "profile": "ML1",
+    "method": "KMeans-Pop",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R01"
+  },
+  {
+    "task": "R01",
+    "profile": "ML1",
+    "method": "KMeans-UserKNN",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R01"
+  },
+  {
+    "task": "R01",
+    "profile": "ML1",
+    "method": "P3α",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R01"
+  },
+  {
+    "task": "R01",
+    "profile": "ML1",
+    "method": "RP3β",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R01"
+  },
+  {
+    "task": "R01",
+    "profile": "ML1",
+    "method": "LightGCN",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R01"
+  },
+  {
+    "task": "R01",
+    "profile": "ML20",
+    "method": "Random",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R01"
+  },
+  {
+    "task": "R01",
+    "profile": "ML20",
+    "method": "RecentPop",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R01"
+  },
+  {
+    "task": "R01",
+    "profile": "ML20",
+    "method": "ItemKNN-BM25",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R01"
+  },
+  {
+    "task": "R01",
+    "profile": "ML20",
+    "method": "AsymKNN",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R01"
+  },
+  {
+    "task": "R01",
+    "profile": "ML20",
+    "method": "KMeans-Pop",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R01"
+  },
+  {
+    "task": "R01",
+    "profile": "ML20",
+    "method": "KMeans-UserKNN",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R01"
+  },
+  {
+    "task": "R01",
+    "profile": "ML20",
+    "method": "P3α",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R01"
+  },
+  {
+    "task": "R01",
+    "profile": "ML20",
+    "method": "RP3β",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R01"
+  },
+  {
+    "task": "R01",
+    "profile": "ML20",
+    "method": "LightGCN",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R01"
+  },
+  {
+    "task": "R01",
+    "profile": "AB",
+    "method": "Random",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R01"
+  },
+  {
+    "task": "R01",
+    "profile": "AB",
+    "method": "RecentPop",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R01"
+  },
+  {
+    "task": "R01",
+    "profile": "AB",
+    "method": "ItemKNN-BM25",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R01"
+  },
+  {
+    "task": "R01",
+    "profile": "AB",
+    "method": "AsymKNN",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R01"
+  },
+  {
+    "task": "R01",
+    "profile": "AB",
+    "method": "KMeans-Pop",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R01"
+  },
+  {
+    "task": "R01",
+    "profile": "AB",
+    "method": "KMeans-UserKNN",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R01"
+  },
+  {
+    "task": "R01",
+    "profile": "AB",
+    "method": "P3α",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R01"
+  },
+  {
+    "task": "R01",
+    "profile": "AB",
+    "method": "RP3β",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R01"
+  },
+  {
+    "task": "R01",
+    "profile": "AB",
+    "method": "LightGCN",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R01"
+  },
+  {
+    "task": "R01",
+    "profile": "OR",
+    "method": "Random",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R01"
+  },
+  {
+    "task": "R01",
+    "profile": "OR",
+    "method": "RecentPop",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R01"
+  },
+  {
+    "task": "R01",
+    "profile": "OR",
+    "method": "ItemKNN-BM25",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R01"
+  },
+  {
+    "task": "R01",
+    "profile": "OR",
+    "method": "AsymKNN",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R01"
+  },
+  {
+    "task": "R01",
+    "profile": "OR",
+    "method": "KMeans-Pop",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R01"
+  },
+  {
+    "task": "R01",
+    "profile": "OR",
+    "method": "KMeans-UserKNN",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R01"
+  },
+  {
+    "task": "R01",
+    "profile": "OR",
+    "method": "P3α",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R01"
+  },
+  {
+    "task": "R01",
+    "profile": "OR",
+    "method": "RP3β",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R01"
+  },
+  {
+    "task": "R01",
+    "profile": "OR",
+    "method": "LightGCN",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R01"
+  },
+  {
+    "task": "R01",
+    "profile": "GO",
+    "method": "Random",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R01"
+  },
+  {
+    "task": "R01",
+    "profile": "GO",
+    "method": "RecentPop",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R01"
+  },
+  {
+    "task": "R01",
+    "profile": "GO",
+    "method": "ItemKNN-BM25",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R01"
+  },
+  {
+    "task": "R01",
+    "profile": "GO",
+    "method": "AsymKNN",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R01"
+  },
+  {
+    "task": "R01",
+    "profile": "GO",
+    "method": "KMeans-Pop",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R01"
+  },
+  {
+    "task": "R01",
+    "profile": "GO",
+    "method": "KMeans-UserKNN",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R01"
+  },
+  {
+    "task": "R01",
+    "profile": "GO",
+    "method": "P3α",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R01"
+  },
+  {
+    "task": "R01",
+    "profile": "GO",
+    "method": "RP3β",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R01"
+  },
+  {
+    "task": "R01",
+    "profile": "GO",
+    "method": "LightGCN",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R01"
+  },
+  {
+    "task": "R02",
+    "profile": "LF",
+    "method": "MostPopular",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R02"
+  },
+  {
+    "task": "R02",
+    "profile": "LF",
+    "method": "ItemKNN",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R02"
+  },
+  {
+    "task": "R02",
+    "profile": "LF",
+    "method": "BPR-MF",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R02"
+  },
+  {
+    "task": "R02",
+    "profile": "LF",
+    "method": "iALS",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R02"
+  },
+  {
+    "task": "R02",
+    "profile": "LF",
+    "method": "EASE",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R02"
+  },
+  {
+    "task": "R02",
+    "profile": "LF",
+    "method": "RP3β",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R02"
+  },
+  {
+    "task": "R02",
+    "profile": "LF",
+    "method": "LightGCN",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R02"
+  },
+  {
+    "task": "R02",
+    "profile": "KA",
+    "method": "MostPopular",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R02"
+  },
+  {
+    "task": "R02",
+    "profile": "KA",
+    "method": "ItemKNN",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R02"
+  },
+  {
+    "task": "R02",
+    "profile": "KA",
+    "method": "BPR-MF",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R02"
+  },
+  {
+    "task": "R02",
+    "profile": "KA",
+    "method": "iALS",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R02"
+  },
+  {
+    "task": "R02",
+    "profile": "KA",
+    "method": "EASE",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R02"
+  },
+  {
+    "task": "R02",
+    "profile": "KA",
+    "method": "RP3β",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R02"
+  },
+  {
+    "task": "R02",
+    "profile": "KA",
+    "method": "LightGCN",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R02"
+  },
+  {
+    "task": "R02",
+    "profile": "KL",
+    "method": "MostPopular",
+    "requests": 29,
+    "invariant": true,
+    "origin": "R02"
+  },
+  {
+    "task": "R02",
+    "profile": "KL",
+    "method": "ItemKNN",
+    "requests": 29,
+    "invariant": true,
+    "origin": "R02"
+  },
+  {
+    "task": "R02",
+    "profile": "KL",
+    "method": "BPR-MF",
+    "requests": 29,
+    "invariant": true,
+    "origin": "R02"
+  },
+  {
+    "task": "R02",
+    "profile": "KL",
+    "method": "iALS",
+    "requests": 29,
+    "invariant": true,
+    "origin": "R02"
+  },
+  {
+    "task": "R02",
+    "profile": "KL",
+    "method": "EASE",
+    "requests": 29,
+    "invariant": true,
+    "origin": "R02"
+  },
+  {
+    "task": "R02",
+    "profile": "KL",
+    "method": "RP3β",
+    "requests": 29,
+    "invariant": true,
+    "origin": "R02"
+  },
+  {
+    "task": "R02",
+    "profile": "KL",
+    "method": "LightGCN",
+    "requests": 29,
+    "invariant": true,
+    "origin": "R02"
+  },
+  {
+    "task": "R02",
+    "profile": "KY",
+    "method": "MostPopular",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R02"
+  },
+  {
+    "task": "R02",
+    "profile": "KY",
+    "method": "ItemKNN",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R02"
+  },
+  {
+    "task": "R02",
+    "profile": "KY",
+    "method": "BPR-MF",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R02"
+  },
+  {
+    "task": "R02",
+    "profile": "KY",
+    "method": "iALS",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R02"
+  },
+  {
+    "task": "R02",
+    "profile": "KY",
+    "method": "EASE",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R02"
+  },
+  {
+    "task": "R02",
+    "profile": "KY",
+    "method": "RP3β",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R02"
+  },
+  {
+    "task": "R02",
+    "profile": "KY",
+    "method": "LightGCN",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R02"
+  },
+  {
+    "task": "R03",
+    "profile": "ML1",
+    "method": "MostPopular",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R03"
+  },
+  {
+    "task": "R03",
+    "profile": "ML1",
+    "method": "ItemKNN",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R03"
+  },
+  {
+    "task": "R03",
+    "profile": "ML1",
+    "method": "BPR-MF",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R03"
+  },
+  {
+    "task": "R03",
+    "profile": "ML1",
+    "method": "GenreCos",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R03"
+  },
+  {
+    "task": "R03",
+    "profile": "ML20",
+    "method": "MostPopular",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R03"
+  },
+  {
+    "task": "R03",
+    "profile": "ML20",
+    "method": "ItemKNN",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R03"
+  },
+  {
+    "task": "R03",
+    "profile": "ML20",
+    "method": "BPR-MF",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R03"
+  },
+  {
+    "task": "R03",
+    "profile": "ML20",
+    "method": "GenreCos",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R03"
+  },
+  {
+    "task": "R04",
+    "profile": "AB",
+    "method": "MostPopular",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R04"
+  },
+  {
+    "task": "R04",
+    "profile": "AB",
+    "method": "ItemKNN",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R04"
+  },
+  {
+    "task": "R04",
+    "profile": "AB",
+    "method": "BPR-MF",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R04"
+  },
+  {
+    "task": "R04",
+    "profile": "AS",
+    "method": "MostPopular",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R04"
+  },
+  {
+    "task": "R04",
+    "profile": "AS",
+    "method": "ItemKNN",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R04"
+  },
+  {
+    "task": "R04",
+    "profile": "AS",
+    "method": "BPR-MF",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R04"
+  },
+  {
+    "task": "R04",
+    "profile": "AZ",
+    "method": "MostPopular",
+    "requests": 44,
+    "invariant": true,
+    "origin": "R04"
+  },
+  {
+    "task": "R04",
+    "profile": "AZ",
+    "method": "ItemKNN",
+    "requests": 44,
+    "invariant": true,
+    "origin": "R04"
+  },
+  {
+    "task": "R04",
+    "profile": "AZ",
+    "method": "BPR-MF",
+    "requests": 44,
+    "invariant": true,
+    "origin": "R04"
+  },
+  {
+    "task": "R05",
+    "profile": "ML100",
+    "method": "MostPopular",
+    "requests": 8,
+    "invariant": true,
+    "origin": "R05"
+  },
+  {
+    "task": "R05",
+    "profile": "ML100",
+    "method": "Random",
+    "requests": 8,
+    "invariant": true,
+    "origin": "R05"
+  },
+  {
+    "task": "R05",
+    "profile": "ML1",
+    "method": "MostPopular",
+    "requests": 8,
+    "invariant": true,
+    "origin": "R05"
+  },
+  {
+    "task": "R05",
+    "profile": "ML1",
+    "method": "Random",
+    "requests": 8,
+    "invariant": true,
+    "origin": "R05"
+  },
+  {
+    "task": "R06",
+    "profile": "ML1",
+    "method": "Random",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R06"
+  },
+  {
+    "task": "R06",
+    "profile": "ML1",
+    "method": "MostPopular",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R06"
+  },
+  {
+    "task": "R06",
+    "profile": "ML1",
+    "method": "GenreCos",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R06"
+  },
+  {
+    "task": "R06",
+    "profile": "ML20",
+    "method": "Random",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R06"
+  },
+  {
+    "task": "R06",
+    "profile": "ML20",
+    "method": "MostPopular",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R06"
+  },
+  {
+    "task": "R06",
+    "profile": "ML20",
+    "method": "GenreCos",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R06"
+  },
+  {
+    "task": "R14",
+    "profile": "KA",
+    "method": "MostPopular",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R02"
+  },
+  {
+    "task": "R14",
+    "profile": "KA",
+    "method": "BPR-MF",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R02"
+  },
+  {
+    "task": "R14",
+    "profile": "KA",
+    "method": "LightGCN",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R02"
+  },
+  {
+    "task": "R14",
+    "profile": "KL",
+    "method": "MostPopular",
+    "requests": 29,
+    "invariant": true,
+    "origin": "R02"
+  },
+  {
+    "task": "R14",
+    "profile": "KL",
+    "method": "BPR-MF",
+    "requests": 29,
+    "invariant": true,
+    "origin": "R02"
+  },
+  {
+    "task": "R14",
+    "profile": "KL",
+    "method": "LightGCN",
+    "requests": 29,
+    "invariant": true,
+    "origin": "R02"
+  },
+  {
+    "task": "R14",
+    "profile": "KY",
+    "method": "MostPopular",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R02"
+  },
+  {
+    "task": "R14",
+    "profile": "KY",
+    "method": "BPR-MF",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R02"
+  },
+  {
+    "task": "R14",
+    "profile": "KY",
+    "method": "LightGCN",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R02"
+  },
+  {
+    "task": "R15",
+    "profile": "MB",
+    "method": "MostPopular",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R15"
+  },
+  {
+    "task": "R15",
+    "profile": "MB",
+    "method": "BPR-MF",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R15"
+  },
+  {
+    "task": "R15",
+    "profile": "MB",
+    "method": "LightGCN",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R15"
+  },
+  {
+    "task": "R15",
+    "profile": "MS",
+    "method": "MostPopular",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R15"
+  },
+  {
+    "task": "R15",
+    "profile": "MS",
+    "method": "BPR-MF",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R15"
+  },
+  {
+    "task": "R15",
+    "profile": "MS",
+    "method": "LightGCN",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R15"
+  },
+  {
+    "task": "R17",
+    "profile": "CD",
+    "method": "MostPopular",
+    "requests": 45,
+    "invariant": true,
+    "origin": "R17"
+  },
+  {
+    "task": "R17",
+    "profile": "CD",
+    "method": "BPR-MF",
+    "requests": 45,
+    "invariant": true,
+    "origin": "R17"
+  },
+  {
+    "task": "R17",
+    "profile": "DC",
+    "method": "MostPopular",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R17"
+  },
+  {
+    "task": "R17",
+    "profile": "DC",
+    "method": "BPR-MF",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R17"
+  },
+  {
+    "task": "R23",
+    "profile": "ML1",
+    "method": "MostPopular",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R03"
+  },
+  {
+    "task": "R23",
+    "profile": "ML1",
+    "method": "ItemKNN",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R03"
+  },
+  {
+    "task": "R23",
+    "profile": "ML1",
+    "method": "iALS",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R23"
+  },
+  {
+    "task": "R23",
+    "profile": "ML1",
+    "method": "BPR-MF",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R03"
+  },
+  {
+    "task": "R23",
+    "profile": "ML1",
+    "method": "EASE",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R23"
+  },
+  {
+    "task": "R23",
+    "profile": "ML1",
+    "method": "LightGCN",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R01"
+  },
+  {
+    "task": "R23",
+    "profile": "ML1",
+    "method": "GenreCos",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R03"
+  },
+  {
+    "task": "R23",
+    "profile": "ML20",
+    "method": "MostPopular",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R03"
+  },
+  {
+    "task": "R23",
+    "profile": "ML20",
+    "method": "ItemKNN",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R03"
+  },
+  {
+    "task": "R23",
+    "profile": "ML20",
+    "method": "iALS",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R23"
+  },
+  {
+    "task": "R23",
+    "profile": "ML20",
+    "method": "BPR-MF",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R03"
+  },
+  {
+    "task": "R23",
+    "profile": "ML20",
+    "method": "EASE",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R23"
+  },
+  {
+    "task": "R23",
+    "profile": "ML20",
+    "method": "LightGCN",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R01"
+  },
+  {
+    "task": "R23",
+    "profile": "ML20",
+    "method": "GenreCos",
+    "requests": 64,
+    "invariant": true,
+    "origin": "R03"
+  }
+]

@@ -1,0 +1,79 @@
+[
+  {
+    "task": "R13",
+    "profile": "UR",
+    "method": "MostPopular",
+    "empty": 4,
+    "check": "RULE_ONLY"
+  },
+  {
+    "task": "R13",
+    "profile": "UR",
+    "method": "FeasiblePop",
+    "empty": 4,
+    "check": "RULE_ONLY"
+  },
+  {
+    "task": "R13",
+    "profile": "UR",
+    "method": "RuleFilter",
+    "empty": 4,
+    "check": "RULE_ONLY"
+  },
+  {
+    "task": "R18",
+    "profile": "WE",
+    "method": "MeanGroup",
+    "groups": 64,
+    "check": "MEMBER_ORDER"
+  },
+  {
+    "task": "R18",
+    "profile": "WE",
+    "method": "LeastMisery",
+    "groups": 64,
+    "check": "MEMBER_ORDER"
+  },
+  {
+    "task": "R21",
+    "profile": "ML1",
+    "method": "OriginalOrder",
+    "check": "FULL_IDCG",
+    "requests": 39
+  },
+  {
+    "task": "R21",
+    "profile": "ML1",
+    "method": "LongTail-xQuAD",
+    "check": "FULL_IDCG",
+    "requests": 39
+  },
+  {
+    "task": "R21",
+    "profile": "ML1",
+    "method": "MMR",
+    "check": "FULL_IDCG",
+    "requests": 39
+  },
+  {
+    "task": "R21",
+    "profile": "ML20",
+    "method": "OriginalOrder",
+    "check": "FULL_IDCG",
+    "requests": 34
+  },
+  {
+    "task": "R21",
+    "profile": "ML20",
+    "method": "LongTail-xQuAD",
+    "check": "FULL_IDCG",
+    "requests": 34
+  },
+  {
+    "task": "R21",
+    "profile": "ML20",
+    "method": "MMR",
+    "check": "FULL_IDCG",
+    "requests": 34
+  }
+]

@@ -1,0 +1,289 @@
+[
+  {
+    "task": "R01",
+    "profile": "ML1",
+    "method": "NeuMF",
+    "check": "SEPARATE_GMF_MLP",
+    "records": 4299
+  },
+  {
+    "task": "R01",
+    "profile": "ML1",
+    "method": "MultiDAE",
+    "check": "MULTINOMIAL_KL",
+    "records": 64
+  },
+  {
+    "task": "R01",
+    "profile": "ML1",
+    "method": "MultiVAE",
+    "check": "MULTINOMIAL_KL",
+    "records": 64
+  },
+  {
+    "task": "R01",
+    "profile": "ML20",
+    "method": "NeuMF",
+    "check": "SEPARATE_GMF_MLP",
+    "records": 3053
+  },
+  {
+    "task": "R01",
+    "profile": "ML20",
+    "method": "MultiDAE",
+    "check": "MULTINOMIAL_KL",
+    "records": 64
+  },
+  {
+    "task": "R01",
+    "profile": "ML20",
+    "method": "MultiVAE",
+    "check": "MULTINOMIAL_KL",
+    "records": 64
+  },
+  {
+    "task": "R01",
+    "profile": "AB",
+    "method": "NeuMF",
+    "check": "SEPARATE_GMF_MLP",
+    "records": 190
+  },
+  {
+    "task": "R01",
+    "profile": "AB",
+    "method": "MultiDAE",
+    "check": "MULTINOMIAL_KL",
+    "records": 64
+  },
+  {
+    "task": "R01",
+    "profile": "AB",
+    "method": "MultiVAE",
+    "check": "MULTINOMIAL_KL",
+    "records": 64
+  },
+  {
+    "task": "R01",
+    "profile": "OR",
+    "method": "NeuMF",
+    "check": "SEPARATE_GMF_MLP",
+    "records": 2499
+  },
+  {
+    "task": "R01",
+    "profile": "OR",
+    "method": "MultiDAE",
+    "check": "MULTINOMIAL_KL",
+    "records": 64
+  },
+  {
+    "task": "R01",
+    "profile": "OR",
+    "method": "MultiVAE",
+    "check": "MULTINOMIAL_KL",
+    "records": 64
+  },
+  {
+    "task": "R01",
+    "profile": "GO",
+    "method": "NeuMF",
+    "check": "SEPARATE_GMF_MLP",
+    "records": 1039
+  },
+  {
+    "task": "R01",
+    "profile": "GO",
+    "method": "MultiDAE",
+    "check": "MULTINOMIAL_KL",
+    "records": 64
+  },
+  {
+    "task": "R01",
+    "profile": "GO",
+    "method": "MultiVAE",
+    "check": "MULTINOMIAL_KL",
+    "records": 64
+  },
+  {
+    "task": "R02",
+    "profile": "LF",
+    "method": "MultiVAE",
+    "check": "MULTINOMIAL_KL",
+    "records": 64
+  },
+  {
+    "task": "R02",
+    "profile": "KA",
+    "method": "MultiVAE",
+    "check": "MULTINOMIAL_KL",
+    "records": 64
+  },
+  {
+    "task": "R02",
+    "profile": "KL",
+    "method": "MultiVAE",
+    "check": "MULTINOMIAL_KL",
+    "records": 40
+  },
+  {
+    "task": "R02",
+    "profile": "KY",
+    "method": "MultiVAE",
+    "check": "MULTINOMIAL_KL",
+    "records": 64
+  },
+  {
+    "task": "R07",
+    "profile": "ML1",
+    "method": "GRU4Rec",
+    "check": "FUTURE_TOKEN_AND_BATCH_RESET",
+    "records": 31
+  },
+  {
+    "task": "R07",
+    "profile": "ML1",
+    "method": "SASRec",
+    "check": "FUTURE_TOKEN_AND_BATCH_RESET",
+    "records": 31
+  },
+  {
+    "task": "R07",
+    "profile": "AB",
+    "method": "GRU4Rec",
+    "check": "FUTURE_TOKEN_AND_BATCH_RESET",
+    "records": 26
+  },
+  {
+    "task": "R07",
+    "profile": "AB",
+    "method": "SASRec",
+    "check": "FUTURE_TOKEN_AND_BATCH_RESET",
+    "records": 26
+  },
+  {
+    "task": "R07",
+    "profile": "AS",
+    "method": "GRU4Rec",
+    "check": "FUTURE_TOKEN_AND_BATCH_RESET",
+    "records": 32
+  },
+  {
+    "task": "R07",
+    "profile": "AS",
+    "method": "SASRec",
+    "check": "FUTURE_TOKEN_AND_BATCH_RESET",
+    "records": 32
+  },
+  {
+    "task": "R07",
+    "profile": "AT",
+    "method": "GRU4Rec",
+    "check": "FUTURE_TOKEN_AND_BATCH_RESET",
+    "records": 26
+  },
+  {
+    "task": "R07",
+    "profile": "AT",
+    "method": "SASRec",
+    "check": "FUTURE_TOKEN_AND_BATCH_RESET",
+    "records": 26
+  },
+  {
+    "task": "R08",
+    "profile": "AB",
+    "method": "SASRec",
+    "check": "FUTURE_TOKEN_AND_BATCH_RESET",
+    "records": 26
+  },
+  {
+    "task": "R08",
+    "profile": "AS",
+    "method": "SASRec",
+    "check": "FUTURE_TOKEN_AND_BATCH_RESET",
+    "records": 32
+  },
+  {
+    "task": "R08",
+    "profile": "AT",
+    "method": "SASRec",
+    "check": "FUTURE_TOKEN_AND_BATCH_RESET",
+    "records": 26
+  },
+  {
+    "task": "R09",
+    "profile": "YC",
+    "method": "GRU4Rec",
+    "check": "FUTURE_TOKEN_AND_BATCH_RESET",
+    "records": 48
+  },
+  {
+    "task": "R09",
+    "profile": "YC",
+    "method": "SASRec",
+    "check": "FUTURE_TOKEN_AND_BATCH_RESET",
+    "records": 48
+  },
+  {
+    "task": "R09",
+    "profile": "DG",
+    "method": "GRU4Rec",
+    "check": "FUTURE_TOKEN_AND_BATCH_RESET",
+    "records": 48
+  },
+  {
+    "task": "R09",
+    "profile": "DG",
+    "method": "SASRec",
+    "check": "FUTURE_TOKEN_AND_BATCH_RESET",
+    "records": 48
+  },
+  {
+    "task": "R12",
+    "profile": "NY",
+    "method": "SASRec",
+    "check": "FUTURE_TOKEN_AND_BATCH_RESET",
+    "records": 48
+  },
+  {
+    "task": "R12",
+    "profile": "TK",
+    "method": "SASRec",
+    "check": "FUTURE_TOKEN_AND_BATCH_RESET",
+    "records": 48
+  },
+  {
+    "task": "R12",
+    "profile": "GO",
+    "method": "SASRec",
+    "check": "FUTURE_TOKEN_AND_BATCH_RESET",
+    "records": 48
+  },
+  {
+    "task": "R23",
+    "profile": "ML1",
+    "method": "MultiVAE",
+    "check": "MULTINOMIAL_KL",
+    "records": 64
+  },
+  {
+    "task": "R23",
+    "profile": "ML1",
+    "method": "SASRec",
+    "check": "FUTURE_TOKEN_AND_BATCH_RESET",
+    "records": 31
+  },
+  {
+    "task": "R23",
+    "profile": "ML20",
+    "method": "MultiVAE",
+    "check": "MULTINOMIAL_KL",
+    "records": 64
+  },
+  {
+    "task": "R23",
+    "profile": "ML20",
+    "method": "SASRec",
+    "check": "FUTURE_TOKEN_AND_BATCH_RESET",
+    "records": 39
+  }
+]

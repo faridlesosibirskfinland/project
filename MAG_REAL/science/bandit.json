@@ -1,0 +1,62 @@
+[
+  {
+    "profile": "OB",
+    "task": "X07",
+    "method": "UniformPolicy",
+    "actions": 34,
+    "train": 20000,
+    "held": 10000,
+    "checks": [
+      "ips",
+      "snips",
+      "ess",
+      "dr"
+    ],
+    "invariant": true
+  },
+  {
+    "profile": "OB",
+    "task": "X07",
+    "method": "SoftmaxPolicy",
+    "actions": 34,
+    "train": 20000,
+    "held": 10000,
+    "checks": [
+      "ips",
+      "snips",
+      "ess",
+      "dr"
+    ],
+    "invariant": true
+  },
+  {
+    "profile": "OB",
+    "task": "X07",
+    "method": "GreedyPolicy",
+    "actions": 34,
+    "train": 20000,
+    "held": 10000,
+    "checks": [
+      "ips",
+      "snips",
+      "ess",
+      "dr"
+    ],
+    "invariant": true
+  },
+  {
+    "profile": "OB",
+    "task": "X07",
+    "method": "LinUCB",
+    "actions": 34,
+    "train": 20000,
+    "held": 10000,
+    "checks": [
+      "ips",
+      "snips",
+      "ess",
+      "dr"
+    ],
+    "invariant": true
+  }
+]

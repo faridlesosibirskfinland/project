@@ -1,0 +1,490 @@
+[
+  {
+    "task": "R07",
+    "profile": "AB",
+    "method": "MostPopular",
+    "requests": 11,
+    "reachable": 9,
+    "check": "HIDDEN_CHANGE"
+  },
+  {
+    "task": "R07",
+    "profile": "AB",
+    "method": "ItemKNN",
+    "requests": 11,
+    "reachable": 9,
+    "check": "HIDDEN_CHANGE"
+  },
+  {
+    "task": "R07",
+    "profile": "AB",
+    "method": "Markov-1",
+    "requests": 11,
+    "reachable": 9,
+    "check": "HIDDEN_CHANGE"
+  },
+  {
+    "task": "R07",
+    "profile": "AS",
+    "method": "MostPopular",
+    "requests": 14,
+    "reachable": 10,
+    "check": "HIDDEN_CHANGE"
+  },
+  {
+    "task": "R07",
+    "profile": "AS",
+    "method": "ItemKNN",
+    "requests": 14,
+    "reachable": 10,
+    "check": "HIDDEN_CHANGE"
+  },
+  {
+    "task": "R07",
+    "profile": "AS",
+    "method": "Markov-1",
+    "requests": 14,
+    "reachable": 10,
+    "check": "HIDDEN_CHANGE"
+  },
+  {
+    "task": "R07",
+    "profile": "AT",
+    "method": "MostPopular",
+    "requests": 15,
+    "reachable": 14,
+    "check": "HIDDEN_CHANGE"
+  },
+  {
+    "task": "R07",
+    "profile": "AT",
+    "method": "ItemKNN",
+    "requests": 15,
+    "reachable": 14,
+    "check": "HIDDEN_CHANGE"
+  },
+  {
+    "task": "R07",
+    "profile": "AT",
+    "method": "Markov-1",
+    "requests": 15,
+    "reachable": 14,
+    "check": "HIDDEN_CHANGE"
+  },
+  {
+    "task": "R07",
+    "profile": "ML1",
+    "method": "MostPopular",
+    "requests": 16,
+    "reachable": 16,
+    "check": "HIDDEN_CHANGE"
+  },
+  {
+    "task": "R07",
+    "profile": "ML1",
+    "method": "ItemKNN",
+    "requests": 16,
+    "reachable": 16,
+    "check": "HIDDEN_CHANGE"
+  },
+  {
+    "task": "R07",
+    "profile": "ML1",
+    "method": "Markov-1",
+    "requests": 16,
+    "reachable": 16,
+    "check": "HIDDEN_CHANGE"
+  },
+  {
+    "task": "R08",
+    "profile": "AB",
+    "method": "MostPopular",
+    "requests": 11,
+    "reachable": 9,
+    "check": "HIDDEN_CHANGE"
+  },
+  {
+    "task": "R08",
+    "profile": "AB",
+    "method": "ItemKNN",
+    "requests": 11,
+    "reachable": 9,
+    "check": "HIDDEN_CHANGE"
+  },
+  {
+    "task": "R08",
+    "profile": "AS",
+    "method": "MostPopular",
+    "requests": 14,
+    "reachable": 10,
+    "check": "HIDDEN_CHANGE"
+  },
+  {
+    "task": "R08",
+    "profile": "AS",
+    "method": "ItemKNN",
+    "requests": 14,
+    "reachable": 10,
+    "check": "HIDDEN_CHANGE"
+  },
+  {
+    "task": "R08",
+    "profile": "AT",
+    "method": "MostPopular",
+    "requests": 15,
+    "reachable": 14,
+    "check": "HIDDEN_CHANGE"
+  },
+  {
+    "task": "R08",
+    "profile": "AT",
+    "method": "ItemKNN",
+    "requests": 15,
+    "reachable": 14,
+    "check": "HIDDEN_CHANGE"
+  },
+  {
+    "task": "R09",
+    "profile": "DG",
+    "method": "MostPopular",
+    "requests": 16,
+    "reachable": 4,
+    "check": "HIDDEN_CHANGE"
+  },
+  {
+    "task": "R09",
+    "profile": "DG",
+    "method": "ItemKNN",
+    "requests": 16,
+    "reachable": 4,
+    "check": "HIDDEN_CHANGE"
+  },
+  {
+    "task": "R09",
+    "profile": "DG",
+    "method": "Markov-1",
+    "requests": 16,
+    "reachable": 4,
+    "check": "HIDDEN_CHANGE"
+  },
+  {
+    "task": "R09",
+    "profile": "DG",
+    "method": "SKNN",
+    "requests": 16,
+    "reachable": 4,
+    "check": "HIDDEN_CHANGE"
+  },
+  {
+    "task": "R09",
+    "profile": "DG",
+    "method": "V-SKNN",
+    "requests": 16,
+    "reachable": 4,
+    "check": "HIDDEN_CHANGE"
+  },
+  {
+    "task": "R09",
+    "profile": "YC",
+    "method": "MostPopular",
+    "requests": 16,
+    "reachable": 14,
+    "check": "HIDDEN_CHANGE"
+  },
+  {
+    "task": "R09",
+    "profile": "YC",
+    "method": "ItemKNN",
+    "requests": 16,
+    "reachable": 14,
+    "check": "HIDDEN_CHANGE"
+  },
+  {
+    "task": "R09",
+    "profile": "YC",
+    "method": "Markov-1",
+    "requests": 16,
+    "reachable": 14,
+    "check": "HIDDEN_CHANGE"
+  },
+  {
+    "task": "R09",
+    "profile": "YC",
+    "method": "SKNN",
+    "requests": 16,
+    "reachable": 14,
+    "check": "HIDDEN_CHANGE"
+  },
+  {
+    "task": "R09",
+    "profile": "YC",
+    "method": "V-SKNN",
+    "requests": 16,
+    "reachable": 14,
+    "check": "HIDDEN_CHANGE"
+  },
+  {
+    "task": "R12",
+    "profile": "GO",
+    "method": "MostPopular",
+    "requests": 16,
+    "reachable": 15,
+    "check": "HIDDEN_CHANGE"
+  },
+  {
+    "task": "R12",
+    "profile": "GO",
+    "method": "Markov-1",
+    "requests": 16,
+    "reachable": 15,
+    "check": "HIDDEN_CHANGE"
+  },
+  {
+    "task": "R12",
+    "profile": "NY",
+    "method": "MostPopular",
+    "requests": 16,
+    "reachable": 6,
+    "check": "HIDDEN_CHANGE"
+  },
+  {
+    "task": "R12",
+    "profile": "NY",
+    "method": "Markov-1",
+    "requests": 16,
+    "reachable": 6,
+    "check": "HIDDEN_CHANGE"
+  },
+  {
+    "task": "R12",
+    "profile": "TK",
+    "method": "MostPopular",
+    "requests": 16,
+    "reachable": 9,
+    "check": "HIDDEN_CHANGE"
+  },
+  {
+    "task": "R12",
+    "profile": "TK",
+    "method": "Markov-1",
+    "requests": 16,
+    "reachable": 9,
+    "check": "HIDDEN_CHANGE"
+  },
+  {
+    "task": "R10",
+    "profile": "IC",
+    "method": "MostPopular",
+    "requests": 64,
+    "reachable": 64,
+    "check": "HIDDEN_CHANGE"
+  },
+  {
+    "task": "R10",
+    "profile": "IC",
+    "method": "PersonalFreq",
+    "requests": 64,
+    "reachable": 64,
+    "check": "HIDDEN_CHANGE"
+  },
+  {
+    "task": "R10",
+    "profile": "IC",
+    "method": "LastBasket",
+    "requests": 64,
+    "reachable": 64,
+    "check": "HIDDEN_CHANGE"
+  },
+  {
+    "task": "R10",
+    "profile": "IC",
+    "method": "ItemKNN",
+    "requests": 64,
+    "reachable": 64,
+    "check": "HIDDEN_CHANGE"
+  },
+  {
+    "task": "R10",
+    "profile": "IC",
+    "method": "TIFU-KNN",
+    "requests": 64,
+    "reachable": 64,
+    "check": "HIDDEN_CHANGE"
+  },
+  {
+    "task": "R10",
+    "profile": "OR",
+    "method": "MostPopular",
+    "requests": 61,
+    "reachable": 61,
+    "check": "HIDDEN_CHANGE"
+  },
+  {
+    "task": "R10",
+    "profile": "OR",
+    "method": "PersonalFreq",
+    "requests": 61,
+    "reachable": 61,
+    "check": "HIDDEN_CHANGE"
+  },
+  {
+    "task": "R10",
+    "profile": "OR",
+    "method": "LastBasket",
+    "requests": 61,
+    "reachable": 61,
+    "check": "HIDDEN_CHANGE"
+  },
+  {
+    "task": "R10",
+    "profile": "OR",
+    "method": "ItemKNN",
+    "requests": 61,
+    "reachable": 61,
+    "check": "HIDDEN_CHANGE"
+  },
+  {
+    "task": "R10",
+    "profile": "OR",
+    "method": "TIFU-KNN",
+    "requests": 61,
+    "reachable": 61,
+    "check": "HIDDEN_CHANGE"
+  },
+  {
+    "task": "R10",
+    "profile": "TF",
+    "method": "MostPopular",
+    "requests": 47,
+    "reachable": 46,
+    "check": "HIDDEN_CHANGE"
+  },
+  {
+    "task": "R10",
+    "profile": "TF",
+    "method": "PersonalFreq",
+    "requests": 47,
+    "reachable": 46,
+    "check": "HIDDEN_CHANGE"
+  },
+  {
+    "task": "R10",
+    "profile": "TF",
+    "method": "LastBasket",
+    "requests": 47,
+    "reachable": 46,
+    "check": "HIDDEN_CHANGE"
+  },
+  {
+    "task": "R10",
+    "profile": "TF",
+    "method": "ItemKNN",
+    "requests": 47,
+    "reachable": 46,
+    "check": "HIDDEN_CHANGE"
+  },
+  {
+    "task": "R10",
+    "profile": "TF",
+    "method": "TIFU-KNN",
+    "requests": 47,
+    "reachable": 46,
+    "check": "HIDDEN_CHANGE"
+  },
+  {
+    "task": "R11",
+    "profile": "IC",
+    "method": "MostPopular",
+    "requests": 48,
+    "reachable": 48,
+    "check": "MASK_REBUILD"
+  },
+  {
+    "task": "R11",
+    "profile": "IC",
+    "method": "ItemKNN",
+    "requests": 48,
+    "reachable": 48,
+    "check": "MASK_REBUILD"
+  },
+  {
+    "task": "R11",
+    "profile": "IC",
+    "method": "CoVisit",
+    "requests": 48,
+    "reachable": 48,
+    "check": "MASK_REBUILD"
+  },
+  {
+    "task": "R11",
+    "profile": "IC",
+    "method": "Apriori-Lift",
+    "requests": 48,
+    "reachable": 48,
+    "check": "MASK_REBUILD"
+  },
+  {
+    "task": "R11",
+    "profile": "OR",
+    "method": "MostPopular",
+    "requests": 62,
+    "reachable": 62,
+    "check": "MASK_REBUILD"
+  },
+  {
+    "task": "R11",
+    "profile": "OR",
+    "method": "ItemKNN",
+    "requests": 62,
+    "reachable": 62,
+    "check": "MASK_REBUILD"
+  },
+  {
+    "task": "R11",
+    "profile": "OR",
+    "method": "CoVisit",
+    "requests": 62,
+    "reachable": 62,
+    "check": "MASK_REBUILD"
+  },
+  {
+    "task": "R11",
+    "profile": "OR",
+    "method": "Apriori-Lift",
+    "requests": 62,
+    "reachable": 62,
+    "check": "MASK_REBUILD"
+  },
+  {
+    "task": "R11",
+    "profile": "TF",
+    "method": "MostPopular",
+    "requests": 59,
+    "reachable": 57,
+    "check": "MASK_REBUILD"
+  },
+  {
+    "task": "R11",
+    "profile": "TF",
+    "method": "ItemKNN",
+    "requests": 59,
+    "reachable": 57,
+    "check": "MASK_REBUILD"
+  },
+  {
+    "task": "R11",
+    "profile": "TF",
+    "method": "CoVisit",
+    "requests": 59,
+    "reachable": 57,
+    "check": "MASK_REBUILD"
+  },
+  {
+    "task": "R11",
+    "profile": "TF",
+    "method": "Apriori-Lift",
+    "requests": 59,
+    "reachable": 57,
+    "check": "MASK_REBUILD"
+  }
+]

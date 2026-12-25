@@ -1,0 +1,50 @@
+TASK=cross122 START=2026-12-25T12:05:05+03:00 LOG=logs/cross122_20261225_120505_IyxQAB.log
+AB 1
+AS 1
+AT 1
+AV 6
+AZ 6
+CD 7
+CI 7
+CO 8
+CR 13
+DC 14
+DG 14
+DP 16
+EP 16
+GO 16
+IC 16
+KA 16
+KL 17
+KS 17
+KY 17
+LF 17
+MB 17
+MI 17
+ML1 21
+ML100 26
+ML20 30
+MP 30
+MS 31
+NY 31
+OB 32
+OR 32
+OT 34
+RD 34
+TF 35
+TK 35
+TM 35
+TR 37
+UR 37
+WE 37
+Y3 37
+YC 37
+YM 39
+METHODS 23
+error Counter({None: 39})
+repeat Counter({True: 39})
+same_input Counter({True: 39})
+same_windows_output Counter({False: 39})
+label_sensitive Counter({None: 29, True: 10})
+METRICS 20 4.440892098500626e-16
+END=2026-12-25T12:05:33+03:00 STATUS=PASS EXIT=0

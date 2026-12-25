@@ -1,0 +1,80 @@
+"""Isolated scheduler tests with protocol markers only. No scientific adapter."""
+
+import sys, tempfile, threading, contextlib, io
+from pathlib import Path
+
+root = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(root / p) for p in ("MAG_REAL/scripts", "MAG_Handoff/app")]
+from thesis import Study, read, digest, Rejected, check_release
+
+scope = read(root / "checked/scope.json")
+
+
+class Markers:
+    approved = True
+    signature = "test-only"
+
+    def __init__(self, q):
+        self.adapters = {r["method"]: None for r in q.rows}
+        self.evidence = {tuple(i[1:]): 1 for i in q.plan if i[0] == "test"}
+        self.plan_sha = digest(q.plan)
+        self.enter = threading.Event()
+        self.leave = threading.Event()
+
+    def verify(self, key):
+        return True
+
+    def execute(self, rid, job, previous):
+        self.enter.set()
+        if not self.leave.wait(8):
+            raise TimeoutError()
+        return {"ordinal": len(previous)}
+
+    def validate(self, job, r):
+        return "ordinal" in r
+
+
+def denied(fn):
+    try:
+        fn()
+    except Rejected:
+        return
+    raise AssertionError("not denied")
+
+
+with tempfile.TemporaryDirectory() as d:
+    state = Path(d)
+    q = Study(state, scope, {"engine": "fixture"})
+    assert q.snapshot()["state"] == "BLOCKED"
+    for op in ("start", "resume"):
+        denied(lambda: q.command(dict(action=op, id="")))
+    assert len(q.plan) == 1214
+    r = Markers(q)
+    for a in q.rows[:-1]:
+        a["admission"] = "QUALIFIED"
+    assert not check_release(q.rows, q.plan, r)
+    q.rows[-1]["admission"] = "QUALIFIED"
+    assert not q.allowed()
+    q.release = r
+    rid = q.command(dict(action="start", id=""))["id"]
+    assert r.enter.wait(5)
+    q.command(dict(action="pause", id=rid))
+    r.leave.set()
+    q.worker.join()
+    assert q.snapshot()["state"] == "PAUSED" and q.snapshot()["done"] == 1
+    new = Study(state, scope, q.env)
+    new.rows = q.rows
+    new.release = Markers(new)
+    new.command(dict(action="resume", id=rid))
+    assert new.release.enter.wait(5)
+    new.command(dict(action="stop", id=rid))
+    new.release.leave.set()
+    new.worker.join()
+    assert new.snapshot()["state"] == "STOPPED" and new.snapshot()["done"] == 2
+    with new.db() as db:
+        assert new.verify(db, rid) == [{"ordinal": 0}, {"ordinal": 1}]
+        db.execute("UPDATE results SET checksum='damaged' WHERE pos=1")
+    denied(lambda: new.command(dict(action="resume", id=rid)))
+    print(
+        "PASS 1214 planned operations, gate 0 and 121, no release, pause, reopen, resume, stop, corruption rejected; test markers only"
+    )

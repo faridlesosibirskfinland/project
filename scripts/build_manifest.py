@@ -15,7 +15,7 @@ def update(path, base, names):
 original=set(json.loads((ext/'original.json').read_text(encoding='utf8')))
 original.update(['scripts/repair_checkout.py','scripts/pinned_crit.py','scripts/start_mag.py'])
 update(ext/'original.json',root,original)
-files={p.relative_to(real).as_posix() for folder in ('web','scripts','tests') for p in (real/folder).iterdir() if p.is_file()}
+files={p.relative_to(real).as_posix() for folder in ('web','scripts','tests','science') for p in (real/folder).iterdir() if p.is_file()}
 files.update(p.name for p in real.iterdir() if p.suffix.lower() in ('.md','.cmd'))
 update(ext/'extension.json',real,files-{'scripts/extension.json'})
 manifest=root/'SHA256SUMS'

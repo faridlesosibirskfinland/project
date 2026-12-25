@@ -1,0 +1,65 @@
+TASK=audit122 START=2026-12-25T12:02:25+03:00 LOG=logs/audit122_20261225_120225_zTU32G.log
+AB 49
+AS 72
+AT 87
+SOURCE52 AV prefixAV
+AV 96
+AZ 104
+CD 109
+SOURCE52 CI rating.mat
+SOURCE52 CI trustnetwork.mat
+CI 114
+CO 117
+SOURCE52 CR prefixCR2
+CR 126
+DC 131
+DG 140
+DP 145
+EP 150
+GO 182
+SOURCE52 IC IC
+IC 192
+KA 207
+KL 222
+SOURCE52 KS general.py.src
+SOURCE52 KS components.py.src
+SOURCE52 KS KRMBUserResponse.py.src
+KS 225
+KY 240
+LF 248
+MB 254
+SOURCE52 MI MI2
+MI 261
+ML1 342
+ML100 358
+ML20 424
+SOURCE52 MP MP
+MP 428
+MS 434
+NY 440
+OB 444
+OR 480
+OT 484
+SOURCE52 RD entity2entityId.pkl
+SOURCE52 RD id2entity.pkl
+SOURCE52 RD subkg.pkl
+SOURCE52 RD conceptnet_edges2nd.txt
+RD 488
+TF 498
+TK 504
+TM 508
+TR 513
+UR 518
+WE 522
+SOURCE52 Y3 Y3
+Y3 525
+YC 534
+YM 538
+METHODS 122
+error Counter({None: 538})
+repeat Counter({True: 538})
+same_input Counter({True: 535, False: 3})
+same_windows_output Counter({True: 498, False: 40})
+label_sensitive Counter({None: 513, True: 22, False: 3})
+METRICS 471 4.440892098500626e-16
+END=2026-12-25T12:04:50+03:00 STATUS=PASS EXIT=0

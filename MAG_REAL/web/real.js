@@ -89,7 +89,7 @@
     const resume=!!r&&!active&&state!=='DONE';
     show('Start',!active&&(!resume||state==='PARTIAL'||state==='ERROR'));
     show('Pause',state==='RUNNING');show('Stop',state==='RUNNING');show('Resume',resume);show('Network',resume||!el('Start').hidden);if(r&&el('Network').dataset.ready!==r.id){let opts=JSON.parse(r.settings);el('Extra52').checked=false;el('Online').checked=opts.online;el('Dns').checked=opts.doh;el('Network').dataset.ready=r.id};
-    el('Start').textContent=r?'Новая серия':'Запустить все 122';el('Start').classList.toggle('primary',!resume);
+    el('Start').textContent=r?'Новая серия':'Проверить все 122';el('Start').classList.toggle('primary',!resume);
     for(const k of ['Start','Resume'])el(k).disabled=pending||x.busy;
     el('Export').disabled=!r;el('History').disabled=pending;
     for(const k of ['Pause','Stop'])el(k).disabled=pending;

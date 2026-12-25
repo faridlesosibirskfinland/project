@@ -41,17 +41,20 @@ def main():
         raise
     from queue_real import Real
 
-    real = None
+    from thesis import Study
+    real = study = None
     orig = server.Store
 
     class WithReal(orig):
         def __init__(self, path):
-            nonlocal real
+            nonlocal real, study
             super().__init__(path)
             real = Real(ROOT, path, jobs, versions)
+            study = Study(path,real.scope,real.version)
 
         def close(self):
             try:
+                study.close()
                 real.close()
             finally:
                 super().close()
@@ -71,7 +74,7 @@ def main():
                 return self.send({"error": "Локальный доступ"}, 403)
             rid = parse_qs(url.query).get("id", [None])[0]
             if self.command == "POST":
-                if p == "/api/real":
+                if p in ("/api/real","/api/thesis"):
                     if (
                         self.headers.get("Origin") != "http://" + host
                         or self.headers.get("X-Mag") != server.TOKEN
@@ -87,9 +90,15 @@ def main():
                             for x in self.server.store.snapshot(None)["history"]
                         ):
                             raise Rejected("Сначала завершите демонстрацию.")
+                        if p == "/api/thesis":
+                            if real.busy() or jobs.snapshot()["running"]:
+                                raise Rejected("Завершите техническую операцию.")
+                            return self.send(study.command(json.loads(self.rfile.read(n))),202)
+                        if study.busy():
+                            raise Rejected("Остановите научную серию.")
                         return self.send(real.act(json.loads(self.rfile.read(n))), 202)
                 with real.guard:
-                    if real.busy() and p in (
+                    if (real.busy() or study.busy()) and p in (
                         "/api/datasets",
                         "/api/start",
                         "/api/resume",
@@ -98,13 +107,19 @@ def main():
                     return super().serve()
             if p == "/api/real":
                 return self.send(real.snapshot(rid))
+            if p == "/api/thesis":
+                return self.send(study.snapshot())
+            if p == "/api/thesis-methods":
+                return self.send(study.rows)
+            if p == "/api/thesis.zip":
+                return self.send(study.export(),200,"application/zip","MAG_VKR_AUDIT.zip")
             if p == "/api/real.zip":
                 if not rid or not __import__("re").fullmatch("[a-f0-9]{16}", rid):
                     raise Rejected("Выберите серию.")
                 return self.send(
                     real.export(rid), 200, "application/zip", "MAG_REAL_" + rid + ".zip"
                 )
-            if p in ("/real.css", "/real.js"):
+            if p in ("/real.css", "/real.js", "/thesis.js"):
                 return self.send(
                     (web / p[1:]).read_bytes(),
                     200,
@@ -118,11 +133,11 @@ def main():
                 )
                 h = h.replace(
                     "</head>",
-                    '<link rel="stylesheet" href="/real.css"><script defer src="/real.js"></script></head>',
+                    '<link rel="stylesheet" href="/real.css"><script defer src="/real.js"></script><script defer src="/thesis.js"></script></head>',
                 )
                 h = h.replace(
                     "<nav>",
-                    '<nav><button data-go="real" class="on">Реальная серия</button>',
+                    '<nav><button data-go="real" class="on">Реальная серия</button><button data-go="thesis">ВКР · наука</button>',
                 ).replace('class="on" data-go="datasets"', 'data-go="datasets"')
                 h = (
                     h.replace(">Эксперимент</button>", ">Демо</button>")
@@ -132,6 +147,7 @@ def main():
                 h = h.replace(
                     '<section id="datasets">',
                     (web / "panel.html").read_text(encoding="utf-8")
+                    + (web / "thesis.html").read_text(encoding="utf-8")
                     + '<section id="datasets" hidden>',
                 )
                 h = h.replace(
@@ -148,7 +164,7 @@ def main():
                     .read_text(encoding="utf-8")
                     .replace(
                         "['datasets','series','history','details']",
-                        "['real','datasets','series','history','details']",
+                        "['real','thesis','datasets','series','history','details']",
                     )
                 )
                 return self.send(s.encode(), 200, "text/javascript; charset=utf-8")

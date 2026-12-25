@@ -1,0 +1,57 @@
+<section id="real">
+ <div class="between flow rtitle">
+  <div><h1>Проверка на реальных данных</h1><p class="muted">122 метода · 41 профиль V2 и 5 дополнительных · 31 задача · CPU</p></div>
+  <div class="actions flow">
+    <button class="btn" id="rExport" disabled><i data-i="download"></i>Скачать отчёт</button>
+    <button class="btn primary" id="rStart" disabled><i data-i="play"></i>Запустить все 122</button>
+    <button class="btn primary" id="rResume" hidden>Продолжить</button>
+    <button class="btn primary" id="rPause" hidden>Пауза</button>
+    <button class="btn" id="rStop" hidden>Остановить</button>
+  </div>
+ </div>
+ <div role="alert" id="rError" hidden></div>
+ <article class="card rmain">
+   <div class="between flow"><div class="line"><strong id="rPhase" aria-live="polite">Подключение</strong><span id="rPct"></span></div>
+    <label class="rhistory">Серия <select id="rHistory" aria-label="История реальных серий"></select></label></div>
+   <div class="rProgress"><i id="rBar"></i><i id="rBlocked"></i><i id="rFail"></i></div>
+   <div class="rstats" id="rStats"></div>
+   <p id="rNow"></p>
+   <div class="rsettings" id="rNetwork"><b>Новая серия</b><label><input type="checkbox" id="rOnline" checked> Догрузить отсутствующие файлы из реестра</label>
+    <label><input type="checkbox" id="rDns"> При сбое DNS разрешить запрос к dns.google</label></div>
+   <p class="muted" id="rNote"></p>
+ </article>
+ <div class="rgrid">
+   <article class="card">
+     <h2>Профили данных</h2>
+     <div id="rMap"></div>
+     <div class="rkeys"><span>В очереди</span><span>Готово</span><span>Нужны входы</span><span>Сбой</span></div>
+   </article>
+   <article class="card rchart">
+    <div class="between flow"><h2>По одной задаче</h2><select id="rMetric" aria-label="Показатель"><option value="ms">Расчёт, мс</option><option value="ndcg10">nDCG@10</option><option value="recall10">Recall@10</option><option value="hr10">HR@10</option><option value="rmse">RMSE</option><option value="mae">MAE</option></select></div>
+    <select id="rPair" aria-label="Задача и профиль"></select>
+    <div id="rPlot"></div>
+    <p class="muted" id="rLegend"></p>
+   </article>
+ </div>
+ <details class="card" id="rHelp"><summary>Какие данные нужно предоставить отдельно</summary>
+   <p>Положите разрешённые файлы в C:\MAG\data\manual\КОД. Запустите MAG_REAL\REGISTER_INPUTS.cmd после проверки происхождения. Затем нажмите «Продолжить». Подробности в MAG_REAL\INPUTS_RU.md.</p>
+   <div id="rNeeds"></div>
+ </details>
+ <article class="card rtable">
+   <div class="between flow"><h2>Шаги серии <small id="rCount"></small></h2>
+    <div class="actions flow">
+     <input type="search" placeholder="Поиск метода или задачи" id="rSearch" aria-label="Найти метод">
+     <select id="rProfile" aria-label="Фильтр по профилю"></select>
+     <select id="rFilter" aria-label="Фильтр по результату"><option value="">Все статусы</option><option value="OK">Готово</option><option value="BLOCKED">Нужны входы</option><option value="ERROR">Сбой</option><option value="WAIT">В очереди</option></select>
+    </div>
+   </div>
+   <div class="rscroll">
+   <table><thead><tr><th>№</th><th>Профиль</th><th>Задача</th><th>Метод</th><th>Реализация</th><th>Результат</th><th>Расчёт, мс</th><th>Подробности</th></tr></thead><tbody id="rRows"></tbody></table>
+   </div>
+   <div class="between rpages"><button class="btn sm" id="rBack">Назад</button><span id="rPage"></span><button class="btn sm" id="rNext">Далее</button></div>
+ </article>
+ <details class="card"><summary>Границы проверки и сохранение результатов</summary>
+ <p>Каждый шаг запускает один метод на реальном фрагменте для указанной задачи. Результат «Готово» означает, что код прошёл контроль выхода. Часть реализаций сокращена. Значения качества доступны только там, где выделены скрытые цели. Они служат для отладки. Научные выводы по ним делать нельзя.</p>
+ <p>Пауза и остановка вступают в силу на границе операции. Сохранённые шаги остаются в базе MAG_Handoff\\state\\real.sqlite3. После сбоя заново выполнится незавершённый шаг. Вкладка «Демо» использует другую базу и синтетические данные.</p>
+ <p id="rLog"></p></details>
+</section>

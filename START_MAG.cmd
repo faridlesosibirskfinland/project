@@ -1,19 +1,7 @@
 @echo off
 setlocal EnableExtensions DisableDelayedExpansion
-pushd "%~dp0" || goto badfolder
-if not exist "scripts\mag_windows.cmd" goto incomplete
-call "scripts\mag_windows.cmd" web
-set "result=%errorlevel%"
+pushd "%~dp0" || exit /b 1
+call "MAG_REAL\START_REAL.cmd" %*
+set "rc=%errorlevel%"
 popd
-if not "%result%"=="0" goto waituser
-
-exit /b %result%
-:incomplete
-popd
-:badfolder
-echo ERROR: Extract ALL of MAG_WINDOWS.zip to a new local folder before running.
-echo Do not open the CMD from inside the ZIP.
-set "result=1"
-:waituser
-pause
-exit /b %result%
+exit /b %rc%

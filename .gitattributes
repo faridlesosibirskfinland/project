@@ -1,2 +1,3 @@
 # The byte-level release manifest must work with any core.autocrlf.
 * -text
+*.cmd whitespace=cr-at-eol

@@ -1,0 +1,5 @@
+TASK=manifest START=2026-12-25T09:03:03+03:00 LOG=logs/manifest_20261225_090303_fczvWk.log
+original.json 78
+extension.json 24
+SHA256SUMS 370
+END=2026-12-25T09:03:04+03:00 STATUS=PASS EXIT=0

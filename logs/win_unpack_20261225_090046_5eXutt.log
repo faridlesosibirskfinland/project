@@ -1,0 +1,18 @@
+TASK=win_unpack START=2026-12-25T09:00:46+03:00 LOG=logs/win_unpack_20261225_090046_5eXutt.log
+VERIFY_WHEEL numpy-2.2.6-cp313-cp313-win_amd64.whl
+VERIFY_WHEEL scipy-1.15.3-cp313-cp313-win_amd64.whl
+VERIFY_WHEEL torch-2.8.0-cp313-cp313-win_amd64.whl
+VERIFY_WHEEL lightgbm-4.6.0-py3-none-win_amd64.whl
+VERIFY_WHEEL filelock-3.19.1-py3-none-any.whl
+VERIFY_WHEEL typing_extensions-4.15.0-py3-none-any.whl
+VERIFY_WHEEL sympy-1.14.0-py3-none-any.whl
+VERIFY_WHEEL mpmath-1.3.0-py3-none-any.whl
+VERIFY_WHEEL MarkupSafe-3.0.2-cp313-cp313-win_amd64.whl
+VERIFY_WHEEL jinja2-3.1.6-py3-none-any.whl
+VERIFY_WHEEL networkx-3.5-py3-none-any.whl
+VERIFY_WHEEL fsspec-2025.9.0-py3-none-any.whl
+VERIFY_WHEEL setuptools-80.9.0-py3-none-any.whl
+GET_WHEEL pyarrow-20.0.0-cp313-cp313-win_amd64.whl 25653219 attempt 1
+VERIFY_WHEEL pyarrow-20.0.0-cp313-cp313-win_amd64.whl
+python.exe
+END=2026-12-25T09:01:08+03:00 STATUS=PASS EXIT=0

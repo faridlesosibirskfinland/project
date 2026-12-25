@@ -1,0 +1,26 @@
+header .wrap{gap:26px}header nav{gap:20px}#real{--rmuted:#52647e;--rgood:#077e74;--rhold:#af5706;--rbad:#b33449}
+#real .rtitle{gap:16px;margin:6px 0 23px}#real .muted,#real .rhistory,#rPct,#rCount,#rPage{font-size:.89rem;line-height:1.55;color:var(--rmuted)}
+#real .rtitle p{margin-top:7px}#real .card{padding:21px 24px;margin:0 0 18px}
+#real select,#rSearch{height:36px;border:1px solid #d5deed;background:#fff;border-radius:7px;padding:4px 10px;max-width:100%;font-size:.88rem}
+#real .rmain .line{gap:12px;flex-wrap:wrap}#rPhase{font-size:1.07rem}#rHistory{margin-left:7px}
+.rProgress{display:flex;height:10px;background:#e8eef7;border-radius:8px;overflow:hidden;margin:17px 0}.rProgress i{display:block;transition:width .25s ease;background:#098f82}#rBlocked{background:#eca446}#rFail{background:#cf4c64}
+.rstats{display:grid;grid-template-columns:repeat(5,1fr);margin:18px 0}.rstats>div+div{padding-left:19px;border-left:1px solid #dee5ee}
+.rstats b{font-size:1.58rem;letter-spacing:-.03em}.rstats p{font-size:.84rem;color:var(--rmuted);margin:2px 0}
+#rNow{border-top:1px solid #e6ecf5;padding-top:13px;font-size:.95rem;font-weight:600;overflow-wrap:anywhere}
+#rNote,#rLegend{margin-top:7px}.rsettings{display:flex;gap:12px 22px;flex-wrap:wrap;margin:12px 0 3px;font-size:.9rem}.rsettings input{accent-color:var(--blue)}
+.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.rgrid .card{min-width:0}#rMap{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;margin:17px 0}
+#rMap button{border-radius:7px;padding:7px 2px;display:block;font-size:.85rem}#rMap button:hover,#rMap button.selected{box-shadow:0 0 0 2px #3666f3}
+#rMap small{display:block;font-size:.68rem;opacity:.87;font-weight:500;margin-top:3px}
+#real .WAIT,.rkeys span:nth-child(1){color:#566a86;background:#f0f4fa}#real .OK,.rkeys span:nth-child(2){color:var(--rgood);background:#dcf6ef}#real .ERROR,.rkeys span:nth-child(4),#rError{background:#ffeaef;color:var(--rbad)}#real .BLOCKED,.rkeys span:nth-child(3){background:#fff0d9;color:#904706}
+.rkeys{display:flex;gap:5px;flex-wrap:wrap}.rkeys span,#rRows span{font-size:.79rem;white-space:nowrap;padding:4px 8px;border-radius:5px;font-weight:550}
+#rPair{width:100%;margin:12px 0}#rPlot{max-height:251px;overflow:auto;min-height:110px;padding-right:4px}#rPlot>div{display:grid;grid-template-columns:127px 1fr 88px;gap:6px;align-items:center;font-size:.87rem;line-height:1.4;margin-bottom:8px}
+#rPlot b{text-align:right;font-size:.82rem}#rPlot i{background:#4771e9;border-radius:0 4px 4px 0;height:12px}#rPlot section{background:#edf3fd;border-radius:4px;display:flex}
+#real details p{margin-top:12px;color:var(--rmuted);overflow-wrap:anywhere}#rNeeds div{padding:8px 0;border-bottom:1px solid var(--line);font-size:.9rem;overflow-wrap:anywhere}#rNeeds a{color:var(--blue)}
+#real .rscroll{overflow:auto;margin-top:12px}#real table{width:100%;min-width:820px}#real th,#real td{text-align:left;padding:10px 8px;font-size:.83rem}#real td:last-child{white-space:normal;overflow-wrap:anywhere;min-width:180px;max-width:330px}#real .rpages{margin-top:14px}#rCount{margin-left:6px}
+#rError{border-radius:9px;padding:14px;margin:12px 0}#real [hidden]{display:none!important}
+@media(max-width:1100px){header .wrap{gap:14px}header nav{gap:13px}header nav button{font-size:.83rem}header .status{font-size:.76rem}.rgrid{grid-template-columns:1fr}#rMap{grid-template-columns:repeat(9,minmax(0,1fr))}}
+@media(max-width:850px){header .wrap{flex-wrap:wrap;height:auto;padding-top:12px}header nav{width:100%;order:3;overflow:auto;min-height:48px;gap:18px;justify-content:flex-start}header nav button{min-height:46px}.rstats{grid-template-columns:repeat(3,1fr);gap:10px}#real .rstats>div{border:0;padding:0}.rstats b{font-size:1.25rem}#rMap{grid-template-columns:repeat(6,1fr)}#real .card{padding:16px}#rPlot>div{grid-template-columns:106px 1fr 70px;font-size:.8rem}#rHistory{margin-left:0}#real .rhistory{max-width:100%}#real .actions{max-width:100%}}
+#real .rhistory,#real .rsettings label{display:flex;flex-direction:row;align-items:center;margin:0;gap:7px;line-height:1.5;font-weight:450}#real .rsettings label{font-size:.875rem;cursor:pointer}
+#real .rsettings input{width:16px;height:16px;margin:0;flex-shrink:0}#real .rtitle{padding-top:14px}#real .rstats b{font-size:clamp(1.05rem,2vw,1.58rem)}#rLog{overflow-wrap:anywhere}
+#real .rgrid .card{padding-bottom:18px}#real #rPlot>div{grid-template-columns:125px minmax(0,1fr) 78px}#real .rsettings{align-items:center}
+@media(max-width:600px){#real .rhistory{flex-wrap:wrap}#rHistory{margin-left:0}#rMap{grid-template-columns:repeat(5,1fr)}#rStats p{font-size:.79rem}#real #rPlot>div{grid-template-columns:97px minmax(0,1fr) 68px}#real .rtitle{padding:0}#real .rtitle .actions{gap:7px}}

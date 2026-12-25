@@ -120,7 +120,8 @@ def main():
                 print('Keep this window open. Press Ctrl+C here to stop the server.')
                 if not any(x=='--port' or x.startswith('--port=') for x in args):
                     args=['--port','0',*args]
-                sys.argv=[str(APP/'app/server.py'),*args]
+                entry=ROOT/'MAG_REAL/scripts'/('boot.py' if os.name=='nt' else 'webapp.py')
+                sys.argv=[str(entry),*args]
                 runpy.run_path(sys.argv[0],run_name='__main__')
                 rc=0
         except KeyboardInterrupt:

@@ -1,0 +1,36 @@
+{
+  "MP": [
+    "mpd.slice.0-999.json"
+  ],
+  "MI": [
+    "news.tsv",
+    "behaviors.tsv"
+  ],
+  "CR": [
+    "train.txt"
+  ],
+  "AV": [
+    "train.csv"
+  ],
+  "IC": [
+    "orders.csv",
+    "order_products__prior.csv"
+  ],
+  "CI": [
+    "ratings.tsv",
+    "trust.tsv"
+  ],
+  "Y3": [
+    "ydata-ymusic-rating-study-v1_0-train.txt",
+    "ydata-ymusic-rating-study-v1_0-test.txt"
+  ],
+  "RD": [
+    "redial_kg.tsv",
+    "word_edges.tsv",
+    "item_words.tsv"
+  ],
+  "KS": [
+    "transitions.csv",
+    "kuaisim.json"
+  ]
+}

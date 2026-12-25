@@ -1,0 +1,26 @@
+TASK=supplemental START=2026-12-25T09:02:19+03:00 LOG=logs/supplemental_20261225_090219_O7hSm2.log
+RDG SHAPE (64, 160)
+RDG KBRD IO 2530.3781
+RDG KGSF IO 103.4631
+EB SHAPE (32, 286)
+EB PastCTR logged_impressions_io 2.2146
+EB NRMS logged_impressions_io 578.4144
+EB NAML logged_impressions_io 32.521
+EB LSTUR logged_impressions_io 41.8635
+EB LambdaMART logged_impressions_io 386.47
+AOTM SHAPE (64, 123)
+AOTM PlaylistKNN last_retained_track 0.5192
+AOTM TrackCooccur last_retained_track 0.2311
+OBCTR SHAPE (64, 16)
+OBCTR PriorCTR ctr_io 1.4976
+OBCTR LR ctr_io 19.3985
+OBCTR FFM ctr_io 733.248
+OBCTR Wide&Deep ctr_io 53.2204
+OBCTR DeepFM ctr_io 28.2262
+OBCTR DCN-V2 ctr_io 63.6393
+OBCTR AutoInt ctr_io 340.0777
+OBCTR LightGBM ctr_io 6.5015
+KLOG SHAPE (256, 32)
+KLOG MyopicPolicy offline_logged_updates 1.4393
+KLOG DDPG offline_logged_updates 11.106
+END=2026-12-25T09:02:30+03:00 STATUS=PASS EXIT=0

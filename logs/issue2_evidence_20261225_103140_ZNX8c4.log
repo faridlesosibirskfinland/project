@@ -1,0 +1,5 @@
+TASK=issue2_evidence START=2026-12-25T10:31:40+03:00 LOG=logs/issue2_evidence_20261225_103140_ZNX8c4.log
+original.json 79
+extension.json 27
+SHA256SUMS 377
+END=2026-12-25T10:31:40+03:00 STATUS=PASS EXIT=0

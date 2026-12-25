@@ -63,3 +63,13 @@ bash scripts/log_task.sh browser python -I -B -u scripts/verify_real_ui.py --tes
 ```
 
 После изменения исходников проверьте diff. Обновите манифесты только при сборке проверенной версии командой `bash scripts/log_task.sh manifest python scripts/build_manifest.py`. Пересчёт манифеста на машине пользователя не устраняет повреждение файлов.
+
+Регрессионные проверки обновления с 71ae98d запускайте в копии разработчика. Входы кэша должны быть проверены. Скрипт создаёт и удаляет собственную временную копию в родительской папке и выполняет в ней локальный git pull. Нужна файловая система с поддержкой жёстких ссылок. Проверка check_mirrors.py загружает шесть реальных файлов, примерно 730 МБ.
+
+```bash
+bash scripts/log_task.sh transport python -I -B MAG_REAL/tests/check_transport.py
+bash scripts/log_task.sh mirrors python -I -B MAG_REAL/tests/check_mirrors.py
+bash scripts/log_task.sh guards python -I -B scripts/check_issue2_guards.py
+bash scripts/log_task.sh pull_zero python -I -B scripts/verify_real_ui.py --upgrade-before
+bash scripts/log_task.sh pull_kept python -I -B scripts/verify_real_ui.py --upgrade-after
+```

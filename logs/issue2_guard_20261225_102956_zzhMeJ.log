@@ -1,0 +1,10 @@
+TASK=issue2_guard START=2026-12-25T10:29:56+03:00 LOG=logs/issue2_guard_20261225_102956_zzhMeJ.log
+test_allowed_once_only (__main__.Migration.test_allowed_once_only) ... ok
+test_transaction_rejects_changes (__main__.Migration.test_transaction_rejects_changes) ... ok
+test_unknown_build_environment_or_scope (__main__.Migration.test_unknown_build_environment_or_scope) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.134s
+
+OK
+END=2026-12-25T10:29:57+03:00 STATUS=PASS EXIT=0

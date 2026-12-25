@@ -72,7 +72,7 @@
   "runtime/vcruntime140.dll": "d1f4225df2cd877dbf130d5668a021dce3f94118455ff5ec952061c30afc9ce7",
   "runtime/vcruntime140_1.dll": "a7146c08f89fe5b04541ab507cdb59ff7b44534d4ba3c668a426c6450a03434e",
   "runtime/winsound.pyd": "be5394496d9ef633dc6d81d95c7816f0b0ffa3e90763af3aa41270fba0c16fe6",
-  "scripts/fetch_data.py": "ab9b4b9c85d3c0ce5dd00d6bef3233aabe750a3bdcfcaed35ae2f72ef476c07e",
+  "scripts/fetch_data.py": "7f505cb58d1ac0e8b2512fa23eb5d170894f386ac7d1160a7b3a5ff892fef0e2",
   "scripts/mag_data.py": "0a727456d05fc959e58d7cbb505868a02355ecce87b50958657949ce0e1f974d",
   "scripts/manual_sources.json": "88a2f2cf0dd3f2403d7276d8e231d180c39f30ebb5d07781c08efc00a5cba64f",
   "scripts/pinned_crit.py": "e358b02c674d207a0f017c88226cdb77652f3ddcaac5ee854e60abde7078fdda",

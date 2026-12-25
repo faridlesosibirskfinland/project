@@ -1,0 +1,125 @@
+TASK=go_endtoend START=2026-12-25T11:18:56+03:00 LOG=logs/go_endtoend_20261225_111856_OkMtNQ.log
+WINDOWS_REPORT_SIGNATURE_OK 556e725912524645
+TASK=REAL START=2026-12-25T11:18:56+03:00 ID=556e725912524645 LOG=logs/real_20261225_111856_844fa0d7b.log
+FILE RD.zip CACHED SHA256
+FILE KS.gz CACHED SHA256
+TRANSFER GO.gz SOURCE STANFORD
+DATA GO.gz 0 105470044
+TRANSFER GO.gz RETRY_1 NETWORK_TimeoutError
+TRANSFER GO.gz SOURCE HUGGINGFACE
+DATA GO.gz 0 105470044
+DATA GO.gz 4194304 105470044
+DATA GO.gz 8388608 105470044
+DATA GO.gz 12582912 105470044
+DATA GO.gz 16777216 105470044
+DATA GO.gz 20971520 105470044
+DATA GO.gz 25165824 105470044
+DATA GO.gz 29360128 105470044
+DATA GO.gz 33554432 105470044
+DATA GO.gz 37748736 105470044
+DATA GO.gz 41943040 105470044
+DATA GO.gz 46137344 105470044
+DATA GO.gz 50331648 105470044
+DATA GO.gz 54525952 105470044
+DATA GO.gz 58720256 105470044
+DATA GO.gz 62914560 105470044
+DATA GO.gz 67108864 105470044
+DATA GO.gz 71303168 105470044
+DATA GO.gz 75497472 105470044
+DATA GO.gz 79691776 105470044
+DATA GO.gz 83886080 105470044
+DATA GO.gz 88080384 105470044
+DATA GO.gz 92274688 105470044
+DATA GO.gz 96468992 105470044
+DATA GO.gz 100663296 105470044
+DATA GO.gz 104857600 105470044
+DATA GO.gz 105470044 105470044
+FILE GO.gz DOWNLOADED SHA256
+CELL 105 GO R01 MostPopular OK
+CELL 106 GO R01 ItemKNN OK
+CELL 107 GO R01 iALS OK
+CELL 108 GO R01 BPR-MF OK
+CELL 109 GO R01 Random OK
+CELL 110 GO R01 RecentPop OK
+CELL 111 GO R01 UserKNN OK
+CELL 112 GO R01 ItemKNN-BM25 OK
+CELL 113 GO R01 AsymKNN OK
+CELL 114 GO R01 KMeans-Pop OK
+CELL 115 GO R01 KMeans-UserKNN OK
+CELL 116 GO R01 P3α OK
+CELL 117 GO R01 RP3β OK
+CELL 118 GO R01 SLIM OK
+CELL 119 GO R01 EASE OK
+CELL 120 GO R01 PureSVD OK
+CELL 121 GO R01 NeuMF OK
+CELL 122 GO R01 Two-Tower OK
+CELL 123 GO R01 MultiDAE OK
+CELL 124 GO R01 MultiVAE OK
+CELL 125 GO R01 RecVAE OK
+CELL 126 GO R01 NGCF OK
+CELL 127 GO R01 LightGCN OK
+CELL 128 GO R01 SGL OK
+CELL 129 GO R01 DiffRec OK
+CELL 130 GO R01 IRGAN OK
+CELL 340 GO R12 MostPopular OK
+CELL 341 GO R12 Markov-1 OK
+CELL 342 GO R12 SASRec OK
+CELL 343 GO R12 ContextPop OK
+CELL 344 GO R12 GeoPop OK
+CELL 345 GO R12 STAN OK
+CELL 310 IC R10 MostPopular BLOCKED FileNotFoundError orders.csv + order_products__prior.csv
+CELL 311 IC R10 PersonalFreq BLOCKED FileNotFoundError orders.csv + order_products__prior.csv
+CELL 312 IC R10 LastBasket BLOCKED FileNotFoundError orders.csv + order_products__prior.csv
+CELL 313 IC R10 ItemKNN BLOCKED FileNotFoundError orders.csv + order_products__prior.csv
+CELL 314 IC R10 TIFU-KNN BLOCKED FileNotFoundError orders.csv + order_products__prior.csv
+CELL 315 IC R10 DREAM BLOCKED FileNotFoundError orders.csv + order_products__prior.csv
+CELL 324 IC R11 MostPopular BLOCKED FileNotFoundError orders.csv + order_products__prior.csv
+CELL 325 IC R11 ItemKNN BLOCKED FileNotFoundError orders.csv + order_products__prior.csv
+CELL 326 IC R11 CoVisit BLOCKED FileNotFoundError orders.csv + order_products__prior.csv
+CELL 327 IC R11 Apriori-Lift BLOCKED FileNotFoundError orders.csv + order_products__prior.csv
+CELL 404 RD R19 KBRD BLOCKED FileNotFoundError redial_kg.tsv
+CELL 405 RD R19 KGSF BLOCKED FileNotFoundError redial_kg.tsv + word_edges.tsv + item_words.tsv
+CELL 406 MI R20 Random BLOCKED FileNotFoundError news.tsv + behaviors.tsv
+CELL 407 MI R20 PastCTR BLOCKED FileNotFoundError news.tsv + behaviors.tsv
+CELL 408 MI R20 TFIDF-Cos BLOCKED FileNotFoundError news.tsv + behaviors.tsv
+CELL 409 MI R20 NRMS BLOCKED FileNotFoundError news.tsv + behaviors.tsv
+CELL 410 MI R20 NAML BLOCKED FileNotFoundError news.tsv + behaviors.tsv
+CELL 411 MI R20 LSTUR BLOCKED FileNotFoundError news.tsv + behaviors.tsv
+CELL 412 MI R20 LambdaMART BLOCKED FileNotFoundError news.tsv + behaviors.tsv
+CELL 419 MP R22 MostPopular BLOCKED FileNotFoundError mpd.slice.0-999.json
+CELL 420 MP R22 ItemKNN BLOCKED FileNotFoundError mpd.slice.0-999.json
+CELL 421 MP R22 PlaylistKNN BLOCKED FileNotFoundError mpd.slice.0-999.json
+CELL 422 MP R22 TrackCooccur BLOCKED FileNotFoundError mpd.slice.0-999.json
+CELL 480 CI X02 Bias BLOCKED FileNotFoundError ratings.tsv + trust.tsv
+CELL 481 CI X02 BiasedMF BLOCKED FileNotFoundError ratings.tsv + trust.tsv
+CELL 482 CI X02 SVD++ BLOCKED FileNotFoundError ratings.tsv + trust.tsv
+CELL 483 CI X02 SocialMF BLOCKED FileNotFoundError ratings.tsv + trust.tsv
+CELL 484 CI X02 TrustSVD BLOCKED FileNotFoundError ratings.tsv + trust.tsv
+CELL 508 CR X05 PriorCTR BLOCKED FileNotFoundError train.txt
+CELL 509 CR X05 LR BLOCKED FileNotFoundError train.txt
+CELL 510 CR X05 FM BLOCKED FileNotFoundError train.txt
+CELL 511 CR X05 FFM BLOCKED FileNotFoundError train.txt
+CELL 512 CR X05 Wide&Deep BLOCKED FileNotFoundError train.txt
+CELL 513 CR X05 DeepFM BLOCKED FileNotFoundError train.txt
+CELL 514 CR X05 DCN-V2 BLOCKED FileNotFoundError train.txt
+CELL 515 CR X05 AutoInt BLOCKED FileNotFoundError train.txt
+CELL 516 CR X05 LightGBM BLOCKED FileNotFoundError train.txt
+CELL 517 AV X05 PriorCTR BLOCKED FileNotFoundError train.csv
+CELL 518 AV X05 LR BLOCKED FileNotFoundError train.csv
+CELL 519 AV X05 FM BLOCKED FileNotFoundError train.csv
+CELL 520 AV X05 FFM BLOCKED FileNotFoundError train.csv
+CELL 521 AV X05 Wide&Deep BLOCKED FileNotFoundError train.csv
+CELL 522 AV X05 DeepFM BLOCKED FileNotFoundError train.csv
+CELL 523 AV X05 DCN-V2 BLOCKED FileNotFoundError train.csv
+CELL 524 AV X05 AutoInt BLOCKED FileNotFoundError train.csv
+CELL 525 AV X05 LightGBM BLOCKED FileNotFoundError train.csv
+CELL 529 Y3 X06 Bias BLOCKED FileNotFoundError ydata-ymusic-rating-study-v1_0-train.txt + ydata-ymusic-rating-study-v1_0-test.txt
+CELL 530 Y3 X06 MF-Naive BLOCKED FileNotFoundError ydata-ymusic-rating-study-v1_0-train.txt + ydata-ymusic-rating-study-v1_0-test.txt
+CELL 531 Y3 X06 IPS-MF BLOCKED FileNotFoundError ydata-ymusic-rating-study-v1_0-train.txt + ydata-ymusic-rating-study-v1_0-test.txt
+CELL 536 KS X08 UniformPolicy BLOCKED FileNotFoundError transitions.csv + kuaisim.json
+CELL 537 KS X08 MyopicPolicy BLOCKED FileNotFoundError transitions.csv + kuaisim.json
+CELL 538 KS X08 DDPG BLOCKED FileNotFoundError transitions.csv + kuaisim.json
+END=2026-12-25T11:19:18+03:00 STATUS=PARTIAL EXIT=2
+FINAL 556e725912524645 PARTIAL Counter({'OK': 505, 'BLOCKED': 52}) Counter({'GO': 32})
+PASS 473 rows unchanged including tries, 32 new GO results, 52 blocked
+END=2026-12-25T11:19:20+03:00 STATUS=PASS EXIT=0

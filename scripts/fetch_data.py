@@ -33,8 +33,14 @@ GZIP_PINS={
         678042658,'758e8c2ce6ab7b1c3f3320825d82796e14366a2c4425ab74d40e12b739732f97')
 }
 
+GO_PRIMARY='https://snap.stanford.edu/data/loc-gowalla_totalCheckins.txt.gz'
+GO_MIRROR=('https://huggingface.co/datasets/habedi/gowalla-dataset/resolve/'
+           '99b1b557d6c3bb083480f646ece919045c27788d/original_data/loc-gowalla_totalCheckins.txt.gz')
+
 def alternate(meta):
     url=meta.get('url','')
+    if url==GO_PRIMARY and meta.get('sha')=='c1c3e19effba649b6c89aeab3c1f9459fad88cfdc2b460fc70fd54e295d83ea0':
+        return dict(meta,url=GO_MIRROR)
     if not url.startswith(SNAP):return None
     filename=url[len(SNAP):]
     if filename in RATINGS:return dict(meta,url=UCSD+filename)
@@ -245,7 +251,8 @@ def resolve(name,db,cache,local_dirs,online,progress):
     for attempt in range(attempts):
         route=routes[attempt%len(routes)]
         if other and progress:
-            progress(name,'SOURCE','UCSD' if route is other else 'STANFORD')
+            label='HUGGINGFACE' if route['url']==GO_MIRROR else 'UCSD'
+            progress(name,'SOURCE',label if route is other else 'STANFORD')
         try:
             path=fetch(name,route,cache,parts,progress)
             scheme='GZIP_UCSD_SHA256' if 'payload_sha' in route else 'SHA256'

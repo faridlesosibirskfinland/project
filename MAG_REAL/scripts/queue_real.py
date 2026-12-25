@@ -58,10 +58,16 @@ def compatible_release(old, current):
     expected = read(path)
     if expected.get("to") != current["code"]:
         return False
-    prior = dict(current, code=expected["from"])
-    return (old["signature"] == digest(prior) and old["env"] == js(prior)
-            and expected["from"] == "603e02217f86a2c33a1dd50fd424118ae5521366ed5b3660038477c42cbebcf5")
-
+    approved = {
+        "603e02217f86a2c33a1dd50fd424118ae5521366ed5b3660038477c42cbebcf5",
+        "ca6c58c1cdabbf98ee0b92320b9207385839535cbae44f5c2abc75cfb30ba394",
+    }
+    for code in expected["from"]:
+        if code in approved:
+            prior = dict(current, code=code)
+            if old["signature"] == digest(prior) and old["env"] == js(prior):
+                return True
+    return False
 
 
 ACTIVE = ("RUNNING", "STOPPING", "PAUSING")

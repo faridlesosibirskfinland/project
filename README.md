@@ -73,3 +73,15 @@ bash scripts/log_task.sh guards python -I -B scripts/check_issue2_guards.py
 bash scripts/log_task.sh pull_zero python -I -B scripts/verify_real_ui.py --upgrade-before
 bash scripts/log_task.sh pull_kept python -I -B scripts/verify_real_ui.py --upgrade-after
 ```
+
+## Восстановление Gowalla после TIMEOUT
+
+Обновление с 13bac8f и 71ae98d сохраняет очередь при совпадении Python, библиотек, платформы, матрицы и контрольных сумм. Остановите сервер и сохраните копию MAG_Handoff\state вне проекта. В C:\MAG выполните `git pull --ff-only`. Если Git завершился успешно, откройте START_MAG.cmd. В «Реальной серии» выберите прежний ID, включите догрузку и нажмите «Продолжить». Не нажимайте «Новая серия».
+
+При сбое Stanford ожидается `TRANSFER GO.gz SOURCE HUGGINGFACE`. Используется [резервная копия исходного архива](https://huggingface.co/datasets/habedi/gowalla-dataset/blob/99b1b557d6c3bb083480f646ece919045c27788d/original_data/loc-gowalla_totalCheckins.txt.gz). Проверяется размер 105470044 байта и тот же SHA-256, что у Stanford. Дождитесь `FILE GO.gz DOWNLOADED SHA256` или `CACHED SHA256`. Проверьте шаги 105–130 и 340–345 в новом отчёте. При наличии только нового GO.gz ожидаются ещё 32 успешных шага. Прочие заблокированные входы проверяются заново. Готовые шаги не пересчитываются.
+
+Проверка разработчика в изолированной временной базе на Linux с локальными KS.gz и RD.zip и отчётом из 473 успешных шагов. Ключ --live имитирует тайм-аут Stanford и действительно загружает резервный архив.
+
+```bash
+bash scripts/log_task.sh go_replay python -I -B scripts/check_go_resume.py /path/to/report.zip --live
+```

@@ -1,0 +1,5 @@
+TASK=go_build START=2026-12-25T11:19:20+03:00 LOG=logs/go_build_20261225_111920_8xkbdo.log
+original.json 79
+extension.json 27
+SHA256SUMS 379
+END=2026-12-25T11:19:20+03:00 STATUS=PASS EXIT=0

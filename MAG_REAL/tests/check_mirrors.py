@@ -13,7 +13,7 @@ from net_issue1 import Network
 from boot import read, need, sha
 
 db = read(root/'checked/inputs.json')
-names = [n for n, m in db['files'].items() if f.alternate(m)]
+names = [n for n, m in db['files'].items() if m['url'].startswith(f.SNAP) and f.alternate(m)]
 need(len(names)==6, 'EXPECTED_SIX')
 net = Network(f,print,False)
 

@@ -21,6 +21,7 @@ CA = Path(__file__).with_name("mozilla.pem")
 CERT = "50f79f98dac192b20dbf73f35c56f0b0c557ab267ff5199d1117cc1180b70785"
 DIRECT = ("files.grouplens.org", "www.cs.cornell.edu", "snap.stanford.edu", "mcauleylab.ucsd.edu")
 ALLOWED = DIRECT + (
+    "huggingface.co",
     "drive.usercontent.google.com",
     "drive.google.com",
     "www.kaggle.com",
@@ -34,6 +35,8 @@ ALLOWED = DIRECT + (
     "grouplens.org",
 )
 SUFFIX = (
+    ".xethub.hf.co",
+    ".huggingface.co",
     ".googleusercontent.com",
     ".usercontent.google.com",
     ".googleapis.com",
@@ -211,7 +214,7 @@ class Network:
             try:
                 return opener.open(
                     urllib.request.Request(link, headers=headers),
-                    timeout=18 if parts.hostname in DIRECT else 45
+                    timeout=18 if parts.hostname in DIRECT else (90 if parts.hostname == "huggingface.co" else 45)
                 )
             except urllib.error.URLError as ex:
                 if i or not isinstance(ex.reason, ssl.SSLCertVerificationError):

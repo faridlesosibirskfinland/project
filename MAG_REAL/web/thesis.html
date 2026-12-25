@@ -6,8 +6,19 @@
 <div class="vbar"><button class="btn primary" id="vStart" disabled>Запустить все 122</button><button class="btn" id="vPause" disabled>Пауза</button><button class="btn" id="vStop" disabled>Остановить</button><button class="btn" id="vResume" disabled>Продолжить</button></div></div>
 <a class="btn" href="/api/thesis.zip">Скачать аудит и план ZIP</a><progress id="vProgress" max="122" value="0"></progress><span id="vCount"></span></div>
 <div class="card" id="vStage"><h2>Проверки компонентов научной версии</h2>
-<div class="vcounters"><div><b>23 / 122</b>метода с новыми проверками</div><div><b>35</b>сверок расчётов R01</div><div><b>25</b>проверок скрытых ответов X05 и R20</div><div><b>17</b>проверок продолжения обучения на CPU</div></div>
-<p>Проверки на фрагментах данных охватили 60 из 538 сочетаний. В 17 из них дополнительно проверили восстановление. Подробности доступны в карточках и в ZIP. Научные метрики ещё не получены.</p>
+<div class="vcounters">
+<div><b id="vContracts">…</b>формат выхода проверен</div>
+<div><b id="vMethods">…</b>методы с проверками компонентов</div>
+<div><b id="vCovered">…</b>сочетания с проверками компонентов</div>
+<div><b id="vMissing">…</b>без отдельной проверки компонента</div></div>
+<p>Проверки на фрагментах данных. Для научного допуска также нужны независимые эталоны, полный протокол и проверенный исполнитель. Одна проверка может охватывать только часть формулы.</p>
+<details><summary>Матрица проверок по задачам и профилям</summary>
+<div class="vbar"><label>Задача <select id="vTask"><option value="">Все задачи</option></select></label>
+<label>Профиль <select id="vProfile"><option value="">Все профили</option></select></label>
+<label><input id="vGaps" type="checkbox"> Только без проверки компонента</label><b id="vTotal"></b></div>
+<div class="vlist"><table><thead><tr><th>Задача</th><th>Профиль</th><th>Метод</th><th>Проверка в ZIP</th><th>Ничьи на границе Top-K, запросов</th></tr></thead><tbody id="vMatrix"></tbody></table></div>
+<p>Прочерк в последнем столбце означает, что показатель не применялся. Ничьи подсчитаны в техническом режиме. Для запуска требуется допуск всех методов.</p>
+</details>
 <details><summary>R01 · сколько пользователей осталось после фильтрации</summary>
 <p>Число пользователей с историей положительных событий и хотя бы одной достижимой новой целью в каждом из двух окон по 30 суток. Полные исходные файлы. Модели не обучались при подсчёте.</p>
 <div class="vlist"><table><thead><tr><th>Источник</th><th>Валидация</th><th>Тест</th></tr></thead><tbody>

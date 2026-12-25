@@ -3,6 +3,24 @@
  const el=k=>document.getElementById('v'+k);
  let rows=[],state=null,busy=false;
  const cell=(tr,s)=>{let c=tr.insertCell();c.textContent=s;return c};
+ function matrix(){
+  const data=rows.flatMap(m=>m.coverage.map(c=>({...c,method:m.method})));
+  el('Contracts').textContent=data.length+' / 538';
+  el('Methods').textContent=rows.filter(m=>m.components.length).length+' / 122';
+  el('Covered').textContent=data.filter(c=>c.file).length+' / 538';
+  el('Missing').textContent=data.filter(c=>!c.file).length;
+  for(const [id,key] of [['Task','task'],['Profile','profile']]){
+    if(el(id).options.length===1)for(const v of [...new Set(data.map(c=>c[key]))].sort())el(id).add(new Option(v,v));
+  }
+  const visible=data.filter(c=>(!el('Task').value||el('Task').value===c.task)&&(!el('Profile').value||el('Profile').value===c.profile)&&(!el('Gaps').checked||!c.file));
+  el('Total').textContent=visible.length+' / '+data.length;
+  el('Matrix').replaceChildren();
+  for(const c of visible){
+   const tr=el('Matrix').insertRow();
+   for(const v of [c.task,c.profile,c.method,c.file||'Открыто',c.ties??'—'])cell(tr,v);
+  }
+ }
+ for(const id of ['Task','Profile','Gaps'])el(id).onchange=matrix;
  function show(){
   const q=el('Find').value.toLowerCase(),f=el('Filter').value;
   const list=rows.filter(x=>[x.method,x.tasks,x.family,x.group].join(' ').toLowerCase().includes(q)&&
@@ -24,7 +42,7 @@
   if(busy)return;busy=true;
   try{
     if(action)await api('thesis',{action,id:state.id});
-    if(!rows.length){rows=await api('thesis-methods');show()}
+    if(!rows.length){rows=await api('thesis-methods');matrix();show()}
     const s=state=await api('thesis'),blocked=s.state==='BLOCKED';
     el('Title').textContent=blocked?'Запуск заблокирован':s.state+' · '+s.id;
     el('Why').textContent=blocked?'Основа протокола согласована. Требуется допуск 122 методов по всем 538 сочетаниям. Частичный запуск отключён.':s.active||s.error||'Сохранение после каждого шага';

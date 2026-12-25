@@ -1,0 +1,11 @@
+TASK=queue2 START=2026-12-25T12:44:57+03:00 LOG=logs/queue2_20261225_124457_mKDtX6.log
+THESIS 2026-12-25T12:44:58+03:00 dfd3a9132e774c598dfb2f64a5878e23 0 split · R01 · AB
+THESIS_END 2026-12-25T12:44:58+03:00 dfd3a9132e774c598dfb2f64a5878e23 PAUSED
+THESIS 2026-12-25T12:44:58+03:00 dfd3a9132e774c598dfb2f64a5878e23 1 split · R01 · GO
+THESIS_END 2026-12-25T12:44:58+03:00 dfd3a9132e774c598dfb2f64a5878e23 STOPPED
+PASS 1214 planned operations, gate 0 and 121, no release, pause, reopen, resume, stop, corruption rejected; test markers only
+PASS deleted final step rejected
+THESIS 2026-12-25T12:44:58+03:00 d548ef8bac3f4bc3aee2f704124f6caf 0 split · R01 · AB
+THESIS_END 2026-12-25T12:44:58+03:00 d548ef8bac3f4bc3aee2f704124f6caf STOPPED
+PASS mid-step cancellation and 1214 committed markers, same id
+END=2026-12-25T12:44:58+03:00 STATUS=PASS EXIT=0

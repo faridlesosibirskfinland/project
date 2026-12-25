@@ -79,7 +79,35 @@ class Study:
             and set(ledger) == {tuple(j[1:]) for j in self.plan if j[0] == "test"},
             "VKR_STAGE",
         )
+        need(stage["status"] == "COMPONENT_ONLY", "STAGE_TYPE")
+        for rel, expected in stage["pins"].items():
+            file = (EXT.parent / rel).resolve()
+            need(
+                file.is_relative_to(EXT.resolve())
+                and file.is_file()
+                and sha(file) == expected,
+                "STAGE_DIGEST",
+            )
+        contracts = read(BASE / "contracts538.json")
+        by_key = {(z["task"], z["profile"], z["method"]): z for z in contracts}
+        need(
+            len(contracts) == 538
+            and set(by_key) == set(ledger)
+            and all("error" not in z for z in contracts),
+            "OUTPUT_CONTRACT",
+        )
         for r in self.rows:
+            r["coverage"] = [
+                dict(
+                    task=t,
+                    profile=d,
+                    file=v,
+                    ties=by_key[t, d, m].get("boundary_ties"),
+                    split=by_key[t, d, m]["split"],
+                )
+                for (t, d, m), v in ledger.items()
+                if m == r["method"]
+            ]
             r["components"] = [
                 f"{t} · {d} · {v}"
                 for (t, d, m), v in ledger.items()

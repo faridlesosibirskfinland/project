@@ -1,0 +1,5 @@
+TASK=issue2_release START=2026-12-25T10:28:56+03:00 LOG=logs/issue2_release_20261225_102856_ZiDYu0.log
+original.json 79
+extension.json 27
+SHA256SUMS 376
+END=2026-12-25T10:28:56+03:00 STATUS=PASS EXIT=0

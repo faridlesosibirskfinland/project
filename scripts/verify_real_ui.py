@@ -65,7 +65,22 @@ def unique(s,old):
     require(all(cur.get(i)==v for i,v in old.items()),'changed step')
     require(all(c['tries']==1 for c in s['cells'] if c['status']=='OK'),'duplicate steps')
 proc=None
-require(len(sys.argv)==2 and sys.argv[1]=='--test-checkout','Run only in an isolated test checkout')
+require(len(sys.argv)==2 and sys.argv[1] in ('--test-checkout','--upgrade-before','--upgrade-after'),
+        'Run only in an isolated test checkout')
+upgrade=sys.argv[1].startswith('--upgrade-')
+if upgrade:
+    import shutil
+    source=ROOT
+    temp=tempfile.TemporaryDirectory(prefix='mag-review-',dir=source.parent)
+    ROOT=Path(temp.name)/'checkout'
+    subprocess.run(['git','clone','--quiet','-c','core.autocrlf=true','--no-checkout',str(source),str(ROOT)],check=True)
+    subprocess.run(['git','switch','-q','-c','test-source','71ae98d6c09332564597103ac24c675a1b100864'],cwd=ROOT,check=True)
+    for folder in ('samples','mag_verified_cache'):
+        (ROOT/'data'/folder).mkdir(parents=True)
+        for file in (source/'data'/folder).iterdir():
+            if file.is_file() and not file.is_symlink() and not file.name.startswith('.'):
+                os.link(file,ROOT/'data'/folder/file.name)
+    print('OLD checkout 71ae98d, local cache only')
 require((ROOT/'data/mag_verified_cache/OB.zip').exists(),'No real cache')
 errors=[]
 with sync_playwright() as pw:
@@ -88,6 +103,39 @@ with sync_playwright() as pw:
         click('Start')
         s=wait_for(lambda x:status(x)=='RUNNING')
         rid=s['run']['id']
+        if upgrade:
+            if sys.argv[1]=='--upgrade-after':
+                wait_for(lambda x:len(passed(x))>=4,180)
+            click('Stop')
+            first=snapshot('STOPPED')
+            prior=passed(first)
+            require(bool(prior)==(sys.argv[1]=='--upgrade-after'),'wrong old checkpoint')
+            before_sig=first['run']['signature']
+            print('BEFORE',rid,len(prior),flush=True)
+            close()
+            subprocess.run(['git','pull','-q','--ff-only','origin','main'],cwd=ROOT,check=True)
+            # If supplied, use independently verified alternate encodings in this isolated clone.
+            alt=os.environ.get('MAG_UCSD_TEST')
+            if alt:
+                for code in ('AB','AT','AS'):
+                    for name in (code+'.csv',code+'_meta.gz'):
+                        file=ROOT/'data/mag_verified_cache'/name
+                        file.unlink()
+                        os.link(Path(alt)/name,file)
+                    (ROOT/'data/samples'/(code+'.npz')).unlink(missing_ok=True)
+            start()
+            old=snapshot('STOPPED')
+            require(old['run']['signature']==before_sig,'opening migrated too early')
+            require(rid in page.locator('#rHistory').inner_text(),'full id missing')
+            require(page.locator('#rNetwork').is_visible(),'resume network options hidden')
+            page.locator('#rOnline').uncheck()
+            resume()
+            after=wait_for(lambda x:len(passed(x))>=len(prior)+4,230)
+            unique(after,prior)
+            require(after['run']['id']==rid and len(after['history'])==1,'wrong migrated queue')
+            require(not json.loads(after['run']['settings'])['online'],'resume settings')
+            require(after['run']['signature']!=before_sig,'migration not recorded')
+            print('PULL_RESUME',rid,len(passed(after)),'kept',len(prior),flush=True)
         wait_for(lambda x:len(passed(x))>=4,180)
         click('Pause')
         a=snapshot('PAUSED')
@@ -128,6 +176,19 @@ with sync_playwright() as pw:
             require(len(json.loads(z.read('cells.json')))==557,'incomplete export')
             for n in ('report.html','coverage.svg','events.jsonl','sources.json'):
                 require(len(z.read(n))>200,'missing report')
+            if upgrade:
+                items=[json.loads(line) for line in z.read('events.jsonl').splitlines()]
+                migrations=[json.loads(e['detail']) for e in items if e['what']=='TRANSPORT_UPGRADE']
+                require(len(migrations)==1 and migrations[0]['kept']==len(prior),'audit trail')
+                require(migrations[0]['previous_signature']==before_sig,'previous signature')
+                require(migrations[0]['signature']==s['run']['signature'],'new signature')
+                if os.environ.get('MAG_UCSD_TEST'):
+                    cells=json.loads(z.read('cells.json'))
+                    for code in ('AB','AT','AS'):
+                        require(any(c['profile']==code and c['status']=='OK' and
+                                c['source_check'][code+'_meta.gz']=='GZIP_UCSD_SHA256' for c in cells),
+                                'mirror data not consumed '+code)
+                    print('THREE_MIRROR_PROFILES_OK')
             print('EXPORT',len(z.namelist()),'files','SHA256',hashlib.sha256(path.read_bytes()).hexdigest())
         if os.environ.get('MAG_PREVIEW'):
             page.screenshot(path=os.environ['MAG_PREVIEW'])
@@ -138,3 +199,7 @@ with sync_playwright() as pw:
         if proc:
             close()
         browser.close()
+        if upgrade:
+            require(not subprocess.check_output(['git','status','--porcelain','--untracked-files=no'],cwd=ROOT),
+                    'tracked files changed')
+            temp.cleanup()

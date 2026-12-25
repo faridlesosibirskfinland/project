@@ -49,6 +49,20 @@ def arrhash(data):
 
 Suspended = fetch_data.Suspended
 
+def compatible_release(old, current):
+    # This file lives outside extension.json to avoid hashing itself recursively.
+    # A new build requires an explicit review of the EXACT old and new manifests.
+    path = EXT / "resume_compat.json"
+    if not path.is_file() or path.is_symlink():
+        return False
+    expected = read(path)
+    if expected.get("to") != current["code"]:
+        return False
+    prior = dict(current, code=expected["from"])
+    return (old["signature"] == digest(prior) and old["env"] == js(prior)
+            and expected["from"] == "603e02217f86a2c33a1dd50fd424118ae5521366ed5b3660038477c42cbebcf5")
+
+
 
 ACTIVE = ("RUNNING", "STOPPING", "PAUSING")
 
@@ -155,6 +169,9 @@ class Real:
                 ):
                     raise Rejected("Проверьте параметры сети.")
                 rid = uuid.uuid4().hex[:16]
+            elif op == "resume" and set(x) == {"action","id","online","doh"}:
+                if not isinstance(rid,str) or any(type(x[k]) != bool for k in ("online","doh")):
+                    raise Rejected("Проверьте параметры сети.")
             elif set(x) != {"action", "id"} or not isinstance(rid, str):
                 raise Rejected("Проверьте номер серии.")
             if op in ("stop", "pause"):
@@ -208,7 +225,10 @@ class Real:
                     ).fetchone()
                     if not old or old["status"] == "DONE" or old["status"] in ACTIVE:
                         raise Rejected("Выберите незавершённую серию.")
-                    if old["signature"] != self.sig:
+                    upgrade = old["signature"] != self.sig
+                    if (upgrade and not compatible_release(old, self.version)) or (
+                        not upgrade and old["env"] != js(self.version)
+                    ):
                         raise Rejected(
                             "Сменились код или среда. Создайте отдельную серию."
                         )
@@ -225,6 +245,8 @@ class Real:
                             src["method"],
                         ):
                             raise Rejected("Ключи очереди изменены.")
+                        if r["tier"] != self.tiers[r["method"]] or r["status"] not in ("WAIT","BLOCKED","ERROR","OK"):
+                            raise Rejected("Нарушена целостность шага " + str(i))
                         if r["status"] == "OK" and r["checksum"] != digest(
                             [rid, i, r["input"], r["result"]]
                         ):
@@ -233,10 +255,23 @@ class Real:
                         "UPDATE cells SET status='WAIT',detail='' WHERE run=? AND status IN ('ERROR','BLOCKED')",
                         (rid,),
                     )
+                    opts = json.loads(old["settings"])
+                    if "online" in x:
+                        opts.update(online=x["online"], doh=x["online"] and x["doh"])
+                    if upgrade:
+                        db.execute("INSERT INTO events(run,stamp,what,detail) VALUES(?,?,?,?)",
+                                   (rid,now(),"TRANSPORT_UPGRADE",js(dict(
+                                       before=json.loads(old["env"]),after=self.version,
+                                       previous_signature=old["signature"],signature=self.sig,
+                                       kept=sum(r["status"]=="OK" for r in saved)))))
+                    if js(opts) != old["settings"]:
+                        db.execute("INSERT INTO events(run,stamp,what,detail) VALUES(?,?,?,?)",
+                                   (rid,now(),"NETWORK_OPTIONS",js(opts)))
                     db.execute(
-                        "UPDATE series SET log=? WHERE id=?", (label + ".log", rid)
+                        "UPDATE series SET log=?,signature=?,env=?,settings=? WHERE id=?",
+                        (label + ".log", self.sig, js(self.version), js(opts), rid)
                     )
-                    x = json.loads(old["settings"])
+                    x = opts
                 self.mark(db, rid, "RUNNING", label)
             self.stage = "Проверка входов"
             self.rid = rid
@@ -268,6 +303,7 @@ class Real:
         m.transfer = net.transfer
 
         def progress(name, pos, size):
+            self.checkpoint(rid)
             self.stage = (
                 f"{name} · {pos * 100 // size} %"
                 if isinstance(pos, int)
@@ -275,7 +311,8 @@ class Real:
             )
             if isinstance(pos, int):
                 self.emit("DATA", name, pos, size)
-            self.checkpoint(rid)
+            else:
+                self.emit("TRANSFER", name, pos, size)
 
         m.progress = progress
         # The existing loader checks disk, SHA-256, range replies and the member hashes of repacked sources.
@@ -620,7 +657,9 @@ class Real:
 
             add(z, x)
             z.writestr(
-                "sources.json", js({"registry": self.registry,"supplementary_files":real_inputs.FILES,"supplementary_profiles":real_inputs.EXTRA,"signature": x["run"]["signature"]})
+                "sources.json", js({"registry": self.registry,
+                                    "alternate_sources":{n:fetch_data.alternate(meta)
+                                        for n,meta in self.registry["files"].items() if fetch_data.alternate(meta)},"supplementary_files":real_inputs.FILES,"supplementary_profiles":real_inputs.EXTRA,"signature": x["run"]["signature"]})
             )
             z.writestr(
                 "run.json",

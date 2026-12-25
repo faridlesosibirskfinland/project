@@ -22,6 +22,6 @@ manifest=root/'SHA256SUMS'
 names={r[66:] for r in manifest.read_text(encoding='utf8').splitlines() if not r[66:].startswith("MAG_REAL/")}
 names.update("MAG_REAL/"+n for n in files)
 names.update(p.relative_to(root).as_posix() for p in (root/'scripts').iterdir() if p.suffix in ('.py','.sh'))
-names.add('README.md')
+names.update(['README.md','MAG_REAL/resume_compat.json'])
 manifest.write_bytes(''.join(signature(root/n)+'  '+n+'\n' for n in sorted(names)).encode())
 print('SHA256SUMS',len(names))

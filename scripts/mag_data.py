@@ -225,12 +225,12 @@ class Manager:
                 self.publish('PROBE')
                 test=ROOT/'evidence/MAG_PROGRAMMER_CHECKED.zip'
                 require(hashlib.sha256(test.read_bytes()).hexdigest()=='39754fd65841548b91635753dac45225a77db2bcd86d222794351d3428544ce5','BROKEN_CHECKED_ZIP')
-                if os.name=='nt':test=ROOT/'scripts/checked_utf8.py'
                 import zipfile
                 with zipfile.ZipFile(test) as z:
                     for f in (ROOT/'checked/scripts').glob('*.py'):
                         matches=[n for n in z.namelist() if n=='checked/scripts/'+f.name]
                         require(len(matches)==1 and z.read(matches[0])==f.read_bytes(),'ARCHIVED_PROBE_DIFFERS_'+f.name)
+                if os.name=='nt':test=ROOT/'scripts/checked_utf8.py'
                 self.probe=self.process([sys.executable,'-I','-B','-u','-X','utf8',test,'--samples',self.samples,'--example',self.cache/'demoCR.txt'])
                 issues|=self.probe not in (0,2)
             else:

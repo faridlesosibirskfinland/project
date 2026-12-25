@@ -1,0 +1,16 @@
+TASK=src_pins START=2026-12-25T12:28:12+03:00 LOG=logs/src_pins_20261225_122812_Ndr3t4.log
+NonameUntitled/tiger ['tiger/modeling/__init__.py', 'tiger/modeling/dataloader/__init__.py', 'tiger/modeling/dataloader/batch_processors.py', 'tiger/modeling/dataset/__init__.py', 'tiger/modeling/dataset/base.py', 'tiger/modeling/dataset/samplers.py', 'tiger/modeling/loss/__init__.py', 'tiger/modeling/loss/base.py', 'tiger/modeling/metric/__init__.py', 'tiger/modeling/metric/base.py', 'tiger/modeling/models/__init__.py', 'tiger/modeling/models/base.py', 'tiger/modeling/models/sasrec.py', 'tiger/modeling/models/tiger.py', 'tiger/modeling/trainer/__init__.py']
+jeykigung/P5 ['notebooks/modeling_p5.py', 'src/modeling_p5.py', 'src/pretrain_model.py']
+Applied-Machine-Learning-Lab/KuaiSim ['code/VirTB/GAN_SD/DiscriminatorModel.py', 'code/VirTB/GAN_SD/GeneratorModel.py', 'code/VirTB/MAIL/DiscriminatorModel.py', 'code/VirTB/MAIL/RewardModel.py', 'code/VirTB/MAIL/ValueModel.py', 'code/env/KRCrossSessionEnvironment_ModelBased.py', 'code/model/__init__.py', 'code/model/agent/A2C.py', 'code/model/agent/BaseOnlineAgent.py', 'code/model/agent/BaseRLAgent.py', 'code/model/agent/BehaviorA2C.py', 'code/model/agent/BehaviorDDPG.py', 'code/model/agent/CrossSessionTD3.py', 'code/model/agent/DDPG.py', 'code/model/agent/DDPGSLAgent.py']
+Lancelot39/KGSF ['model.py', 'models/graph.py', 'models/transformer.py', 'models/utils.py']
+THUDM/KBRD ['parlai/core/torch_agent.py', 'parlai/core/torch_classifier_agent.py', 'parlai/core/torch_generator_agent.py', 'parlai/core/torch_ranker_agent.py', 'parlai/scripts/display_model.py', 'parlai/scripts/eval_model.py', 'parlai/scripts/train_model.py', 'scripts/display_model.py']
+jeykigung/P5 src/pretrain_model.py 3727
+THUDM/KBRD parlai/agents/kbrd/modules.py 4815
+THUDM/KBRD parlai/agents/kbrd/kbrd.py 11015
+jeykigung/P5 src/modeling_p5.py 18792
+Lancelot39/KGSF model.py 23682
+<unknown>:99: SyntaxWarning: invalid escape sequence '\p'
+Applied-Machine-Learning-Lab/KuaiSim code/model/agent/DDPG.py 7558
+NonameUntitled/tiger tiger/modeling/models/tiger.py 9278
+Lancelot39/KGSF models/graph.py 15267
+END=2026-12-25T12:28:27+03:00 STATUS=PASS EXIT=0

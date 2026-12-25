@@ -1,0 +1,277 @@
+[
+  {
+    "profile": "CR",
+    "method": "PriorCTR",
+    "groups": [
+      768,
+      256,
+      256
+    ],
+    "hidden_labels": "INVARIANT",
+    "checkpoint": false
+  },
+  {
+    "profile": "CR",
+    "method": "LR",
+    "groups": [
+      768,
+      256,
+      256
+    ],
+    "hidden_labels": "INVARIANT",
+    "checkpoint": true
+  },
+  {
+    "profile": "CR",
+    "method": "FM",
+    "groups": [
+      768,
+      256,
+      256
+    ],
+    "hidden_labels": "INVARIANT",
+    "checkpoint": true
+  },
+  {
+    "profile": "CR",
+    "method": "FFM",
+    "groups": [
+      768,
+      256,
+      256
+    ],
+    "hidden_labels": "INVARIANT",
+    "checkpoint": true
+  },
+  {
+    "profile": "CR",
+    "method": "Wide&Deep",
+    "groups": [
+      768,
+      256,
+      256
+    ],
+    "hidden_labels": "INVARIANT",
+    "checkpoint": true
+  },
+  {
+    "profile": "CR",
+    "method": "DeepFM",
+    "groups": [
+      768,
+      256,
+      256
+    ],
+    "hidden_labels": "INVARIANT",
+    "checkpoint": true
+  },
+  {
+    "profile": "CR",
+    "method": "DCN-V2",
+    "groups": [
+      768,
+      256,
+      256
+    ],
+    "hidden_labels": "INVARIANT",
+    "checkpoint": true
+  },
+  {
+    "profile": "CR",
+    "method": "AutoInt",
+    "groups": [
+      768,
+      256,
+      256
+    ],
+    "hidden_labels": "INVARIANT",
+    "checkpoint": true
+  },
+  {
+    "profile": "CR",
+    "method": "LightGBM",
+    "groups": [
+      768,
+      256,
+      256
+    ],
+    "hidden_labels": "INVARIANT",
+    "checkpoint": false
+  },
+  {
+    "profile": "AV",
+    "method": "PriorCTR",
+    "groups": [
+      768,
+      256,
+      256
+    ],
+    "hidden_labels": "INVARIANT",
+    "checkpoint": false
+  },
+  {
+    "profile": "AV",
+    "method": "LR",
+    "groups": [
+      768,
+      256,
+      256
+    ],
+    "hidden_labels": "INVARIANT",
+    "checkpoint": true
+  },
+  {
+    "profile": "AV",
+    "method": "FM",
+    "groups": [
+      768,
+      256,
+      256
+    ],
+    "hidden_labels": "INVARIANT",
+    "checkpoint": true
+  },
+  {
+    "profile": "AV",
+    "method": "FFM",
+    "groups": [
+      768,
+      256,
+      256
+    ],
+    "hidden_labels": "INVARIANT",
+    "checkpoint": true
+  },
+  {
+    "profile": "AV",
+    "method": "Wide&Deep",
+    "groups": [
+      768,
+      256,
+      256
+    ],
+    "hidden_labels": "INVARIANT",
+    "checkpoint": true
+  },
+  {
+    "profile": "AV",
+    "method": "DeepFM",
+    "groups": [
+      768,
+      256,
+      256
+    ],
+    "hidden_labels": "INVARIANT",
+    "checkpoint": true
+  },
+  {
+    "profile": "AV",
+    "method": "DCN-V2",
+    "groups": [
+      768,
+      256,
+      256
+    ],
+    "hidden_labels": "INVARIANT",
+    "checkpoint": true
+  },
+  {
+    "profile": "AV",
+    "method": "AutoInt",
+    "groups": [
+      768,
+      256,
+      256
+    ],
+    "hidden_labels": "INVARIANT",
+    "checkpoint": true
+  },
+  {
+    "profile": "AV",
+    "method": "LightGBM",
+    "groups": [
+      768,
+      256,
+      256
+    ],
+    "hidden_labels": "INVARIANT",
+    "checkpoint": false
+  },
+  {
+    "profile": "MI",
+    "method": "Random",
+    "groups": [
+      76,
+      26,
+      26
+    ],
+    "hidden_labels": "INVARIANT",
+    "checkpoint": false
+  },
+  {
+    "profile": "MI",
+    "method": "PastCTR",
+    "groups": [
+      76,
+      26,
+      26
+    ],
+    "hidden_labels": "INVARIANT",
+    "checkpoint": false
+  },
+  {
+    "profile": "MI",
+    "method": "TFIDF-Cos",
+    "groups": [
+      76,
+      26,
+      26
+    ],
+    "hidden_labels": "INVARIANT",
+    "checkpoint": false
+  },
+  {
+    "profile": "MI",
+    "method": "NRMS",
+    "groups": [
+      76,
+      26,
+      26
+    ],
+    "hidden_labels": "INVARIANT",
+    "checkpoint": true
+  },
+  {
+    "profile": "MI",
+    "method": "NAML",
+    "groups": [
+      76,
+      26,
+      26
+    ],
+    "hidden_labels": "INVARIANT",
+    "checkpoint": true
+  },
+  {
+    "profile": "MI",
+    "method": "LSTUR",
+    "groups": [
+      76,
+      26,
+      26
+    ],
+    "hidden_labels": "INVARIANT",
+    "checkpoint": true
+  },
+  {
+    "profile": "MI",
+    "method": "LambdaMART",
+    "groups": [
+      76,
+      26,
+      26
+    ],
+    "hidden_labels": "INVARIANT",
+    "checkpoint": false
+  }
+]

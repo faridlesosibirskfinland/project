@@ -1,0 +1,107 @@
+{
+  "ML1": {
+    "sha256": "a6898adb50b9ca05aa231689da44c217cb524e7ebd39d264c56e2832f2c54e20",
+    "rows": 1000209,
+    "end": 1046454591,
+    "validation": {
+      "pairs": 1038,
+      "active_positive": 111,
+      "cold_users": 0,
+      "outside_catalog": 0,
+      "repeats": 0,
+      "eligible": 111
+    },
+    "test": {
+      "pairs": 836,
+      "active_positive": 85,
+      "cold_users": 0,
+      "outside_catalog": 0,
+      "repeats": 0,
+      "eligible": 85
+    }
+  },
+  "ML20": {
+    "sha256": "96f243c338a8665f6bcc89c53edf6ee39162a846940de6b7c8c48aeada765ff3",
+    "rows": 20000263,
+    "end": 1427784003,
+    "validation": {
+      "pairs": 46643,
+      "active_positive": 1894,
+      "cold_users": 612,
+      "outside_catalog": 271,
+      "repeats": 0,
+      "eligible": 1272
+    },
+    "test": {
+      "pairs": 42411,
+      "active_positive": 1819,
+      "cold_users": 518,
+      "outside_catalog": 230,
+      "repeats": 0,
+      "eligible": 1294
+    }
+  },
+  "AB": {
+    "sha256": "17d5232b90444beecfe758ce1446e5300230491f3a88ac802992ca95fc4c150f",
+    "rows": 2023070,
+    "end": 1406073601,
+    "validation": {
+      "pairs": 66928,
+      "active_positive": 50659,
+      "cold_users": 36852,
+      "outside_catalog": 6764,
+      "repeats": 0,
+      "eligible": 12598
+    },
+    "test": {
+      "pairs": 74054,
+      "active_positive": 55033,
+      "cold_users": 41381,
+      "outside_catalog": 7326,
+      "repeats": 0,
+      "eligible": 12409
+    }
+  },
+  "GO": {
+    "sha256": "c1c3e19effba649b6c89aeab3c1f9459fad88cfdc2b460fc70fd54e295d83ea0",
+    "rows": 6442892,
+    "end": 1287811327,
+    "validation": {
+      "pairs": 695764,
+      "active_positive": 50344,
+      "cold_users": 12438,
+      "outside_catalog": 178143,
+      "repeats": 124204,
+      "eligible": 32267
+    },
+    "test": {
+      "pairs": 740220,
+      "active_positive": 52303,
+      "cold_users": 9611,
+      "outside_catalog": 176291,
+      "repeats": 140176,
+      "eligible": 36436
+    }
+  },
+  "OR": {
+    "sha256": "572e36277c2390fbfde10664750731e0a86f55e33470d91919085f0408e67bfb",
+    "rows": 802632,
+    "end": 1323435001,
+    "validation": {
+      "pairs": 46411,
+      "active_positive": 1444,
+      "cold_users": 199,
+      "outside_catalog": 1582,
+      "repeats": 16409,
+      "eligible": 1147
+    },
+    "test": {
+      "pairs": 54884,
+      "active_positive": 1647,
+      "cold_users": 161,
+      "outside_catalog": 557,
+      "repeats": 22750,
+      "eligible": 1348
+    }
+  }
+}

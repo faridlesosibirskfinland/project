@@ -1,0 +1,177 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/jeykigung/P5/1fa28ba7bb3946da94677013cc88e392cfc760ca/src/modeling_p5.py",
+    "readme_sha256": "52153640a67066166e93931960729017bbce863afaa4d585c50145b154af010d",
+    "sha256": "d8438c1ca4f39b95f7daed5465a77486ffb52ea061be1632f00f0a56d326afcd",
+    "symbols": [
+      "JointEncoder",
+      "P5",
+      "P5Seq2SeqLMOutput",
+      "__init__",
+      "set_input_embeddings",
+      "forward",
+      "__init__",
+      "set_input_embeddings",
+      "extend_vocab",
+      "forward",
+      "prepare_inputs_for_generation",
+      "_expand_inputs_for_generation"
+    ],
+    "status": "SOURCE_ONLY"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/jeykigung/P5/1fa28ba7bb3946da94677013cc88e392cfc760ca/src/pretrain_model.py",
+    "readme_sha256": "52153640a67066166e93931960729017bbce863afaa4d585c50145b154af010d",
+    "sha256": "521df21789ff6af8efbe2a7359f46111ffa723cc72c51de4879d339aca9c08cf",
+    "symbols": [
+      "P5Pretraining",
+      "__init__",
+      "train_step",
+      "valid_step",
+      "generate_step"
+    ],
+    "status": "SOURCE_ONLY"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/THUDM/KBRD/9c6374d9906dc88a33ca7a8d6bbd8f4a1b55892b/parlai/agents/kbrd/modules.py",
+    "readme_sha256": "3255b62575755cb9742b6e4b44bd53970e7f7f478e65ba306d9a1c8108e24bd1",
+    "sha256": "a5bb88c2ff3290322a9c3c15dbb1f0e1671b816f5cbdd9a87a36e050131684d3",
+    "symbols": [
+      "kaiming_reset_parameters",
+      "SelfAttentionLayer",
+      "_edge_list",
+      "KBRD",
+      "__init__",
+      "forward",
+      "__init__",
+      "_get_triples",
+      "forward",
+      "user_representation"
+    ],
+    "status": "SOURCE_ONLY"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/THUDM/KBRD/9c6374d9906dc88a33ca7a8d6bbd8f4a1b55892b/parlai/agents/kbrd/kbrd.py",
+    "readme_sha256": "3255b62575755cb9742b6e4b44bd53970e7f7f478e65ba306d9a1c8108e24bd1",
+    "sha256": "c41cd1eacc8582ff9de359b2dc70eef6cf2bfd74f1172f4d987552b04b3c0c31",
+    "symbols": [
+      "_load_kg_embeddings",
+      "_load_text_embeddings",
+      "KbrdAgent",
+      "nltk_tokenize",
+      "add_cmdline_args",
+      "__init__",
+      "report",
+      "reset_metrics",
+      "share",
+      "vectorize",
+      "train_step",
+      "eval_step"
+    ],
+    "status": "SOURCE_ONLY"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/Lancelot39/KGSF/a10c02cf31dd70d55e972c9ad046df16886f88e1/model.py",
+    "readme_sha256": "6680213f535f72a467615f10d4f9cfd34dc07ef2670517ad1bf1e7f78781c719",
+    "sha256": "d3391de2082f942cfad536c219cd864ed19d69390351f88d8cc9193356c04246",
+    "symbols": [
+      "_load_kg_embeddings",
+      "_edge_list",
+      "concept_edge_list4GCN",
+      "CrossModel",
+      "__init__",
+      "_starts",
+      "decode_greedy",
+      "decode_forced",
+      "infomax_loss",
+      "forward",
+      "reorder_encoder_states",
+      "reorder_decoder_incremental_state",
+      "compute_loss",
+      "save_model",
+      "load_model",
+      "output"
+    ],
+    "status": "SOURCE_ONLY"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/Lancelot39/KGSF/a10c02cf31dd70d55e972c9ad046df16886f88e1/models/graph.py",
+    "readme_sha256": "6680213f535f72a467615f10d4f9cfd34dc07ef2670517ad1bf1e7f78781c719",
+    "sha256": "43f2989e298d93d06e9ca885c01a6550147f36f199f393d0189fe536f096c934",
+    "symbols": [
+      "kaiming_reset_parameters",
+      "GraphConvolution",
+      "GCN",
+      "GraphAttentionLayer",
+      "SelfAttentionLayer",
+      "SelfAttentionLayer_batch",
+      "SelfAttentionLayer2",
+      "BiAttention",
+      "GAT",
+      "SpecialSpmmFunction",
+      "SpecialSpmm",
+      "SpGraphAttentionLayer",
+      "SpGAT",
+      "_add_neighbors",
+      "__init__",
+      "reset_parameters",
+      "forward",
+      "__repr__",
+      "__init__",
+      "forward",
+      "__init__",
+      "forward",
+      "__repr__",
+      "__init__",
+      "forward",
+      "__init__",
+      "forward",
+      "__init__",
+      "forward",
+      "__init__",
+      "__init__",
+      "forward",
+      "forward",
+      "backward",
+      "forward",
+      "__init__",
+      "forward",
+      "__repr__",
+      "__init__",
+      "forward",
+      "forward"
+    ],
+    "status": "SOURCE_ONLY"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/Applied-Machine-Learning-Lab/KuaiSim/2ae32aa25a0aac103194a66e6864e3d2ac6d6580/code/model/agent/DDPG.py",
+    "readme_sha256": "a4981751da2bd38bba3f26828785bdb0f317ad25a2c6489afa1be00b71718474",
+    "sha256": "b64ad56bdfed1837b44dfed23d2da3d3f00e41a5478b12af944a049a46054767",
+    "symbols": [
+      "DDPG",
+      "parse_model_args",
+      "__init__",
+      "setup_monitors",
+      "step_train",
+      "apply_policy",
+      "apply_critic",
+      "save",
+      "load"
+    ],
+    "status": "SOURCE_ONLY"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/NonameUntitled/tiger/8ec51b32f985025d77fe4ecd2294525c0524db1d/tiger/modeling/models/tiger.py",
+    "readme_sha256": "2a966414b99453cbc968cef92d27fcf5b3539182158d59d8d1a3e8f56926e343",
+    "sha256": "838603d694d047d51dff61a52bf9dce2ad93f8cd43ba1b965c97043c547b5695",
+    "symbols": [
+      "CorrectItemsLogitsProcessor",
+      "TigerModel",
+      "__init__",
+      "__call__",
+      "__init__",
+      "forward"
+    ],
+    "status": "SOURCE_ONLY"
+  }
+]

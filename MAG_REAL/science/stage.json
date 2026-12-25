@@ -1,0 +1,3241 @@
+{
+  "status": "COMPONENT_ONLY",
+  "pins": {
+    "MAG_REAL/science/blind.json": "f3e1cb4ca4bb4d1e9b88de3a3a79e7665665247be2676c3edeb73339944b3686",
+    "MAG_REAL/science/coreq.json": "5052814e7ad3e3d8e2ae0151047cfadadc0b41bc8f90660fb887e27a6af7612a",
+    "MAG_REAL/science/windows.json": "ea67f6b2de0eecbe78395cb973e56533d1826b36f30cced243d6add1acc1959b",
+    "MAG_REAL/science/origins.json": "5485a7d223e7361c0441815813ca146515a9624823888cd38501cc6f85c0b8bb",
+    "MAG_REAL/scripts/heldout.py": "7e6522d7d7700462cf11cd3fb9af5b9445a6fc3d4cb1b0f6365ef0c5328c8692",
+    "MAG_REAL/scripts/ranking_core.py": "03b85143d668df4de5529bd060d48dda4e917a22cfc2ed1314f7b27074f080ec"
+  },
+  "cells": [
+    {
+      "task": "R01",
+      "dataset": "AB",
+      "method": "AsymKNN",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "AB",
+      "method": "BPR-MF",
+      "component": "coreq.json"
+    },
+    {
+      "task": "R01",
+      "dataset": "AB",
+      "method": "DiffRec",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "AB",
+      "method": "EASE",
+      "component": "coreq.json"
+    },
+    {
+      "task": "R01",
+      "dataset": "AB",
+      "method": "IRGAN",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "AB",
+      "method": "ItemKNN",
+      "component": "coreq.json"
+    },
+    {
+      "task": "R01",
+      "dataset": "AB",
+      "method": "ItemKNN-BM25",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "AB",
+      "method": "KMeans-Pop",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "AB",
+      "method": "KMeans-UserKNN",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "AB",
+      "method": "LightGCN",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "AB",
+      "method": "MostPopular",
+      "component": "coreq.json"
+    },
+    {
+      "task": "R01",
+      "dataset": "AB",
+      "method": "MultiDAE",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "AB",
+      "method": "MultiVAE",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "AB",
+      "method": "NGCF",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "AB",
+      "method": "NeuMF",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "AB",
+      "method": "P3α",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "AB",
+      "method": "PureSVD",
+      "component": "coreq.json"
+    },
+    {
+      "task": "R01",
+      "dataset": "AB",
+      "method": "RP3β",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "AB",
+      "method": "Random",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "AB",
+      "method": "RecVAE",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "AB",
+      "method": "RecentPop",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "AB",
+      "method": "SGL",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "AB",
+      "method": "SLIM",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "AB",
+      "method": "Two-Tower",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "AB",
+      "method": "UserKNN",
+      "component": "coreq.json"
+    },
+    {
+      "task": "R01",
+      "dataset": "AB",
+      "method": "iALS",
+      "component": "coreq.json"
+    },
+    {
+      "task": "R01",
+      "dataset": "GO",
+      "method": "AsymKNN",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "GO",
+      "method": "BPR-MF",
+      "component": "coreq.json"
+    },
+    {
+      "task": "R01",
+      "dataset": "GO",
+      "method": "DiffRec",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "GO",
+      "method": "EASE",
+      "component": "coreq.json"
+    },
+    {
+      "task": "R01",
+      "dataset": "GO",
+      "method": "IRGAN",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "GO",
+      "method": "ItemKNN",
+      "component": "coreq.json"
+    },
+    {
+      "task": "R01",
+      "dataset": "GO",
+      "method": "ItemKNN-BM25",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "GO",
+      "method": "KMeans-Pop",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "GO",
+      "method": "KMeans-UserKNN",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "GO",
+      "method": "LightGCN",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "GO",
+      "method": "MostPopular",
+      "component": "coreq.json"
+    },
+    {
+      "task": "R01",
+      "dataset": "GO",
+      "method": "MultiDAE",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "GO",
+      "method": "MultiVAE",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "GO",
+      "method": "NGCF",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "GO",
+      "method": "NeuMF",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "GO",
+      "method": "P3α",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "GO",
+      "method": "PureSVD",
+      "component": "coreq.json"
+    },
+    {
+      "task": "R01",
+      "dataset": "GO",
+      "method": "RP3β",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "GO",
+      "method": "Random",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "GO",
+      "method": "RecVAE",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "GO",
+      "method": "RecentPop",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "GO",
+      "method": "SGL",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "GO",
+      "method": "SLIM",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "GO",
+      "method": "Two-Tower",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "GO",
+      "method": "UserKNN",
+      "component": "coreq.json"
+    },
+    {
+      "task": "R01",
+      "dataset": "GO",
+      "method": "iALS",
+      "component": "coreq.json"
+    },
+    {
+      "task": "R01",
+      "dataset": "ML1",
+      "method": "AsymKNN",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "ML1",
+      "method": "BPR-MF",
+      "component": "coreq.json"
+    },
+    {
+      "task": "R01",
+      "dataset": "ML1",
+      "method": "DiffRec",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "ML1",
+      "method": "EASE",
+      "component": "coreq.json"
+    },
+    {
+      "task": "R01",
+      "dataset": "ML1",
+      "method": "IRGAN",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "ML1",
+      "method": "ItemKNN",
+      "component": "coreq.json"
+    },
+    {
+      "task": "R01",
+      "dataset": "ML1",
+      "method": "ItemKNN-BM25",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "ML1",
+      "method": "KMeans-Pop",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "ML1",
+      "method": "KMeans-UserKNN",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "ML1",
+      "method": "LightGCN",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "ML1",
+      "method": "MostPopular",
+      "component": "coreq.json"
+    },
+    {
+      "task": "R01",
+      "dataset": "ML1",
+      "method": "MultiDAE",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "ML1",
+      "method": "MultiVAE",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "ML1",
+      "method": "NGCF",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "ML1",
+      "method": "NeuMF",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "ML1",
+      "method": "P3α",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "ML1",
+      "method": "PureSVD",
+      "component": "coreq.json"
+    },
+    {
+      "task": "R01",
+      "dataset": "ML1",
+      "method": "RP3β",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "ML1",
+      "method": "Random",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "ML1",
+      "method": "RecVAE",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "ML1",
+      "method": "RecentPop",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "ML1",
+      "method": "SGL",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "ML1",
+      "method": "SLIM",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "ML1",
+      "method": "Two-Tower",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "ML1",
+      "method": "UserKNN",
+      "component": "coreq.json"
+    },
+    {
+      "task": "R01",
+      "dataset": "ML1",
+      "method": "iALS",
+      "component": "coreq.json"
+    },
+    {
+      "task": "R01",
+      "dataset": "ML20",
+      "method": "AsymKNN",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "ML20",
+      "method": "BPR-MF",
+      "component": "coreq.json"
+    },
+    {
+      "task": "R01",
+      "dataset": "ML20",
+      "method": "DiffRec",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "ML20",
+      "method": "EASE",
+      "component": "coreq.json"
+    },
+    {
+      "task": "R01",
+      "dataset": "ML20",
+      "method": "IRGAN",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "ML20",
+      "method": "ItemKNN",
+      "component": "coreq.json"
+    },
+    {
+      "task": "R01",
+      "dataset": "ML20",
+      "method": "ItemKNN-BM25",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "ML20",
+      "method": "KMeans-Pop",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "ML20",
+      "method": "KMeans-UserKNN",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "ML20",
+      "method": "LightGCN",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "ML20",
+      "method": "MostPopular",
+      "component": "coreq.json"
+    },
+    {
+      "task": "R01",
+      "dataset": "ML20",
+      "method": "MultiDAE",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "ML20",
+      "method": "MultiVAE",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "ML20",
+      "method": "NGCF",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "ML20",
+      "method": "NeuMF",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "ML20",
+      "method": "P3α",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "ML20",
+      "method": "PureSVD",
+      "component": "coreq.json"
+    },
+    {
+      "task": "R01",
+      "dataset": "ML20",
+      "method": "RP3β",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "ML20",
+      "method": "Random",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "ML20",
+      "method": "RecVAE",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "ML20",
+      "method": "RecentPop",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "ML20",
+      "method": "SGL",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "ML20",
+      "method": "SLIM",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "ML20",
+      "method": "Two-Tower",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "ML20",
+      "method": "UserKNN",
+      "component": "coreq.json"
+    },
+    {
+      "task": "R01",
+      "dataset": "ML20",
+      "method": "iALS",
+      "component": "coreq.json"
+    },
+    {
+      "task": "R01",
+      "dataset": "OR",
+      "method": "AsymKNN",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "OR",
+      "method": "BPR-MF",
+      "component": "coreq.json"
+    },
+    {
+      "task": "R01",
+      "dataset": "OR",
+      "method": "DiffRec",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "OR",
+      "method": "EASE",
+      "component": "coreq.json"
+    },
+    {
+      "task": "R01",
+      "dataset": "OR",
+      "method": "IRGAN",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "OR",
+      "method": "ItemKNN",
+      "component": "coreq.json"
+    },
+    {
+      "task": "R01",
+      "dataset": "OR",
+      "method": "ItemKNN-BM25",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "OR",
+      "method": "KMeans-Pop",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "OR",
+      "method": "KMeans-UserKNN",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "OR",
+      "method": "LightGCN",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "OR",
+      "method": "MostPopular",
+      "component": "coreq.json"
+    },
+    {
+      "task": "R01",
+      "dataset": "OR",
+      "method": "MultiDAE",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "OR",
+      "method": "MultiVAE",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "OR",
+      "method": "NGCF",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "OR",
+      "method": "NeuMF",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "OR",
+      "method": "P3α",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "OR",
+      "method": "PureSVD",
+      "component": "coreq.json"
+    },
+    {
+      "task": "R01",
+      "dataset": "OR",
+      "method": "RP3β",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "OR",
+      "method": "Random",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "OR",
+      "method": "RecVAE",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "OR",
+      "method": "RecentPop",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "OR",
+      "method": "SGL",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "OR",
+      "method": "SLIM",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "OR",
+      "method": "Two-Tower",
+      "component": null
+    },
+    {
+      "task": "R01",
+      "dataset": "OR",
+      "method": "UserKNN",
+      "component": "coreq.json"
+    },
+    {
+      "task": "R01",
+      "dataset": "OR",
+      "method": "iALS",
+      "component": "coreq.json"
+    },
+    {
+      "task": "R02",
+      "dataset": "KA",
+      "method": "BPR-MF",
+      "component": null
+    },
+    {
+      "task": "R02",
+      "dataset": "KA",
+      "method": "EASE",
+      "component": null
+    },
+    {
+      "task": "R02",
+      "dataset": "KA",
+      "method": "ItemKNN",
+      "component": null
+    },
+    {
+      "task": "R02",
+      "dataset": "KA",
+      "method": "LightGCN",
+      "component": null
+    },
+    {
+      "task": "R02",
+      "dataset": "KA",
+      "method": "MostPopular",
+      "component": null
+    },
+    {
+      "task": "R02",
+      "dataset": "KA",
+      "method": "MultiVAE",
+      "component": null
+    },
+    {
+      "task": "R02",
+      "dataset": "KA",
+      "method": "RP3β",
+      "component": null
+    },
+    {
+      "task": "R02",
+      "dataset": "KA",
+      "method": "iALS",
+      "component": null
+    },
+    {
+      "task": "R02",
+      "dataset": "KL",
+      "method": "BPR-MF",
+      "component": null
+    },
+    {
+      "task": "R02",
+      "dataset": "KL",
+      "method": "EASE",
+      "component": null
+    },
+    {
+      "task": "R02",
+      "dataset": "KL",
+      "method": "ItemKNN",
+      "component": null
+    },
+    {
+      "task": "R02",
+      "dataset": "KL",
+      "method": "LightGCN",
+      "component": null
+    },
+    {
+      "task": "R02",
+      "dataset": "KL",
+      "method": "MostPopular",
+      "component": null
+    },
+    {
+      "task": "R02",
+      "dataset": "KL",
+      "method": "MultiVAE",
+      "component": null
+    },
+    {
+      "task": "R02",
+      "dataset": "KL",
+      "method": "RP3β",
+      "component": null
+    },
+    {
+      "task": "R02",
+      "dataset": "KL",
+      "method": "iALS",
+      "component": null
+    },
+    {
+      "task": "R02",
+      "dataset": "KY",
+      "method": "BPR-MF",
+      "component": null
+    },
+    {
+      "task": "R02",
+      "dataset": "KY",
+      "method": "EASE",
+      "component": null
+    },
+    {
+      "task": "R02",
+      "dataset": "KY",
+      "method": "ItemKNN",
+      "component": null
+    },
+    {
+      "task": "R02",
+      "dataset": "KY",
+      "method": "LightGCN",
+      "component": null
+    },
+    {
+      "task": "R02",
+      "dataset": "KY",
+      "method": "MostPopular",
+      "component": null
+    },
+    {
+      "task": "R02",
+      "dataset": "KY",
+      "method": "MultiVAE",
+      "component": null
+    },
+    {
+      "task": "R02",
+      "dataset": "KY",
+      "method": "RP3β",
+      "component": null
+    },
+    {
+      "task": "R02",
+      "dataset": "KY",
+      "method": "iALS",
+      "component": null
+    },
+    {
+      "task": "R02",
+      "dataset": "LF",
+      "method": "BPR-MF",
+      "component": null
+    },
+    {
+      "task": "R02",
+      "dataset": "LF",
+      "method": "EASE",
+      "component": null
+    },
+    {
+      "task": "R02",
+      "dataset": "LF",
+      "method": "ItemKNN",
+      "component": null
+    },
+    {
+      "task": "R02",
+      "dataset": "LF",
+      "method": "LightGCN",
+      "component": null
+    },
+    {
+      "task": "R02",
+      "dataset": "LF",
+      "method": "MostPopular",
+      "component": null
+    },
+    {
+      "task": "R02",
+      "dataset": "LF",
+      "method": "MultiVAE",
+      "component": null
+    },
+    {
+      "task": "R02",
+      "dataset": "LF",
+      "method": "RP3β",
+      "component": null
+    },
+    {
+      "task": "R02",
+      "dataset": "LF",
+      "method": "iALS",
+      "component": null
+    },
+    {
+      "task": "R03",
+      "dataset": "ML1",
+      "method": "BPR-MF",
+      "component": null
+    },
+    {
+      "task": "R03",
+      "dataset": "ML1",
+      "method": "CF+CBF",
+      "component": null
+    },
+    {
+      "task": "R03",
+      "dataset": "ML1",
+      "method": "GenreCos",
+      "component": null
+    },
+    {
+      "task": "R03",
+      "dataset": "ML1",
+      "method": "ItemKNN",
+      "component": null
+    },
+    {
+      "task": "R03",
+      "dataset": "ML1",
+      "method": "LightFM",
+      "component": null
+    },
+    {
+      "task": "R03",
+      "dataset": "ML1",
+      "method": "MostPopular",
+      "component": null
+    },
+    {
+      "task": "R03",
+      "dataset": "ML1",
+      "method": "SwitchHybrid",
+      "component": null
+    },
+    {
+      "task": "R03",
+      "dataset": "ML1",
+      "method": "TFIDF-Cos",
+      "component": null
+    },
+    {
+      "task": "R03",
+      "dataset": "ML20",
+      "method": "BPR-MF",
+      "component": null
+    },
+    {
+      "task": "R03",
+      "dataset": "ML20",
+      "method": "CF+CBF",
+      "component": null
+    },
+    {
+      "task": "R03",
+      "dataset": "ML20",
+      "method": "GenreCos",
+      "component": null
+    },
+    {
+      "task": "R03",
+      "dataset": "ML20",
+      "method": "ItemKNN",
+      "component": null
+    },
+    {
+      "task": "R03",
+      "dataset": "ML20",
+      "method": "LightFM",
+      "component": null
+    },
+    {
+      "task": "R03",
+      "dataset": "ML20",
+      "method": "MostPopular",
+      "component": null
+    },
+    {
+      "task": "R03",
+      "dataset": "ML20",
+      "method": "SwitchHybrid",
+      "component": null
+    },
+    {
+      "task": "R03",
+      "dataset": "ML20",
+      "method": "TFIDF-Cos",
+      "component": null
+    },
+    {
+      "task": "R04",
+      "dataset": "AB",
+      "method": "BPR-MF",
+      "component": null
+    },
+    {
+      "task": "R04",
+      "dataset": "AB",
+      "method": "CF+CBF",
+      "component": null
+    },
+    {
+      "task": "R04",
+      "dataset": "AB",
+      "method": "ItemKNN",
+      "component": null
+    },
+    {
+      "task": "R04",
+      "dataset": "AB",
+      "method": "LightFM",
+      "component": null
+    },
+    {
+      "task": "R04",
+      "dataset": "AB",
+      "method": "MostPopular",
+      "component": null
+    },
+    {
+      "task": "R04",
+      "dataset": "AB",
+      "method": "TFIDF-Cos",
+      "component": null
+    },
+    {
+      "task": "R04",
+      "dataset": "AB",
+      "method": "TextEncoder-Cos",
+      "component": null
+    },
+    {
+      "task": "R04",
+      "dataset": "AB",
+      "method": "Two-Tower",
+      "component": null
+    },
+    {
+      "task": "R04",
+      "dataset": "AS",
+      "method": "BPR-MF",
+      "component": null
+    },
+    {
+      "task": "R04",
+      "dataset": "AS",
+      "method": "CF+CBF",
+      "component": null
+    },
+    {
+      "task": "R04",
+      "dataset": "AS",
+      "method": "ItemKNN",
+      "component": null
+    },
+    {
+      "task": "R04",
+      "dataset": "AS",
+      "method": "LightFM",
+      "component": null
+    },
+    {
+      "task": "R04",
+      "dataset": "AS",
+      "method": "MostPopular",
+      "component": null
+    },
+    {
+      "task": "R04",
+      "dataset": "AS",
+      "method": "TFIDF-Cos",
+      "component": null
+    },
+    {
+      "task": "R04",
+      "dataset": "AS",
+      "method": "TextEncoder-Cos",
+      "component": null
+    },
+    {
+      "task": "R04",
+      "dataset": "AS",
+      "method": "Two-Tower",
+      "component": null
+    },
+    {
+      "task": "R04",
+      "dataset": "AZ",
+      "method": "BPR-MF",
+      "component": null
+    },
+    {
+      "task": "R04",
+      "dataset": "AZ",
+      "method": "CF+CBF",
+      "component": null
+    },
+    {
+      "task": "R04",
+      "dataset": "AZ",
+      "method": "ItemKNN",
+      "component": null
+    },
+    {
+      "task": "R04",
+      "dataset": "AZ",
+      "method": "LightFM",
+      "component": null
+    },
+    {
+      "task": "R04",
+      "dataset": "AZ",
+      "method": "MostPopular",
+      "component": null
+    },
+    {
+      "task": "R04",
+      "dataset": "AZ",
+      "method": "TFIDF-Cos",
+      "component": null
+    },
+    {
+      "task": "R04",
+      "dataset": "AZ",
+      "method": "TextEncoder-Cos",
+      "component": null
+    },
+    {
+      "task": "R04",
+      "dataset": "AZ",
+      "method": "Two-Tower",
+      "component": null
+    },
+    {
+      "task": "R05",
+      "dataset": "ML1",
+      "method": "CohortPop",
+      "component": null
+    },
+    {
+      "task": "R05",
+      "dataset": "ML1",
+      "method": "DemoFM",
+      "component": null
+    },
+    {
+      "task": "R05",
+      "dataset": "ML1",
+      "method": "LightFM",
+      "component": null
+    },
+    {
+      "task": "R05",
+      "dataset": "ML1",
+      "method": "MostPopular",
+      "component": null
+    },
+    {
+      "task": "R05",
+      "dataset": "ML1",
+      "method": "Random",
+      "component": null
+    },
+    {
+      "task": "R05",
+      "dataset": "ML100",
+      "method": "CohortPop",
+      "component": null
+    },
+    {
+      "task": "R05",
+      "dataset": "ML100",
+      "method": "DemoFM",
+      "component": null
+    },
+    {
+      "task": "R05",
+      "dataset": "ML100",
+      "method": "LightFM",
+      "component": null
+    },
+    {
+      "task": "R05",
+      "dataset": "ML100",
+      "method": "MostPopular",
+      "component": null
+    },
+    {
+      "task": "R05",
+      "dataset": "ML100",
+      "method": "Random",
+      "component": null
+    },
+    {
+      "task": "R06",
+      "dataset": "ML1",
+      "method": "GenreCos",
+      "component": null
+    },
+    {
+      "task": "R06",
+      "dataset": "ML1",
+      "method": "LightFM",
+      "component": null
+    },
+    {
+      "task": "R06",
+      "dataset": "ML1",
+      "method": "MostPopular",
+      "component": null
+    },
+    {
+      "task": "R06",
+      "dataset": "ML1",
+      "method": "Random",
+      "component": null
+    },
+    {
+      "task": "R06",
+      "dataset": "ML1",
+      "method": "SwitchHybrid",
+      "component": null
+    },
+    {
+      "task": "R06",
+      "dataset": "ML1",
+      "method": "Two-Tower",
+      "component": null
+    },
+    {
+      "task": "R06",
+      "dataset": "ML20",
+      "method": "GenreCos",
+      "component": null
+    },
+    {
+      "task": "R06",
+      "dataset": "ML20",
+      "method": "LightFM",
+      "component": null
+    },
+    {
+      "task": "R06",
+      "dataset": "ML20",
+      "method": "MostPopular",
+      "component": null
+    },
+    {
+      "task": "R06",
+      "dataset": "ML20",
+      "method": "Random",
+      "component": null
+    },
+    {
+      "task": "R06",
+      "dataset": "ML20",
+      "method": "SwitchHybrid",
+      "component": null
+    },
+    {
+      "task": "R06",
+      "dataset": "ML20",
+      "method": "Two-Tower",
+      "component": null
+    },
+    {
+      "task": "R07",
+      "dataset": "AB",
+      "method": "BERT4Rec",
+      "component": null
+    },
+    {
+      "task": "R07",
+      "dataset": "AB",
+      "method": "BPR-MF",
+      "component": null
+    },
+    {
+      "task": "R07",
+      "dataset": "AB",
+      "method": "Caser",
+      "component": null
+    },
+    {
+      "task": "R07",
+      "dataset": "AB",
+      "method": "FPMC",
+      "component": null
+    },
+    {
+      "task": "R07",
+      "dataset": "AB",
+      "method": "GRU4Rec",
+      "component": null
+    },
+    {
+      "task": "R07",
+      "dataset": "AB",
+      "method": "ItemKNN",
+      "component": null
+    },
+    {
+      "task": "R07",
+      "dataset": "AB",
+      "method": "Markov-1",
+      "component": null
+    },
+    {
+      "task": "R07",
+      "dataset": "AB",
+      "method": "MostPopular",
+      "component": null
+    },
+    {
+      "task": "R07",
+      "dataset": "AB",
+      "method": "RepeatNet",
+      "component": null
+    },
+    {
+      "task": "R07",
+      "dataset": "AB",
+      "method": "SASRec",
+      "component": null
+    },
+    {
+      "task": "R07",
+      "dataset": "AS",
+      "method": "BERT4Rec",
+      "component": null
+    },
+    {
+      "task": "R07",
+      "dataset": "AS",
+      "method": "BPR-MF",
+      "component": null
+    },
+    {
+      "task": "R07",
+      "dataset": "AS",
+      "method": "Caser",
+      "component": null
+    },
+    {
+      "task": "R07",
+      "dataset": "AS",
+      "method": "FPMC",
+      "component": null
+    },
+    {
+      "task": "R07",
+      "dataset": "AS",
+      "method": "GRU4Rec",
+      "component": null
+    },
+    {
+      "task": "R07",
+      "dataset": "AS",
+      "method": "ItemKNN",
+      "component": null
+    },
+    {
+      "task": "R07",
+      "dataset": "AS",
+      "method": "Markov-1",
+      "component": null
+    },
+    {
+      "task": "R07",
+      "dataset": "AS",
+      "method": "MostPopular",
+      "component": null
+    },
+    {
+      "task": "R07",
+      "dataset": "AS",
+      "method": "RepeatNet",
+      "component": null
+    },
+    {
+      "task": "R07",
+      "dataset": "AS",
+      "method": "SASRec",
+      "component": null
+    },
+    {
+      "task": "R07",
+      "dataset": "AT",
+      "method": "BERT4Rec",
+      "component": null
+    },
+    {
+      "task": "R07",
+      "dataset": "AT",
+      "method": "BPR-MF",
+      "component": null
+    },
+    {
+      "task": "R07",
+      "dataset": "AT",
+      "method": "Caser",
+      "component": null
+    },
+    {
+      "task": "R07",
+      "dataset": "AT",
+      "method": "FPMC",
+      "component": null
+    },
+    {
+      "task": "R07",
+      "dataset": "AT",
+      "method": "GRU4Rec",
+      "component": null
+    },
+    {
+      "task": "R07",
+      "dataset": "AT",
+      "method": "ItemKNN",
+      "component": null
+    },
+    {
+      "task": "R07",
+      "dataset": "AT",
+      "method": "Markov-1",
+      "component": null
+    },
+    {
+      "task": "R07",
+      "dataset": "AT",
+      "method": "MostPopular",
+      "component": null
+    },
+    {
+      "task": "R07",
+      "dataset": "AT",
+      "method": "RepeatNet",
+      "component": null
+    },
+    {
+      "task": "R07",
+      "dataset": "AT",
+      "method": "SASRec",
+      "component": null
+    },
+    {
+      "task": "R07",
+      "dataset": "ML1",
+      "method": "BERT4Rec",
+      "component": null
+    },
+    {
+      "task": "R07",
+      "dataset": "ML1",
+      "method": "BPR-MF",
+      "component": null
+    },
+    {
+      "task": "R07",
+      "dataset": "ML1",
+      "method": "Caser",
+      "component": null
+    },
+    {
+      "task": "R07",
+      "dataset": "ML1",
+      "method": "FPMC",
+      "component": null
+    },
+    {
+      "task": "R07",
+      "dataset": "ML1",
+      "method": "GRU4Rec",
+      "component": null
+    },
+    {
+      "task": "R07",
+      "dataset": "ML1",
+      "method": "ItemKNN",
+      "component": null
+    },
+    {
+      "task": "R07",
+      "dataset": "ML1",
+      "method": "Markov-1",
+      "component": null
+    },
+    {
+      "task": "R07",
+      "dataset": "ML1",
+      "method": "MostPopular",
+      "component": null
+    },
+    {
+      "task": "R07",
+      "dataset": "ML1",
+      "method": "RepeatNet",
+      "component": null
+    },
+    {
+      "task": "R07",
+      "dataset": "ML1",
+      "method": "SASRec",
+      "component": null
+    },
+    {
+      "task": "R08",
+      "dataset": "AB",
+      "method": "ItemKNN",
+      "component": null
+    },
+    {
+      "task": "R08",
+      "dataset": "AB",
+      "method": "MostPopular",
+      "component": null
+    },
+    {
+      "task": "R08",
+      "dataset": "AB",
+      "method": "P5",
+      "component": null
+    },
+    {
+      "task": "R08",
+      "dataset": "AB",
+      "method": "SASRec",
+      "component": null
+    },
+    {
+      "task": "R08",
+      "dataset": "AB",
+      "method": "TIGER",
+      "component": null
+    },
+    {
+      "task": "R08",
+      "dataset": "AS",
+      "method": "ItemKNN",
+      "component": null
+    },
+    {
+      "task": "R08",
+      "dataset": "AS",
+      "method": "MostPopular",
+      "component": null
+    },
+    {
+      "task": "R08",
+      "dataset": "AS",
+      "method": "P5",
+      "component": null
+    },
+    {
+      "task": "R08",
+      "dataset": "AS",
+      "method": "SASRec",
+      "component": null
+    },
+    {
+      "task": "R08",
+      "dataset": "AS",
+      "method": "TIGER",
+      "component": null
+    },
+    {
+      "task": "R08",
+      "dataset": "AT",
+      "method": "ItemKNN",
+      "component": null
+    },
+    {
+      "task": "R08",
+      "dataset": "AT",
+      "method": "MostPopular",
+      "component": null
+    },
+    {
+      "task": "R08",
+      "dataset": "AT",
+      "method": "P5",
+      "component": null
+    },
+    {
+      "task": "R08",
+      "dataset": "AT",
+      "method": "SASRec",
+      "component": null
+    },
+    {
+      "task": "R08",
+      "dataset": "AT",
+      "method": "TIGER",
+      "component": null
+    },
+    {
+      "task": "R09",
+      "dataset": "DG",
+      "method": "GRU4Rec",
+      "component": null
+    },
+    {
+      "task": "R09",
+      "dataset": "DG",
+      "method": "ItemKNN",
+      "component": null
+    },
+    {
+      "task": "R09",
+      "dataset": "DG",
+      "method": "Markov-1",
+      "component": null
+    },
+    {
+      "task": "R09",
+      "dataset": "DG",
+      "method": "MostPopular",
+      "component": null
+    },
+    {
+      "task": "R09",
+      "dataset": "DG",
+      "method": "NARM",
+      "component": null
+    },
+    {
+      "task": "R09",
+      "dataset": "DG",
+      "method": "SASRec",
+      "component": null
+    },
+    {
+      "task": "R09",
+      "dataset": "DG",
+      "method": "SKNN",
+      "component": null
+    },
+    {
+      "task": "R09",
+      "dataset": "DG",
+      "method": "SR-GNN",
+      "component": null
+    },
+    {
+      "task": "R09",
+      "dataset": "DG",
+      "method": "V-SKNN",
+      "component": null
+    },
+    {
+      "task": "R09",
+      "dataset": "YC",
+      "method": "GRU4Rec",
+      "component": null
+    },
+    {
+      "task": "R09",
+      "dataset": "YC",
+      "method": "ItemKNN",
+      "component": null
+    },
+    {
+      "task": "R09",
+      "dataset": "YC",
+      "method": "Markov-1",
+      "component": null
+    },
+    {
+      "task": "R09",
+      "dataset": "YC",
+      "method": "MostPopular",
+      "component": null
+    },
+    {
+      "task": "R09",
+      "dataset": "YC",
+      "method": "NARM",
+      "component": null
+    },
+    {
+      "task": "R09",
+      "dataset": "YC",
+      "method": "SASRec",
+      "component": null
+    },
+    {
+      "task": "R09",
+      "dataset": "YC",
+      "method": "SKNN",
+      "component": null
+    },
+    {
+      "task": "R09",
+      "dataset": "YC",
+      "method": "SR-GNN",
+      "component": null
+    },
+    {
+      "task": "R09",
+      "dataset": "YC",
+      "method": "V-SKNN",
+      "component": null
+    },
+    {
+      "task": "R10",
+      "dataset": "IC",
+      "method": "DREAM",
+      "component": null
+    },
+    {
+      "task": "R10",
+      "dataset": "IC",
+      "method": "ItemKNN",
+      "component": null
+    },
+    {
+      "task": "R10",
+      "dataset": "IC",
+      "method": "LastBasket",
+      "component": null
+    },
+    {
+      "task": "R10",
+      "dataset": "IC",
+      "method": "MostPopular",
+      "component": null
+    },
+    {
+      "task": "R10",
+      "dataset": "IC",
+      "method": "PersonalFreq",
+      "component": null
+    },
+    {
+      "task": "R10",
+      "dataset": "IC",
+      "method": "TIFU-KNN",
+      "component": null
+    },
+    {
+      "task": "R10",
+      "dataset": "OR",
+      "method": "DREAM",
+      "component": null
+    },
+    {
+      "task": "R10",
+      "dataset": "OR",
+      "method": "ItemKNN",
+      "component": null
+    },
+    {
+      "task": "R10",
+      "dataset": "OR",
+      "method": "LastBasket",
+      "component": null
+    },
+    {
+      "task": "R10",
+      "dataset": "OR",
+      "method": "MostPopular",
+      "component": null
+    },
+    {
+      "task": "R10",
+      "dataset": "OR",
+      "method": "PersonalFreq",
+      "component": null
+    },
+    {
+      "task": "R10",
+      "dataset": "OR",
+      "method": "TIFU-KNN",
+      "component": null
+    },
+    {
+      "task": "R10",
+      "dataset": "TF",
+      "method": "DREAM",
+      "component": null
+    },
+    {
+      "task": "R10",
+      "dataset": "TF",
+      "method": "ItemKNN",
+      "component": null
+    },
+    {
+      "task": "R10",
+      "dataset": "TF",
+      "method": "LastBasket",
+      "component": null
+    },
+    {
+      "task": "R10",
+      "dataset": "TF",
+      "method": "MostPopular",
+      "component": null
+    },
+    {
+      "task": "R10",
+      "dataset": "TF",
+      "method": "PersonalFreq",
+      "component": null
+    },
+    {
+      "task": "R10",
+      "dataset": "TF",
+      "method": "TIFU-KNN",
+      "component": null
+    },
+    {
+      "task": "R11",
+      "dataset": "IC",
+      "method": "Apriori-Lift",
+      "component": null
+    },
+    {
+      "task": "R11",
+      "dataset": "IC",
+      "method": "CoVisit",
+      "component": null
+    },
+    {
+      "task": "R11",
+      "dataset": "IC",
+      "method": "ItemKNN",
+      "component": null
+    },
+    {
+      "task": "R11",
+      "dataset": "IC",
+      "method": "MostPopular",
+      "component": null
+    },
+    {
+      "task": "R11",
+      "dataset": "OR",
+      "method": "Apriori-Lift",
+      "component": null
+    },
+    {
+      "task": "R11",
+      "dataset": "OR",
+      "method": "CoVisit",
+      "component": null
+    },
+    {
+      "task": "R11",
+      "dataset": "OR",
+      "method": "ItemKNN",
+      "component": null
+    },
+    {
+      "task": "R11",
+      "dataset": "OR",
+      "method": "MostPopular",
+      "component": null
+    },
+    {
+      "task": "R11",
+      "dataset": "TF",
+      "method": "Apriori-Lift",
+      "component": null
+    },
+    {
+      "task": "R11",
+      "dataset": "TF",
+      "method": "CoVisit",
+      "component": null
+    },
+    {
+      "task": "R11",
+      "dataset": "TF",
+      "method": "ItemKNN",
+      "component": null
+    },
+    {
+      "task": "R11",
+      "dataset": "TF",
+      "method": "MostPopular",
+      "component": null
+    },
+    {
+      "task": "R12",
+      "dataset": "GO",
+      "method": "ContextPop",
+      "component": null
+    },
+    {
+      "task": "R12",
+      "dataset": "GO",
+      "method": "GeoPop",
+      "component": null
+    },
+    {
+      "task": "R12",
+      "dataset": "GO",
+      "method": "Markov-1",
+      "component": null
+    },
+    {
+      "task": "R12",
+      "dataset": "GO",
+      "method": "MostPopular",
+      "component": null
+    },
+    {
+      "task": "R12",
+      "dataset": "GO",
+      "method": "SASRec",
+      "component": null
+    },
+    {
+      "task": "R12",
+      "dataset": "GO",
+      "method": "STAN",
+      "component": null
+    },
+    {
+      "task": "R12",
+      "dataset": "NY",
+      "method": "ContextPop",
+      "component": null
+    },
+    {
+      "task": "R12",
+      "dataset": "NY",
+      "method": "GeoPop",
+      "component": null
+    },
+    {
+      "task": "R12",
+      "dataset": "NY",
+      "method": "Markov-1",
+      "component": null
+    },
+    {
+      "task": "R12",
+      "dataset": "NY",
+      "method": "MostPopular",
+      "component": null
+    },
+    {
+      "task": "R12",
+      "dataset": "NY",
+      "method": "SASRec",
+      "component": null
+    },
+    {
+      "task": "R12",
+      "dataset": "NY",
+      "method": "STAN",
+      "component": null
+    },
+    {
+      "task": "R12",
+      "dataset": "TK",
+      "method": "ContextPop",
+      "component": null
+    },
+    {
+      "task": "R12",
+      "dataset": "TK",
+      "method": "GeoPop",
+      "component": null
+    },
+    {
+      "task": "R12",
+      "dataset": "TK",
+      "method": "Markov-1",
+      "component": null
+    },
+    {
+      "task": "R12",
+      "dataset": "TK",
+      "method": "MostPopular",
+      "component": null
+    },
+    {
+      "task": "R12",
+      "dataset": "TK",
+      "method": "SASRec",
+      "component": null
+    },
+    {
+      "task": "R12",
+      "dataset": "TK",
+      "method": "STAN",
+      "component": null
+    },
+    {
+      "task": "R13",
+      "dataset": "UR",
+      "method": "CaseKNN",
+      "component": null
+    },
+    {
+      "task": "R13",
+      "dataset": "UR",
+      "method": "FeasiblePop",
+      "component": null
+    },
+    {
+      "task": "R13",
+      "dataset": "UR",
+      "method": "MostPopular",
+      "component": null
+    },
+    {
+      "task": "R13",
+      "dataset": "UR",
+      "method": "RuleFilter",
+      "component": null
+    },
+    {
+      "task": "R13",
+      "dataset": "UR",
+      "method": "WeightedUtility",
+      "component": null
+    },
+    {
+      "task": "R14",
+      "dataset": "KA",
+      "method": "BPR-MF",
+      "component": null
+    },
+    {
+      "task": "R14",
+      "dataset": "KA",
+      "method": "CKE",
+      "component": null
+    },
+    {
+      "task": "R14",
+      "dataset": "KA",
+      "method": "KGAT",
+      "component": null
+    },
+    {
+      "task": "R14",
+      "dataset": "KA",
+      "method": "KGCN",
+      "component": null
+    },
+    {
+      "task": "R14",
+      "dataset": "KA",
+      "method": "LightGCN",
+      "component": null
+    },
+    {
+      "task": "R14",
+      "dataset": "KA",
+      "method": "MostPopular",
+      "component": null
+    },
+    {
+      "task": "R14",
+      "dataset": "KA",
+      "method": "RippleNet",
+      "component": null
+    },
+    {
+      "task": "R14",
+      "dataset": "KL",
+      "method": "BPR-MF",
+      "component": null
+    },
+    {
+      "task": "R14",
+      "dataset": "KL",
+      "method": "CKE",
+      "component": null
+    },
+    {
+      "task": "R14",
+      "dataset": "KL",
+      "method": "KGAT",
+      "component": null
+    },
+    {
+      "task": "R14",
+      "dataset": "KL",
+      "method": "KGCN",
+      "component": null
+    },
+    {
+      "task": "R14",
+      "dataset": "KL",
+      "method": "LightGCN",
+      "component": null
+    },
+    {
+      "task": "R14",
+      "dataset": "KL",
+      "method": "MostPopular",
+      "component": null
+    },
+    {
+      "task": "R14",
+      "dataset": "KL",
+      "method": "RippleNet",
+      "component": null
+    },
+    {
+      "task": "R14",
+      "dataset": "KY",
+      "method": "BPR-MF",
+      "component": null
+    },
+    {
+      "task": "R14",
+      "dataset": "KY",
+      "method": "CKE",
+      "component": null
+    },
+    {
+      "task": "R14",
+      "dataset": "KY",
+      "method": "KGAT",
+      "component": null
+    },
+    {
+      "task": "R14",
+      "dataset": "KY",
+      "method": "KGCN",
+      "component": null
+    },
+    {
+      "task": "R14",
+      "dataset": "KY",
+      "method": "LightGCN",
+      "component": null
+    },
+    {
+      "task": "R14",
+      "dataset": "KY",
+      "method": "MostPopular",
+      "component": null
+    },
+    {
+      "task": "R14",
+      "dataset": "KY",
+      "method": "RippleNet",
+      "component": null
+    },
+    {
+      "task": "R15",
+      "dataset": "MB",
+      "method": "BPR-MF",
+      "component": null
+    },
+    {
+      "task": "R15",
+      "dataset": "MB",
+      "method": "FREEDOM",
+      "component": null
+    },
+    {
+      "task": "R15",
+      "dataset": "MB",
+      "method": "LightGCN",
+      "component": null
+    },
+    {
+      "task": "R15",
+      "dataset": "MB",
+      "method": "MMGCN",
+      "component": null
+    },
+    {
+      "task": "R15",
+      "dataset": "MB",
+      "method": "MostPopular",
+      "component": null
+    },
+    {
+      "task": "R15",
+      "dataset": "MB",
+      "method": "VBPR",
+      "component": null
+    },
+    {
+      "task": "R15",
+      "dataset": "MS",
+      "method": "BPR-MF",
+      "component": null
+    },
+    {
+      "task": "R15",
+      "dataset": "MS",
+      "method": "FREEDOM",
+      "component": null
+    },
+    {
+      "task": "R15",
+      "dataset": "MS",
+      "method": "LightGCN",
+      "component": null
+    },
+    {
+      "task": "R15",
+      "dataset": "MS",
+      "method": "MMGCN",
+      "component": null
+    },
+    {
+      "task": "R15",
+      "dataset": "MS",
+      "method": "MostPopular",
+      "component": null
+    },
+    {
+      "task": "R15",
+      "dataset": "MS",
+      "method": "VBPR",
+      "component": null
+    },
+    {
+      "task": "R16",
+      "dataset": "TM",
+      "method": "AllEvents-BPR",
+      "component": null
+    },
+    {
+      "task": "R16",
+      "dataset": "TM",
+      "method": "BPR-MF",
+      "component": null
+    },
+    {
+      "task": "R16",
+      "dataset": "TM",
+      "method": "MBGCN",
+      "component": null
+    },
+    {
+      "task": "R16",
+      "dataset": "TM",
+      "method": "MostPopular",
+      "component": null
+    },
+    {
+      "task": "R17",
+      "dataset": "CD",
+      "method": "BPR-MF",
+      "component": null
+    },
+    {
+      "task": "R17",
+      "dataset": "CD",
+      "method": "CMF",
+      "component": null
+    },
+    {
+      "task": "R17",
+      "dataset": "CD",
+      "method": "CoNet",
+      "component": null
+    },
+    {
+      "task": "R17",
+      "dataset": "CD",
+      "method": "EMCDR",
+      "component": null
+    },
+    {
+      "task": "R17",
+      "dataset": "CD",
+      "method": "MostPopular",
+      "component": null
+    },
+    {
+      "task": "R17",
+      "dataset": "DC",
+      "method": "BPR-MF",
+      "component": null
+    },
+    {
+      "task": "R17",
+      "dataset": "DC",
+      "method": "CMF",
+      "component": null
+    },
+    {
+      "task": "R17",
+      "dataset": "DC",
+      "method": "CoNet",
+      "component": null
+    },
+    {
+      "task": "R17",
+      "dataset": "DC",
+      "method": "EMCDR",
+      "component": null
+    },
+    {
+      "task": "R17",
+      "dataset": "DC",
+      "method": "MostPopular",
+      "component": null
+    },
+    {
+      "task": "R18",
+      "dataset": "WE",
+      "method": "GroupIM",
+      "component": null
+    },
+    {
+      "task": "R18",
+      "dataset": "WE",
+      "method": "LeastMisery",
+      "component": null
+    },
+    {
+      "task": "R18",
+      "dataset": "WE",
+      "method": "MeanGroup",
+      "component": null
+    },
+    {
+      "task": "R18",
+      "dataset": "WE",
+      "method": "MostPopular",
+      "component": null
+    },
+    {
+      "task": "R19",
+      "dataset": "RD",
+      "method": "KBRD",
+      "component": null
+    },
+    {
+      "task": "R19",
+      "dataset": "RD",
+      "method": "KGSF",
+      "component": null
+    },
+    {
+      "task": "R19",
+      "dataset": "RD",
+      "method": "MentionKNN",
+      "component": null
+    },
+    {
+      "task": "R19",
+      "dataset": "RD",
+      "method": "MostPopular",
+      "component": null
+    },
+    {
+      "task": "R20",
+      "dataset": "MI",
+      "method": "LSTUR",
+      "component": "blind.json"
+    },
+    {
+      "task": "R20",
+      "dataset": "MI",
+      "method": "LambdaMART",
+      "component": "blind.json"
+    },
+    {
+      "task": "R20",
+      "dataset": "MI",
+      "method": "NAML",
+      "component": "blind.json"
+    },
+    {
+      "task": "R20",
+      "dataset": "MI",
+      "method": "NRMS",
+      "component": "blind.json"
+    },
+    {
+      "task": "R20",
+      "dataset": "MI",
+      "method": "PastCTR",
+      "component": "blind.json"
+    },
+    {
+      "task": "R20",
+      "dataset": "MI",
+      "method": "Random",
+      "component": "blind.json"
+    },
+    {
+      "task": "R20",
+      "dataset": "MI",
+      "method": "TFIDF-Cos",
+      "component": "blind.json"
+    },
+    {
+      "task": "R21",
+      "dataset": "ML1",
+      "method": "LongTail-xQuAD",
+      "component": null
+    },
+    {
+      "task": "R21",
+      "dataset": "ML1",
+      "method": "MMR",
+      "component": null
+    },
+    {
+      "task": "R21",
+      "dataset": "ML1",
+      "method": "OriginalOrder",
+      "component": null
+    },
+    {
+      "task": "R21",
+      "dataset": "ML20",
+      "method": "LongTail-xQuAD",
+      "component": null
+    },
+    {
+      "task": "R21",
+      "dataset": "ML20",
+      "method": "MMR",
+      "component": null
+    },
+    {
+      "task": "R21",
+      "dataset": "ML20",
+      "method": "OriginalOrder",
+      "component": null
+    },
+    {
+      "task": "R22",
+      "dataset": "MP",
+      "method": "ItemKNN",
+      "component": null
+    },
+    {
+      "task": "R22",
+      "dataset": "MP",
+      "method": "MostPopular",
+      "component": null
+    },
+    {
+      "task": "R22",
+      "dataset": "MP",
+      "method": "PlaylistKNN",
+      "component": null
+    },
+    {
+      "task": "R22",
+      "dataset": "MP",
+      "method": "TrackCooccur",
+      "component": null
+    },
+    {
+      "task": "R23",
+      "dataset": "ML1",
+      "method": "BPR-MF",
+      "component": null
+    },
+    {
+      "task": "R23",
+      "dataset": "ML1",
+      "method": "BiasedMF",
+      "component": null
+    },
+    {
+      "task": "R23",
+      "dataset": "ML1",
+      "method": "EASE",
+      "component": null
+    },
+    {
+      "task": "R23",
+      "dataset": "ML1",
+      "method": "GenreCos",
+      "component": null
+    },
+    {
+      "task": "R23",
+      "dataset": "ML1",
+      "method": "ItemKNN",
+      "component": null
+    },
+    {
+      "task": "R23",
+      "dataset": "ML1",
+      "method": "LightFM",
+      "component": null
+    },
+    {
+      "task": "R23",
+      "dataset": "ML1",
+      "method": "LightGCN",
+      "component": null
+    },
+    {
+      "task": "R23",
+      "dataset": "ML1",
+      "method": "MostPopular",
+      "component": null
+    },
+    {
+      "task": "R23",
+      "dataset": "ML1",
+      "method": "MultiVAE",
+      "component": null
+    },
+    {
+      "task": "R23",
+      "dataset": "ML1",
+      "method": "SASRec",
+      "component": null
+    },
+    {
+      "task": "R23",
+      "dataset": "ML1",
+      "method": "SVD++",
+      "component": null
+    },
+    {
+      "task": "R23",
+      "dataset": "ML1",
+      "method": "iALS",
+      "component": null
+    },
+    {
+      "task": "R23",
+      "dataset": "ML20",
+      "method": "BPR-MF",
+      "component": null
+    },
+    {
+      "task": "R23",
+      "dataset": "ML20",
+      "method": "BiasedMF",
+      "component": null
+    },
+    {
+      "task": "R23",
+      "dataset": "ML20",
+      "method": "EASE",
+      "component": null
+    },
+    {
+      "task": "R23",
+      "dataset": "ML20",
+      "method": "GenreCos",
+      "component": null
+    },
+    {
+      "task": "R23",
+      "dataset": "ML20",
+      "method": "ItemKNN",
+      "component": null
+    },
+    {
+      "task": "R23",
+      "dataset": "ML20",
+      "method": "LightFM",
+      "component": null
+    },
+    {
+      "task": "R23",
+      "dataset": "ML20",
+      "method": "LightGCN",
+      "component": null
+    },
+    {
+      "task": "R23",
+      "dataset": "ML20",
+      "method": "MostPopular",
+      "component": null
+    },
+    {
+      "task": "R23",
+      "dataset": "ML20",
+      "method": "MultiVAE",
+      "component": null
+    },
+    {
+      "task": "R23",
+      "dataset": "ML20",
+      "method": "SASRec",
+      "component": null
+    },
+    {
+      "task": "R23",
+      "dataset": "ML20",
+      "method": "SVD++",
+      "component": null
+    },
+    {
+      "task": "R23",
+      "dataset": "ML20",
+      "method": "iALS",
+      "component": null
+    },
+    {
+      "task": "X01",
+      "dataset": "ML1",
+      "method": "BPMF",
+      "component": null
+    },
+    {
+      "task": "X01",
+      "dataset": "ML1",
+      "method": "Bias",
+      "component": null
+    },
+    {
+      "task": "X01",
+      "dataset": "ML1",
+      "method": "BiasedMF",
+      "component": null
+    },
+    {
+      "task": "X01",
+      "dataset": "ML1",
+      "method": "CoClustering",
+      "component": null
+    },
+    {
+      "task": "X01",
+      "dataset": "ML1",
+      "method": "GC-MC",
+      "component": null
+    },
+    {
+      "task": "X01",
+      "dataset": "ML1",
+      "method": "GlobalMean",
+      "component": null
+    },
+    {
+      "task": "X01",
+      "dataset": "ML1",
+      "method": "ItemKNN-Means",
+      "component": null
+    },
+    {
+      "task": "X01",
+      "dataset": "ML1",
+      "method": "NMF",
+      "component": null
+    },
+    {
+      "task": "X01",
+      "dataset": "ML1",
+      "method": "SVD++",
+      "component": null
+    },
+    {
+      "task": "X01",
+      "dataset": "ML1",
+      "method": "SlopeOne",
+      "component": null
+    },
+    {
+      "task": "X01",
+      "dataset": "ML1",
+      "method": "UserKNN-Means",
+      "component": null
+    },
+    {
+      "task": "X01",
+      "dataset": "ML100",
+      "method": "BPMF",
+      "component": null
+    },
+    {
+      "task": "X01",
+      "dataset": "ML100",
+      "method": "Bias",
+      "component": null
+    },
+    {
+      "task": "X01",
+      "dataset": "ML100",
+      "method": "BiasedMF",
+      "component": null
+    },
+    {
+      "task": "X01",
+      "dataset": "ML100",
+      "method": "CoClustering",
+      "component": null
+    },
+    {
+      "task": "X01",
+      "dataset": "ML100",
+      "method": "GC-MC",
+      "component": null
+    },
+    {
+      "task": "X01",
+      "dataset": "ML100",
+      "method": "GlobalMean",
+      "component": null
+    },
+    {
+      "task": "X01",
+      "dataset": "ML100",
+      "method": "ItemKNN-Means",
+      "component": null
+    },
+    {
+      "task": "X01",
+      "dataset": "ML100",
+      "method": "NMF",
+      "component": null
+    },
+    {
+      "task": "X01",
+      "dataset": "ML100",
+      "method": "SVD++",
+      "component": null
+    },
+    {
+      "task": "X01",
+      "dataset": "ML100",
+      "method": "SlopeOne",
+      "component": null
+    },
+    {
+      "task": "X01",
+      "dataset": "ML100",
+      "method": "UserKNN-Means",
+      "component": null
+    },
+    {
+      "task": "X01",
+      "dataset": "ML20",
+      "method": "BPMF",
+      "component": null
+    },
+    {
+      "task": "X01",
+      "dataset": "ML20",
+      "method": "Bias",
+      "component": null
+    },
+    {
+      "task": "X01",
+      "dataset": "ML20",
+      "method": "BiasedMF",
+      "component": null
+    },
+    {
+      "task": "X01",
+      "dataset": "ML20",
+      "method": "CoClustering",
+      "component": null
+    },
+    {
+      "task": "X01",
+      "dataset": "ML20",
+      "method": "GC-MC",
+      "component": null
+    },
+    {
+      "task": "X01",
+      "dataset": "ML20",
+      "method": "GlobalMean",
+      "component": null
+    },
+    {
+      "task": "X01",
+      "dataset": "ML20",
+      "method": "ItemKNN-Means",
+      "component": null
+    },
+    {
+      "task": "X01",
+      "dataset": "ML20",
+      "method": "NMF",
+      "component": null
+    },
+    {
+      "task": "X01",
+      "dataset": "ML20",
+      "method": "SVD++",
+      "component": null
+    },
+    {
+      "task": "X01",
+      "dataset": "ML20",
+      "method": "SlopeOne",
+      "component": null
+    },
+    {
+      "task": "X01",
+      "dataset": "ML20",
+      "method": "UserKNN-Means",
+      "component": null
+    },
+    {
+      "task": "X02",
+      "dataset": "CI",
+      "method": "Bias",
+      "component": null
+    },
+    {
+      "task": "X02",
+      "dataset": "CI",
+      "method": "BiasedMF",
+      "component": null
+    },
+    {
+      "task": "X02",
+      "dataset": "CI",
+      "method": "SVD++",
+      "component": null
+    },
+    {
+      "task": "X02",
+      "dataset": "CI",
+      "method": "SocialMF",
+      "component": null
+    },
+    {
+      "task": "X02",
+      "dataset": "CI",
+      "method": "TrustSVD",
+      "component": null
+    },
+    {
+      "task": "X02",
+      "dataset": "EP",
+      "method": "Bias",
+      "component": null
+    },
+    {
+      "task": "X02",
+      "dataset": "EP",
+      "method": "BiasedMF",
+      "component": null
+    },
+    {
+      "task": "X02",
+      "dataset": "EP",
+      "method": "SVD++",
+      "component": null
+    },
+    {
+      "task": "X02",
+      "dataset": "EP",
+      "method": "SocialMF",
+      "component": null
+    },
+    {
+      "task": "X02",
+      "dataset": "EP",
+      "method": "TrustSVD",
+      "component": null
+    },
+    {
+      "task": "X03",
+      "dataset": "DP",
+      "method": "Bias",
+      "component": null
+    },
+    {
+      "task": "X03",
+      "dataset": "DP",
+      "method": "BiasedMF",
+      "component": null
+    },
+    {
+      "task": "X03",
+      "dataset": "DP",
+      "method": "ContextFM",
+      "component": null
+    },
+    {
+      "task": "X03",
+      "dataset": "DP",
+      "method": "FM",
+      "component": null
+    },
+    {
+      "task": "X03",
+      "dataset": "DP",
+      "method": "NeuCMFi",
+      "component": null
+    },
+    {
+      "task": "X03",
+      "dataset": "TR",
+      "method": "Bias",
+      "component": null
+    },
+    {
+      "task": "X03",
+      "dataset": "TR",
+      "method": "BiasedMF",
+      "component": null
+    },
+    {
+      "task": "X03",
+      "dataset": "TR",
+      "method": "ContextFM",
+      "component": null
+    },
+    {
+      "task": "X03",
+      "dataset": "TR",
+      "method": "FM",
+      "component": null
+    },
+    {
+      "task": "X03",
+      "dataset": "TR",
+      "method": "NeuCMFi",
+      "component": null
+    },
+    {
+      "task": "X04",
+      "dataset": "OT",
+      "method": "Bias",
+      "component": null
+    },
+    {
+      "task": "X04",
+      "dataset": "OT",
+      "method": "BiasedMF",
+      "component": null
+    },
+    {
+      "task": "X04",
+      "dataset": "OT",
+      "method": "IndNeuMF",
+      "component": null
+    },
+    {
+      "task": "X04",
+      "dataset": "OT",
+      "method": "MONeuMF",
+      "component": null
+    },
+    {
+      "task": "X04",
+      "dataset": "YM",
+      "method": "Bias",
+      "component": null
+    },
+    {
+      "task": "X04",
+      "dataset": "YM",
+      "method": "BiasedMF",
+      "component": null
+    },
+    {
+      "task": "X04",
+      "dataset": "YM",
+      "method": "IndNeuMF",
+      "component": null
+    },
+    {
+      "task": "X04",
+      "dataset": "YM",
+      "method": "MONeuMF",
+      "component": null
+    },
+    {
+      "task": "X05",
+      "dataset": "AV",
+      "method": "AutoInt",
+      "component": "blind.json"
+    },
+    {
+      "task": "X05",
+      "dataset": "AV",
+      "method": "DCN-V2",
+      "component": "blind.json"
+    },
+    {
+      "task": "X05",
+      "dataset": "AV",
+      "method": "DeepFM",
+      "component": "blind.json"
+    },
+    {
+      "task": "X05",
+      "dataset": "AV",
+      "method": "FFM",
+      "component": "blind.json"
+    },
+    {
+      "task": "X05",
+      "dataset": "AV",
+      "method": "FM",
+      "component": "blind.json"
+    },
+    {
+      "task": "X05",
+      "dataset": "AV",
+      "method": "LR",
+      "component": "blind.json"
+    },
+    {
+      "task": "X05",
+      "dataset": "AV",
+      "method": "LightGBM",
+      "component": "blind.json"
+    },
+    {
+      "task": "X05",
+      "dataset": "AV",
+      "method": "PriorCTR",
+      "component": "blind.json"
+    },
+    {
+      "task": "X05",
+      "dataset": "AV",
+      "method": "Wide&Deep",
+      "component": "blind.json"
+    },
+    {
+      "task": "X05",
+      "dataset": "CR",
+      "method": "AutoInt",
+      "component": "blind.json"
+    },
+    {
+      "task": "X05",
+      "dataset": "CR",
+      "method": "DCN-V2",
+      "component": "blind.json"
+    },
+    {
+      "task": "X05",
+      "dataset": "CR",
+      "method": "DeepFM",
+      "component": "blind.json"
+    },
+    {
+      "task": "X05",
+      "dataset": "CR",
+      "method": "FFM",
+      "component": "blind.json"
+    },
+    {
+      "task": "X05",
+      "dataset": "CR",
+      "method": "FM",
+      "component": "blind.json"
+    },
+    {
+      "task": "X05",
+      "dataset": "CR",
+      "method": "LR",
+      "component": "blind.json"
+    },
+    {
+      "task": "X05",
+      "dataset": "CR",
+      "method": "LightGBM",
+      "component": "blind.json"
+    },
+    {
+      "task": "X05",
+      "dataset": "CR",
+      "method": "PriorCTR",
+      "component": "blind.json"
+    },
+    {
+      "task": "X05",
+      "dataset": "CR",
+      "method": "Wide&Deep",
+      "component": "blind.json"
+    },
+    {
+      "task": "X06",
+      "dataset": "CO",
+      "method": "Bias",
+      "component": null
+    },
+    {
+      "task": "X06",
+      "dataset": "CO",
+      "method": "IPS-MF",
+      "component": null
+    },
+    {
+      "task": "X06",
+      "dataset": "CO",
+      "method": "MF-Naive",
+      "component": null
+    },
+    {
+      "task": "X06",
+      "dataset": "Y3",
+      "method": "Bias",
+      "component": null
+    },
+    {
+      "task": "X06",
+      "dataset": "Y3",
+      "method": "IPS-MF",
+      "component": null
+    },
+    {
+      "task": "X06",
+      "dataset": "Y3",
+      "method": "MF-Naive",
+      "component": null
+    },
+    {
+      "task": "X07",
+      "dataset": "OB",
+      "method": "GreedyPolicy",
+      "component": null
+    },
+    {
+      "task": "X07",
+      "dataset": "OB",
+      "method": "LinUCB",
+      "component": null
+    },
+    {
+      "task": "X07",
+      "dataset": "OB",
+      "method": "SoftmaxPolicy",
+      "component": null
+    },
+    {
+      "task": "X07",
+      "dataset": "OB",
+      "method": "UniformPolicy",
+      "component": null
+    },
+    {
+      "task": "X08",
+      "dataset": "KS",
+      "method": "DDPG",
+      "component": null
+    },
+    {
+      "task": "X08",
+      "dataset": "KS",
+      "method": "MyopicPolicy",
+      "component": null
+    },
+    {
+      "task": "X08",
+      "dataset": "KS",
+      "method": "UniformPolicy",
+      "component": null
+    }
+  ]
+}

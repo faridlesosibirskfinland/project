@@ -1,0 +1,387 @@
+[
+  {
+    "profile": "ML1",
+    "method": "MostPopular",
+    "max_error": 0.0,
+    "limit": 1e-09,
+    "shape": [
+      64,
+      160
+    ],
+    "input_sha256": "2b5bb4ccbf62edc13c502d493e569f09b2591203b6cb0e8939aaddff29f878f6"
+  },
+  {
+    "profile": "ML1",
+    "method": "ItemKNN",
+    "max_error": 5.684341886080802e-14,
+    "limit": 1e-09,
+    "shape": [
+      64,
+      160
+    ],
+    "input_sha256": "2b5bb4ccbf62edc13c502d493e569f09b2591203b6cb0e8939aaddff29f878f6"
+  },
+  {
+    "profile": "ML1",
+    "method": "UserKNN",
+    "max_error": 1.7763568394002505e-14,
+    "limit": 1e-09,
+    "shape": [
+      64,
+      160
+    ],
+    "input_sha256": "2b5bb4ccbf62edc13c502d493e569f09b2591203b6cb0e8939aaddff29f878f6"
+  },
+  {
+    "profile": "ML1",
+    "method": "EASE",
+    "max_error": 4.6802839381854255e-15,
+    "limit": 1e-09,
+    "shape": [
+      64,
+      160
+    ],
+    "input_sha256": "2b5bb4ccbf62edc13c502d493e569f09b2591203b6cb0e8939aaddff29f878f6"
+  },
+  {
+    "profile": "ML1",
+    "method": "PureSVD",
+    "max_error": 4.8155923693116165e-15,
+    "limit": 1e-09,
+    "shape": [
+      64,
+      160
+    ],
+    "input_sha256": "2b5bb4ccbf62edc13c502d493e569f09b2591203b6cb0e8939aaddff29f878f6"
+  },
+  {
+    "profile": "ML1",
+    "method": "iALS",
+    "max_error": 2.275957200481571e-14,
+    "limit": 1e-09,
+    "shape": [
+      64,
+      160
+    ],
+    "input_sha256": "2b5bb4ccbf62edc13c502d493e569f09b2591203b6cb0e8939aaddff29f878f6"
+  },
+  {
+    "profile": "ML1",
+    "method": "BPR-MF",
+    "max_error": 1.0977885267493548e-10,
+    "limit": 1e-08,
+    "shape": [
+      64,
+      160
+    ],
+    "input_sha256": "2b5bb4ccbf62edc13c502d493e569f09b2591203b6cb0e8939aaddff29f878f6"
+  },
+  {
+    "profile": "ML20",
+    "method": "MostPopular",
+    "max_error": 0.0,
+    "limit": 1e-09,
+    "shape": [
+      64,
+      160
+    ],
+    "input_sha256": "207610d170b3fc8c9372e0718e84d9d19119d3c3dd3ad1b08b6b96de34016fb7"
+  },
+  {
+    "profile": "ML20",
+    "method": "ItemKNN",
+    "max_error": 2.1316282072803006e-14,
+    "limit": 1e-09,
+    "shape": [
+      64,
+      160
+    ],
+    "input_sha256": "207610d170b3fc8c9372e0718e84d9d19119d3c3dd3ad1b08b6b96de34016fb7"
+  },
+  {
+    "profile": "ML20",
+    "method": "UserKNN",
+    "max_error": 1.4210854715202004e-14,
+    "limit": 1e-09,
+    "shape": [
+      64,
+      160
+    ],
+    "input_sha256": "207610d170b3fc8c9372e0718e84d9d19119d3c3dd3ad1b08b6b96de34016fb7"
+  },
+  {
+    "profile": "ML20",
+    "method": "EASE",
+    "max_error": 9.432558900623889e-15,
+    "limit": 1e-09,
+    "shape": [
+      64,
+      160
+    ],
+    "input_sha256": "207610d170b3fc8c9372e0718e84d9d19119d3c3dd3ad1b08b6b96de34016fb7"
+  },
+  {
+    "profile": "ML20",
+    "method": "PureSVD",
+    "max_error": 7.549516567451064e-15,
+    "limit": 1e-09,
+    "shape": [
+      64,
+      160
+    ],
+    "input_sha256": "207610d170b3fc8c9372e0718e84d9d19119d3c3dd3ad1b08b6b96de34016fb7"
+  },
+  {
+    "profile": "ML20",
+    "method": "iALS",
+    "max_error": 1.199040866595169e-14,
+    "limit": 1e-09,
+    "shape": [
+      64,
+      160
+    ],
+    "input_sha256": "207610d170b3fc8c9372e0718e84d9d19119d3c3dd3ad1b08b6b96de34016fb7"
+  },
+  {
+    "profile": "ML20",
+    "method": "BPR-MF",
+    "max_error": 8.016920460818255e-11,
+    "limit": 1e-08,
+    "shape": [
+      64,
+      160
+    ],
+    "input_sha256": "207610d170b3fc8c9372e0718e84d9d19119d3c3dd3ad1b08b6b96de34016fb7"
+  },
+  {
+    "profile": "AB",
+    "method": "MostPopular",
+    "max_error": 0.0,
+    "limit": 1e-09,
+    "shape": [
+      64,
+      160
+    ],
+    "input_sha256": "5730abf12dd17461a85db6545753ec8d503d249b7eb8792dc8a3c7b95de5ffe9"
+  },
+  {
+    "profile": "AB",
+    "method": "ItemKNN",
+    "max_error": 4.440892098500626e-16,
+    "limit": 1e-09,
+    "shape": [
+      64,
+      160
+    ],
+    "input_sha256": "5730abf12dd17461a85db6545753ec8d503d249b7eb8792dc8a3c7b95de5ffe9"
+  },
+  {
+    "profile": "AB",
+    "method": "UserKNN",
+    "max_error": 6.661338147750939e-16,
+    "limit": 1e-09,
+    "shape": [
+      64,
+      160
+    ],
+    "input_sha256": "5730abf12dd17461a85db6545753ec8d503d249b7eb8792dc8a3c7b95de5ffe9"
+  },
+  {
+    "profile": "AB",
+    "method": "EASE",
+    "max_error": 6.661338147750939e-16,
+    "limit": 1e-09,
+    "shape": [
+      64,
+      160
+    ],
+    "input_sha256": "5730abf12dd17461a85db6545753ec8d503d249b7eb8792dc8a3c7b95de5ffe9"
+  },
+  {
+    "profile": "AB",
+    "method": "PureSVD",
+    "max_error": 7.105427357601002e-15,
+    "limit": 1e-09,
+    "shape": [
+      64,
+      160
+    ],
+    "input_sha256": "5730abf12dd17461a85db6545753ec8d503d249b7eb8792dc8a3c7b95de5ffe9"
+  },
+  {
+    "profile": "AB",
+    "method": "iALS",
+    "max_error": 2.6229018956769323e-15,
+    "limit": 1e-09,
+    "shape": [
+      64,
+      160
+    ],
+    "input_sha256": "5730abf12dd17461a85db6545753ec8d503d249b7eb8792dc8a3c7b95de5ffe9"
+  },
+  {
+    "profile": "AB",
+    "method": "BPR-MF",
+    "max_error": 6.76686484624156e-12,
+    "limit": 1e-08,
+    "shape": [
+      64,
+      160
+    ],
+    "input_sha256": "5730abf12dd17461a85db6545753ec8d503d249b7eb8792dc8a3c7b95de5ffe9"
+  },
+  {
+    "profile": "OR",
+    "method": "MostPopular",
+    "max_error": 0.0,
+    "limit": 1e-09,
+    "shape": [
+      64,
+      160
+    ],
+    "input_sha256": "a4324537be0028a6f5b819687598517dcb86ad11df603c4449192394920401df"
+  },
+  {
+    "profile": "OR",
+    "method": "ItemKNN",
+    "max_error": 1.0658141036401503e-14,
+    "limit": 1e-09,
+    "shape": [
+      64,
+      160
+    ],
+    "input_sha256": "a4324537be0028a6f5b819687598517dcb86ad11df603c4449192394920401df"
+  },
+  {
+    "profile": "OR",
+    "method": "UserKNN",
+    "max_error": 7.105427357601002e-15,
+    "limit": 1e-09,
+    "shape": [
+      64,
+      160
+    ],
+    "input_sha256": "a4324537be0028a6f5b819687598517dcb86ad11df603c4449192394920401df"
+  },
+  {
+    "profile": "OR",
+    "method": "EASE",
+    "max_error": 2.220446049250313e-15,
+    "limit": 1e-09,
+    "shape": [
+      64,
+      160
+    ],
+    "input_sha256": "a4324537be0028a6f5b819687598517dcb86ad11df603c4449192394920401df"
+  },
+  {
+    "profile": "OR",
+    "method": "PureSVD",
+    "max_error": 9.547918011776346e-15,
+    "limit": 1e-09,
+    "shape": [
+      64,
+      160
+    ],
+    "input_sha256": "a4324537be0028a6f5b819687598517dcb86ad11df603c4449192394920401df"
+  },
+  {
+    "profile": "OR",
+    "method": "iALS",
+    "max_error": 8.826273045769994e-15,
+    "limit": 1e-09,
+    "shape": [
+      64,
+      160
+    ],
+    "input_sha256": "a4324537be0028a6f5b819687598517dcb86ad11df603c4449192394920401df"
+  },
+  {
+    "profile": "OR",
+    "method": "BPR-MF",
+    "max_error": 4.936884234751915e-11,
+    "limit": 1e-08,
+    "shape": [
+      64,
+      160
+    ],
+    "input_sha256": "a4324537be0028a6f5b819687598517dcb86ad11df603c4449192394920401df"
+  },
+  {
+    "profile": "GO",
+    "method": "MostPopular",
+    "max_error": 0.0,
+    "limit": 1e-09,
+    "shape": [
+      64,
+      160
+    ],
+    "input_sha256": "6e95be49e45435d1caacb298d6fe70a578a263a8b61e52757776630c62116c23"
+  },
+  {
+    "profile": "GO",
+    "method": "ItemKNN",
+    "max_error": 7.105427357601002e-15,
+    "limit": 1e-09,
+    "shape": [
+      64,
+      160
+    ],
+    "input_sha256": "6e95be49e45435d1caacb298d6fe70a578a263a8b61e52757776630c62116c23"
+  },
+  {
+    "profile": "GO",
+    "method": "UserKNN",
+    "max_error": 3.552713678800501e-15,
+    "limit": 1e-09,
+    "shape": [
+      64,
+      160
+    ],
+    "input_sha256": "6e95be49e45435d1caacb298d6fe70a578a263a8b61e52757776630c62116c23"
+  },
+  {
+    "profile": "GO",
+    "method": "EASE",
+    "max_error": 3.6637359812630166e-15,
+    "limit": 1e-09,
+    "shape": [
+      64,
+      160
+    ],
+    "input_sha256": "6e95be49e45435d1caacb298d6fe70a578a263a8b61e52757776630c62116c23"
+  },
+  {
+    "profile": "GO",
+    "method": "PureSVD",
+    "max_error": 1.4432899320127035e-14,
+    "limit": 1e-09,
+    "shape": [
+      64,
+      160
+    ],
+    "input_sha256": "6e95be49e45435d1caacb298d6fe70a578a263a8b61e52757776630c62116c23"
+  },
+  {
+    "profile": "GO",
+    "method": "iALS",
+    "max_error": 7.105427357601002e-15,
+    "limit": 1e-09,
+    "shape": [
+      64,
+      160
+    ],
+    "input_sha256": "6e95be49e45435d1caacb298d6fe70a578a263a8b61e52757776630c62116c23"
+  },
+  {
+    "profile": "GO",
+    "method": "BPR-MF",
+    "max_error": 3.648193032390612e-11,
+    "limit": 1e-08,
+    "shape": [
+      64,
+      160
+    ],
+    "input_sha256": "6e95be49e45435d1caacb298d6fe70a578a263a8b61e52757776630c62116c23"
+  }
+]

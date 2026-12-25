@@ -1,0 +1,8 @@
+TASK=policyq START=2026-12-25T12:41:14+03:00 LOG=logs/policyq_20261225_124114_WMlDXv.log
+DDPG PASS terminal and nonterminal formula only
+MP catalog 29027 queries 200
+MostPopular 191 200
+ItemKNN 191 200
+PlaylistKNN 191 200
+TrackCooccur 191 200
+END=2026-12-25T12:41:26+03:00 STATUS=PASS EXIT=0

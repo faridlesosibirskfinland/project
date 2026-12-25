@@ -9,7 +9,7 @@ import os
 from mag_lock import lock_nowait
 
 HOME=Path(__file__).resolve().parents[2]
-ACTIONS={'fetch':[], 'offline':['--offline'], 'check':['--offline','--probe']}
+ACTIONS={'fetch':[], 'offline':['--offline']}
 
 class Jobs:
     def __init__(self):
@@ -36,7 +36,24 @@ class Jobs:
         with self.guard:
             busy=self.busy()
             file=HOME/'reports/data_status.json'
-            report=json.loads(file.read_text(encoding='utf-8')) if file.is_file() else {}
+            report={}
+            try:
+                if file.is_file():
+                    candidate=json.loads(file.read_text(encoding='utf-8'))
+                    for row in candidate.get('files',[]):
+                        if not row.get('verified'):
+                            continue
+                        name=row['saved']
+                        f=HOME/'data/mag_verified_cache'/name
+                        if Path(name).name!=name or f.is_symlink() or not f.is_file() or (
+                            row.get('scheme')=='SHA256' and f.stat().st_size!=row['bytes']):
+                            raise ValueError('stale cache')
+                    for row in candidate.get('profiles',[]):
+                        if row.get('sample')=='ARRAYS_OK' and not (HOME/'data/samples'/(row['profile']+'.npz')).is_file():
+                            raise ValueError('stale sample')
+                    report=candidate
+            except (OSError,ValueError,TypeError,KeyError,AttributeError):
+                report={'stale':True}
             return dict(running=busy,last=self.last,available=self.entry.is_file(),info=report,
                         missing=self.missing,python=sys.version.split()[0])
 

@@ -117,6 +117,17 @@ def fetch(name,meta,cache,parts,progress):
     if offset==size:return publish()
     if offset>size:quarantine(part);offset=0
     require(shutil.disk_usage(cache).free>size-offset+128*CHUNK,'DISK_SPACE')
+    if name=='CRIT.zip':
+        import pinned_crit as pin
+        require(meta['revision']==pin.REV and meta['sha']==pin.SHA,'PIN_MISMATCH')
+        with response(name,pin.URL,0) as r:
+            require(r.status==200,'UNEXPECTED_RESPONSE')
+            payload=pin.normalize(r.read(10000001))
+        with part.open('wb') as f:
+            f.write(payload)
+            f.flush()
+            os.fsync(f.fileno())
+        return publish()
     with response(name,meta['url'],offset) as r:
         if r.status==206:
             cr=r.headers.get('Content-Range','')

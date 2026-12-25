@@ -68,6 +68,15 @@ def extra_info(p):
 
 class Manager:
     def __init__(self,args,emit,label):
+        self.transfer=resolve
+        netpath=ROOT/'MAG_REAL/scripts'
+        if not args.offline and (netpath/'net_issue1.py').is_file():
+            sys.path.insert(0,str(netpath))
+            import fetch_data
+            from net_issue1 import Network
+            network=Network(fetch_data,emit,False)
+            fetch_data.connect=network.connect
+            self.transfer=network.transfer
         self.label=label
         self.emit=emit
         self.args=args
@@ -136,7 +145,7 @@ class Manager:
     def obtain(self,n):
         rec=dict(name=n,verified=False,bytes=self.db['files'][n]['size'])
         try:
-            path,state,scheme=resolve(n,self.db,self.cache,self.local,not self.args.offline,self.progress)
+            path,state,scheme=self.transfer(n,self.db,self.cache,self.local,not self.args.offline,self.progress)
             rec.update(state=state,verified=True,scheme=scheme,saved=path.name)
         except Exception as e:
             rec.update(state='FAILED',error=why(e))
@@ -217,6 +226,11 @@ class Manager:
                 test=ROOT/'evidence/MAG_PROGRAMMER_CHECKED.zip'
                 require(hashlib.sha256(test.read_bytes()).hexdigest()=='39754fd65841548b91635753dac45225a77db2bcd86d222794351d3428544ce5','BROKEN_CHECKED_ZIP')
                 if os.name=='nt':test=ROOT/'scripts/checked_utf8.py'
+                import zipfile
+                with zipfile.ZipFile(test) as z:
+                    for f in (ROOT/'checked/scripts').glob('*.py'):
+                        matches=[n for n in z.namelist() if n=='checked/scripts/'+f.name]
+                        require(len(matches)==1 and z.read(matches[0])==f.read_bytes(),'ARCHIVED_PROBE_DIFFERS_'+f.name)
                 self.probe=self.process([sys.executable,'-I','-B','-u','-X','utf8',test,'--samples',self.samples,'--example',self.cache/'demoCR.txt'])
                 issues|=self.probe not in (0,2)
             else:

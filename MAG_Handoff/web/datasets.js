@@ -12,7 +12,7 @@
    const rows=s.profiles||[];
    const phase=(!pending && ['FILES','PREPARE','PROBE'].includes(s.phase))?'INTERRUPTED':s.phase;
    ids.forEach(id=>{$(id).disabled=pending||!available});
-   $('probeData').disabled=pending||!available||ready!==34||count!==39||Boolean(missing?.length);
+   $('probeData').disabled=!document.querySelector('[data-go="real"]');
    set('dataRuntime','Python '+python+' · 38 входных файлов и 1 пример · 3,68 ГБ · SHA-256');
    set('dataPhase',!available?'Нужен полный ZIP':pending?(stages[s.phase]||'Запуск'):(stages[phase]||'Готово к загрузке'));
    set('dataCount',count+' / 39');
@@ -74,6 +74,6 @@
      finally{posting=false;refreshData()}
    }
  }
- action('getData','fetch');action('verifyData','offline');action('probeData','check');
+ action('getData','fetch');action('verifyData','offline');$('probeData').addEventListener('click',()=>document.querySelector('[data-go="real"]')?.click());
  refreshData();setInterval(()=>{if(!$('datasets').hidden)refreshData()},2000);
 })();

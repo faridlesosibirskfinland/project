@@ -1,0 +1,28 @@
+TASK=restore START=2026-12-25T08:58:41+03:00 LOG=logs/restore_20261225_085841_C5Bn3l.log
+RESTORED 00_WINDOWS_RU.txt
+RESTORED CHECK_MAG.cmd
+RESTORED START_MAG.cmd
+RESTORED audit/changes_538.csv
+RESTORED audit/samples.csv
+RESTORED audit/source_map.csv
+RESTORED audit/sources.csv
+RESTORED baseline/results/cells_538.csv
+RESTORED baseline/results/methods_122.csv
+RESTORED baseline/results/not_checked.csv
+RESTORED baseline/results/profiles_41.csv
+RESTORED field/outputs_different_52.csv
+RESTORED field/results_486.csv
+RESTORED reports/inputs_needed.csv
+RESTORED reports/methods_122.csv
+RESTORED reports/partial_methods.csv
+RESTORED reports/pending_cells.csv
+RESTORED reports/priority_cells.csv
+RESTORED reports/queue_10.csv
+RESTORED reports/rounds.csv
+RESTORED reports/without_real_data.csv
+RESTORED runtime/LICENSE.txt
+RESTORED runtime/python313._pth
+RESTORED scripts/mag_windows.cmd
+RESTORED validation_data/sources.csv
+RETIRED 47
+END=2026-12-25T08:58:41+03:00 STATUS=PASS EXIT=0

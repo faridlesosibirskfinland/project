@@ -1,8 +1,0 @@
-TASK=MAG_REPORT START=2026-12-25T10:54:09+07:00 LOG=logs/mag_report_20261225_105409_380c5a18.log
-SEND_FILE=logs/MAG_REPORT_20261225_105409_380c5a18.txt
-MAG Windows / base/partial / Python 3.13
-mode=network phase=ERROR checked=39/39 verified=24/39
-NETWORK_gaierror AB.csv, AB_meta.gz, AS.csv, AS_meta.gz, AT.csv, AT_meta.gz, GO.gz, MB.image, MS.image, YC.zip
-TLS_CERTIFICATE CO.zip, LF.zip, ML1.zip, ML100.zip, ML20.zip
-Откроется черновик публичного Issue. Проверьте текст. Для отправки нажмите Create.
-END=2026-12-25T10:54:09+07:00 STATUS=PASS EXIT=0

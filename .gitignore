@@ -1,0 +1,15 @@
+/data/
+/logs/*
+/reports/data_status.json
+/reports/mag_data_*/
+/reports/real_*/
+/MAG_Handoff/state/
+/MAG_Handoff/logs/
+/MAG_REAL/logs/
+/MAG_REAL/env313*/
+/MAG_REAL/building_*/
+/MAG_REAL/wheels/
+**/__pycache__/
+*.pyc
+.venv/
+.env

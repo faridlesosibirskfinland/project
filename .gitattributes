@@ -1,0 +1,2 @@
+# The byte-level release manifest must work with any core.autocrlf.
+* -text

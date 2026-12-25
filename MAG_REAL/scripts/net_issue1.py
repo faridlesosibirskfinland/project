@@ -21,6 +21,7 @@ CA = Path(__file__).with_name("mozilla.pem")
 CERT = "50f79f98dac192b20dbf73f35c56f0b0c557ab267ff5199d1117cc1180b70785"
 DIRECT = ("files.grouplens.org", "www.cs.cornell.edu", "snap.stanford.edu", "mcauleylab.ucsd.edu")
 ALLOWED = DIRECT + (
+    "raw.githubusercontent.com",
     "huggingface.co",
     "drive.usercontent.google.com",
     "drive.google.com",

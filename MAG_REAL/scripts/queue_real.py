@@ -59,6 +59,7 @@ def compatible_release(old, current):
     if expected.get("to") != current["code"]:
         return False
     approved = {
+        "63eadbfa93b1e226fb375acdbf4c2e97caf4d96e05f1cd1e90352e6cf49cdf71",
         "603e02217f86a2c33a1dd50fd424118ae5521366ed5b3660038477c42cbebcf5",
         "ca6c58c1cdabbf98ee0b92320b9207385839535cbae44f5c2abc75cfb30ba394",
     }
@@ -166,6 +167,10 @@ class Real:
             if self.closing or not isinstance(x, dict):
                 raise Rejected("Сервер завершает работу.")
             op = x.get("action")
+            x = x.copy()
+            if "extra52" in x and (op not in ("start","resume") or type(x["extra52"]) is not bool or "online" not in x):
+                raise Rejected("Проверьте параметры источников.")
+            extra52 = x.pop("extra52", False)
             rid = x.get("id")
             if op not in ("start", "pause", "stop", "resume"):
                 raise Rejected("Недопустимая команда.")
@@ -191,6 +196,8 @@ class Real:
                 return dict(id=rid)
             if self.busy() or self.jobs.snapshot()["running"]:
                 raise Rejected("Дождитесь завершения активной операции.")
+            if extra52 and x.get("online"):
+                x["extra52"] = True
             label = (
                 "real_"
                 + datetime.datetime.now().strftime("%Y%m%d_%H%M%S_")
@@ -264,6 +271,9 @@ class Real:
                     opts = json.loads(old["settings"])
                     if "online" in x:
                         opts.update(online=x["online"], doh=x["online"] and x["doh"])
+                    opts.pop("extra52", None)
+                    if x.get("extra52"):
+                        opts["extra52"] = True
                     if upgrade:
                         db.execute("INSERT INTO events(run,stamp,what,detail) VALUES(?,?,?,?)",
                                    (rid,now(),"TRANSPORT_UPGRADE",js(dict(
@@ -359,6 +369,25 @@ class Real:
                 reason=fetch_data.why(exc)
                 m.additional[name]=(None,reason)
                 self.emit("EXTRA_MISSING",name,reason)
+        m.failed52 = {}
+        if options.get("extra52") and options["online"]:
+            import prepare52
+            for p in sorted({r["profile"] for r in todo if required(r["profile"],r["method"])}):
+                self.stage = "Дополнительный источник " + p
+                self.checkpoint(rid)
+                try:
+                    raw = None
+                    if p == "KS":
+                        rec = m.records["KS.gz"]
+                        need(rec["verified"], "KS_RAW")
+                        raw = m.cache / rec["saved"]
+                    mode = prepare52.prepare(self.home,p,net,raw,lambda:self.checkpoint(rid),self.emit)
+                    self.emit("PROFILE52",p,mode)
+                except Suspended:
+                    raise
+                except Exception as exc:
+                    m.failed52[p] = safe_error(exc)
+                    self.emit("PROFILE52",p,"FAILED",m.failed52[p])
         return m
 
     def prepare(self, p, loader):
@@ -458,9 +487,13 @@ class Real:
                         result = ""
                         pin = ""
                         files = tuple(required(p, m))
+                        folder = self.home / "data/manual" / p
+                        if files and not any((folder / n).exists() for n in NAMES[p]):
+                            folder = self.home / "data/verified52" / p
                         if not reason and files not in packs:
                             try:
-                                folder = self.home / "data/manual" / p
+                                if files and p in loader.failed52:
+                                    raise RuntimeError(loader.failed52[p])
                                 manual = inspect_inputs(folder, files)
                                 data = convert(p, folder, raw, base, m)
                                 pin = digest([p, array_id(data), manual])
@@ -481,7 +514,10 @@ class Real:
                         if not reason:
                             try:
                                 outcome = measure(p, t, m, data)
-                                outcome.update(source_check=sources, manual_sha=manual)
+                                origin = sources
+                                if files and folder == self.home / "data/verified52" / p:
+                                    origin = dict(sources, verified52=p)
+                                outcome.update(source_check=origin, manual_sha=manual)
                                 result = js(outcome)
                                 status = "OK"
                             except Exception as e:
@@ -671,6 +707,8 @@ class Real:
                 "run.json",
                 js({k: v for k, v in x.items() if k not in ("cells", "events")}),
             )
+            z.writestr("SOURCES52.md", (EXT / "SOURCES52.md").read_bytes())
+            z.writestr("sources52.json", (HERE/"sources52.json").read_bytes())
             z.writestr("cells.json", js(x["cells"]))
             z.writestr("events.jsonl", "".join(js(r) + "\n" for r in x["events"]))
             for name, rows in [

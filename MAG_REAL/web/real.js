@@ -88,7 +88,7 @@
     el('History').value=r?.id||'';
     const resume=!!r&&!active&&state!=='DONE';
     show('Start',!active&&(!resume||state==='PARTIAL'||state==='ERROR'));
-    show('Pause',state==='RUNNING');show('Stop',state==='RUNNING');show('Resume',resume);show('Network',resume||!el('Start').hidden);if(r&&el('Network').dataset.ready!==r.id){let opts=JSON.parse(r.settings);el('Online').checked=opts.online;el('Dns').checked=opts.doh;el('Network').dataset.ready=r.id};
+    show('Pause',state==='RUNNING');show('Stop',state==='RUNNING');show('Resume',resume);show('Network',resume||!el('Start').hidden);if(r&&el('Network').dataset.ready!==r.id){let opts=JSON.parse(r.settings);el('Extra52').checked=false;el('Online').checked=opts.online;el('Dns').checked=opts.doh;el('Network').dataset.ready=r.id};
     el('Start').textContent=r?'Новая серия':'Запустить все 122';el('Start').classList.toggle('primary',!resume);
     for(const k of ['Start','Resume'])el(k).disabled=pending||x.busy;
     el('Export').disabled=!r;el('History').disabled=pending;
@@ -110,7 +110,7 @@
     try{
        const p=a==='start'?{action:a}:{action:a,id:x.run.id};
        if(a==='start'||a==='resume'){
-          p.online=el('Online').checked;p.doh=p.online&&el('Dns').checked
+          p.online=el('Online').checked;p.doh=p.online&&el('Dns').checked;if(p.online&&el('Extra52').checked)p.extra52=true
        }
        const result=await api('real',p);chosen=result.id
     }catch(e){err(e.message)}

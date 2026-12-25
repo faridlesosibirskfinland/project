@@ -1,0 +1,122 @@
+{
+  "IC": {
+    "IC": {
+      "url": "https://api.kaggle.com/v1/datasets/download/psparks/instacart-market-basket-analysis?datasetVersionNumber=1",
+      "size": 207073669,
+      "members": {
+        "orders.csv": [
+          108968645,
+          "92a60ced67ac33bd82271f66ff9675374f69482d17a0e1442ba42caa8b3bff89"
+        ],
+        "order_products__prior.csv": [
+          577550706,
+          "27b59dc9cf0d485f55e64e0bc9c5d6fb077ae167f8dfeab9246a03b5b0186359"
+        ]
+      }
+    }
+  },
+  "MI": {
+    "MI2": {
+      "url": "https://api.kaggle.com/v1/datasets/download/xvniyusheng/mindsmall-train?datasetVersionNumber=1",
+      "size": 53967014,
+      "members": {
+        "news.tsv": [
+          41202121,
+          "cd49d7da275e9c405f627d75a0de9d4ec6ad43ff8a8db5d23a447591676e09d6"
+        ],
+        "behaviors.tsv": [
+          92019716,
+          "a424547c8fa17c9ea4879c2110221c2b2f2709f4f7615ede0b0d8e4765158658"
+        ]
+      }
+    }
+  },
+  "MP": {
+    "MP": {
+      "url": "https://huggingface.co/datasets/jaxliu/Spotify_Million_Playlist_Dataset_Challenge/resolve/1895aac2472537885800415f59409337762b95d9/data/mpd.slice.0-999.json",
+      "size": 34119368,
+      "sha": "319870615e804c0f6d7766cf06eb0f707034704e809b605b47fab5990e0d3da8"
+    }
+  },
+  "Y3": {
+    "Y3": {
+      "url": "https://api.kaggle.com/v1/datasets/download/limitiao/yahoor3?datasetVersionNumber=2",
+      "size": 1198727,
+      "members": {
+        "user.txt": [
+          3458956,
+          "a1fb32e1b74af1227151432db883e425fea8e6c9eb5d31be7aa082af48243275"
+        ],
+        "random.txt": [
+          577044,
+          "ef7962a443c31a6edec90e8ae602597acb8a81c680ff33d1c45c5bb64324d0d5"
+        ]
+      }
+    }
+  },
+  "CI": {
+    "rating.mat": {
+      "url": "https://raw.githubusercontent.com/mlsys-lab-sogang/Social-Rec-Sys/148e9eede086f58a488981557949cb1dd42d942e/GraphRec_MovieLens/data_full/ciao/rating.mat",
+      "size": 1084296,
+      "sha": "aa793568686285a93286ba9e56954fcce347370ad2e58c785760362ab12d2c2c"
+    },
+    "trustnetwork.mat": {
+      "url": "https://raw.githubusercontent.com/mlsys-lab-sogang/Social-Rec-Sys/148e9eede086f58a488981557949cb1dd42d942e/GraphRec_MovieLens/data_full/ciao/trustnetwork.mat",
+      "size": 204371,
+      "sha": "0a8963ed22e6b534ce8d14e478f54ce0af6f5a3440a67ed5a35e62486580ce3a"
+    }
+  },
+  "AV": {
+    "prefixAV": {
+      "url": "https://api.kaggle.com/v1/datasets/download/atirpetkar/avazu-ctr/train?datasetVersionNumber=1",
+      "size": 1048576,
+      "prefix": "973d146bc3d090db47386d46d3fd1a002e24340b6e6bb940c108c88546979141"
+    }
+  },
+  "CR": {
+    "prefixCR2": {
+      "url": "https://api.kaggle.com/v1/datasets/download/leonerd/criteo-small/train_1m.txt?datasetVersionNumber=1",
+      "size": 1048576,
+      "prefix": "f64bb00db77018606d5d41d96e44767ffabb39636abce5f5948542b77f75a99f"
+    }
+  },
+  "RD": {
+    "entity2entityId.pkl": {
+      "url": "https://raw.githubusercontent.com/Lancelot39/KGSF/a10c02cf31dd70d55e972c9ad046df16886f88e1/data/entity2entityId.pkl",
+      "size": 3768676,
+      "sha": "ec3ac62ad968a130bc902747ca505f63c142e417b5205887be80955a16163483"
+    },
+    "id2entity.pkl": {
+      "url": "https://raw.githubusercontent.com/Lancelot39/KGSF/a10c02cf31dd70d55e972c9ad046df16886f88e1/data/id2entity.pkl",
+      "size": 399729,
+      "sha": "415231d92dfdd4692f16812d7c4fcb58fea880291a3c952ec1f55f8e50cf07b9"
+    },
+    "subkg.pkl": {
+      "url": "https://raw.githubusercontent.com/Lancelot39/KGSF/a10c02cf31dd70d55e972c9ad046df16886f88e1/data/subkg.pkl",
+      "size": 2074144,
+      "sha": "843aebff87af71a595789bc4d25929a8f584299644d93f3bb6fe40cacaaca72b"
+    },
+    "conceptnet_edges2nd.txt": {
+      "url": "https://raw.githubusercontent.com/Lancelot39/KGSF/a10c02cf31dd70d55e972c9ad046df16886f88e1/conceptnet_edges2nd.txt",
+      "size": 7987026,
+      "sha": "24166a908ae9dbfa34b3c6ceb37cb26c461cdad7c478b87c19fba392276222b7"
+    }
+  },
+  "KS": {
+    "general.py.src": {
+      "url": "https://raw.githubusercontent.com/Applied-Machine-Learning-Lab/KuaiSim/2ae32aa25a0aac103194a66e6864e3d2ac6d6580/code/model/general.py",
+      "size": 6077,
+      "sha": "5ea533cb192aba1aa5c7f2adbb8e0977148786e1689a14f32365ef949c8e7266"
+    },
+    "components.py.src": {
+      "url": "https://raw.githubusercontent.com/Applied-Machine-Learning-Lab/KuaiSim/2ae32aa25a0aac103194a66e6864e3d2ac6d6580/code/model/components.py",
+      "size": 1295,
+      "sha": "5154eee45f9ca081a984d904a5ffd3206e1ab35b46605e6b744a2c06cc54763a"
+    },
+    "KRMBUserResponse.py.src": {
+      "url": "https://raw.githubusercontent.com/Applied-Machine-Learning-Lab/KuaiSim/2ae32aa25a0aac103194a66e6864e3d2ac6d6580/code/model/simulator/KRMBUserResponse.py",
+      "size": 15403,
+      "sha": "f3866bb3bac8eebb814ea40963dc914103dcc6838afdcd01aedf3870c7d09ddd"
+    }
+  }
+}

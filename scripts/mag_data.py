@@ -20,7 +20,7 @@ ROOT=HERE.parent
 sys.path.insert(0,str(HERE))
 sys.path.insert(0,str(ROOT/'MAG_Handoff/app'))
 from mag_lock import lock_nowait
-from fetch_data import resolve,filehash,why,require,Invalid
+from fetch_data import resolve,filehash,why,require,Invalid,Suspended
 
 def now():return datetime.now().astimezone().isoformat(timespec='seconds')
 def tag():return datetime.now().strftime('%Y%m%d_%H%M%S_')+uuid.uuid4().hex[:8]
@@ -146,7 +146,10 @@ class Manager:
         rec=dict(name=n,verified=False,bytes=self.db['files'][n]['size'])
         try:
             path,state,scheme=self.transfer(n,self.db,self.cache,self.local,not self.args.offline,self.progress)
-            rec.update(state=state,verified=True,scheme=scheme,saved=path.name)
+            rec.update(state=state,verified=True,scheme=scheme,saved=path.name,bytes=path.stat().st_size)
+        except Suspended:
+            self.emit('TRANSFER_STOPPED',n)
+            raise
         except Exception as e:
             rec.update(state='FAILED',error=why(e))
         with self.lock:

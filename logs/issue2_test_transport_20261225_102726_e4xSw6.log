@@ -1,0 +1,13 @@
+TASK=issue2_test_transport START=2026-12-25T10:27:26+03:00 LOG=logs/issue2_test_transport_20261225_102726_e4xSw6.log
+test_conflict_and_offline (__main__.Downloads.test_conflict_and_offline) ... ok
+test_no_corrupt_publish (__main__.Downloads.test_no_corrupt_publish) ... ok
+test_pause_no_false_error_and_continue (__main__.Downloads.test_pause_no_false_error_and_continue) ... ok
+test_reject_bad_range (__main__.Downloads.test_reject_bad_range) ... ok
+test_reset_resumes_same_bytes (__main__.Downloads.test_reset_resumes_same_bytes) ... ok
+test_separate_gzip_offsets (__main__.Downloads.test_separate_gzip_offsets) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.196s
+
+OK
+END=2026-12-25T10:27:27+03:00 STATUS=PASS EXIT=0

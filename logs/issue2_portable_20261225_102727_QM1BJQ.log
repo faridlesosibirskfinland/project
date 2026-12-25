@@ -1,0 +1,5 @@
+TASK=issue2_portable START=2026-12-25T10:27:27+03:00 LOG=logs/issue2_portable_20261225_102727_QM1BJQ.log
+PASS offline registry, 39 files, 41 profiles, data lock, Unicode path
+PASS independent import, completed partial file and no overwrite
+PASS UTF-8 child interpreter
+END=2026-12-25T10:27:28+03:00 STATUS=PASS EXIT=0

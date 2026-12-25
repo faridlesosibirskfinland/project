@@ -1,5 +1,5 @@
 {
-  "MAG_Handoff/app/data_jobs.py": "2e3796928fe76d6831ff6e7247ac7a59105a3d9c428974d2986a8908fbadf3b3",
+  "MAG_Handoff/app/data_jobs.py": "a86b7d0cfcb3745395ab9ccca31c9ccf4600715b9ed9badcfae45fab8aea30a4",
   "MAG_Handoff/app/example.py": "188bb3e6dd7cb9089685262897f73c280592c279bd4c46d63a4b37ed519dee4f",
   "MAG_Handoff/app/export.py": "32114f34185fa23b9fd070c756f8da49563139df827370577d4b1107645e5baa",
   "MAG_Handoff/app/mag_lock.py": "55ebadd85bac8e97d83d8889ed0c653eec12c54ca69bb3db6fa2e1d6fe4f927b",
@@ -72,8 +72,8 @@
   "runtime/vcruntime140.dll": "d1f4225df2cd877dbf130d5668a021dce3f94118455ff5ec952061c30afc9ce7",
   "runtime/vcruntime140_1.dll": "a7146c08f89fe5b04541ab507cdb59ff7b44534d4ba3c668a426c6450a03434e",
   "runtime/winsound.pyd": "be5394496d9ef633dc6d81d95c7816f0b0ffa3e90763af3aa41270fba0c16fe6",
-  "scripts/fetch_data.py": "71624e1151c47f82090bc068a97892ae12ee536aedeca49ec28e413b73128cf5",
-  "scripts/mag_data.py": "7dfcdc2f633b1048515d4830a9d6ce06949142b6305b3bb318f75196999cdc70",
+  "scripts/fetch_data.py": "ab9b4b9c85d3c0ce5dd00d6bef3233aabe750a3bdcfcaed35ae2f72ef476c07e",
+  "scripts/mag_data.py": "0a727456d05fc959e58d7cbb505868a02355ecce87b50958657949ce0e1f974d",
   "scripts/manual_sources.json": "88a2f2cf0dd3f2403d7276d8e231d180c39f30ebb5d07781c08efc00a5cba64f",
   "scripts/pinned_crit.py": "e358b02c674d207a0f017c88226cdb77652f3ddcaac5ee854e60abde7078fdda",
   "scripts/repair_checkout.py": "f0392652da16f16019d39c2d369e30f9a2ad35922857b9d9035b137c12609d62",

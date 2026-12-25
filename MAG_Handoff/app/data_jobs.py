@@ -46,7 +46,7 @@ class Jobs:
                         name=row['saved']
                         f=HOME/'data/mag_verified_cache'/name
                         if Path(name).name!=name or f.is_symlink() or not f.is_file() or (
-                            row.get('scheme')=='SHA256' and f.stat().st_size!=row['bytes']):
+                            row.get('scheme') in ('SHA256','GZIP_UCSD_SHA256') and f.stat().st_size!=row['bytes']):
                             raise ValueError('stale cache')
                     for row in candidate.get('profiles',[]):
                         if row.get('sample')=='ARRAYS_OK' and not (HOME/'data/samples'/(row['profile']+'.npz')).is_file():

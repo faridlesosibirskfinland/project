@@ -19,7 +19,7 @@ import uuid
 
 CA = Path(__file__).with_name("mozilla.pem")
 CERT = "50f79f98dac192b20dbf73f35c56f0b0c557ab267ff5199d1117cc1180b70785"
-DIRECT = ("files.grouplens.org", "www.cs.cornell.edu", "snap.stanford.edu")
+DIRECT = ("files.grouplens.org", "www.cs.cornell.edu", "snap.stanford.edu", "mcauleylab.ucsd.edu")
 ALLOWED = DIRECT + (
     "drive.usercontent.google.com",
     "drive.google.com",
@@ -210,7 +210,8 @@ class Network:
             opener = urllib.request.build_opener(f.Secure(), Handler(context=ctx))
             try:
                 return opener.open(
-                    urllib.request.Request(link, headers=headers), timeout=90
+                    urllib.request.Request(link, headers=headers),
+                    timeout=18 if parts.hostname in DIRECT else 45
                 )
             except urllib.error.URLError as ex:
                 if i or not isinstance(ex.reason, ssl.SSLCertVerificationError):
@@ -218,7 +219,7 @@ class Network:
                 emit("TLS_RETRY", "MOZILLA", public_host(parts.hostname))
         raise f.Invalid("TLS_CERTIFICATE")
 
-    def native(self, name, meta, cache):
+    def native(self, name, meta, cache, progress):
         f = self.fetch
         root = Path(os.environ.get("SystemRoot", r"C:\Windows"))
         curl = root / "System32/curl.exe"
@@ -232,7 +233,7 @@ class Network:
             shutil.disk_usage(cache).free > meta["size"] + 128 * 1024**2, "DISK_SPACE"
         )
         work = cache / (".native_" + uuid.uuid4().hex)
-        self.emit("TLS_RETRY", "WINDOWS_CURL", name)
+        self.emit("NETWORK_RETRY", "WINDOWS_CURL", name)
         try:
             cmd = [
                 str(curl),
@@ -240,6 +241,8 @@ class Network:
                 "--fail",
                 "--silent",
                 "--show-error",
+                "--ipv4",
+                "--http1.1",
                 "--location",
                 "--max-redirs",
                 "6",
@@ -249,6 +252,10 @@ class Network:
                 "=https",
                 "--connect-timeout",
                 "20",
+                "--speed-time",
+                "30",
+                "--speed-limit",
+                "1024",
                 "--max-time",
                 "1800",
                 "--max-filesize",
@@ -258,14 +265,20 @@ class Network:
                 "--url",
                 url,
             ]
-            p = subprocess.run(
-                cmd,
-                cwd=cache,
-                stdin=subprocess.DEVNULL,
-                stdout=subprocess.DEVNULL,
-                stderr=subprocess.PIPE,
-                timeout=1820,
-            )
+            with subprocess.Popen(cmd, cwd=cache, stdin=subprocess.DEVNULL,
+                                  stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL) as p:
+                try:
+                    while p.poll() is None:
+                        if progress:
+                            progress(name,work.stat().st_size if work.exists() else 0,meta["size"])
+                        try:
+                            p.wait(timeout=1)
+                        except subprocess.TimeoutExpired:
+                            continue
+                finally:
+                    if p.poll() is None:
+                        p.kill()
+                        p.wait()
             if p.returncode:
                 self.emit("WINDOWS_CURL", name, "EXIT", p.returncode)
                 raise f.Invalid(
@@ -285,18 +298,16 @@ class Network:
             return self.original_resolve(name, db, cache, local_dirs, online, progress)
         except Exception as exc:
             what = f.why(exc)
-            if not online:
+            if not online or isinstance(exc,f.Suspended):
                 raise
             if (
-                what == "TLS_CERTIFICATE"
+                (what in ("TLS_CERTIFICATE","INCOMPLETE","IncompleteRead","RemoteDisconnected")
+                 or what.startswith(("NETWORK_", "ConnectionResetError", "TimeoutError", "SSLError")))
                 and os.name == "nt"
                 and urllib.parse.urlsplit(db["files"][name]["url"]).hostname in DIRECT
             ):
-                return self.native(name, db["files"][name], cache)
+                return self.native(name, db["files"][name], cache, progress)
             if what in ("INVALID_RANGE", "HTTP_416"):
-                part = cache / ".partial" / (name + ".part")
-                if part.is_file() and not part.is_symlink():
-                    f.quarantine(part)
                 return self.original_resolve(
                     name, db, cache, local_dirs, online, progress
                 )

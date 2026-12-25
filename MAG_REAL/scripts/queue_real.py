@@ -47,8 +47,7 @@ def arrhash(data):
     }
 
 
-class Suspended(Exception):
-    pass
+Suspended = fetch_data.Suspended
 
 
 ACTIVE = ("RUNNING", "STOPPING", "PAUSING")

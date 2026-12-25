@@ -1,4 +1,5 @@
 """Fixed release files. No user passwords, credentials, terms acceptance or archives unpacked."""
+import gzip
 import hashlib
 from html.parser import HTMLParser
 import os
@@ -14,6 +15,36 @@ import zipfile
 
 CHUNK=1024**2
 DRIVE='https://drive.usercontent.google.com/download?'
+
+# The mirror serves the same CSV bytes, but a different, pinned gzip encoding.
+SNAP='https://snap.stanford.edu/data/amazon/productGraph/categoryFiles/'
+UCSD='https://mcauleylab.ucsd.edu/public_datasets/data/amazon/categoryFiles/'
+RATINGS={'ratings_Beauty.csv','ratings_Sports_and_Outdoors.csv','ratings_Toys_and_Games.csv'}
+# Keyed by the original SHA-256. Each record pins the alternate file AND its exact payload.
+GZIP_PINS={
+    'c7977dc0e0ead14ac7df8c1c6de74da00e4bebfad87a0f0c5763d4c5bc9b53a0':(
+        97828609,'de77f42de70131ef35cb8e3274d4a290e511203c2cd0396b6440d541da055095',
+        327703085,'28ce7a73a7e451c55ac7a59e19f991f7457e1af013d4bf564092976e07247a79'),
+    'beffb81f3632050b28d8b0acb1ee27f0ddc2142e9a6abba293357a5312f5e876':(
+        142851094,'f2e7039fa34b2242106dc78a1c8ed73b45326a58243af811c4ea9fd62581ae02',
+        470588058,'1cde3e5e9a35c0f839c12735ffe07e26713b2ecb15651efd570f1b379349c920'),
+    '677108a0fe0f47cce08885a348879a5a89dd69e75fbc5d66410ae436750df086':(
+        180495263,'b9c941f7a5bf3632b7fed847549877995f4ee7eb7282602317dced3206eb5405',
+        678042658,'758e8c2ce6ab7b1c3f3320825d82796e14366a2c4425ab74d40e12b739732f97')
+}
+
+def alternate(meta):
+    url=meta.get('url','')
+    if not url.startswith(SNAP):return None
+    filename=url[len(SNAP):]
+    if filename in RATINGS:return dict(meta,url=UCSD+filename)
+    pin=GZIP_PINS.get(meta['sha'])
+    if pin and filename in {'meta_'+n[8:-4]+'.json.gz' for n in RATINGS}:
+        return dict(url=UCSD+filename,size=pin[0],sha=pin[1],payload_size=pin[2],payload_sha=pin[3])
+    return None
+
+class Suspended(Exception):
+    """Stop/pause requested. Always propagate to the scheduler without retries."""
 
 class Invalid(Exception):
     pass
@@ -31,7 +62,16 @@ def verified(file,meta,members=None):
     if not file.is_file() or file.is_symlink():return None
     if file.stat().st_size==meta['size']:
         with file.open('rb') as f:
-            if filehash(f)==meta['sha']:return 'SHA256'
+            if filehash(f)==meta['sha']:
+                if 'payload_sha' not in meta:return 'SHA256'
+                # Only decompress a byte-for-byte authenticated mirror file.
+                with gzip.open(file,'rb') as raw:
+                    if filehash(raw)==meta['payload_sha'] and raw.tell()==meta['payload_size']:
+                        return 'GZIP_UCSD_SHA256'
+                return None
+    other=alternate(meta)
+    if other and 'payload_sha' in other and file.stat().st_size==other['size']:
+        return verified(file,other)
     if members and file.stat().st_size<500*CHUNK:
         try:
             with zipfile.ZipFile(file) as z:
@@ -97,8 +137,12 @@ def quarantine(path):
     if path.exists() and not path.is_symlink():
         path.rename(path.with_name(path.name+'.rejected_'+uuid.uuid4().hex[:8]))
 
+def partial(parts,name,meta):
+    # The two gzip encodings must never share offsets. CSV bytes are interchangeable.
+    return parts/(name+('.ucsd.part' if 'payload_sha' in meta else '.part'))
+
 def fetch(name,meta,cache,parts,progress):
-    part=parts/(name+'.part')
+    part=partial(parts,name,meta)
     final=cache/name
     require(not part.is_symlink() and (not part.exists() or part.is_file()),'INVALID_PART')
     size=meta['size']
@@ -128,13 +172,17 @@ def fetch(name,meta,cache,parts,progress):
             f.flush()
             os.fsync(f.fileno())
         return publish()
+    if progress:progress(name,offset,size)
     with response(name,meta['url'],offset) as r:
         if r.status==206:
             cr=r.headers.get('Content-Range','')
-            require(cr.startswith('bytes %d-'%offset) and cr.endswith('/'+str(size)),'INVALID_RANGE')
+            require(cr==f'bytes {offset}-{size-1}/{size}','INVALID_RANGE')
         else:
             require(r.status==200,'UNEXPECTED_RESPONSE')
             offset=0
+        length=r.headers.get('Content-Length')
+        if length is not None:
+            require(length==str(size-offset),'INVALID_RANGE' if offset else 'UNEXPECTED_SIZE')
         count=offset
         last=count
         with part.open('ab' if offset else 'wb') as f:
@@ -144,7 +192,7 @@ def fetch(name,meta,cache,parts,progress):
                 count+=len(block)
                 require(count<=size,'OVERSIZE')
                 f.write(block)
-                if count-last>=32*CHUNK:
+                if progress and (count-last>=4*CHUNK or count==size):
                     progress(name,count,size)
                     last=count
             f.flush()
@@ -187,13 +235,32 @@ def resolve(name,db,cache,local_dirs,online,progress):
     parts=cache/'.partial'
     require(not parts.is_symlink(),'INVALID_PART_DIR')
     parts.mkdir(exist_ok=True)
-    for attempt in range(3):
+    other=alternate(meta)
+    routes=[meta]
+    if other:
+        routes.append(other)
+        if 'payload_sha' in other and partial(parts,name,other).is_file():
+            routes.reverse()
+    attempts=4 if other else 3
+    for attempt in range(attempts):
+        route=routes[attempt%len(routes)]
+        if other and progress:
+            progress(name,'SOURCE','UCSD' if route is other else 'STANFORD')
         try:
-            return fetch(name,meta,cache,parts,progress),'DOWNLOADED','SHA256'
+            path=fetch(name,route,cache,parts,progress)
+            scheme='GZIP_UCSD_SHA256' if 'payload_sha' in route else 'SHA256'
+            return path,'DOWNLOADED',scheme
+        except Suspended:
+            raise
         except Exception as e:
             reason=why(e)
-            progress(name,'RETRY_'+str(attempt+1),reason)
-            if reason=='HTTP_416':quarantine(parts/(name+'.part'))
-            if attempt==2 or reason in ('HTTP_401','HTTP_403','HTTP_404','HTML_NOT_DATA','DISK_SPACE','OVERSIZE','INVALID_RANGE','DIGEST_MISMATCH','TLS_CERTIFICATE','INVALID_PART','TARGET_EXISTS'):
+            if progress:progress(name,'RETRY_'+str(attempt+1),reason)
+            if reason in ('HTTP_416','INVALID_RANGE'):
+                quarantine(partial(parts,name,route))
+            if reason in ('DISK_SPACE','INVALID_PART','TARGET_EXISTS','NON_TLS_REDIRECT'):
+                raise
+            if (attempt+1==attempts or
+                (not other and reason in ('HTTP_401','HTTP_403','HTTP_404','HTML_NOT_DATA',
+                    'OVERSIZE','INVALID_RANGE','DIGEST_MISMATCH','TLS_CERTIFICATE','UNEXPECTED_SIZE'))):
                 raise
             time.sleep(2**attempt)

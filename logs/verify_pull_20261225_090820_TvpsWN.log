@@ -1,0 +1,70 @@
+TASK=verify_pull START=2026-12-25T09:08:20+03:00 LOG=logs/verify_pull_20261225_090820_TvpsWN.log
+## main...origin/main
+d296abc0bc79e974ae8e4dcc28f70caf1f6bdd70
+TASK=MAG_CHECK START=2026-12-25T09:08:21+03:00 LOG=logs/mag_windows_check_20261225_090821_cf34a058.log
+PYTHON 3.12.16 OS linux SQLITE 3.55.0 UTF8 1 RUNTIME external
+FILES_CHECKED 372 SCOPE release
+TASK=MAG_FIELD_EVIDENCE START=2026-12-25T09:08:21+03:00 LOG=logs/verify_field_20261225_090821_5d9d79c1.log
+HASHES OK RUN=4b6a8f9386b86e46e0f8ef3578a41dae0121b513020a56aee17029f80f7f93be KIT=39754fd65841548b91635753dac45225a77db2bcd86d222794351d3428544ce5 CODE=50fe9e80046f3d2342b19f0f5e15b2b23e13d1c1f83dc5eb8ebb9a6366ff049a
+STAGES 7 TESTS 37 CONTROLS 16 SECONDS 39
+ARRAYS 354 PROFILES 34
+OWNER_REFERENCE {'CANDIDATE_IO': 486, 'same_scores': 486, 'same_output': 486, 'traced': 92, 'updates': 166, 'BLOCKED': 5, 'outside_reference': 47}
+TESTED_REAL 103 ALL 84 PARTIAL 19 EXAMPLE_ONLY 8 UNIT_ONLY 11 PRIORITY 27
+CROSS_ENV 52 DIFFERENT_OUTPUTS {'R': 43, 'X': 9} DIFFERENT_SCORES 242 PROFILES 18
+METHODS_WITH_DIFFERENCES {'MultiVAE': 11, 'Two-Tower': 10, 'LightFM': 6, 'RecVAE': 5, 'TextEncoder-Cos': 3, 'MMGCN': 2, 'IndNeuMF': 2, 'MONeuMF': 2, 'GC-MC': 1, 'PureSVD': 1, 'CKE': 1, 'KGAT': 1, 'FREEDOM': 1, 'CMF': 1, 'CoNet': 1, 'FM': 1, 'ContextFM': 1, 'NeuCMFi': 1, 'SoftmaxPolicy': 1}
+END=2026-12-25T09:08:21+03:00 STATUS=EVIDENCE_OK EXIT=0 SCIENCE=NOT_EVALUATED INIT=INCOMPLETE
+PASS offline registry, 39 files, 41 profiles, data lock, Unicode path
+PASS independent import, completed partial file and no overwrite
+PASS UTF-8 child interpreter
+PASS reference ranking metrics
+PASS data API and single server lock
+PASS forbidden inputs
+PASS pause PAUSED resume at 2
+PASS stop STOPPED resume at 4
+PASS pause PAUSED resume at 6
+PASS process killed and recovered 7
+PASS committed steps unchanged, all 15 unique
+PASS independent user-level quality and latency recalculation
+PASS exports, 90 rows, 11520 individual lists, 18 comparisons, SVG, reproducibility
+PASS clean server shutdown, history and independent run identifiers
+PASS corrupt step rejected on resume and export, prior run still available
+END=2026-12-25T09:08:31+03:00 STATUS=PASS EXIT=0
+TASK=MAG_WEB START=2026-12-25T09:08:33+03:00 LOG=logs/mag_windows_web_20261225_090833_d041b16e.log
+TASK=SITE_REAL START=2026-12-25T09:08:33+03:00 LOG=logs/site_real_20261225_090833_4c61df80.log
+LIBS {'numpy': '2.3.5', 'scipy': '1.17.0', 'torch': '2.8.0+cpu', 'lightgbm': '4.6.0', 'pyarrow': '25.0.1'}
+TASK=REAL START=2026-12-25T09:08:38+03:00 ID=bf873668598d4dae LOG=logs/real_20261225_090838_7b83efb7f.log
+EXTRA_INPUT aotm2011_playlists.json.gz DOWNLOADED SHA256
+EXTRA_INPUT ebnerd_demo.zip DOWNLOADED SHA256
+END=2026-12-25T09:09:03+03:00 STATUS=PAUSED EXIT=0
+STATUS PAUSED OK 18
+TASK=REAL START=2026-12-25T09:09:03+03:00 ID=bf873668598d4dae LOG=logs/real_20261225_090903_29cc23f78.log
+EXTRA_INPUT aotm2011_playlists.json.gz CACHED SHA256
+EXTRA_INPUT ebnerd_demo.zip CACHED SHA256
+END=2026-12-25T09:09:09+03:00 STATUS=STOPPED EXIT=0
+STATUS STOPPED OK 36
+END=2026-12-25T09:09:09+03:00 STATUS=PASS EXIT=0
+END=2026-12-25T09:09:09+03:00 STATUS=PASS EXIT=0
+TASK=MAG_WEB START=2026-12-25T09:09:10+03:00 LOG=logs/mag_windows_web_20261225_090910_e7e11597.log
+TASK=SITE_REAL START=2026-12-25T09:09:10+03:00 LOG=logs/site_real_20261225_090910_3b830686.log
+LIBS {'numpy': '2.3.5', 'scipy': '1.17.0', 'torch': '2.8.0+cpu', 'lightgbm': '4.6.0', 'pyarrow': '25.0.1'}
+STATUS STOPPED OK 36
+TASK=REAL START=2026-12-25T09:09:13+03:00 ID=bf873668598d4dae LOG=logs/real_20261225_090912_fb1b27506.log
+EXTRA_INPUT aotm2011_playlists.json.gz CACHED SHA256
+EXTRA_INPUT ebnerd_demo.zip CACHED SHA256
+TASK=MAG_WEB START=2026-12-25T09:09:19+03:00 LOG=logs/mag_windows_web_20261225_090919_ab23d5f1.log
+TASK=SITE_REAL START=2026-12-25T09:09:19+03:00 LOG=logs/site_real_20261225_090919_97d8faec.log
+LIBS {'numpy': '2.3.5', 'scipy': '1.17.0', 'torch': '2.8.0+cpu', 'lightgbm': '4.6.0', 'pyarrow': '25.0.1'}
+STATUS INTERRUPTED OK 47
+TASK=REAL START=2026-12-25T09:09:22+03:00 ID=bf873668598d4dae LOG=logs/real_20261225_090922_26d537203.log
+EXTRA_INPUT aotm2011_playlists.json.gz CACHED SHA256
+EXTRA_INPUT ebnerd_demo.zip CACHED SHA256
+END=2026-12-25T09:09:58+03:00 STATUS=PARTIAL EXIT=2
+FINAL PARTIAL Counter({'OK': 505, 'BLOCKED': 52})
+METHODS 122 Counter({'CORE': 79, 'REDUCED': 38, 'PROTOTYPE': 5}) PROFILES 38
+SPLIT Counter({'V2': 486, 'EXTRA': 19}) BLOCKED Counter({'IC': 10, 'CR': 9, 'AV': 9, 'MI': 7, 'CI': 5, 'MP': 4, 'Y3': 3, 'KS': 3, 'RD': 2})
+FAILED []
+EXPORT 12 files SHA256 ae752f5815f3fdb80ec8f8fd10c2ffa46aeaf0b117ec25916a78321dc5146b9d
+PASS same series, committed results unchanged, one attempt per successful cell, no JS errors
+END=2026-12-25T09:09:59+03:00 STATUS=PASS EXIT=0
+END=2026-12-25T09:09:59+03:00 STATUS=PASS EXIT=0
+END=2026-12-25T09:10:01+03:00 STATUS=PASS EXIT=0

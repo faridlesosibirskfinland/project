@@ -35,6 +35,9 @@ def read(x):
 
 
 def verify(root):
+    sys.path.insert(0,str(root/"scripts"))
+    from repair_checkout import normalize
+    normalize(root)
     for base, key in [(root, "original"), (EXT, "extension")]:
         for rel, digest in read(HERE / (key + ".json")).items():
             f = base / rel

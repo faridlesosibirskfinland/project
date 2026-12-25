@@ -76,5 +76,6 @@
   "scripts/mag_data.py": "f20e09920ad3d6d3065ba22ba9bdd969507628ea4967055c1c9ced27fa4e9d81",
   "scripts/manual_sources.json": "88a2f2cf0dd3f2403d7276d8e231d180c39f30ebb5d07781c08efc00a5cba64f",
   "scripts/pinned_crit.py": "e358b02c674d207a0f017c88226cdb77652f3ddcaac5ee854e60abde7078fdda",
-  "scripts/start_mag.py": "6c329e9de068563043904b767cdd10990227a0c0e098b9b438fe316f5b9bdc47"
+  "scripts/repair_checkout.py": "b35024bfad10c0e23840273b3e6f2182fb14b558ff8258f2de6778438b62c10d",
+  "scripts/start_mag.py": "f85cfcdc70511a25d02d54657325358d86afe03b198f5d09c7ac8bc3c5096711"
 }

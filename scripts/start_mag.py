@@ -109,6 +109,9 @@ def main():
         try:
             if directory!=ROOT/'logs':
                 raise PermissionError('Cannot write logs. Extract to a writable local folder.')
+            sys.path.insert(0,str(ROOT/'scripts'))
+            from repair_checkout import normalize
+            normalize(ROOT)
             verify(mode=='check')
             if mode=='check':
                 rc=child(ROOT/'scripts/verify_field.py',[])

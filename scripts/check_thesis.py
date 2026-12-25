@@ -78,3 +78,37 @@ with tempfile.TemporaryDirectory() as d:
     print(
         "PASS 1214 planned operations, gate 0 and 121, no release, pause, reopen, resume, stop, corruption rejected; test markers only"
     )
+
+    with new.db() as db:
+        db.execute("DELETE FROM results WHERE pos=1")
+    denied(lambda: new.command(dict(action="resume", id=rid)))
+    print("PASS deleted final step rejected")
+
+
+class Cooperative(Markers):
+    def execute_interruptible(self, rid, job, previous, stop):
+        self.enter.set()
+        if not self.leave.wait(5):
+            raise TimeoutError()
+        if stop():
+            raise InterruptedError()
+        return dict(ordinal=len(previous))
+
+
+with tempfile.TemporaryDirectory() as d:
+    q = Study(Path(d), scope, {"engine": "fixture"})
+    q.rows = new.rows
+    q.release = Cooperative(q)
+    rid = q.command(dict(action="start", id=""))["id"]
+    assert q.release.enter.wait(5)
+    q.command(dict(action="stop", id=rid))
+    q.release.leave.set()
+    q.worker.join()
+    assert q.snapshot()["state"] == "STOPPED" and q.snapshot()["done"] == 0
+    with contextlib.redirect_stdout(io.StringIO()):
+        q.command(dict(action="resume", id=rid))
+        q.worker.join()
+    assert q.snapshot()["state"] == "DONE"
+    with q.db() as db:
+        assert q.verify(db, rid) == [dict(ordinal=i) for i in range(1214)]
+    print("PASS mid-step cancellation and 1214 committed markers, same id")

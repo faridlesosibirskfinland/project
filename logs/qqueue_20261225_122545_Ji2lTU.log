@@ -1,0 +1,11 @@
+TASK=qqueue START=2026-12-25T12:25:45+03:00 LOG=logs/qqueue_20261225_122545_Ji2lTU.log
+THESIS 2026-12-25T12:25:45+03:00 b86d667a213240a98f8f7ee96dbb379f 0 split · R01 · AB
+THESIS_END 2026-12-25T12:25:45+03:00 b86d667a213240a98f8f7ee96dbb379f PAUSED
+THESIS 2026-12-25T12:25:45+03:00 b86d667a213240a98f8f7ee96dbb379f 1 split · R01 · GO
+THESIS_END 2026-12-25T12:25:45+03:00 b86d667a213240a98f8f7ee96dbb379f STOPPED
+PASS 1214 planned operations, gate 0 and 121, no release, pause, reopen, resume, stop, corruption rejected; test markers only
+PASS deleted final step rejected
+THESIS 2026-12-25T12:25:45+03:00 2550eb6421cd4ec089ff0e26f5524a9f 0 split · R01 · AB
+THESIS_END 2026-12-25T12:25:45+03:00 2550eb6421cd4ec089ff0e26f5524a9f STOPPED
+PASS mid-step cancellation and 1214 committed markers, same id
+END=2026-12-25T12:25:46+03:00 STATUS=PASS EXIT=0

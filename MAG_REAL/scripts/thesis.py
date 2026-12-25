@@ -86,6 +86,9 @@ class Study:
                 "CREATE TABLE IF NOT EXISTS results(id TEXT,pos INTEGER,payload TEXT,checksum TEXT,PRIMARY KEY(id,pos))"
             )
             db.execute(
+                "CREATE TABLE IF NOT EXISTS progress(id TEXT PRIMARY KEY, completed INTEGER NOT NULL)"
+            )
+            db.execute(
                 "UPDATE run SET state='INTERRUPTED' WHERE state IN ('RUNNING','STOPPING','PAUSING')"
             )
 
@@ -139,7 +142,7 @@ class Study:
                 return s
             if not self.allowed():
                 raise Rejected(
-                    "Запуск ВКР закрыт до научного допуска всех 122 методов и утверждения протокола"
+                    "Запуск ВКР закрыт до научного допуска всех 122 методов и проверки всех 538 сочетаний"
                 )
             if self.busy():
                 raise Rejected("ВКР уже выполняется")
@@ -150,6 +153,7 @@ class Study:
                     db.execute(
                         "INSERT INTO run VALUES(?,?,'RUNNING')", (rid, signature)
                     )
+                    db.execute("INSERT INTO progress VALUES(?,0)", (rid,))
                 elif op == "resume" and s["state"] in (
                     "PAUSED",
                     "STOPPED",
@@ -188,6 +192,10 @@ class Study:
             ):
                 raise Rejected("Повреждён шаг ВКР")
             previous.append(json.loads(payload))
+        if db.execute(
+            "SELECT completed FROM progress WHERE id=?", (rid,)
+        ).fetchone() != (len(previous),):
+            raise Rejected("Нарушена полнота сохранённых шагов ВКР")
         return previous
 
     def process(self, rid):
@@ -202,7 +210,18 @@ class Study:
                 job = self.plan[pos]
                 self.active = " · ".join(job)
                 print("THESIS", now(), rid, pos, self.active, flush=True)
-                result = self.release.execute(rid, job, previous)
+                try:
+                    handler = getattr(self.release, "execute_interruptible", None)
+                    result = (
+                        handler(rid, job, previous, self.halt.is_set)
+                        if handler
+                        else self.release.execute(rid, job, previous)
+                    )
+                except InterruptedError:
+                    if not self.halt.is_set():
+                        raise
+                    state = self.action
+                    break
                 need(self.release.validate(job, result) is True, "VKR_OUTPUT")
                 payload = encode(result)
                 with self.db() as db:
@@ -210,6 +229,11 @@ class Study:
                         "INSERT INTO results VALUES(?,?,?,?)",
                         (rid, pos, payload, digest([rid, pos, job, payload])),
                     )
+                    changed = db.execute(
+                        "UPDATE progress SET completed=? WHERE id=? AND completed=?",
+                        (pos + 1, rid, pos),
+                    )
+                    need(changed.rowcount == 1, "VKR_PROGRESS")
                 previous.append(result)
             else:
                 state = "DONE"

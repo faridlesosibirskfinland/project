@@ -1,0 +1,6 @@
+TASK=runner4 START=2026-12-26T05:59:57+03:00 LOG=logs/runner4_20261226_055957_9uBSs6.log
+PASS 538 choices, missing row, query drift, catalog drift, code drift, test injection rejected
+PASS catalog ties, unseen filtering, interrupt/resume, future inputs and corrupted tail
+PASS fixture only X08, no real KS result
+PASS executor 1214 dispatches with control markers only, altered selection denied
+END=2026-12-26T06:00:12+03:00 STATUS=PASS EXIT=0

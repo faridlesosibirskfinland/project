@@ -3,7 +3,26 @@
 import json, uuid
 import numpy as np
 from boot import need, sha, now, read
-import adapters, probe, measure
+import adapters, measure
+
+
+def policy(name, immediate):
+    # No future labels or logged actions in the interface. Preserve close rewards.
+    q = np.asarray(immediate, dtype=np.float64)
+    need(
+        q.ndim == 2
+        and q.shape[0] > 0
+        and q.shape[1] >= 2
+        and np.isfinite(q).all()
+        and ((q >= 0) & (q <= 1)).all(),
+        "REWARD_FORMAT",
+    )
+    if name == "UniformPolicy":
+        return np.full(q.shape, 1 / q.shape[1])
+    need(name == "MyopicPolicy", "POLICY_NAME")
+    result = np.zeros_like(q)
+    result[np.arange(len(q)), q.argmax(axis=1)] = 1
+    return result
 
 
 def compare(data):
@@ -21,7 +40,7 @@ def compare(data):
     for name in ("UniformPolicy", "MyopicPolicy"):
 
         def score(d):
-            return probe.scoring(name, d, x, "X08")
+            return policy(name, d["immediate"])
 
         got = score(data)
         altered = dict(

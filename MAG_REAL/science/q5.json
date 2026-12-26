@@ -1,0 +1,864 @@
+[
+  {
+    "task": "X08",
+    "profile": "KS",
+    "method": "UniformPolicy",
+    "check": "WINDOWS_SCORE_HASH_AND_FORMULA",
+    "input": "2509b56142da0a87f82d59b79e02036bdc1fceed3b456a97c367e6fa02ae840d",
+    "windows_run": "556e725912524645",
+    "raw_replay": false,
+    "controls": 2112
+  },
+  {
+    "task": "X08",
+    "profile": "KS",
+    "method": "MyopicPolicy",
+    "check": "PROPERTY_ONLY_NO_RAW_REPLAY",
+    "input": "2509b56142da0a87f82d59b79e02036bdc1fceed3b456a97c367e6fa02ae840d",
+    "windows_run": "556e725912524645",
+    "raw_replay": false,
+    "controls": 2112
+  },
+  {
+    "task": "R19",
+    "profile": "RD",
+    "method": "KBRD",
+    "check": "AUTHOR_RGCN_ATTENTION_CE",
+    "input": {
+      "nrows": [
+        "<i8",
+        [],
+        "5494bb48e7ef7cccabc972729239086d4ddc98ad690dd26eb7c00b6c814e3786"
+      ],
+      "R": [
+        "<f8",
+        [
+          64,
+          160
+        ],
+        "a7a2adf2976243240342b9db6d20230d0070f378fd6a31aeda1d81affa5766d1"
+      ],
+      "mask": [
+        "<f8",
+        [
+          64,
+          160
+        ],
+        "a7a2adf2976243240342b9db6d20230d0070f378fd6a31aeda1d81affa5766d1"
+      ],
+      "freq": [
+        "<f8",
+        [
+          64,
+          160
+        ],
+        "7728c882d838137fe3ab1dc9229ad0948474979e52789e7865ee2c27a4451723"
+      ],
+      "seq": [
+        "<i8",
+        [
+          64,
+          24
+        ],
+        "1068293ca9ef2942d5cd3cacd6a9441ddb054befaeaac97dfcecfa6166a89741"
+      ],
+      "clock": [
+        "<f8",
+        [
+          64,
+          24
+        ],
+        "c0c4d786ad71d4490034ee521c2bb887c71918b7460af45f35c11a440908ba84"
+      ],
+      "orders": [
+        "<f8",
+        [
+          64,
+          12,
+          160
+        ],
+        "ca02793076b8845454d3cc4d949bda5bc49fe16d063e310331f86318ed644ba7"
+      ],
+      "prop": [
+        "<f8",
+        [
+          64,
+          160
+        ],
+        "427b42543fa0a03ec1f0d4b49fef2b29812580379d5bc1073dcc6748a92d53fb"
+      ],
+      "last": [
+        "<f8",
+        [
+          64,
+          160
+        ],
+        "ff026543050c6cea079a524437a077d5caaf0eeeabb8962e280b3be958d795fa"
+      ],
+      "response": [
+        "<f8",
+        [
+          64,
+          160
+        ],
+        "d403c2324ecbbe34e94ab9c38599e144b3e52ad0c7b46cdd9aa3660da466e18f"
+      ],
+      "kg": [
+        "<i8",
+        [
+          1549,
+          3
+        ],
+        "9f09345c3e839b1835a130e72d07f7f77f07c1aca5c7db83c853e115566cf545"
+      ],
+      "word_graph": [
+        "<f8",
+        [
+          220,
+          220
+        ],
+        "cf22e94256435788e67b84a41545364ef7a61b2377bf5a16a4b042866e8881e6"
+      ],
+      "item_words": [
+        "<f8",
+        [
+          160,
+          220
+        ],
+        "61585ebd7bbbc2d2ff1a75d58f05bad10093decc8f420f4d6fa6648eb1381d64"
+      ]
+    },
+    "nodes": 12409,
+    "dialogs": 8
+  },
+  {
+    "task": "R19",
+    "profile": "RD",
+    "method": "KGSF",
+    "check": "MASKED_ATTENTION_GCN_GATE",
+    "input": {
+      "nrows": [
+        "<i8",
+        [],
+        "5494bb48e7ef7cccabc972729239086d4ddc98ad690dd26eb7c00b6c814e3786"
+      ],
+      "R": [
+        "<f8",
+        [
+          64,
+          160
+        ],
+        "a7a2adf2976243240342b9db6d20230d0070f378fd6a31aeda1d81affa5766d1"
+      ],
+      "mask": [
+        "<f8",
+        [
+          64,
+          160
+        ],
+        "a7a2adf2976243240342b9db6d20230d0070f378fd6a31aeda1d81affa5766d1"
+      ],
+      "freq": [
+        "<f8",
+        [
+          64,
+          160
+        ],
+        "7728c882d838137fe3ab1dc9229ad0948474979e52789e7865ee2c27a4451723"
+      ],
+      "seq": [
+        "<i8",
+        [
+          64,
+          24
+        ],
+        "1068293ca9ef2942d5cd3cacd6a9441ddb054befaeaac97dfcecfa6166a89741"
+      ],
+      "clock": [
+        "<f8",
+        [
+          64,
+          24
+        ],
+        "c0c4d786ad71d4490034ee521c2bb887c71918b7460af45f35c11a440908ba84"
+      ],
+      "orders": [
+        "<f8",
+        [
+          64,
+          12,
+          160
+        ],
+        "ca02793076b8845454d3cc4d949bda5bc49fe16d063e310331f86318ed644ba7"
+      ],
+      "prop": [
+        "<f8",
+        [
+          64,
+          160
+        ],
+        "427b42543fa0a03ec1f0d4b49fef2b29812580379d5bc1073dcc6748a92d53fb"
+      ],
+      "last": [
+        "<f8",
+        [
+          64,
+          160
+        ],
+        "ff026543050c6cea079a524437a077d5caaf0eeeabb8962e280b3be958d795fa"
+      ],
+      "response": [
+        "<f8",
+        [
+          64,
+          160
+        ],
+        "d403c2324ecbbe34e94ab9c38599e144b3e52ad0c7b46cdd9aa3660da466e18f"
+      ],
+      "kg": [
+        "<i8",
+        [
+          1549,
+          3
+        ],
+        "9f09345c3e839b1835a130e72d07f7f77f07c1aca5c7db83c853e115566cf545"
+      ],
+      "word_graph": [
+        "<f8",
+        [
+          220,
+          220
+        ],
+        "cf22e94256435788e67b84a41545364ef7a61b2377bf5a16a4b042866e8881e6"
+      ],
+      "item_words": [
+        "<f8",
+        [
+          160,
+          220
+        ],
+        "61585ebd7bbbc2d2ff1a75d58f05bad10093decc8f420f4d6fa6648eb1381d64"
+      ]
+    },
+    "edges": 92,
+    "dialogs": 8
+  },
+  {
+    "task": "R08",
+    "profile": "AB",
+    "method": "P5",
+    "check": "AUTHOR_ENCODER_CE_PREFIX",
+    "input": {
+      "nrows": [
+        "<i8",
+        [],
+        "15e4474c9b3920cfc72398e9a724b856e6c8625d3eb59962b0b76999432ca8dc"
+      ],
+      "R": [
+        "<f8",
+        [
+          64,
+          160
+        ],
+        "106b03e18fafed87cd781bbf2460eafbbff2dd4e275e838143394d146cca17e5"
+      ],
+      "mask": [
+        "<f8",
+        [
+          64,
+          160
+        ],
+        "dca5a4b499ad222e15265e1e97b828df0e1114272feaa40aa970857703621256"
+      ],
+      "freq": [
+        "<f8",
+        [
+          64,
+          160
+        ],
+        "dca5a4b499ad222e15265e1e97b828df0e1114272feaa40aa970857703621256"
+      ],
+      "seq": [
+        "<i8",
+        [
+          64,
+          24
+        ],
+        "a9e27f631ca31d6ba76dcde4f95c1b597ebd07d85343e2303d2cf49c6dc6558c"
+      ],
+      "clock": [
+        "<f8",
+        [
+          64,
+          24
+        ],
+        "774d7a9baeb69d2cb58e570fbfdb7253969a2bc18728cb259765ac0dee21405b"
+      ],
+      "orders": [
+        "<f8",
+        [
+          64,
+          12,
+          160
+        ],
+        "ca02793076b8845454d3cc4d949bda5bc49fe16d063e310331f86318ed644ba7"
+      ],
+      "prop": [
+        "<f8",
+        [
+          64,
+          160
+        ],
+        "427b42543fa0a03ec1f0d4b49fef2b29812580379d5bc1073dcc6748a92d53fb"
+      ],
+      "last": [
+        "<f8",
+        [
+          64,
+          160
+        ],
+        "023561d7f7a7b195fbe7ae95d9ad97a01b501e5f94fcaff8b865200fb4cadd28"
+      ],
+      "response": [
+        "<f8",
+        [
+          64,
+          160
+        ],
+        "fa569e2360c540e6280e34a4627516770f1a5f34d81d35689334a99cc1013357"
+      ],
+      "text": [
+        "<f8",
+        [
+          160,
+          96
+        ],
+        "ce125f804ba28629af18e18e709e6cac2745cc19f504ec3006d2091ebdebf2db"
+      ],
+      "V": [
+        "<f8",
+        [
+          160,
+          96
+        ],
+        "ce125f804ba28629af18e18e709e6cac2745cc19f504ec3006d2091ebdebf2db"
+      ]
+    },
+    "candidates": 16
+  },
+  {
+    "task": "R08",
+    "profile": "AB",
+    "method": "TIGER",
+    "check": "RQ_VAE_NN_SUFFIX_T5_PREFIX",
+    "input": {
+      "nrows": [
+        "<i8",
+        [],
+        "15e4474c9b3920cfc72398e9a724b856e6c8625d3eb59962b0b76999432ca8dc"
+      ],
+      "R": [
+        "<f8",
+        [
+          64,
+          160
+        ],
+        "106b03e18fafed87cd781bbf2460eafbbff2dd4e275e838143394d146cca17e5"
+      ],
+      "mask": [
+        "<f8",
+        [
+          64,
+          160
+        ],
+        "dca5a4b499ad222e15265e1e97b828df0e1114272feaa40aa970857703621256"
+      ],
+      "freq": [
+        "<f8",
+        [
+          64,
+          160
+        ],
+        "dca5a4b499ad222e15265e1e97b828df0e1114272feaa40aa970857703621256"
+      ],
+      "seq": [
+        "<i8",
+        [
+          64,
+          24
+        ],
+        "a9e27f631ca31d6ba76dcde4f95c1b597ebd07d85343e2303d2cf49c6dc6558c"
+      ],
+      "clock": [
+        "<f8",
+        [
+          64,
+          24
+        ],
+        "774d7a9baeb69d2cb58e570fbfdb7253969a2bc18728cb259765ac0dee21405b"
+      ],
+      "orders": [
+        "<f8",
+        [
+          64,
+          12,
+          160
+        ],
+        "ca02793076b8845454d3cc4d949bda5bc49fe16d063e310331f86318ed644ba7"
+      ],
+      "prop": [
+        "<f8",
+        [
+          64,
+          160
+        ],
+        "427b42543fa0a03ec1f0d4b49fef2b29812580379d5bc1073dcc6748a92d53fb"
+      ],
+      "last": [
+        "<f8",
+        [
+          64,
+          160
+        ],
+        "023561d7f7a7b195fbe7ae95d9ad97a01b501e5f94fcaff8b865200fb4cadd28"
+      ],
+      "response": [
+        "<f8",
+        [
+          64,
+          160
+        ],
+        "fa569e2360c540e6280e34a4627516770f1a5f34d81d35689334a99cc1013357"
+      ],
+      "text": [
+        "<f8",
+        [
+          160,
+          96
+        ],
+        "ce125f804ba28629af18e18e709e6cac2745cc19f504ec3006d2091ebdebf2db"
+      ],
+      "V": [
+        "<f8",
+        [
+          160,
+          96
+        ],
+        "ce125f804ba28629af18e18e709e6cac2745cc19f504ec3006d2091ebdebf2db"
+      ]
+    },
+    "candidates": 58
+  },
+  {
+    "task": "R08",
+    "profile": "AS",
+    "method": "P5",
+    "check": "AUTHOR_ENCODER_CE_PREFIX",
+    "input": {
+      "nrows": [
+        "<i8",
+        [],
+        "15e4474c9b3920cfc72398e9a724b856e6c8625d3eb59962b0b76999432ca8dc"
+      ],
+      "R": [
+        "<f8",
+        [
+          64,
+          160
+        ],
+        "63126cd67998be129864b3a214e1956a0402638961000b070b9c11654b85ba7e"
+      ],
+      "mask": [
+        "<f8",
+        [
+          64,
+          160
+        ],
+        "17babbbc31a066f78c2ed6a63b036742fe2294e93b7d2c131e6c62ccead38b28"
+      ],
+      "freq": [
+        "<f8",
+        [
+          64,
+          160
+        ],
+        "17babbbc31a066f78c2ed6a63b036742fe2294e93b7d2c131e6c62ccead38b28"
+      ],
+      "seq": [
+        "<i8",
+        [
+          64,
+          24
+        ],
+        "267ddc47860c58a901948e2b00129d69f7840d52669bd7df67211310e5bee48d"
+      ],
+      "clock": [
+        "<f8",
+        [
+          64,
+          24
+        ],
+        "5e6b2fcd32eb6ba22a136c7129a5d1bd9b1648c28e62e8c05667a45cbb1081ae"
+      ],
+      "orders": [
+        "<f8",
+        [
+          64,
+          12,
+          160
+        ],
+        "ca02793076b8845454d3cc4d949bda5bc49fe16d063e310331f86318ed644ba7"
+      ],
+      "prop": [
+        "<f8",
+        [
+          64,
+          160
+        ],
+        "427b42543fa0a03ec1f0d4b49fef2b29812580379d5bc1073dcc6748a92d53fb"
+      ],
+      "last": [
+        "<f8",
+        [
+          64,
+          160
+        ],
+        "a031638a93a7ac4b00dbaf65652449eecda54b3250fa561ec9a955574c049944"
+      ],
+      "response": [
+        "<f8",
+        [
+          64,
+          160
+        ],
+        "fa569e2360c540e6280e34a4627516770f1a5f34d81d35689334a99cc1013357"
+      ],
+      "text": [
+        "<f8",
+        [
+          160,
+          96
+        ],
+        "da6e477546a552d586fa5288a023177a838a4052d70ab1eedc4ee8212cb0aef3"
+      ],
+      "V": [
+        "<f8",
+        [
+          160,
+          96
+        ],
+        "da6e477546a552d586fa5288a023177a838a4052d70ab1eedc4ee8212cb0aef3"
+      ]
+    },
+    "candidates": 16
+  },
+  {
+    "task": "R08",
+    "profile": "AS",
+    "method": "TIGER",
+    "check": "RQ_VAE_NN_SUFFIX_T5_PREFIX",
+    "input": {
+      "nrows": [
+        "<i8",
+        [],
+        "15e4474c9b3920cfc72398e9a724b856e6c8625d3eb59962b0b76999432ca8dc"
+      ],
+      "R": [
+        "<f8",
+        [
+          64,
+          160
+        ],
+        "63126cd67998be129864b3a214e1956a0402638961000b070b9c11654b85ba7e"
+      ],
+      "mask": [
+        "<f8",
+        [
+          64,
+          160
+        ],
+        "17babbbc31a066f78c2ed6a63b036742fe2294e93b7d2c131e6c62ccead38b28"
+      ],
+      "freq": [
+        "<f8",
+        [
+          64,
+          160
+        ],
+        "17babbbc31a066f78c2ed6a63b036742fe2294e93b7d2c131e6c62ccead38b28"
+      ],
+      "seq": [
+        "<i8",
+        [
+          64,
+          24
+        ],
+        "267ddc47860c58a901948e2b00129d69f7840d52669bd7df67211310e5bee48d"
+      ],
+      "clock": [
+        "<f8",
+        [
+          64,
+          24
+        ],
+        "5e6b2fcd32eb6ba22a136c7129a5d1bd9b1648c28e62e8c05667a45cbb1081ae"
+      ],
+      "orders": [
+        "<f8",
+        [
+          64,
+          12,
+          160
+        ],
+        "ca02793076b8845454d3cc4d949bda5bc49fe16d063e310331f86318ed644ba7"
+      ],
+      "prop": [
+        "<f8",
+        [
+          64,
+          160
+        ],
+        "427b42543fa0a03ec1f0d4b49fef2b29812580379d5bc1073dcc6748a92d53fb"
+      ],
+      "last": [
+        "<f8",
+        [
+          64,
+          160
+        ],
+        "a031638a93a7ac4b00dbaf65652449eecda54b3250fa561ec9a955574c049944"
+      ],
+      "response": [
+        "<f8",
+        [
+          64,
+          160
+        ],
+        "fa569e2360c540e6280e34a4627516770f1a5f34d81d35689334a99cc1013357"
+      ],
+      "text": [
+        "<f8",
+        [
+          160,
+          96
+        ],
+        "da6e477546a552d586fa5288a023177a838a4052d70ab1eedc4ee8212cb0aef3"
+      ],
+      "V": [
+        "<f8",
+        [
+          160,
+          96
+        ],
+        "da6e477546a552d586fa5288a023177a838a4052d70ab1eedc4ee8212cb0aef3"
+      ]
+    },
+    "candidates": 18
+  },
+  {
+    "task": "R08",
+    "profile": "AT",
+    "method": "P5",
+    "check": "AUTHOR_ENCODER_CE_PREFIX",
+    "input": {
+      "nrows": [
+        "<i8",
+        [],
+        "15e4474c9b3920cfc72398e9a724b856e6c8625d3eb59962b0b76999432ca8dc"
+      ],
+      "R": [
+        "<f8",
+        [
+          64,
+          160
+        ],
+        "59eb6e10a6480e3ddd49d19f8901a1d5897267c8ae8dfd1f76a05ca307801e67"
+      ],
+      "mask": [
+        "<f8",
+        [
+          64,
+          160
+        ],
+        "448b9e29a739aa2b741d91b84099b410c55652d6af64430177f2ce09b6f231e8"
+      ],
+      "freq": [
+        "<f8",
+        [
+          64,
+          160
+        ],
+        "448b9e29a739aa2b741d91b84099b410c55652d6af64430177f2ce09b6f231e8"
+      ],
+      "seq": [
+        "<i8",
+        [
+          64,
+          24
+        ],
+        "aa80080497beb72467ba759416436d8f70f9849ac52aa4308907ca5625865f77"
+      ],
+      "clock": [
+        "<f8",
+        [
+          64,
+          24
+        ],
+        "da660b096afc7c40f32a805e768ad637ef27a9fae1b52a96cc3c2d8e1c7f1c84"
+      ],
+      "orders": [
+        "<f8",
+        [
+          64,
+          12,
+          160
+        ],
+        "ca02793076b8845454d3cc4d949bda5bc49fe16d063e310331f86318ed644ba7"
+      ],
+      "prop": [
+        "<f8",
+        [
+          64,
+          160
+        ],
+        "427b42543fa0a03ec1f0d4b49fef2b29812580379d5bc1073dcc6748a92d53fb"
+      ],
+      "last": [
+        "<f8",
+        [
+          64,
+          160
+        ],
+        "8f464a82c95528f8a0de83b6f0d4dbd05531b68fa2cdf1abb52427c220858fa0"
+      ],
+      "response": [
+        "<f8",
+        [
+          64,
+          160
+        ],
+        "fa569e2360c540e6280e34a4627516770f1a5f34d81d35689334a99cc1013357"
+      ],
+      "text": [
+        "<f8",
+        [
+          160,
+          96
+        ],
+        "443e0144003a700ccba0ae573a02073e0adde42dafc43d08306a101a17531a5f"
+      ],
+      "V": [
+        "<f8",
+        [
+          160,
+          96
+        ],
+        "443e0144003a700ccba0ae573a02073e0adde42dafc43d08306a101a17531a5f"
+      ]
+    },
+    "candidates": 16
+  },
+  {
+    "task": "R08",
+    "profile": "AT",
+    "method": "TIGER",
+    "check": "RQ_VAE_NN_SUFFIX_T5_PREFIX",
+    "input": {
+      "nrows": [
+        "<i8",
+        [],
+        "15e4474c9b3920cfc72398e9a724b856e6c8625d3eb59962b0b76999432ca8dc"
+      ],
+      "R": [
+        "<f8",
+        [
+          64,
+          160
+        ],
+        "59eb6e10a6480e3ddd49d19f8901a1d5897267c8ae8dfd1f76a05ca307801e67"
+      ],
+      "mask": [
+        "<f8",
+        [
+          64,
+          160
+        ],
+        "448b9e29a739aa2b741d91b84099b410c55652d6af64430177f2ce09b6f231e8"
+      ],
+      "freq": [
+        "<f8",
+        [
+          64,
+          160
+        ],
+        "448b9e29a739aa2b741d91b84099b410c55652d6af64430177f2ce09b6f231e8"
+      ],
+      "seq": [
+        "<i8",
+        [
+          64,
+          24
+        ],
+        "aa80080497beb72467ba759416436d8f70f9849ac52aa4308907ca5625865f77"
+      ],
+      "clock": [
+        "<f8",
+        [
+          64,
+          24
+        ],
+        "da660b096afc7c40f32a805e768ad637ef27a9fae1b52a96cc3c2d8e1c7f1c84"
+      ],
+      "orders": [
+        "<f8",
+        [
+          64,
+          12,
+          160
+        ],
+        "ca02793076b8845454d3cc4d949bda5bc49fe16d063e310331f86318ed644ba7"
+      ],
+      "prop": [
+        "<f8",
+        [
+          64,
+          160
+        ],
+        "427b42543fa0a03ec1f0d4b49fef2b29812580379d5bc1073dcc6748a92d53fb"
+      ],
+      "last": [
+        "<f8",
+        [
+          64,
+          160
+        ],
+        "8f464a82c95528f8a0de83b6f0d4dbd05531b68fa2cdf1abb52427c220858fa0"
+      ],
+      "response": [
+        "<f8",
+        [
+          64,
+          160
+        ],
+        "fa569e2360c540e6280e34a4627516770f1a5f34d81d35689334a99cc1013357"
+      ],
+      "text": [
+        "<f8",
+        [
+          160,
+          96
+        ],
+        "443e0144003a700ccba0ae573a02073e0adde42dafc43d08306a101a17531a5f"
+      ],
+      "V": [
+        "<f8",
+        [
+          160,
+          96
+        ],
+        "443e0144003a700ccba0ae573a02073e0adde42dafc43d08306a101a17531a5f"
+      ]
+    },
+    "candidates": 57
+  }
+]

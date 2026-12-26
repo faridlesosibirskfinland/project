@@ -1,0 +1,14 @@
+TASK=verify5 START=2026-12-26T06:15:06+03:00 LOG=logs/verify5_20261226_061506_bTXEXI.log
+X08 KS UniformPolicy WINDOWS_SCORE_HASH_AND_FORMULA {'windows_run': '556e725912524645', 'raw_replay': False, 'controls': 2112}
+X08 KS MyopicPolicy PROPERTY_ONLY_NO_RAW_REPLAY {'windows_run': '556e725912524645', 'raw_replay': False, 'controls': 2112}
+R19 RD KBRD AUTHOR_RGCN_ATTENTION_CE {'nodes': 12409, 'dialogs': 8}
+R19 RD KGSF MASKED_ATTENTION_GCN_GATE {'edges': 92, 'dialogs': 8}
+/workspace/scratch/2582be10052a/py/lib/python3.12/site-packages/transformers/modeling_utils.py:962: FutureWarning: The `device` argument is deprecated and will be removed in v5 of Transformers.
+  warnings.warn(
+R08 AB P5 AUTHOR_ENCODER_CE_PREFIX {'candidates': 16}
+R08 AB TIGER RQ_VAE_NN_SUFFIX_T5_PREFIX {'candidates': 58}
+R08 AS P5 AUTHOR_ENCODER_CE_PREFIX {'candidates': 16}
+R08 AS TIGER RQ_VAE_NN_SUFFIX_T5_PREFIX {'candidates': 18}
+R08 AT P5 AUTHOR_ENCODER_CE_PREFIX {'candidates': 16}
+R08 AT TIGER RQ_VAE_NN_SUFFIX_T5_PREFIX {'candidates': 57}
+END=2026-12-26T06:15:31+03:00 STATUS=PASS EXIT=0

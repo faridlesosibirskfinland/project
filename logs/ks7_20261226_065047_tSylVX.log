@@ -1,0 +1,3 @@
+TASK=ks7 START=2026-12-26T06:50:47+03:00 LOG=logs/ks7_20261226_065047_tSylVX.log
+KS WINDOWS MATCH source, two manual hashes, combined input, both output hashes, 6 negative controls PASS
+END=2026-12-26T06:50:47+03:00 STATUS=PASS EXIT=0

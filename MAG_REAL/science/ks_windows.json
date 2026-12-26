@@ -1,0 +1,28 @@
+{
+  "task": "X08",
+  "profile": "KS",
+  "status": "COMPONENT_ONLY",
+  "source": "c814bf6f3624c0cfae83c57de3df26b2ed206e5c57bab4c4dcbfabbabe20cbf0",
+  "array_sha": "df433f608112eaa097ef410b13afcf81672074407ccd3d92319fe3a9f71496c1",
+  "combined_sha": "2509b56142da0a87f82d59b79e02036bdc1fceed3b456a97c367e6fa02ae840d",
+  "dimensions": [
+    32,
+    64
+  ],
+  "checks": [
+    {
+      "check": "FORMULA_AND_HIDDEN_REWARD",
+      "method": "UniformPolicy",
+      "output": "1fbd472c6f750cccfab9109ac9237e61bdf2f8c04e4804c07e7ad7da3448fb20"
+    },
+    {
+      "check": "FORMULA_AND_HIDDEN_REWARD",
+      "method": "MyopicPolicy",
+      "output": "13f5aa87b24cc9566204c4a40ddb0db58b74e4e9dfb537b4b011f4185072bec7"
+    }
+  ],
+  "admission": false,
+  "report_sha": "748be24176f0850902598dbb3a4aa70eab8ebe2af3206a5c90b90c76840d4a29",
+  "inputs_sha": "2b068f2e272cc46641ca60e96ea43132a9de0dd388d5d1fc268e9b6f6aba9c51",
+  "prior_sha": "cd61ef1bff58291e1e97cc3addb2f73c2f1be3f473291af3bf3eb98aaaf4d2b9"
+}

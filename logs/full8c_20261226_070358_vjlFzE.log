@@ -1,0 +1,15 @@
+TASK=full8c START=2026-12-26T07:03:58+03:00 LOG=logs/full8c_20261226_070358_vjlFzE.log
+PASS stopped incomplete file, resume offsets, cache, corruption
+PASS crossing former AV/CR/KS limits, partial MP denied
+FULL_START 717bd713be6a4c5f9fd0eab2edbdb033 2026-12-26T07:03:58+03:00
+FULL_FILE IC OK
+FULL_END 2026-12-26T07:03:58+03:00 {'state': 'STOPPED', 'id': '717bd713be6a4c5f9fd0eab2edbdb033', 'files': {'IC': 'OK'}, 'profile': '', 'phase': '', 'size': 0, 'current': 0, 'ok': 10, 'error': ''}
+FULL_START 717bd713be6a4c5f9fd0eab2edbdb033 2026-12-26T07:03:58+03:00
+FULL_FILE IC OK
+FULL_FILE AV OK
+FULL_FILE CR OK
+FULL_FILE MP OK
+FULL_FILE KS MISSING_KS
+FULL_END 2026-12-26T07:03:58+03:00 {'state': 'PARTIAL', 'id': '717bd713be6a4c5f9fd0eab2edbdb033', 'files': {'IC': 'OK', 'AV': 'OK', 'CR': 'OK', 'MP': 'OK', 'KS': 'MISSING_KS'}, 'profile': '', 'phase': '', 'size': 0, 'current': 0, 'ok': 32, 'error': ''}
+PASS controlled 35 keys, restart same ID, no fallback on missing full archive
+END=2026-12-26T07:03:58+03:00 STATUS=PASS EXIT=0

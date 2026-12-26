@@ -1,0 +1,48 @@
+{
+  "IC": {
+    "file": "IC.zip",
+    "url": "https://api.kaggle.com/v1/datasets/download/psparks/instacart-market-basket-analysis?datasetVersionNumber=1",
+    "size": 207073669,
+    "sha": "c347cd7fa301c068ed391c7c77620f0e26e18f65d04cb907b6389c670db03038",
+    "counts": {
+      "orders": 3421083,
+      "users": 206209,
+      "prior_lines": 32434489,
+      "train_lines": 1384617
+    }
+  },
+  "AV": {
+    "file": "AV.zip",
+    "url": "https://api.kaggle.com/v1/datasets/download/atirpetkar/avazu-ctr/train?datasetVersionNumber=1",
+    "size": 1302665194,
+    "sha": "48e958a404b7c2073e69d38c50f84ce482c69bde2ba75a39338e7ce3e8831c8c",
+    "counts": {
+      "labeled": 40428967
+    }
+  },
+  "CR": {
+    "file": "CR.tar.gz",
+    "url": "https://huggingface.co/datasets/Recommenders/criteo/resolve/1d462d3f6add11c4b4d5b7567da59a3311ee909e/dac.tar.gz",
+    "size": 4576820670,
+    "sha": "ffb2ecbbc4ca478d2e87cc5168cca29f35a51ac5132c3a8fdea78c378c4e4c33",
+    "counts": {
+      "labeled": 45840617
+    }
+  },
+  "MP": {
+    "file": "MP.zip",
+    "url": "https://api.kaggle.com/v1/datasets/download/himanshuwagh/spotify-million?datasetVersionNumber=1",
+    "size": 5585657586,
+    "sha": "b63dd5f74e1f31cd4c905946253c6d0893d0cd828b5e692247b9a83e6e681d21",
+    "counts": {
+      "slices": 1000,
+      "playlists": 1000000
+    }
+  },
+  "KS": {
+    "file": "KS.gz",
+    "url": "https://zenodo.org/records/10439422/files/KuaiRand-Pure.tar.gz",
+    "size": 47432272,
+    "sha": "c814bf6f3624c0cfae83c57de3df26b2ed206e5c57bab4c4dcbfabbabe20cbf0"
+  }
+}

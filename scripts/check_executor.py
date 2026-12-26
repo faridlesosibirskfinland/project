@@ -172,3 +172,52 @@ with tempfile.TemporaryDirectory() as tmp:
     print(
         "R01 VALIDATION 7 paths, independent metrics, restart, leakage and seen exclusions PASS"
     )
+
+from outcome_core import R01Outcome, analyze
+
+with tempfile.TemporaryDirectory() as tmp:
+    methods = ["MostPopular", "ItemKNN", "UserKNN", "PureSVD", "EASE", "BPR-MF", "iALS"]
+    keys = [["R01", "ML1", m] for m in methods]
+    params = {"rank": 1}
+    lock = dict(
+        choices=[dict(key=k, config="one", params_sha=digest(params)) for k in keys]
+    )
+    seeds = {m: [17, 29] if m in ["BPR-MF", "iALS"] else [17] for m in methods}
+    grids = {m: dict(one=params) for m in methods}
+    calls = []
+
+    def private():
+        calls.append(True)
+        return valid
+
+    worker = R01Outcome(tmp, past, private, 3, 5, 2, grids, seeds, lock)
+    refuses(lambda: worker.evaluate("unit", keys[0], "one", "changed", go))
+    refuses(lambda: worker.evaluate("unit", keys[0], "other", digest(lock), go))
+    grids[methods[0]]["one"] = {"rank": 2}
+    refuses(lambda: worker.evaluate("unit", keys[0], "one", digest(lock), go))
+    assert not calls
+    grids[methods[0]]["one"] = params
+    results = [worker.evaluate("unit", key, "one", digest(lock), go) for key in keys]
+
+    def analysis():
+        return analyze(
+            results,
+            go,
+            baseline="MostPopular",
+            contrasts=["ItemKNN", "iALS", "EASE"],
+            alpha=0.05 / 15,
+            draws=2000,
+            seed=42,
+        )
+
+    a = analysis()
+    assert (
+        a == analysis()
+        and a["users"] == 2
+        and a["quality"]["MostPopular"]["ndcg"] == result["ndcg"]
+    )
+    results[-1]["repeats"][0]["units"].pop()
+    refuses(analysis)
+    print(
+        "R01 controlled outcome: seven scorers, seed aggregation, paired comparisons, parameter drift and missing unit PASS"
+    )

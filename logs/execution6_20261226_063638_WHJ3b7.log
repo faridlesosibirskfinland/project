@@ -1,0 +1,8 @@
+TASK=execution6 START=2026-12-26T06:36:38+03:00 LOG=logs/execution6_20261226_063638_WHJ3b7.log
+PASS 538 choices, missing row, query drift, catalog drift, code drift, test injection rejected
+PASS catalog ties, unseen filtering, interrupt/resume, future inputs and corrupted tail
+PASS fixture only X08, no real KS result
+PASS executor 1214 dispatches with control markers only, altered selection denied
+R01 VALIDATION 7 paths, independent metrics, restart, leakage and seen exclusions PASS
+R01 controlled outcome: seven scorers, seed aggregation, paired comparisons, parameter drift and missing unit PASS
+END=2026-12-26T06:36:53+03:00 STATUS=PASS EXIT=0

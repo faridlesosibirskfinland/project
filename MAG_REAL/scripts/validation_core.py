@@ -6,7 +6,7 @@ from pathlib import Path
 from executor_core import predict_catalog, digest, need
 
 
-def evaluate(predictions, past, truth, k, stop):
+def evaluate(predictions, past, truth, k, stop, *, collect=None):
     seen = defaultdict(set)
     users = set()
     items = set()
@@ -37,6 +37,8 @@ def evaluate(predictions, past, truth, k, stop):
         dcg = math.fsum(1 / math.log2(j) for j in hits)
         ideal = math.fsum(1 / math.log2(j + 2) for j in range(min(k, len(relevant))))
         result.append([u, dcg / ideal, len(hits) / len(relevant)])
+    if collect is not None:
+        collect.extend(result)
     return dict(
         ndcg=math.fsum(r[1] for r in result) / len(result),
         recall=math.fsum(r[2] for r in result) / len(result),

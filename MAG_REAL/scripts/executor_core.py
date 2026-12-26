@@ -50,7 +50,16 @@ def freeze(plan, validation, code_pin):
         best = (max if v["direction"] == "max" else min)(x for x, c in good)
         # Ties require the pre-registered ordering in configs.
         selected = next(c for x, c in good if x == best)
-        chosen.append(dict(key=key, config=selected, validation=digest(v)))
+        chosen.append(
+            dict(
+                key=key,
+                config=selected,
+                validation=digest(v),
+                params_sha=next(
+                    r.get("params_sha") for r in v["trials"] if r["config"] == selected
+                ),
+            )
+        )
     need(len(blocks) == 68, "BLOCKS")
     return dict(plan=digest(plan), code=code_pin, choices=chosen)
 

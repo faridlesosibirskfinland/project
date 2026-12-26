@@ -105,6 +105,8 @@ with sync_playwright() as pw:
         assert page.locator("#vMatrix tr").count() == 538
         assert page.locator("#vMethods").inner_text() == "122 / 122"
         assert page.locator("#vCovered").inner_text() == "538 / 538"
+        assert page.locator("#vMatrix").inner_text().count("Сверено в Windows")==2
+        assert "2 из 2" in page.locator("#vKSEvidence").inner_text()
         page.locator("#vInputStart").click()
         page.locator("#vInputStop").click(timeout=10000)
         page.locator('#vInputResume:enabled').wait_for(timeout=20000)
@@ -159,6 +161,7 @@ with sync_playwright() as pw:
             assert len(json.loads(z.read("stage.json"))["cells"]) == 538
             assert len(json.loads(z.read("blind.json"))) == 25
             assert "results.json" not in z.namelist()
+            assert json.loads(z.read("ks_windows.json"))["admission"] is False
             assert {
                 "PROTOCOL.md",
                 "README_RU.md",

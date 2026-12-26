@@ -23,6 +23,7 @@
     "MAG_REAL/science/q4_corrected.json": "87421f6fb2a555600b5c11ca4cf7869954bc9c740c4a73a5dea5a89ff7f860b8",
     "MAG_REAL/science/q4_sources.json": "eed5c1ba1f772134c413cd58c98a75ce873bc79092aa411c6b21a655c6ee6b50",
     "MAG_REAL/science/q5.json": "882c3a3e49d8acd7c6cc449c8332f9f6fec3a8e2ccea6820927fc15e3434f7da",
+    "MAG_REAL/science/ks_windows.json": "ed47685bb1706b0e43ac333c327af2d6d86350dc1c25cd7f59c54c30b1aaa5fb",
     "MAG_REAL/science/q6.json": "b51798071460245d3fbfc2f38fd8b1b5f87ff3fe2443b3f5300c377fa258cfb0",
     "MAG_REAL/science/contracts538.json": "89a14af273b3a9f5c895994ad3b45f00cf84ae448b06a671d04ad994af97ed9d",
     "MAG_REAL/scripts/bandit_core.py": "ffd4c1901548f6756397094bdc91391b412b465931c7fd5c4d9052130678882e",
@@ -3265,13 +3266,13 @@
       "task": "X08",
       "dataset": "KS",
       "method": "MyopicPolicy",
-      "component": "q5.json"
+      "component": "ks_windows.json"
     },
     {
       "task": "X08",
       "dataset": "KS",
       "method": "UniformPolicy",
-      "component": "q5.json"
+      "component": "ks_windows.json"
     }
   ]
 }

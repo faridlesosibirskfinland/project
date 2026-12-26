@@ -108,6 +108,23 @@ for key, r in q5.items():
         }
     joined[key] = "q5.json"
 extra.append("q5.json")
+ks = load("ks_windows.json")
+assert ks["admission"] is False and ks["status"] == "COMPONENT_ONLY"
+assert (
+    ks["dimensions"] == [32, 64]
+    and ks["source"]
+    == json.loads(Path("checked/inputs.json").read_text())["files"]["KS.gz"]["sha"]
+)
+assert len(ks["checks"]) == 2 and {c["method"] for c in ks["checks"]} == {
+    "UniformPolicy",
+    "MyopicPolicy",
+}
+for check in ks["checks"]:
+    key = ("X08", "KS", check["method"])
+    assert check["check"] == "FORMULA_AND_HIDDEN_REWARD" and len(check["output"]) == 64
+    assert q5[key]["input"] == ks["combined_sha"]
+    joined[key] = "ks_windows.json"
+extra.append("ks_windows.json")
 numeric = by_key(load("q6.json"))
 assert len(numeric) == 35 and numeric.keys() <= keys
 for (t, d, m), row in numeric.items():

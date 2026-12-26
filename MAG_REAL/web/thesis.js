@@ -17,7 +17,7 @@
   el('Matrix').replaceChildren();
   for(const c of visible){
    const tr=el('Matrix').insertRow();
-   for(const v of [c.task,c.profile,c.method,c.profile==='KS'&&c.method==='MyopicPolicy'?'Только свойства формулы':c.profile==='KS'&&c.method==='UniformPolicy'?'Формула и хеш Windows':c.file||'Открыто',c.ties??'—'])cell(tr,v);
+   for(const v of [c.task,c.profile,c.method,c.file==='ks_windows.json'?'Сверено в Windows · 32 × 64':c.file||'Открыто',c.ties??'—'])cell(tr,v);
   }
  }
  for(const id of ['Task','Profile','Gaps'])el(id).onchange=matrix;

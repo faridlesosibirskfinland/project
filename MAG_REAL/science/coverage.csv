@@ -535,5 +535,5 @@ X07,OB,LinUCB,OUTPUT_CHECKED,bandit.json,IO,,,Общая пакетная рег
 X07,OB,SoftmaxPolicy,OUTPUT_CHECKED,bandit.json,IO,,,"Проверить температуру, нормировку и независимую оценку по журналу.",PENDING
 X07,OB,UniformPolicy,OUTPUT_CHECKED,bandit.json,IO,,,Проверить вероятности на допустимых действиях и поддержку журналирующей политики.,PENDING
 X08,KS,DDPG,OUTPUT_CHECKED,policy.json,IO,,,"Два обновления по офлайн-трассе. Проверить пространство действий, целевые сети и оценку возврата на независимых траекториях.",PENDING
-X08,KS,MyopicPolicy,OUTPUT_CHECKED,q5.json,IO,,,Проверить источник мгновенной награды и отсутствие доступа к будущим кликам.,PENDING
-X08,KS,UniformPolicy,OUTPUT_CHECKED,q5.json,IO,,,Проверить вероятности на допустимых действиях и поддержку журналирующей политики.,PENDING
+X08,KS,MyopicPolicy,OUTPUT_CHECKED,ks_windows.json,IO,,,Проверить источник мгновенной награды и отсутствие доступа к будущим кликам.,PENDING
+X08,KS,UniformPolicy,OUTPUT_CHECKED,ks_windows.json,IO,,,Проверить вероятности на допустимых действиях и поддержку журналирующей политики.,PENDING

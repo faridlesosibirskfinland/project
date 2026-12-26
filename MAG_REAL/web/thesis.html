@@ -6,13 +6,14 @@
 <div class="vbar"><button class="btn primary" id="vStart" disabled>Запустить все 122</button><button class="btn" id="vPause" disabled>Пауза</button><button class="btn" id="vStop" disabled>Остановить</button><button class="btn" id="vResume" disabled>Продолжить</button></div></div>
 <a class="btn" href="/api/thesis.zip">Скачать аудит и план ZIP</a><progress id="vProgress" max="122" value="0"></progress><span id="vCount"></span></div>
 <div class="card"><h2>Готовность файлов на этом компьютере</h2>
-<p>Проверка читает локальные файлы и сверяет SHA-256. Обучение и скачивание не запускаются. Для ручных источников используется локальная ведомость. Каждый новый запуск заменяет предыдущую сводку проверки файлов.</p>
+<p>Проверка читает локальные файлы и сверяет SHA-256. Обучение и скачивание не запускаются. Для ручных источников используется локальная ведомость. Каждый новый запуск заменяет предыдущую сводку проверки файлов. Даже при 538/538 в технической версии IC, MP, AV, CR и KS используются ограниченные выборки для 35 сочетаний.</p>
 <div class="vbar"><button id="vInputStart" class="btn primary" disabled>Проверить данные для 538 сочетаний</button>
 <button id="vInputStop" class="btn" disabled>Остановить проверку</button>
 <button id="vInputResume" class="btn" disabled>Продолжить проверку</button>
 <a id="vInputSave" class="btn" href="/api/thesis-inputs.json" download hidden>Скачать MAG_INPUTS.json</a></div>
 <p role="status" id="vInputText"></p><progress id="vInputMeter" value="0" max="1"></progress></div>
 <div class="card"><h2>Проверка KuaiRand на этом компьютере</h2>
+<p id="vKSEvidence"><b>Архив Windows · 2 из 2.</b> Для UniformPolicy и MyopicPolicy совпали контрольные суммы входа и результатов. 32 перехода, 64 действия. Повтор нужен при изменении данных или кода.</p>
 <p>Для двух проверок X08 нужны локальные KS.gz и переходы KuaiSim. Подготовьте их через «Реальную серию». Проверка читает только локальные данные. Она не запускает ВКР и не меняет прогресс.</p>
 <div class="vbar"><button class="btn" id="vKS">Проверить KS · 2 метода</button><a id="vSaveKS" hidden>Скачать проверку JSON</a></div>
 <p role="status" id="vKSResult"></p></div>
@@ -22,7 +23,7 @@
 <div><b id="vMethods">…</b>методы с проверками компонентов</div>
 <div><b id="vCovered">…</b>сочетания с проверками компонентов</div>
 <div><b id="vMissing">…</b>без отдельной проверки компонента</div></div>
-<p>Включены частичные проверки. Для KS проверены свойства формул и хеш выхода UniformPolicy из отчёта Windows. Повтор на исходных переходах нужен для обеих политик. Для научного допуска также нужны независимые эталоны, полный протокол и проверенный исполнитель. Одна проверка может охватывать только часть формулы.</p>
+<p>Включены частичные проверки. В Windows сверены обе политики KS. DDPG в эту проверку не входит. Для научного допуска также нужны независимые эталоны, полный протокол и проверенный исполнитель. Одна проверка может охватывать только часть формулы.</p>
 <details><summary>Матрица проверок по задачам и профилям</summary>
 <div class="vbar"><label>Задача <select id="vTask"><option value="">Все задачи</option></select></label>
 <label>Профиль <select id="vProfile"><option value="">Все профили</option></select></label>

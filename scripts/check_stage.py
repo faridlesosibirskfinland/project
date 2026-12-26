@@ -30,6 +30,7 @@ for fn in ["blind.json", "coreq.json"]:
         joined[key] = fn
 assert len(joined) == 60 and len(set(k[2] for k in joined)) == 23
 extra = [
+    "content.json", "factors.json", "seq3.json",
     "graph.json",
     "ratings.json",
     "prefix.json",
@@ -64,6 +65,7 @@ files = [
 ] + [p.parent / "scripts" / n for n in ("heldout.py", "ranking_core.py")]
 files += [p / n for n in extra + ["contracts538.json"]]
 files += sorted(f for f in (p.parent / "scripts").glob("*_core.py") if f not in files)
+files += sorted((p.parent / "scripts").glob("*_checks.py"))
 import csv
 
 with (p / "coverage.csv").open("w", encoding="utf-8-sig", newline="") as fh:

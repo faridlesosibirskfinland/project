@@ -103,9 +103,9 @@ with sync_playwright() as pw:
         assert page.locator("#vStage").is_visible()
         page.locator("#vStage summary").first.click()
         assert page.locator("#vMatrix tr").count() == 538
-        assert page.locator("#vMethods").inner_text() == "73 / 122"
+        assert page.locator("#vMethods").inner_text() == "88 / 122"
         page.locator("#vGaps").check()
-        assert page.locator("#vMatrix tr").count() == 168
+        assert page.locator("#vMatrix tr").count() == 98
         page.locator("#vTask").select_option("R08")
         page.locator("#vProfile").select_option("AB")
         assert page.locator("#vMatrix tr").count() == 2
@@ -138,6 +138,7 @@ with sync_playwright() as pw:
                 "methods.csv",
                 "coverage.csv",
                 "contracts538.json",
+                "content.json", "factors.json", "seq3.json",
                 "cells.csv",
                 "tasks.csv",
             } <= set(z.namelist())

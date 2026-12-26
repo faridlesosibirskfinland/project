@@ -21,7 +21,7 @@ R01,AB,Random,OUTPUT_CHECKED,graph.json,one_per_row_431,0,0,Одна иници�
 R01,AB,RecVAE,OUTPUT_CHECKED,,one_per_row_431,0,0,Снимок prior до обучения. Проверить обновление предыдущего энкодера и чередование фаз.,PENDING
 R01,AB,RecentPop,OUTPUT_CHECKED,graph.json,one_per_row_431,64,0,"Квантиль 0,8 по последним контактам. Отличить частоту пар от числа событий фиксированного окна.",PENDING
 R01,AB,SGL,OUTPUT_CHECKED,,one_per_row_431,0,0,"Две маски рёбер. Проверить независимость представлений, температуру и отрицательные пары.",PENDING
-R01,AB,SLIM,OUTPUT_CHECKED,,one_per_row_431,59,0,"22 проекции. Проверить остаток условий оптимальности, неотрицательность, нулевую диагональ и L1.",PENDING
+R01,AB,SLIM,OUTPUT_CHECKED,factors.json,one_per_row_431,59,0,"22 проекции. Проверить остаток условий оптимальности, неотрицательность, нулевую диагональ и L1.",PENDING
 R01,AB,Two-Tower,OUTPUT_CHECKED,,one_per_row_431,0,0,"Две нормированные проекции, парная потеря. Зафиксировать признаки и распределение отрицательных примеров.",PENDING
 R01,AB,UserKNN,OUTPUT_CHECKED,coreq.json,one_per_row_431,60,0,"Косинус строк, 12 соседей. Сверить исключение себя, разреженные строки и нормировку.",PENDING
 R01,AB,iALS,OUTPUT_CHECKED,coreq.json,one_per_row_431,5,0,"Три чередования, ранг 6. Проверить нормальные уравнения при доверии 1+12x и стабилизацию цели.",PENDING
@@ -47,7 +47,7 @@ R01,GO,Random,OUTPUT_CHECKED,graph.json,one_per_row_431,0,0,Одна иници�
 R01,GO,RecVAE,OUTPUT_CHECKED,,one_per_row_431,0,0,Снимок prior до обучения. Проверить обновление предыдущего энкодера и чередование фаз.,PENDING
 R01,GO,RecentPop,OUTPUT_CHECKED,graph.json,one_per_row_431,52,0,"Квантиль 0,8 по последним контактам. Отличить частоту пар от числа событий фиксированного окна.",PENDING
 R01,GO,SGL,OUTPUT_CHECKED,,one_per_row_431,0,0,"Две маски рёбер. Проверить независимость представлений, температуру и отрицательные пары.",PENDING
-R01,GO,SLIM,OUTPUT_CHECKED,,one_per_row_431,5,0,"22 проекции. Проверить остаток условий оптимальности, неотрицательность, нулевую диагональ и L1.",PENDING
+R01,GO,SLIM,OUTPUT_CHECKED,factors.json,one_per_row_431,5,0,"22 проекции. Проверить остаток условий оптимальности, неотрицательность, нулевую диагональ и L1.",PENDING
 R01,GO,Two-Tower,OUTPUT_CHECKED,,one_per_row_431,0,0,"Две нормированные проекции, парная потеря. Зафиксировать признаки и распределение отрицательных примеров.",PENDING
 R01,GO,UserKNN,OUTPUT_CHECKED,coreq.json,one_per_row_431,11,0,"Косинус строк, 12 соседей. Сверить исключение себя, разреженные строки и нормировку.",PENDING
 R01,GO,iALS,OUTPUT_CHECKED,coreq.json,one_per_row_431,2,0,"Три чередования, ранг 6. Проверить нормальные уравнения при доверии 1+12x и стабилизацию цели.",PENDING
@@ -73,7 +73,7 @@ R01,ML1,Random,OUTPUT_CHECKED,graph.json,one_per_row_431,0,0,Одна иници
 R01,ML1,RecVAE,OUTPUT_CHECKED,,one_per_row_431,0,0,Снимок prior до обучения. Проверить обновление предыдущего энкодера и чередование фаз.,PENDING
 R01,ML1,RecentPop,OUTPUT_CHECKED,graph.json,one_per_row_431,59,0,"Квантиль 0,8 по последним контактам. Отличить частоту пар от числа событий фиксированного окна.",PENDING
 R01,ML1,SGL,OUTPUT_CHECKED,,one_per_row_431,0,0,"Две маски рёбер. Проверить независимость представлений, температуру и отрицательные пары.",PENDING
-R01,ML1,SLIM,OUTPUT_CHECKED,,one_per_row_431,0,0,"22 проекции. Проверить остаток условий оптимальности, неотрицательность, нулевую диагональ и L1.",PENDING
+R01,ML1,SLIM,OUTPUT_CHECKED,factors.json,one_per_row_431,0,0,"22 проекции. Проверить остаток условий оптимальности, неотрицательность, нулевую диагональ и L1.",PENDING
 R01,ML1,Two-Tower,OUTPUT_CHECKED,,one_per_row_431,0,0,"Две нормированные проекции, парная потеря. Зафиксировать признаки и распределение отрицательных примеров.",PENDING
 R01,ML1,UserKNN,OUTPUT_CHECKED,coreq.json,one_per_row_431,1,0,"Косинус строк, 12 соседей. Сверить исключение себя, разреженные строки и нормировку.",PENDING
 R01,ML1,iALS,OUTPUT_CHECKED,coreq.json,one_per_row_431,0,0,"Три чередования, ранг 6. Проверить нормальные уравнения при доверии 1+12x и стабилизацию цели.",PENDING
@@ -99,7 +99,7 @@ R01,ML20,Random,OUTPUT_CHECKED,graph.json,one_per_row_431,0,0,Одна иниц�
 R01,ML20,RecVAE,OUTPUT_CHECKED,,one_per_row_431,0,0,Снимок prior до обучения. Проверить обновление предыдущего энкодера и чередование фаз.,PENDING
 R01,ML20,RecentPop,OUTPUT_CHECKED,graph.json,one_per_row_431,55,0,"Квантиль 0,8 по последним контактам. Отличить частоту пар от числа событий фиксированного окна.",PENDING
 R01,ML20,SGL,OUTPUT_CHECKED,,one_per_row_431,0,0,"Две маски рёбер. Проверить независимость представлений, температуру и отрицательные пары.",PENDING
-R01,ML20,SLIM,OUTPUT_CHECKED,,one_per_row_431,0,0,"22 проекции. Проверить остаток условий оптимальности, неотрицательность, нулевую диагональ и L1.",PENDING
+R01,ML20,SLIM,OUTPUT_CHECKED,factors.json,one_per_row_431,0,0,"22 проекции. Проверить остаток условий оптимальности, неотрицательность, нулевую диагональ и L1.",PENDING
 R01,ML20,Two-Tower,OUTPUT_CHECKED,,one_per_row_431,0,0,"Две нормированные проекции, парная потеря. Зафиксировать признаки и распределение отрицательных примеров.",PENDING
 R01,ML20,UserKNN,OUTPUT_CHECKED,coreq.json,one_per_row_431,3,0,"Косинус строк, 12 соседей. Сверить исключение себя, разреженные строки и нормировку.",PENDING
 R01,ML20,iALS,OUTPUT_CHECKED,coreq.json,one_per_row_431,0,0,"Три чередования, ранг 6. Проверить нормальные уравнения при доверии 1+12x и стабилизацию цели.",PENDING
@@ -125,7 +125,7 @@ R01,OR,Random,OUTPUT_CHECKED,graph.json,one_per_row_431,0,0,Одна иници�
 R01,OR,RecVAE,OUTPUT_CHECKED,,one_per_row_431,0,0,Снимок prior до обучения. Проверить обновление предыдущего энкодера и чередование фаз.,PENDING
 R01,OR,RecentPop,OUTPUT_CHECKED,graph.json,one_per_row_431,58,0,"Квантиль 0,8 по последним контактам. Отличить частоту пар от числа событий фиксированного окна.",PENDING
 R01,OR,SGL,OUTPUT_CHECKED,,one_per_row_431,0,0,"Две маски рёбер. Проверить независимость представлений, температуру и отрицательные пары.",PENDING
-R01,OR,SLIM,OUTPUT_CHECKED,,one_per_row_431,0,0,"22 проекции. Проверить остаток условий оптимальности, неотрицательность, нулевую диагональ и L1.",PENDING
+R01,OR,SLIM,OUTPUT_CHECKED,factors.json,one_per_row_431,0,0,"22 проекции. Проверить остаток условий оптимальности, неотрицательность, нулевую диагональ и L1.",PENDING
 R01,OR,Two-Tower,OUTPUT_CHECKED,,one_per_row_431,0,0,"Две нормированные проекции, парная потеря. Зафиксировать признаки и распределение отрицательных примеров.",PENDING
 R01,OR,UserKNN,OUTPUT_CHECKED,coreq.json,one_per_row_431,1,0,"Косинус строк, 12 соседей. Сверить исключение себя, разреженные строки и нормировку.",PENDING
 R01,OR,iALS,OUTPUT_CHECKED,coreq.json,one_per_row_431,0,0,"Три чередования, ранг 6. Проверить нормальные уравнения при доверии 1+12x и стабилизацию цели.",PENDING
@@ -162,106 +162,106 @@ R02,LF,MultiVAE,OUTPUT_CHECKED,neural.json,one_per_row_431,0,0,"Фиксиров
 R02,LF,RP3β,OUTPUT_CHECKED,graph.json,one_per_row_431,0,0,"Штраф 0,45 по популярности получателя. Проверить сведение к P3 при нулевом штрафе.",PENDING
 R02,LF,iALS,OUTPUT_CHECKED,graph.json,one_per_row_431,0,0,"Три чередования, ранг 6. Проверить нормальные уравнения при доверии 1+12x и стабилизацию цели.",PENDING
 R03,ML1,BPR-MF,OUTPUT_CHECKED,graph.json,one_per_row_431,0,0,Два прохода максимум по 1200 троек. Проверить градиент пары и полное покрытие обучающих взаимодействий.,PENDING
-R03,ML1,CF+CBF,OUTPUT_CHECKED,,one_per_row_431,0,0,"Вес 0,6. Зафиксировать масштаб оценок и проверить крайние веса.",PENDING
+R03,ML1,CF+CBF,OUTPUT_CHECKED,content.json,one_per_row_431,0,0,"Вес 0,6. Зафиксировать масштаб оценок и проверить крайние веса.",PENDING
 R03,ML1,GenreCos,OUTPUT_CHECKED,graph.json,one_per_row_431,20,0,Проверить словарь жанров и нормировку пустых профилей.,PENDING
 R03,ML1,ItemKNN,OUTPUT_CHECKED,graph.json,one_per_row_431,0,0,Агрегация по исходящим соседям. Проверить направление отсечения top-k и отдельные ветви R09/R11.,PENDING
-R03,ML1,LightFM,OUTPUT_CHECKED,,one_per_row_431,27,0,Сумма признаковых факторов с bias. Сверить нормировку и выбранную потерю с библиотечной моделью.,PENDING
+R03,ML1,LightFM,OUTPUT_CHECKED,content.json,one_per_row_431,27,0,Сумма признаковых факторов с bias. Сверить нормировку и выбранную потерю с библиотечной моделью.,PENDING
 R03,ML1,MostPopular,OUTPUT_CHECKED,graph.json,one_per_row_431,27,0,"Разные счётчики для корзин, реплик и бинарных матриц. Сверить частоты только до границы. В холодном каталоге проверить долю ничьих.",PENDING
-R03,ML1,SwitchHybrid,OUTPUT_CHECKED,,one_per_row_431,0,0,Правила порогов 3 и 4. Проверить переключение по данным до прогноза.,PENDING
-R03,ML1,TFIDF-Cos,OUTPUT_CHECKED,,one_per_row_431,0,0,IDF по представленным объектам. Исключить будущий текст и проверить коллизии токенов.,PENDING
+R03,ML1,SwitchHybrid,OUTPUT_CHECKED,content.json,one_per_row_431,0,0,Правила порогов 3 и 4. Проверить переключение по данным до прогноза.,PENDING
+R03,ML1,TFIDF-Cos,OUTPUT_CHECKED,content.json,one_per_row_431,0,0,IDF по представленным объектам. Исключить будущий текст и проверить коллизии токенов.,PENDING
 R03,ML20,BPR-MF,OUTPUT_CHECKED,graph.json,one_per_row_431,0,0,Два прохода максимум по 1200 троек. Проверить градиент пары и полное покрытие обучающих взаимодействий.,PENDING
-R03,ML20,CF+CBF,OUTPUT_CHECKED,,one_per_row_431,1,0,"Вес 0,6. Зафиксировать масштаб оценок и проверить крайние веса.",PENDING
+R03,ML20,CF+CBF,OUTPUT_CHECKED,content.json,one_per_row_431,1,0,"Вес 0,6. Зафиксировать масштаб оценок и проверить крайние веса.",PENDING
 R03,ML20,GenreCos,OUTPUT_CHECKED,graph.json,one_per_row_431,17,0,Проверить словарь жанров и нормировку пустых профилей.,PENDING
 R03,ML20,ItemKNN,OUTPUT_CHECKED,graph.json,one_per_row_431,1,0,Агрегация по исходящим соседям. Проверить направление отсечения top-k и отдельные ветви R09/R11.,PENDING
-R03,ML20,LightFM,OUTPUT_CHECKED,,one_per_row_431,20,0,Сумма признаковых факторов с bias. Сверить нормировку и выбранную потерю с библиотечной моделью.,PENDING
+R03,ML20,LightFM,OUTPUT_CHECKED,content.json,one_per_row_431,20,0,Сумма признаковых факторов с bias. Сверить нормировку и выбранную потерю с библиотечной моделью.,PENDING
 R03,ML20,MostPopular,OUTPUT_CHECKED,graph.json,one_per_row_431,29,0,"Разные счётчики для корзин, реплик и бинарных матриц. Сверить частоты только до границы. В холодном каталоге проверить долю ничьих.",PENDING
-R03,ML20,SwitchHybrid,OUTPUT_CHECKED,,one_per_row_431,1,0,Правила порогов 3 и 4. Проверить переключение по данным до прогноза.,PENDING
-R03,ML20,TFIDF-Cos,OUTPUT_CHECKED,,one_per_row_431,0,0,IDF по представленным объектам. Исключить будущий текст и проверить коллизии токенов.,PENDING
+R03,ML20,SwitchHybrid,OUTPUT_CHECKED,content.json,one_per_row_431,1,0,Правила порогов 3 и 4. Проверить переключение по данным до прогноза.,PENDING
+R03,ML20,TFIDF-Cos,OUTPUT_CHECKED,content.json,one_per_row_431,0,0,IDF по представленным объектам. Исключить будущий текст и проверить коллизии токенов.,PENDING
 R04,AB,BPR-MF,OUTPUT_CHECKED,graph.json,one_per_row_431,0,0,Два прохода максимум по 1200 троек. Проверить градиент пары и полное покрытие обучающих взаимодействий.,PENDING
-R04,AB,CF+CBF,OUTPUT_CHECKED,,one_per_row_431,6,0,"Вес 0,6. Зафиксировать масштаб оценок и проверить крайние веса.",PENDING
+R04,AB,CF+CBF,OUTPUT_CHECKED,content.json,one_per_row_431,6,0,"Вес 0,6. Зафиксировать масштаб оценок и проверить крайние веса.",PENDING
 R04,AB,ItemKNN,OUTPUT_CHECKED,graph.json,one_per_row_431,60,0,Агрегация по исходящим соседям. Проверить направление отсечения top-k и отдельные ветви R09/R11.,PENDING
-R04,AB,LightFM,OUTPUT_CHECKED,,one_per_row_431,1,0,Сумма признаковых факторов с bias. Сверить нормировку и выбранную потерю с библиотечной моделью.,PENDING
+R04,AB,LightFM,OUTPUT_CHECKED,content.json,one_per_row_431,1,0,Сумма признаковых факторов с bias. Сверить нормировку и выбранную потерю с библиотечной моделью.,PENDING
 R04,AB,MostPopular,OUTPUT_CHECKED,graph.json,one_per_row_431,53,0,"Разные счётчики для корзин, реплик и бинарных матриц. Сверить частоты только до границы. В холодном каталоге проверить долю ничьих.",PENDING
-R04,AB,TFIDF-Cos,OUTPUT_CHECKED,,one_per_row_431,5,0,IDF по представленным объектам. Исключить будущий текст и проверить коллизии токенов.,PENDING
+R04,AB,TFIDF-Cos,OUTPUT_CHECKED,content.json,one_per_row_431,5,0,IDF по представленным объектам. Исключить будущий текст и проверить коллизии токенов.,PENDING
 R04,AB,TextEncoder-Cos,OUTPUT_CHECKED,,one_per_row_431,1,0,Двухслойное отображение текста. Описать входной словарь и контроль без обучения.,PENDING
 R04,AB,Two-Tower,OUTPUT_CHECKED,,one_per_row_431,6,0,"Две нормированные проекции, парная потеря. Зафиксировать признаки и распределение отрицательных примеров.",PENDING
 R04,AS,BPR-MF,OUTPUT_CHECKED,graph.json,one_per_row_431,0,0,Два прохода максимум по 1200 троек. Проверить градиент пары и полное покрытие обучающих взаимодействий.,PENDING
-R04,AS,CF+CBF,OUTPUT_CHECKED,,one_per_row_431,20,0,"Вес 0,6. Зафиксировать масштаб оценок и проверить крайние веса.",PENDING
+R04,AS,CF+CBF,OUTPUT_CHECKED,content.json,one_per_row_431,20,0,"Вес 0,6. Зафиксировать масштаб оценок и проверить крайние веса.",PENDING
 R04,AS,ItemKNN,OUTPUT_CHECKED,graph.json,one_per_row_431,64,0,Агрегация по исходящим соседям. Проверить направление отсечения top-k и отдельные ветви R09/R11.,PENDING
-R04,AS,LightFM,OUTPUT_CHECKED,,one_per_row_431,0,0,Сумма признаковых факторов с bias. Сверить нормировку и выбранную потерю с библиотечной моделью.,PENDING
+R04,AS,LightFM,OUTPUT_CHECKED,content.json,one_per_row_431,0,0,Сумма признаковых факторов с bias. Сверить нормировку и выбранную потерю с библиотечной моделью.,PENDING
 R04,AS,MostPopular,OUTPUT_CHECKED,graph.json,one_per_row_431,64,0,"Разные счётчики для корзин, реплик и бинарных матриц. Сверить частоты только до границы. В холодном каталоге проверить долю ничьих.",PENDING
-R04,AS,TFIDF-Cos,OUTPUT_CHECKED,,one_per_row_431,8,0,IDF по представленным объектам. Исключить будущий текст и проверить коллизии токенов.,PENDING
+R04,AS,TFIDF-Cos,OUTPUT_CHECKED,content.json,one_per_row_431,8,0,IDF по представленным объектам. Исключить будущий текст и проверить коллизии токенов.,PENDING
 R04,AS,TextEncoder-Cos,OUTPUT_CHECKED,,one_per_row_431,11,0,Двухслойное отображение текста. Описать входной словарь и контроль без обучения.,PENDING
 R04,AS,Two-Tower,OUTPUT_CHECKED,,one_per_row_431,14,0,"Две нормированные проекции, парная потеря. Зафиксировать признаки и распределение отрицательных примеров.",PENDING
 R04,AZ,BPR-MF,OUTPUT_CHECKED,graph.json,one_per_row_431,0,0,Два прохода максимум по 1200 троек. Проверить градиент пары и полное покрытие обучающих взаимодействий.,PENDING
-R04,AZ,CF+CBF,OUTPUT_CHECKED,,one_per_row_431,33,0,"Вес 0,6. Зафиксировать масштаб оценок и проверить крайние веса.",PENDING
+R04,AZ,CF+CBF,OUTPUT_CHECKED,content.json,one_per_row_431,33,0,"Вес 0,6. Зафиксировать масштаб оценок и проверить крайние веса.",PENDING
 R04,AZ,ItemKNN,OUTPUT_CHECKED,graph.json,one_per_row_431,64,0,Агрегация по исходящим соседям. Проверить направление отсечения top-k и отдельные ветви R09/R11.,PENDING
-R04,AZ,LightFM,OUTPUT_CHECKED,,one_per_row_431,6,0,Сумма признаковых факторов с bias. Сверить нормировку и выбранную потерю с библиотечной моделью.,PENDING
+R04,AZ,LightFM,OUTPUT_CHECKED,content.json,one_per_row_431,6,0,Сумма признаковых факторов с bias. Сверить нормировку и выбранную потерю с библиотечной моделью.,PENDING
 R04,AZ,MostPopular,OUTPUT_CHECKED,graph.json,one_per_row_431,64,0,"Разные счётчики для корзин, реплик и бинарных матриц. Сверить частоты только до границы. В холодном каталоге проверить долю ничьих.",PENDING
-R04,AZ,TFIDF-Cos,OUTPUT_CHECKED,,one_per_row_431,10,0,IDF по представленным объектам. Исключить будущий текст и проверить коллизии токенов.,PENDING
+R04,AZ,TFIDF-Cos,OUTPUT_CHECKED,content.json,one_per_row_431,10,0,IDF по представленным объектам. Исключить будущий текст и проверить коллизии токенов.,PENDING
 R04,AZ,TextEncoder-Cos,OUTPUT_CHECKED,,one_per_row_431,22,0,Двухслойное отображение текста. Описать входной словарь и контроль без обучения.,PENDING
 R04,AZ,Two-Tower,OUTPUT_CHECKED,,one_per_row_431,1,0,"Две нормированные проекции, парная потеря. Зафиксировать признаки и распределение отрицательных примеров.",PENDING
-R05,ML1,CohortPop,OUTPUT_CHECKED,,cold_rows,0,0,Веса сходства и добавка глобальной частоты. Проверить отсутствие тестовых строк в когортах.,PENDING
+R05,ML1,CohortPop,OUTPUT_CHECKED,content.json,cold_rows,0,0,Веса сходства и добавка глобальной частоты. Проверить отсутствие тестовых строк в когортах.,PENDING
 R05,ML1,DemoFM,OUTPUT_CHECKED,,cold_rows,0,0,"Проверить вклад пар признаков, недоступные атрибуты и полностью нового пользователя.",PENDING
-R05,ML1,LightFM,OUTPUT_CHECKED,,cold_rows,0,0,Сумма признаковых факторов с bias. Сверить нормировку и выбранную потерю с библиотечной моделью.,PENDING
+R05,ML1,LightFM,OUTPUT_CHECKED,content.json,cold_rows,0,0,Сумма признаковых факторов с bias. Сверить нормировку и выбранную потерю с библиотечной моделью.,PENDING
 R05,ML1,MostPopular,OUTPUT_CHECKED,graph.json,cold_rows,4,0,"Разные счётчики для корзин, реплик и бинарных матриц. Сверить частоты только до границы. В холодном каталоге проверить долю ничьих.",PENDING
 R05,ML1,Random,OUTPUT_CHECKED,graph.json,cold_rows,0,0,Одна инициализация 42. Проверить равномерность и разброс списка по независимым seed.,PENDING
-R05,ML100,CohortPop,OUTPUT_CHECKED,,cold_rows,0,0,Веса сходства и добавка глобальной частоты. Проверить отсутствие тестовых строк в когортах.,PENDING
+R05,ML100,CohortPop,OUTPUT_CHECKED,content.json,cold_rows,0,0,Веса сходства и добавка глобальной частоты. Проверить отсутствие тестовых строк в когортах.,PENDING
 R05,ML100,DemoFM,OUTPUT_CHECKED,,cold_rows,0,0,"Проверить вклад пар признаков, недоступные атрибуты и полностью нового пользователя.",PENDING
-R05,ML100,LightFM,OUTPUT_CHECKED,,cold_rows,0,0,Сумма признаковых факторов с bias. Сверить нормировку и выбранную потерю с библиотечной моделью.,PENDING
+R05,ML100,LightFM,OUTPUT_CHECKED,content.json,cold_rows,0,0,Сумма признаковых факторов с bias. Сверить нормировку и выбранную потерю с библиотечной моделью.,PENDING
 R05,ML100,MostPopular,OUTPUT_CHECKED,graph.json,cold_rows,0,0,"Разные счётчики для корзин, реплик и бинарных матриц. Сверить частоты только до границы. В холодном каталоге проверить долю ничьих.",PENDING
 R05,ML100,Random,OUTPUT_CHECKED,graph.json,cold_rows,0,0,Одна инициализация 42. Проверить равномерность и разброс списка по независимым seed.,PENDING
 R06,ML1,GenreCos,OUTPUT_CHECKED,graph.json,cold_items,14,0,Проверить словарь жанров и нормировку пустых профилей.,PENDING
-R06,ML1,LightFM,OUTPUT_CHECKED,,cold_items,0,0,Сумма признаковых факторов с bias. Сверить нормировку и выбранную потерю с библиотечной моделью.,PENDING
+R06,ML1,LightFM,OUTPUT_CHECKED,content.json,cold_items,0,0,Сумма признаковых факторов с bias. Сверить нормировку и выбранную потерю с библиотечной моделью.,PENDING
 R06,ML1,MostPopular,OUTPUT_CHECKED,graph.json,cold_items,64,0,"Разные счётчики для корзин, реплик и бинарных матриц. Сверить частоты только до границы. В холодном каталоге проверить долю ничьих.",PENDING
 R06,ML1,Random,OUTPUT_CHECKED,graph.json,cold_items,0,0,Одна инициализация 42. Проверить равномерность и разброс списка по независимым seed.,PENDING
-R06,ML1,SwitchHybrid,OUTPUT_CHECKED,,cold_items,14,0,Правила порогов 3 и 4. Проверить переключение по данным до прогноза.,PENDING
+R06,ML1,SwitchHybrid,OUTPUT_CHECKED,content.json,cold_items,14,0,Правила порогов 3 и 4. Проверить переключение по данным до прогноза.,PENDING
 R06,ML1,Two-Tower,OUTPUT_CHECKED,,cold_items,3,0,"Две нормированные проекции, парная потеря. Зафиксировать признаки и распределение отрицательных примеров.",PENDING
 R06,ML20,GenreCos,OUTPUT_CHECKED,graph.json,cold_items,1,0,Проверить словарь жанров и нормировку пустых профилей.,PENDING
-R06,ML20,LightFM,OUTPUT_CHECKED,,cold_items,2,0,Сумма признаковых факторов с bias. Сверить нормировку и выбранную потерю с библиотечной моделью.,PENDING
+R06,ML20,LightFM,OUTPUT_CHECKED,content.json,cold_items,2,0,Сумма признаковых факторов с bias. Сверить нормировку и выбранную потерю с библиотечной моделью.,PENDING
 R06,ML20,MostPopular,OUTPUT_CHECKED,graph.json,cold_items,64,0,"Разные счётчики для корзин, реплик и бинарных матриц. Сверить частоты только до границы. В холодном каталоге проверить долю ничьих.",PENDING
 R06,ML20,Random,OUTPUT_CHECKED,graph.json,cold_items,0,0,Одна инициализация 42. Проверить равномерность и разброс списка по независимым seed.,PENDING
-R06,ML20,SwitchHybrid,OUTPUT_CHECKED,,cold_items,1,0,Правила порогов 3 и 4. Проверить переключение по данным до прогноза.,PENDING
+R06,ML20,SwitchHybrid,OUTPUT_CHECKED,content.json,cold_items,1,0,Правила порогов 3 и 4. Проверить переключение по данным до прогноза.,PENDING
 R06,ML20,Two-Tower,OUTPUT_CHECKED,,cold_items,1,0,"Две нормированные проекции, парная потеря. Зафиксировать признаки и распределение отрицательных примеров.",PENDING
-R07,AB,BERT4Rec,OUTPUT_CHECKED,,last_time_group,0,0,Проверить случайную маскировку при обучении и маску конца при прогнозе.,PENDING
-R07,AB,BPR-MF,OUTPUT_CHECKED,,last_time_group,0,0,Два прохода максимум по 1200 троек. Проверить градиент пары и полное покрытие обучающих взаимодействий.,PENDING
-R07,AB,Caser,OUTPUT_CHECKED,,last_time_group,0,0,"Проверить вертикальные и горизонтальные фильтры, padding и горизонты.",PENDING
-R07,AB,FPMC,OUTPUT_CHECKED,,last_time_group,0,0,Проверить объединение персонального и переходного факторов и отличие целевой функции от исходной.,PENDING
+R07,AB,BERT4Rec,OUTPUT_CHECKED,seq3.json,last_time_group,0,0,Проверить случайную маскировку при обучении и маску конца при прогнозе.,PENDING
+R07,AB,BPR-MF,OUTPUT_CHECKED,seq3.json,last_time_group,0,0,Два прохода максимум по 1200 троек. Проверить градиент пары и полное покрытие обучающих взаимодействий.,PENDING
+R07,AB,Caser,OUTPUT_CHECKED,seq3.json,last_time_group,0,0,"Проверить вертикальные и горизонтальные фильтры, padding и горизонты.",PENDING
+R07,AB,FPMC,OUTPUT_CHECKED,seq3.json,last_time_group,0,0,Проверить объединение персонального и переходного факторов и отличие целевой функции от исходной.,PENDING
 R07,AB,GRU4Rec,OUTPUT_CHECKED,neural.json,last_time_group,0,0,"Проверить сброс состояния, отрицательные примеры и обучение на всех допустимых префиксах.",PENDING
 R07,AB,ItemKNN,OUTPUT_CHECKED,prefix.json,last_time_group,36,0,Агрегация по исходящим соседям. Проверить направление отсечения top-k и отдельные ветви R09/R11.,PENDING
 R07,AB,Markov-1,OUTPUT_CHECKED,prefix.json,last_time_group,53,0,"Проверить нормировку переходов, равные метки времени и отсутствие переходов между сессиями.",PENDING
 R07,AB,MostPopular,OUTPUT_CHECKED,prefix.json,last_time_group,53,0,"Разные счётчики для корзин, реплик и бинарных матриц. Сверить частоты только до границы. В холодном каталоге проверить долю ничьих.",PENDING
-R07,AB,RepeatNet,OUTPUT_CHECKED,,last_time_group,0,0,"Проверить разделение вероятностей повторного и нового выбора, пустые множества.",PENDING
+R07,AB,RepeatNet,OUTPUT_CHECKED,seq3.json,last_time_group,0,0,"Проверить разделение вероятностей повторного и нового выбора, пустые множества.",PENDING
 R07,AB,SASRec,OUTPUT_CHECKED,neural.json,last_time_group,0,0,Проверить причинность внимания и loss по каждому префиксу.,PENDING
-R07,AS,BERT4Rec,OUTPUT_CHECKED,,last_time_group,0,0,Проверить случайную маскировку при обучении и маску конца при прогнозе.,PENDING
-R07,AS,BPR-MF,OUTPUT_CHECKED,,last_time_group,0,0,Два прохода максимум по 1200 троек. Проверить градиент пары и полное покрытие обучающих взаимодействий.,PENDING
-R07,AS,Caser,OUTPUT_CHECKED,,last_time_group,0,0,"Проверить вертикальные и горизонтальные фильтры, padding и горизонты.",PENDING
-R07,AS,FPMC,OUTPUT_CHECKED,,last_time_group,0,0,Проверить объединение персонального и переходного факторов и отличие целевой функции от исходной.,PENDING
+R07,AS,BERT4Rec,OUTPUT_CHECKED,seq3.json,last_time_group,0,0,Проверить случайную маскировку при обучении и маску конца при прогнозе.,PENDING
+R07,AS,BPR-MF,OUTPUT_CHECKED,seq3.json,last_time_group,0,0,Два прохода максимум по 1200 троек. Проверить градиент пары и полное покрытие обучающих взаимодействий.,PENDING
+R07,AS,Caser,OUTPUT_CHECKED,seq3.json,last_time_group,0,0,"Проверить вертикальные и горизонтальные фильтры, padding и горизонты.",PENDING
+R07,AS,FPMC,OUTPUT_CHECKED,seq3.json,last_time_group,0,0,Проверить объединение персонального и переходного факторов и отличие целевой функции от исходной.,PENDING
 R07,AS,GRU4Rec,OUTPUT_CHECKED,neural.json,last_time_group,0,0,"Проверить сброс состояния, отрицательные примеры и обучение на всех допустимых префиксах.",PENDING
 R07,AS,ItemKNN,OUTPUT_CHECKED,prefix.json,last_time_group,51,0,Агрегация по исходящим соседям. Проверить направление отсечения top-k и отдельные ветви R09/R11.,PENDING
 R07,AS,Markov-1,OUTPUT_CHECKED,prefix.json,last_time_group,52,0,"Проверить нормировку переходов, равные метки времени и отсутствие переходов между сессиями.",PENDING
 R07,AS,MostPopular,OUTPUT_CHECKED,prefix.json,last_time_group,52,0,"Разные счётчики для корзин, реплик и бинарных матриц. Сверить частоты только до границы. В холодном каталоге проверить долю ничьих.",PENDING
-R07,AS,RepeatNet,OUTPUT_CHECKED,,last_time_group,0,0,"Проверить разделение вероятностей повторного и нового выбора, пустые множества.",PENDING
+R07,AS,RepeatNet,OUTPUT_CHECKED,seq3.json,last_time_group,0,0,"Проверить разделение вероятностей повторного и нового выбора, пустые множества.",PENDING
 R07,AS,SASRec,OUTPUT_CHECKED,neural.json,last_time_group,0,0,Проверить причинность внимания и loss по каждому префиксу.,PENDING
-R07,AT,BERT4Rec,OUTPUT_CHECKED,,last_time_group,0,0,Проверить случайную маскировку при обучении и маску конца при прогнозе.,PENDING
-R07,AT,BPR-MF,OUTPUT_CHECKED,,last_time_group,0,0,Два прохода максимум по 1200 троек. Проверить градиент пары и полное покрытие обучающих взаимодействий.,PENDING
-R07,AT,Caser,OUTPUT_CHECKED,,last_time_group,0,0,"Проверить вертикальные и горизонтальные фильтры, padding и горизонты.",PENDING
-R07,AT,FPMC,OUTPUT_CHECKED,,last_time_group,0,0,Проверить объединение персонального и переходного факторов и отличие целевой функции от исходной.,PENDING
+R07,AT,BERT4Rec,OUTPUT_CHECKED,seq3.json,last_time_group,0,0,Проверить случайную маскировку при обучении и маску конца при прогнозе.,PENDING
+R07,AT,BPR-MF,OUTPUT_CHECKED,seq3.json,last_time_group,0,0,Два прохода максимум по 1200 троек. Проверить градиент пары и полное покрытие обучающих взаимодействий.,PENDING
+R07,AT,Caser,OUTPUT_CHECKED,seq3.json,last_time_group,0,0,"Проверить вертикальные и горизонтальные фильтры, padding и горизонты.",PENDING
+R07,AT,FPMC,OUTPUT_CHECKED,seq3.json,last_time_group,0,0,Проверить объединение персонального и переходного факторов и отличие целевой функции от исходной.,PENDING
 R07,AT,GRU4Rec,OUTPUT_CHECKED,neural.json,last_time_group,0,0,"Проверить сброс состояния, отрицательные примеры и обучение на всех допустимых префиксах.",PENDING
 R07,AT,ItemKNN,OUTPUT_CHECKED,prefix.json,last_time_group,32,0,Агрегация по исходящим соседям. Проверить направление отсечения top-k и отдельные ветви R09/R11.,PENDING
 R07,AT,Markov-1,OUTPUT_CHECKED,prefix.json,last_time_group,53,0,"Проверить нормировку переходов, равные метки времени и отсутствие переходов между сессиями.",PENDING
 R07,AT,MostPopular,OUTPUT_CHECKED,prefix.json,last_time_group,0,0,"Разные счётчики для корзин, реплик и бинарных матриц. Сверить частоты только до границы. В холодном каталоге проверить долю ничьих.",PENDING
-R07,AT,RepeatNet,OUTPUT_CHECKED,,last_time_group,0,0,"Проверить разделение вероятностей повторного и нового выбора, пустые множества.",PENDING
+R07,AT,RepeatNet,OUTPUT_CHECKED,seq3.json,last_time_group,0,0,"Проверить разделение вероятностей повторного и нового выбора, пустые множества.",PENDING
 R07,AT,SASRec,OUTPUT_CHECKED,neural.json,last_time_group,0,0,Проверить причинность внимания и loss по каждому префиксу.,PENDING
-R07,ML1,BERT4Rec,OUTPUT_CHECKED,,last_time_group,0,0,Проверить случайную маскировку при обучении и маску конца при прогнозе.,PENDING
-R07,ML1,BPR-MF,OUTPUT_CHECKED,,last_time_group,0,0,Два прохода максимум по 1200 троек. Проверить градиент пары и полное покрытие обучающих взаимодействий.,PENDING
-R07,ML1,Caser,OUTPUT_CHECKED,,last_time_group,0,0,"Проверить вертикальные и горизонтальные фильтры, padding и горизонты.",PENDING
-R07,ML1,FPMC,OUTPUT_CHECKED,,last_time_group,0,0,Проверить объединение персонального и переходного факторов и отличие целевой функции от исходной.,PENDING
+R07,ML1,BERT4Rec,OUTPUT_CHECKED,seq3.json,last_time_group,0,0,Проверить случайную маскировку при обучении и маску конца при прогнозе.,PENDING
+R07,ML1,BPR-MF,OUTPUT_CHECKED,seq3.json,last_time_group,0,0,Два прохода максимум по 1200 троек. Проверить градиент пары и полное покрытие обучающих взаимодействий.,PENDING
+R07,ML1,Caser,OUTPUT_CHECKED,seq3.json,last_time_group,0,0,"Проверить вертикальные и горизонтальные фильтры, padding и горизонты.",PENDING
+R07,ML1,FPMC,OUTPUT_CHECKED,seq3.json,last_time_group,0,0,Проверить объединение персонального и переходного факторов и отличие целевой функции от исходной.,PENDING
 R07,ML1,GRU4Rec,OUTPUT_CHECKED,neural.json,last_time_group,0,0,"Проверить сброс состояния, отрицательные примеры и обучение на всех допустимых префиксах.",PENDING
 R07,ML1,ItemKNN,OUTPUT_CHECKED,prefix.json,last_time_group,0,0,Агрегация по исходящим соседям. Проверить направление отсечения top-k и отдельные ветви R09/R11.,PENDING
 R07,ML1,Markov-1,OUTPUT_CHECKED,prefix.json,last_time_group,41,0,"Проверить нормировку переходов, равные метки времени и отсутствие переходов между сессиями.",PENDING
 R07,ML1,MostPopular,OUTPUT_CHECKED,prefix.json,last_time_group,64,0,"Разные счётчики для корзин, реплик и бинарных матриц. Сверить частоты только до границы. В холодном каталоге проверить долю ничьих.",PENDING
-R07,ML1,RepeatNet,OUTPUT_CHECKED,,last_time_group,0,0,"Проверить разделение вероятностей повторного и нового выбора, пустые множества.",PENDING
+R07,ML1,RepeatNet,OUTPUT_CHECKED,seq3.json,last_time_group,0,0,"Проверить разделение вероятностей повторного и нового выбора, пустые множества.",PENDING
 R07,ML1,SASRec,OUTPUT_CHECKED,neural.json,last_time_group,0,0,Проверить причинность внимания и loss по каждому префиксу.,PENDING
 R08,AB,ItemKNN,OUTPUT_CHECKED,prefix.json,last_time_group,36,0,Агрегация по исходящим соседям. Проверить направление отсечения top-k и отдельные ветви R09/R11.,PENDING
 R08,AB,MostPopular,OUTPUT_CHECKED,prefix.json,last_time_group,53,0,"Разные счётчики для корзин, реплик и бинарных матриц. Сверить частоты только до границы. В холодном каталоге проверить долю ничьих.",PENDING
@@ -326,20 +326,20 @@ R11,TF,Apriori-Lift,OUTPUT_CHECKED,prefix.json,partial_basket,32,0,Реализ�
 R11,TF,CoVisit,OUTPUT_CHECKED,prefix.json,partial_basket,53,0,Счёт совместных появлений. Исключить целевую корзину из матрицы совместимости.,PENDING
 R11,TF,ItemKNN,OUTPUT_CHECKED,prefix.json,partial_basket,28,0,Агрегация по исходящим соседям. Проверить направление отсечения top-k и отдельные ветви R09/R11.,PENDING
 R11,TF,MostPopular,OUTPUT_CHECKED,prefix.json,partial_basket,15,0,"Разные счётчики для корзин, реплик и бинарных матриц. Сверить частоты только до границы. В холодном каталоге проверить долю ничьих.",PENDING
-R12,GO,ContextPop,OUTPUT_CHECKED,,last_time_group,60,0,Четырёхчасовые интервалы. Подтвердить единицы времени и доступность часа запроса.,PENDING
-R12,GO,GeoPop,OUTPUT_CHECKED,,last_time_group,0,0,Евклидово расстояние координат. Проверить единицы и сравнить с геодезическим расстоянием.,PENDING
+R12,GO,ContextPop,OUTPUT_CHECKED,content.json,last_time_group,60,0,Четырёхчасовые интервалы. Подтвердить единицы времени и доступность часа запроса.,PENDING
+R12,GO,GeoPop,OUTPUT_CHECKED,content.json,last_time_group,0,0,Евклидово расстояние координат. Проверить единицы и сравнить с геодезическим расстоянием.,PENDING
 R12,GO,Markov-1,OUTPUT_CHECKED,prefix.json,last_time_group,62,0,"Проверить нормировку переходов, равные метки времени и отсутствие переходов между сессиями.",PENDING
 R12,GO,MostPopular,OUTPUT_CHECKED,prefix.json,last_time_group,64,0,"Разные счётчики для корзин, реплик и бинарных матриц. Сверить частоты только до границы. В холодном каталоге проверить долю ничьих.",PENDING
 R12,GO,SASRec,OUTPUT_CHECKED,neural.json,last_time_group,0,0,Проверить причинность внимания и loss по каждому префиксу.,PENDING
 R12,GO,STAN,OUTPUT_CHECKED,,last_time_group,0,0,"Проверить пространственные и временные интервалы, маски будущих мест.",PENDING
-R12,NY,ContextPop,OUTPUT_CHECKED,,last_time_group,64,0,Четырёхчасовые интервалы. Подтвердить единицы времени и доступность часа запроса.,PENDING
-R12,NY,GeoPop,OUTPUT_CHECKED,,last_time_group,1,0,Евклидово расстояние координат. Проверить единицы и сравнить с геодезическим расстоянием.,PENDING
+R12,NY,ContextPop,OUTPUT_CHECKED,content.json,last_time_group,64,0,Четырёхчасовые интервалы. Подтвердить единицы времени и доступность часа запроса.,PENDING
+R12,NY,GeoPop,OUTPUT_CHECKED,content.json,last_time_group,1,0,Евклидово расстояние координат. Проверить единицы и сравнить с геодезическим расстоянием.,PENDING
 R12,NY,Markov-1,OUTPUT_CHECKED,prefix.json,last_time_group,63,0,"Проверить нормировку переходов, равные метки времени и отсутствие переходов между сессиями.",PENDING
 R12,NY,MostPopular,OUTPUT_CHECKED,prefix.json,last_time_group,64,0,"Разные счётчики для корзин, реплик и бинарных матриц. Сверить частоты только до границы. В холодном каталоге проверить долю ничьих.",PENDING
 R12,NY,SASRec,OUTPUT_CHECKED,neural.json,last_time_group,0,0,Проверить причинность внимания и loss по каждому префиксу.,PENDING
 R12,NY,STAN,OUTPUT_CHECKED,,last_time_group,0,0,"Проверить пространственные и временные интервалы, маски будущих мест.",PENDING
-R12,TK,ContextPop,OUTPUT_CHECKED,,last_time_group,64,0,Четырёхчасовые интервалы. Подтвердить единицы времени и доступность часа запроса.,PENDING
-R12,TK,GeoPop,OUTPUT_CHECKED,,last_time_group,0,0,Евклидово расстояние координат. Проверить единицы и сравнить с геодезическим расстоянием.,PENDING
+R12,TK,ContextPop,OUTPUT_CHECKED,content.json,last_time_group,64,0,Четырёхчасовые интервалы. Подтвердить единицы времени и доступность часа запроса.,PENDING
+R12,TK,GeoPop,OUTPUT_CHECKED,content.json,last_time_group,0,0,Евклидово расстояние координат. Проверить единицы и сравнить с геодезическим расстоянием.,PENDING
 R12,TK,Markov-1,OUTPUT_CHECKED,prefix.json,last_time_group,61,0,"Проверить нормировку переходов, равные метки времени и отсутствие переходов между сессиями.",PENDING
 R12,TK,MostPopular,OUTPUT_CHECKED,prefix.json,last_time_group,64,0,"Разные счётчики для корзин, реплик и бинарных матриц. Сверить частоты только до границы. В холодном каталоге проверить долю ничьих.",PENDING
 R12,TK,SASRec,OUTPUT_CHECKED,neural.json,last_time_group,0,0,Проверить причинность внимания и loss по каждому префиксу.,PENDING
@@ -426,7 +426,7 @@ R23,ML1,BiasedMF,OUTPUT_CHECKED,,one_per_row_431,0,0,Шесть шагов с н
 R23,ML1,EASE,OUTPUT_CHECKED,graph.json,one_per_row_431,0,0,Регуляризация 15. Сверить независимые гребневые регрессии с исключением целевого столбца.,PENDING
 R23,ML1,GenreCos,OUTPUT_CHECKED,graph.json,one_per_row_431,20,0,Проверить словарь жанров и нормировку пустых профилей.,PENDING
 R23,ML1,ItemKNN,OUTPUT_CHECKED,graph.json,one_per_row_431,0,0,Агрегация по исходящим соседям. Проверить направление отсечения top-k и отдельные ветви R09/R11.,PENDING
-R23,ML1,LightFM,OUTPUT_CHECKED,,one_per_row_431,27,0,Сумма признаковых факторов с bias. Сверить нормировку и выбранную потерю с библиотечной моделью.,PENDING
+R23,ML1,LightFM,OUTPUT_CHECKED,content.json,one_per_row_431,27,0,Сумма признаковых факторов с bias. Сверить нормировку и выбранную потерю с библиотечной моделью.,PENDING
 R23,ML1,LightGCN,OUTPUT_CHECKED,graph.json,one_per_row_431,0,0,Два слоя с усреднением. Сверить с явной степенью нормированной двудольной матрицы и полной BPR-целью.,PENDING
 R23,ML1,MostPopular,OUTPUT_CHECKED,graph.json,one_per_row_431,27,0,"Разные счётчики для корзин, реплик и бинарных матриц. Сверить частоты только до границы. В холодном каталоге проверить долю ничьих.",PENDING
 R23,ML1,MultiVAE,OUTPUT_CHECKED,neural.json,one_per_row_431,0,0,"Фиксированный вес KL. Сверить ELBO, расписание KL и использование среднего при выдаче.",PENDING
@@ -438,43 +438,43 @@ R23,ML20,BiasedMF,OUTPUT_CHECKED,,one_per_row_431,0,0,Шесть шагов с �
 R23,ML20,EASE,OUTPUT_CHECKED,graph.json,one_per_row_431,0,0,Регуляризация 15. Сверить независимые гребневые регрессии с исключением целевого столбца.,PENDING
 R23,ML20,GenreCos,OUTPUT_CHECKED,graph.json,one_per_row_431,17,0,Проверить словарь жанров и нормировку пустых профилей.,PENDING
 R23,ML20,ItemKNN,OUTPUT_CHECKED,graph.json,one_per_row_431,1,0,Агрегация по исходящим соседям. Проверить направление отсечения top-k и отдельные ветви R09/R11.,PENDING
-R23,ML20,LightFM,OUTPUT_CHECKED,,one_per_row_431,20,0,Сумма признаковых факторов с bias. Сверить нормировку и выбранную потерю с библиотечной моделью.,PENDING
+R23,ML20,LightFM,OUTPUT_CHECKED,content.json,one_per_row_431,20,0,Сумма признаковых факторов с bias. Сверить нормировку и выбранную потерю с библиотечной моделью.,PENDING
 R23,ML20,LightGCN,OUTPUT_CHECKED,graph.json,one_per_row_431,0,0,Два слоя с усреднением. Сверить с явной степенью нормированной двудольной матрицы и полной BPR-целью.,PENDING
 R23,ML20,MostPopular,OUTPUT_CHECKED,graph.json,one_per_row_431,29,0,"Разные счётчики для корзин, реплик и бинарных матриц. Сверить частоты только до границы. В холодном каталоге проверить долю ничьих.",PENDING
 R23,ML20,MultiVAE,OUTPUT_CHECKED,neural.json,one_per_row_431,0,0,"Фиксированный вес KL. Сверить ELBO, расписание KL и использование среднего при выдаче.",PENDING
 R23,ML20,SASRec,OUTPUT_CHECKED,neural.json,one_per_row_431,0,0,Проверить причинность внимания и loss по каждому префиксу.,PENDING
 R23,ML20,SVD++,OUTPUT_CHECKED,,one_per_row_431,0,0,"Проверить нормировку неявной истории, обновление Y и отсутствие скрытых оценок.",PENDING
 R23,ML20,iALS,OUTPUT_CHECKED,graph.json,one_per_row_431,0,0,"Три чередования, ранг 6. Проверить нормальные уравнения при доверии 1+12x и стабилизацию цели.",PENDING
-X01,ML1,BPMF,OUTPUT_CHECKED,,one_per_row_431,,,"Четыре шага Гиббса, усреднение трёх. Проверить гиперприоры, смешивание и эффективный объём.",PENDING
+X01,ML1,BPMF,OUTPUT_CHECKED,factors.json,one_per_row_431,,,"Четыре шага Гиббса, усреднение трёх. Проверить гиперприоры, смешивание и эффективный объём.",PENDING
 X01,ML1,Bias,OUTPUT_CHECKED,ratings.json,one_per_row_431,,,Пользовательские и объектные смещения оценены последовательно. Проверить сходимость совместной цели.,PENDING
 X01,ML1,BiasedMF,OUTPUT_CHECKED,ratings.json,one_per_row_431,,,Шесть шагов с нормировкой ошибки. Проверить производные и остановку.,PENDING
-X01,ML1,CoClustering,OUTPUT_CHECKED,,one_per_row_431,,,Раздельная кластеризация двух осей. Проверить отличие от совместной оптимизации разбиений.,PENDING
-X01,ML1,GC-MC,OUTPUT_CHECKED,,one_per_row_431,,,Проверить граф по уровням рейтингов и отсутствие тестовых рёбер в энкодере.,PENDING
+X01,ML1,CoClustering,OUTPUT_CHECKED,factors.json,one_per_row_431,,,Раздельная кластеризация двух осей. Проверить отличие от совместной оптимизации разбиений.,PENDING
+X01,ML1,GC-MC,OUTPUT_CHECKED,factors.json,one_per_row_431,,,Проверить граф по уровням рейтингов и отсутствие тестовых рёбер в энкодере.,PENDING
 X01,ML1,GlobalMean,OUTPUT_CHECKED,ratings.json,one_per_row_431,,,Сверить среднее только по наблюдаемым обучающим рейтингам.,PENDING
 X01,ML1,ItemKNN-Means,OUTPUT_CHECKED,ratings.json,one_per_row_431,,,"Проверить транспонирование, центрирование по объекту и отрицательные сходства.",PENDING
-X01,ML1,NMF,OUTPUT_CHECKED,,one_per_row_431,,,"Пять мультипликативных шагов. Проверить маску пропусков, неотрицательность и убывание ошибки.",PENDING
+X01,ML1,NMF,OUTPUT_CHECKED,factors.json,one_per_row_431,,,"Пять мультипликативных шагов. Проверить маску пропусков, неотрицательность и убывание ошибки.",PENDING
 X01,ML1,SVD++,OUTPUT_CHECKED,ratings.json,one_per_row_431,,,"Проверить нормировку неявной истории, обновление Y и отсутствие скрытых оценок.",PENDING
 X01,ML1,SlopeOne,OUTPUT_CHECKED,ratings.json,one_per_row_431,,,Проверить знак отклонения и вес числа совместных оценок.,PENDING
 X01,ML1,UserKNN-Means,OUTPUT_CHECKED,ratings.json,one_per_row_431,,,"Проверить центрирование по пользователю, знаменатель и возврат среднего.",PENDING
-X01,ML100,BPMF,OUTPUT_CHECKED,,one_per_row_431,,,"Четыре шага Гиббса, усреднение трёх. Проверить гиперприоры, смешивание и эффективный объём.",PENDING
+X01,ML100,BPMF,OUTPUT_CHECKED,factors.json,one_per_row_431,,,"Четыре шага Гиббса, усреднение трёх. Проверить гиперприоры, смешивание и эффективный объём.",PENDING
 X01,ML100,Bias,OUTPUT_CHECKED,ratings.json,one_per_row_431,,,Пользовательские и объектные смещения оценены последовательно. Проверить сходимость совместной цели.,PENDING
 X01,ML100,BiasedMF,OUTPUT_CHECKED,ratings.json,one_per_row_431,,,Шесть шагов с нормировкой ошибки. Проверить производные и остановку.,PENDING
-X01,ML100,CoClustering,OUTPUT_CHECKED,,one_per_row_431,,,Раздельная кластеризация двух осей. Проверить отличие от совместной оптимизации разбиений.,PENDING
-X01,ML100,GC-MC,OUTPUT_CHECKED,,one_per_row_431,,,Проверить граф по уровням рейтингов и отсутствие тестовых рёбер в энкодере.,PENDING
+X01,ML100,CoClustering,OUTPUT_CHECKED,factors.json,one_per_row_431,,,Раздельная кластеризация двух осей. Проверить отличие от совместной оптимизации разбиений.,PENDING
+X01,ML100,GC-MC,OUTPUT_CHECKED,factors.json,one_per_row_431,,,Проверить граф по уровням рейтингов и отсутствие тестовых рёбер в энкодере.,PENDING
 X01,ML100,GlobalMean,OUTPUT_CHECKED,ratings.json,one_per_row_431,,,Сверить среднее только по наблюдаемым обучающим рейтингам.,PENDING
 X01,ML100,ItemKNN-Means,OUTPUT_CHECKED,ratings.json,one_per_row_431,,,"Проверить транспонирование, центрирование по объекту и отрицательные сходства.",PENDING
-X01,ML100,NMF,OUTPUT_CHECKED,,one_per_row_431,,,"Пять мультипликативных шагов. Проверить маску пропусков, неотрицательность и убывание ошибки.",PENDING
+X01,ML100,NMF,OUTPUT_CHECKED,factors.json,one_per_row_431,,,"Пять мультипликативных шагов. Проверить маску пропусков, неотрицательность и убывание ошибки.",PENDING
 X01,ML100,SVD++,OUTPUT_CHECKED,ratings.json,one_per_row_431,,,"Проверить нормировку неявной истории, обновление Y и отсутствие скрытых оценок.",PENDING
 X01,ML100,SlopeOne,OUTPUT_CHECKED,ratings.json,one_per_row_431,,,Проверить знак отклонения и вес числа совместных оценок.,PENDING
 X01,ML100,UserKNN-Means,OUTPUT_CHECKED,ratings.json,one_per_row_431,,,"Проверить центрирование по пользователю, знаменатель и возврат среднего.",PENDING
-X01,ML20,BPMF,OUTPUT_CHECKED,,one_per_row_431,,,"Четыре шага Гиббса, усреднение трёх. Проверить гиперприоры, смешивание и эффективный объём.",PENDING
+X01,ML20,BPMF,OUTPUT_CHECKED,factors.json,one_per_row_431,,,"Четыре шага Гиббса, усреднение трёх. Проверить гиперприоры, смешивание и эффективный объём.",PENDING
 X01,ML20,Bias,OUTPUT_CHECKED,ratings.json,one_per_row_431,,,Пользовательские и объектные смещения оценены последовательно. Проверить сходимость совместной цели.,PENDING
 X01,ML20,BiasedMF,OUTPUT_CHECKED,ratings.json,one_per_row_431,,,Шесть шагов с нормировкой ошибки. Проверить производные и остановку.,PENDING
-X01,ML20,CoClustering,OUTPUT_CHECKED,,one_per_row_431,,,Раздельная кластеризация двух осей. Проверить отличие от совместной оптимизации разбиений.,PENDING
-X01,ML20,GC-MC,OUTPUT_CHECKED,,one_per_row_431,,,Проверить граф по уровням рейтингов и отсутствие тестовых рёбер в энкодере.,PENDING
+X01,ML20,CoClustering,OUTPUT_CHECKED,factors.json,one_per_row_431,,,Раздельная кластеризация двух осей. Проверить отличие от совместной оптимизации разбиений.,PENDING
+X01,ML20,GC-MC,OUTPUT_CHECKED,factors.json,one_per_row_431,,,Проверить граф по уровням рейтингов и отсутствие тестовых рёбер в энкодере.,PENDING
 X01,ML20,GlobalMean,OUTPUT_CHECKED,ratings.json,one_per_row_431,,,Сверить среднее только по наблюдаемым обучающим рейтингам.,PENDING
 X01,ML20,ItemKNN-Means,OUTPUT_CHECKED,ratings.json,one_per_row_431,,,"Проверить транспонирование, центрирование по объекту и отрицательные сходства.",PENDING
-X01,ML20,NMF,OUTPUT_CHECKED,,one_per_row_431,,,"Пять мультипликативных шагов. Проверить маску пропусков, неотрицательность и убывание ошибки.",PENDING
+X01,ML20,NMF,OUTPUT_CHECKED,factors.json,one_per_row_431,,,"Пять мультипликативных шагов. Проверить маску пропусков, неотрицательность и убывание ошибки.",PENDING
 X01,ML20,SVD++,OUTPUT_CHECKED,ratings.json,one_per_row_431,,,"Проверить нормировку неявной истории, обновление Y и отсутствие скрытых оценок.",PENDING
 X01,ML20,SlopeOne,OUTPUT_CHECKED,ratings.json,one_per_row_431,,,Проверить знак отклонения и вес числа совместных оценок.,PENDING
 X01,ML20,UserKNN-Means,OUTPUT_CHECKED,ratings.json,one_per_row_431,,,"Проверить центрирование по пользователю, знаменатель и возврат среднего.",PENDING

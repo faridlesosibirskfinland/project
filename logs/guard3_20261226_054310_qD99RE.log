@@ -1,0 +1,10 @@
+TASK=guard3 START=2026-12-26T05:43:10+03:00 LOG=logs/guard3_20261226_054310_qD99RE.log
+test_allowed_once_only (__main__.Migration.test_allowed_once_only) ... ok
+test_transaction_rejects_changes (__main__.Migration.test_transaction_rejects_changes) ... ok
+test_unknown_build_environment_or_scope (__main__.Migration.test_unknown_build_environment_or_scope) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.122s
+
+OK
+END=2026-12-26T05:43:11+03:00 STATUS=PASS EXIT=0

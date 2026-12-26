@@ -7,6 +7,9 @@
     "MAG_REAL/science/origins.json": "5485a7d223e7361c0441815813ca146515a9624823888cd38501cc6f85c0b8bb",
     "MAG_REAL/scripts/heldout.py": "7e6522d7d7700462cf11cd3fb9af5b9445a6fc3d4cb1b0f6365ef0c5328c8692",
     "MAG_REAL/scripts/ranking_core.py": "03b85143d668df4de5529bd060d48dda4e917a22cfc2ed1314f7b27074f080ec",
+    "MAG_REAL/science/content.json": "1d141c4ba4bbe4ce8c6a8ce2e86233bdfe43fcfb10793b95dc5175993e4ae664",
+    "MAG_REAL/science/factors.json": "1d9356780577db60a1bdd908996020cfc2b7e50f9dc7d62c16bbb7b791a49442",
+    "MAG_REAL/science/seq3.json": "95d8af657b2c8f9b47cb38c19fc97c835ae21b028f92d35999108e395cdf5095",
     "MAG_REAL/science/graph.json": "3335c89ecd827c1e7252534459ede0ed73908ee27be91a9adab5d930b5e49cdb",
     "MAG_REAL/science/ratings.json": "6d32541320830d1d7397fc00f06f24b1fdca31580215328bc0500e532e1d7d44",
     "MAG_REAL/science/prefix.json": "83906b61e189e1553e6c4ad7250cab57a0f2dd1a60b9cbbb16fbcc544a00bde2",
@@ -17,6 +20,7 @@
     "MAG_REAL/science/target.json": "d59c63ee2a29a7abdc8f2894735367bdb91b6942c04252c776f436fbd7b3fc4d",
     "MAG_REAL/science/contracts538.json": "89a14af273b3a9f5c895994ad3b45f00cf84ae448b06a671d04ad994af97ed9d",
     "MAG_REAL/scripts/bandit_core.py": "ffd4c1901548f6756397094bdc91391b412b465931c7fd5c4d9052130678882e",
+    "MAG_REAL/scripts/content_core.py": "8db1916b29dee5b188f6ff6bb2badd5c5d627453a53a02339b984d8f97ef7b3b",
     "MAG_REAL/scripts/explicit_core.py": "21b563dcfbcaa320b616ab590180a973c2f14d9be39dcc0a11f4e8de0e967d80",
     "MAG_REAL/scripts/graph_core.py": "68c74af11912b76fb2e07367d3f80b43d1added91bff52b76e5282fde8736675",
     "MAG_REAL/scripts/list_core.py": "313aa9d552699081509b4a2887f2c8c719b391c25def179bd828e30fbebd4f28",
@@ -24,7 +28,9 @@
     "MAG_REAL/scripts/playlist_core.py": "1f6bb21bab897f9726bd68dfd58205f3209eb875adcd037f87307397e8150f12",
     "MAG_REAL/scripts/policy_core.py": "9f7956c6ba3a39f7673c2b1d8b948aaafef5cf273a1ce2d932062d014f17d890",
     "MAG_REAL/scripts/prefix_core.py": "e9869df9e2034832a3ea3e43da73d123abe5a06e1c154deaedca1dbd0f47a604",
-    "MAG_REAL/scripts/target_core.py": "864cac9485a68915439f2138d5aeef7705344d42e6950a7d0597df3a6a0a8961"
+    "MAG_REAL/scripts/target_core.py": "864cac9485a68915439f2138d5aeef7705344d42e6950a7d0597df3a6a0a8961",
+    "MAG_REAL/scripts/factor_checks.py": "7e22c25324c2d30efa8458f7de3f5c644d542be6f6b3c19e3565cd7e6546a60a",
+    "MAG_REAL/scripts/sequence_checks.py": "b314d3ee05c2a8df13dd2d239842eb85e4d485ce87b1871ca694c4d7435d6f5b"
   },
   "cells": [
     {
@@ -163,7 +169,7 @@
       "task": "R01",
       "dataset": "AB",
       "method": "SLIM",
-      "component": null
+      "component": "factors.json"
     },
     {
       "task": "R01",
@@ -319,7 +325,7 @@
       "task": "R01",
       "dataset": "GO",
       "method": "SLIM",
-      "component": null
+      "component": "factors.json"
     },
     {
       "task": "R01",
@@ -475,7 +481,7 @@
       "task": "R01",
       "dataset": "ML1",
       "method": "SLIM",
-      "component": null
+      "component": "factors.json"
     },
     {
       "task": "R01",
@@ -631,7 +637,7 @@
       "task": "R01",
       "dataset": "ML20",
       "method": "SLIM",
-      "component": null
+      "component": "factors.json"
     },
     {
       "task": "R01",
@@ -787,7 +793,7 @@
       "task": "R01",
       "dataset": "OR",
       "method": "SLIM",
-      "component": null
+      "component": "factors.json"
     },
     {
       "task": "R01",
@@ -1009,7 +1015,7 @@
       "task": "R03",
       "dataset": "ML1",
       "method": "CF+CBF",
-      "component": null
+      "component": "content.json"
     },
     {
       "task": "R03",
@@ -1027,7 +1033,7 @@
       "task": "R03",
       "dataset": "ML1",
       "method": "LightFM",
-      "component": null
+      "component": "content.json"
     },
     {
       "task": "R03",
@@ -1039,13 +1045,13 @@
       "task": "R03",
       "dataset": "ML1",
       "method": "SwitchHybrid",
-      "component": null
+      "component": "content.json"
     },
     {
       "task": "R03",
       "dataset": "ML1",
       "method": "TFIDF-Cos",
-      "component": null
+      "component": "content.json"
     },
     {
       "task": "R03",
@@ -1057,7 +1063,7 @@
       "task": "R03",
       "dataset": "ML20",
       "method": "CF+CBF",
-      "component": null
+      "component": "content.json"
     },
     {
       "task": "R03",
@@ -1075,7 +1081,7 @@
       "task": "R03",
       "dataset": "ML20",
       "method": "LightFM",
-      "component": null
+      "component": "content.json"
     },
     {
       "task": "R03",
@@ -1087,13 +1093,13 @@
       "task": "R03",
       "dataset": "ML20",
       "method": "SwitchHybrid",
-      "component": null
+      "component": "content.json"
     },
     {
       "task": "R03",
       "dataset": "ML20",
       "method": "TFIDF-Cos",
-      "component": null
+      "component": "content.json"
     },
     {
       "task": "R04",
@@ -1105,7 +1111,7 @@
       "task": "R04",
       "dataset": "AB",
       "method": "CF+CBF",
-      "component": null
+      "component": "content.json"
     },
     {
       "task": "R04",
@@ -1117,7 +1123,7 @@
       "task": "R04",
       "dataset": "AB",
       "method": "LightFM",
-      "component": null
+      "component": "content.json"
     },
     {
       "task": "R04",
@@ -1129,7 +1135,7 @@
       "task": "R04",
       "dataset": "AB",
       "method": "TFIDF-Cos",
-      "component": null
+      "component": "content.json"
     },
     {
       "task": "R04",
@@ -1153,7 +1159,7 @@
       "task": "R04",
       "dataset": "AS",
       "method": "CF+CBF",
-      "component": null
+      "component": "content.json"
     },
     {
       "task": "R04",
@@ -1165,7 +1171,7 @@
       "task": "R04",
       "dataset": "AS",
       "method": "LightFM",
-      "component": null
+      "component": "content.json"
     },
     {
       "task": "R04",
@@ -1177,7 +1183,7 @@
       "task": "R04",
       "dataset": "AS",
       "method": "TFIDF-Cos",
-      "component": null
+      "component": "content.json"
     },
     {
       "task": "R04",
@@ -1201,7 +1207,7 @@
       "task": "R04",
       "dataset": "AZ",
       "method": "CF+CBF",
-      "component": null
+      "component": "content.json"
     },
     {
       "task": "R04",
@@ -1213,7 +1219,7 @@
       "task": "R04",
       "dataset": "AZ",
       "method": "LightFM",
-      "component": null
+      "component": "content.json"
     },
     {
       "task": "R04",
@@ -1225,7 +1231,7 @@
       "task": "R04",
       "dataset": "AZ",
       "method": "TFIDF-Cos",
-      "component": null
+      "component": "content.json"
     },
     {
       "task": "R04",
@@ -1243,7 +1249,7 @@
       "task": "R05",
       "dataset": "ML1",
       "method": "CohortPop",
-      "component": null
+      "component": "content.json"
     },
     {
       "task": "R05",
@@ -1255,7 +1261,7 @@
       "task": "R05",
       "dataset": "ML1",
       "method": "LightFM",
-      "component": null
+      "component": "content.json"
     },
     {
       "task": "R05",
@@ -1273,7 +1279,7 @@
       "task": "R05",
       "dataset": "ML100",
       "method": "CohortPop",
-      "component": null
+      "component": "content.json"
     },
     {
       "task": "R05",
@@ -1285,7 +1291,7 @@
       "task": "R05",
       "dataset": "ML100",
       "method": "LightFM",
-      "component": null
+      "component": "content.json"
     },
     {
       "task": "R05",
@@ -1309,7 +1315,7 @@
       "task": "R06",
       "dataset": "ML1",
       "method": "LightFM",
-      "component": null
+      "component": "content.json"
     },
     {
       "task": "R06",
@@ -1327,7 +1333,7 @@
       "task": "R06",
       "dataset": "ML1",
       "method": "SwitchHybrid",
-      "component": null
+      "component": "content.json"
     },
     {
       "task": "R06",
@@ -1345,7 +1351,7 @@
       "task": "R06",
       "dataset": "ML20",
       "method": "LightFM",
-      "component": null
+      "component": "content.json"
     },
     {
       "task": "R06",
@@ -1363,7 +1369,7 @@
       "task": "R06",
       "dataset": "ML20",
       "method": "SwitchHybrid",
-      "component": null
+      "component": "content.json"
     },
     {
       "task": "R06",
@@ -1375,25 +1381,25 @@
       "task": "R07",
       "dataset": "AB",
       "method": "BERT4Rec",
-      "component": null
+      "component": "seq3.json"
     },
     {
       "task": "R07",
       "dataset": "AB",
       "method": "BPR-MF",
-      "component": null
+      "component": "seq3.json"
     },
     {
       "task": "R07",
       "dataset": "AB",
       "method": "Caser",
-      "component": null
+      "component": "seq3.json"
     },
     {
       "task": "R07",
       "dataset": "AB",
       "method": "FPMC",
-      "component": null
+      "component": "seq3.json"
     },
     {
       "task": "R07",
@@ -1423,7 +1429,7 @@
       "task": "R07",
       "dataset": "AB",
       "method": "RepeatNet",
-      "component": null
+      "component": "seq3.json"
     },
     {
       "task": "R07",
@@ -1435,25 +1441,25 @@
       "task": "R07",
       "dataset": "AS",
       "method": "BERT4Rec",
-      "component": null
+      "component": "seq3.json"
     },
     {
       "task": "R07",
       "dataset": "AS",
       "method": "BPR-MF",
-      "component": null
+      "component": "seq3.json"
     },
     {
       "task": "R07",
       "dataset": "AS",
       "method": "Caser",
-      "component": null
+      "component": "seq3.json"
     },
     {
       "task": "R07",
       "dataset": "AS",
       "method": "FPMC",
-      "component": null
+      "component": "seq3.json"
     },
     {
       "task": "R07",
@@ -1483,7 +1489,7 @@
       "task": "R07",
       "dataset": "AS",
       "method": "RepeatNet",
-      "component": null
+      "component": "seq3.json"
     },
     {
       "task": "R07",
@@ -1495,25 +1501,25 @@
       "task": "R07",
       "dataset": "AT",
       "method": "BERT4Rec",
-      "component": null
+      "component": "seq3.json"
     },
     {
       "task": "R07",
       "dataset": "AT",
       "method": "BPR-MF",
-      "component": null
+      "component": "seq3.json"
     },
     {
       "task": "R07",
       "dataset": "AT",
       "method": "Caser",
-      "component": null
+      "component": "seq3.json"
     },
     {
       "task": "R07",
       "dataset": "AT",
       "method": "FPMC",
-      "component": null
+      "component": "seq3.json"
     },
     {
       "task": "R07",
@@ -1543,7 +1549,7 @@
       "task": "R07",
       "dataset": "AT",
       "method": "RepeatNet",
-      "component": null
+      "component": "seq3.json"
     },
     {
       "task": "R07",
@@ -1555,25 +1561,25 @@
       "task": "R07",
       "dataset": "ML1",
       "method": "BERT4Rec",
-      "component": null
+      "component": "seq3.json"
     },
     {
       "task": "R07",
       "dataset": "ML1",
       "method": "BPR-MF",
-      "component": null
+      "component": "seq3.json"
     },
     {
       "task": "R07",
       "dataset": "ML1",
       "method": "Caser",
-      "component": null
+      "component": "seq3.json"
     },
     {
       "task": "R07",
       "dataset": "ML1",
       "method": "FPMC",
-      "component": null
+      "component": "seq3.json"
     },
     {
       "task": "R07",
@@ -1603,7 +1609,7 @@
       "task": "R07",
       "dataset": "ML1",
       "method": "RepeatNet",
-      "component": null
+      "component": "seq3.json"
     },
     {
       "task": "R07",
@@ -1993,13 +1999,13 @@
       "task": "R12",
       "dataset": "GO",
       "method": "ContextPop",
-      "component": null
+      "component": "content.json"
     },
     {
       "task": "R12",
       "dataset": "GO",
       "method": "GeoPop",
-      "component": null
+      "component": "content.json"
     },
     {
       "task": "R12",
@@ -2029,13 +2035,13 @@
       "task": "R12",
       "dataset": "NY",
       "method": "ContextPop",
-      "component": null
+      "component": "content.json"
     },
     {
       "task": "R12",
       "dataset": "NY",
       "method": "GeoPop",
-      "component": null
+      "component": "content.json"
     },
     {
       "task": "R12",
@@ -2065,13 +2071,13 @@
       "task": "R12",
       "dataset": "TK",
       "method": "ContextPop",
-      "component": null
+      "component": "content.json"
     },
     {
       "task": "R12",
       "dataset": "TK",
       "method": "GeoPop",
-      "component": null
+      "component": "content.json"
     },
     {
       "task": "R12",
@@ -2593,7 +2599,7 @@
       "task": "R23",
       "dataset": "ML1",
       "method": "LightFM",
-      "component": null
+      "component": "content.json"
     },
     {
       "task": "R23",
@@ -2665,7 +2671,7 @@
       "task": "R23",
       "dataset": "ML20",
       "method": "LightFM",
-      "component": null
+      "component": "content.json"
     },
     {
       "task": "R23",
@@ -2707,7 +2713,7 @@
       "task": "X01",
       "dataset": "ML1",
       "method": "BPMF",
-      "component": null
+      "component": "factors.json"
     },
     {
       "task": "X01",
@@ -2725,13 +2731,13 @@
       "task": "X01",
       "dataset": "ML1",
       "method": "CoClustering",
-      "component": null
+      "component": "factors.json"
     },
     {
       "task": "X01",
       "dataset": "ML1",
       "method": "GC-MC",
-      "component": null
+      "component": "factors.json"
     },
     {
       "task": "X01",
@@ -2749,7 +2755,7 @@
       "task": "X01",
       "dataset": "ML1",
       "method": "NMF",
-      "component": null
+      "component": "factors.json"
     },
     {
       "task": "X01",
@@ -2773,7 +2779,7 @@
       "task": "X01",
       "dataset": "ML100",
       "method": "BPMF",
-      "component": null
+      "component": "factors.json"
     },
     {
       "task": "X01",
@@ -2791,13 +2797,13 @@
       "task": "X01",
       "dataset": "ML100",
       "method": "CoClustering",
-      "component": null
+      "component": "factors.json"
     },
     {
       "task": "X01",
       "dataset": "ML100",
       "method": "GC-MC",
-      "component": null
+      "component": "factors.json"
     },
     {
       "task": "X01",
@@ -2815,7 +2821,7 @@
       "task": "X01",
       "dataset": "ML100",
       "method": "NMF",
-      "component": null
+      "component": "factors.json"
     },
     {
       "task": "X01",
@@ -2839,7 +2845,7 @@
       "task": "X01",
       "dataset": "ML20",
       "method": "BPMF",
-      "component": null
+      "component": "factors.json"
     },
     {
       "task": "X01",
@@ -2857,13 +2863,13 @@
       "task": "X01",
       "dataset": "ML20",
       "method": "CoClustering",
-      "component": null
+      "component": "factors.json"
     },
     {
       "task": "X01",
       "dataset": "ML20",
       "method": "GC-MC",
-      "component": null
+      "component": "factors.json"
     },
     {
       "task": "X01",
@@ -2881,7 +2887,7 @@
       "task": "X01",
       "dataset": "ML20",
       "method": "NMF",
-      "component": null
+      "component": "factors.json"
     },
     {
       "task": "X01",

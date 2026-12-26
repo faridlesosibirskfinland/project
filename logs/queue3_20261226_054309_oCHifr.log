@@ -1,0 +1,11 @@
+TASK=queue3 START=2026-12-26T05:43:09+03:00 LOG=logs/queue3_20261226_054309_oCHifr.log
+THESIS 2026-12-26T05:43:09+03:00 2eeb579673f14ce79fc2658c5bb1e286 0 split · R01 · AB
+THESIS_END 2026-12-26T05:43:09+03:00 2eeb579673f14ce79fc2658c5bb1e286 PAUSED
+THESIS 2026-12-26T05:43:09+03:00 2eeb579673f14ce79fc2658c5bb1e286 1 split · R01 · GO
+THESIS_END 2026-12-26T05:43:09+03:00 2eeb579673f14ce79fc2658c5bb1e286 STOPPED
+PASS 1214 planned operations, gate 0 and 121, no release, pause, reopen, resume, stop, corruption rejected; test markers only
+PASS deleted final step rejected
+THESIS 2026-12-26T05:43:09+03:00 a8be54b5381a4d90b0b5b6379d9431bd 0 split · R01 · AB
+THESIS_END 2026-12-26T05:43:09+03:00 a8be54b5381a4d90b0b5b6379d9431bd STOPPED
+PASS mid-step cancellation and 1214 committed markers, same id
+END=2026-12-26T05:43:10+03:00 STATUS=PASS EXIT=0

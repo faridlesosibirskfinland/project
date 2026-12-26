@@ -1,0 +1,3 @@
+TASK=online9 START=2026-12-26T07:59:43+03:00 LOG=logs/online9_20261226_075943_nrYzpi.log
+DDPG FIXTURE_ONLY 72 steps 12 episodes stop 31 replay exact. X08 not qualified.
+END=2026-12-26T07:59:49+03:00 STATUS=PASS EXIT=0

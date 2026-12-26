@@ -252,6 +252,18 @@ def predict_catalog(path, events, cut, method, params, k, stop):
     events = list(events)
     need(k > 0 and all(row[0] < cut for row in events), "FUTURE_TRAIN")
     users, items, x, history = prepare(events, cut)
+    optional = method in {"NeuMF", "RecVAE", "DiffRec", "NGCF"}
+    extra = b""
+    if optional:
+        from importlib.metadata import version
+
+        extra = b"".join(
+            Path(__file__).with_name(n).read_bytes()
+            for n in ("library_engine.py", "library_catalog.py")
+        )
+        extra += encode(
+            [version(n) for n in ("recbole", "torch", "scipy", "numpy", "pandas")]
+        ).encode()
     signature = digest(
         [
             events,
@@ -262,6 +274,7 @@ def predict_catalog(path, events, cut, method, params, k, stop):
             hashlib.sha256(
                 Path(__file__).with_name("ranking_core.py").read_bytes()
                 + Path(__file__).read_bytes()
+                + extra
             ).hexdigest(),
         ]
     )
@@ -287,25 +300,32 @@ def predict_catalog(path, events, cut, method, params, k, stop):
             return rows
         if stop():
             raise InterruptedError()
-        score = fit(method, x, stop=stop, **params)
-        for i in range(n, len(users)):
-            if stop():
-                raise InterruptedError()
-            seen = history.getrow(i).indices
-            ids = top(score(i), seen, k)
-            row = [users[i], [items[j] for j in ids]]
-            payload = encode(row)
-            with db:
-                db.execute(
-                    "insert into predictions values(?,?,?)",
-                    (i, payload, digest([sig, i, payload])),
-                )
-                need(
+        if optional:
+            from library_catalog import scorer
+
+            ctx = scorer(path, signature, method, x, stop, **params)
+        else:
+            ctx = contextlib.nullcontext(fit(method, x, stop=stop, **params))
+        with ctx as score:
+            for i in range(n, len(users)):
+                if stop():
+                    raise InterruptedError()
+                seen = history.getrow(i).indices
+                ids = top(score(i), seen, k)
+                row = [users[i], [items[j] for j in ids]]
+                payload = encode(row)
+                with db:
                     db.execute(
-                        "update checkpoint set done=? where id=1 and done=?", (i + 1, i)
-                    ).rowcount
-                    == 1,
-                    "WRITER",
-                )
-            rows.append(row)
-        return rows
+                        "insert into predictions values(?,?,?)",
+                        (i, payload, digest([sig, i, payload])),
+                    )
+                    need(
+                        db.execute(
+                            "update checkpoint set done=? where id=1 and done=?",
+                            (i + 1, i),
+                        ).rowcount
+                        == 1,
+                        "WRITER",
+                    )
+                rows.append(row)
+            return rows

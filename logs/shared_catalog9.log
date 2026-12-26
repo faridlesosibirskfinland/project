@@ -1,0 +1,10 @@
+TASK=catalog9 START=2026-12-26T08:01:29+03:00 LOG=logs/catalog9_20261226_080129_ah2gFj.log
+PASS R01 FIXTURE ONLY NeuMF 24
+<environment>/lib/python3.12/site-packages/recbole/model/general_recommender/ngcf.py:125: UserWarning: torch.sparse.SparseTensor(indices, values, shape, *, device=) is deprecated.  Please use torch.sparse_coo_tensor(indices, values, shape, dtype=, device=). (Triggered internally at /pytorch/torch/csrc/utils/tensor_new.cpp:653.)
+  SparseL = torch.sparse.FloatTensor(i, data, torch.Size(L.shape))
+<environment>/lib/python3.12/site-packages/recbole/model/general_recommender/ngcf.py:137: UserWarning: torch.sparse.SparseTensor(indices, values, *, device=) is deprecated.  Please use torch.sparse_coo_tensor(indices, values, dtype=, device=). (Triggered internally at /pytorch/torch/csrc/utils/tensor_new.cpp:641.)
+  return torch.sparse.FloatTensor(i, val)
+PASS R01 FIXTURE ONLY NGCF 24
+PASS R01 FIXTURE ONLY DiffRec 24
+PASS R01 FIXTURE ONLY RecVAE 24
+END=2026-12-26T08:01:36+03:00 STATUS=PASS EXIT=0

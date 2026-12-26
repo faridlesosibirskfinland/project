@@ -1,0 +1,32 @@
+TASK=final9 START=2026-12-26T08:00:29+03:00 LOG=logs/final9_20261226_080029_OPLg3Z.log
+PROFILE AV
+PASS DCN-V2 1024 (4,) 5da487e3494c232cc88b2fd18c419bcc732305ae4800422d427cc911683672c4 resume_max_abs 0.0
+PROFILE CR
+PASS DCN-V2 1024 (4,) 5da487e3494c232cc88b2fd18c419bcc732305ae4800422d427cc911683672c4 resume_max_abs 0.0
+PROFILE KL
+PASS CKE 924 (4, 717) 06ebbe1c9bb13be5df64f70e1cab61bce88f48ec74db6033ecc94fcc4eace700 resume_max_abs 0.0
+<environment>/lib/python3.12/site-packages/recbole/model/knowledge_aware_recommender/kgat.py:300: UserWarning: torch.sparse.SparseTensor(indices, values, shape, *, device=) is deprecated.  Please use torch.sparse_coo_tensor(indices, values, shape, dtype=, device=). (Triggered internally at /pytorch/torch/csrc/utils/tensor_new.cpp:653.)
+  A_in = torch.sparse.FloatTensor(indices, kg_score, self.matrix_size).cpu()
+PASS KGAT 924 (4, 717) aa387aebd80892968cdd3792e5895a1a30deabf69c98f5ca8933c93311d99577 resume_max_abs 0.0
+PASS KGCN 924 (4, 717) 26dcd98e017f14e7cc6f876a5ff2050c8ccf9279e0bcdb6898af37731c82f1f7 resume_max_abs 0.0
+PASS RippleNet 924 (4, 717) 72ca894475a61c7a8ff882360dcd53a977e691882e7f77c452dc96187664330a resume_max_abs 0.0
+PROFILE ML1
+PASS BERT4Rec 3901 (4, 1291) d7136bee1b5e20c10766f4f3c5d0281859ccaf06c3ff77be5ec0ecfbae2a5c82 resume_max_abs 0.0
+PASS Caser 3901 (4, 1291) ba8746d4c325e7d2031e756fc2f7051530b00ad1ea17c0854b4c2004ce14e1b9 resume_max_abs 0.0
+Max value of user's history interaction records has reached 23.606811145510836% of the total.
+Max value of user's history interaction records has reached 23.606811145510836% of the total.
+PASS DiffRec 3951 (4, 1291) effcf2e8cb54d96734be7ab021d04bb467c69ac44827e4407bd2dd89000c5ffa resume_max_abs 0.0
+<environment>/lib/python3.12/site-packages/recbole/model/general_recommender/ngcf.py:137: UserWarning: torch.sparse.SparseTensor(indices, values, *, device=) is deprecated.  Please use torch.sparse_coo_tensor(indices, values, dtype=, device=). (Triggered internally at /pytorch/torch/csrc/utils/tensor_new.cpp:641.)
+  return torch.sparse.FloatTensor(i, val)
+PASS NGCF 3951 (4, 1291) c121385d4d6cf46cd8115e23a3276daea129c18f15427bc451e7e6cee723a13d resume_max_abs 0.0
+PASS mid-epoch cancellation, damaged and partial snapshots rejected
+PASS NeuMF 3951 (4, 1291) f247040256ec9824cf4df052f1dc2c002fb9e918dc5fae8d4b4b0292cd1eb7a4 resume_max_abs 0.0
+Max value of user's history interaction records has reached 23.606811145510836% of the total.
+Max value of user's history interaction records has reached 23.606811145510836% of the total.
+PASS RecVAE 3951 (4, 1291) 270a7ff2ef63a8d90b3c2e441d2ddb0c8fb065907e4a90342981fb80b93615f0 resume_max_abs 0.0
+PASS RepeatNet 3901 (4, 1291) fb1e508bdc502c7e521c08708e1544f4df0d15937a031f0c8ec56a45998cfa5c resume_max_abs 0.0
+PASS SASRec 3901 (4, 1291) 2e62bda44f1972116d4f33c3753b43c05f87b7477ed26b6fa9e8b171ce8866e5 resume_max_abs 0.0
+PROFILE DG
+PASS NARM 5721 (4, 4181) 885d3e497a162019353858427d79a1a286aff04b5b543812c0291028bd0e7961 resume_max_abs 0.0
+PASS SR-GNN 5721 (4, 4181) 9015c5ccee99c14e9684974cd36875f8f8d0d7a38a843c9243c3a0d8f6b53366 resume_max_abs 0.0
+END=2026-12-26T08:02:48+03:00 STATUS=PASS EXIT=0

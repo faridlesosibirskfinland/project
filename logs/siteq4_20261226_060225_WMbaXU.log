@@ -1,0 +1,11 @@
+TASK=siteq4 START=2026-12-26T06:02:25+03:00 LOG=logs/siteq4_20261226_060225_WMbaXU.log
+TASK=MAG_WEB START=2026-12-26T06:02:27+03:00 LOG=logs/mag_windows_web_20261226_060227_66ea75df.log
+TASK=SITE_REAL START=2026-12-26T06:02:27+03:00 LOG=logs/site_real_20261226_060227_c0abbe97.log
+LIBS {'numpy': '2.5.5', 'scipy': '1.18.1', 'torch': '2.8.0+cpu', 'lightgbm': '4.6.0', 'pyarrow': '25.0.1'}
+KS BLOCKED MISSING_KS
+Запуск ВКР закрыт до научного допуска всех 122 методов и проверки всех 538 сочетаний
+Запуск ВКР закрыт до научного допуска всех 122 методов и проверки всех 538 сочетаний
+PASS 122 rows, search, server denial start/resume, ZIP, navigation
+END=2026-12-26T06:02:32+03:00 STATUS=PASS EXIT=0
+END=2026-12-26T06:02:32+03:00 STATUS=PASS EXIT=0
+END=2026-12-26T06:02:34+03:00 STATUS=PASS EXIT=0

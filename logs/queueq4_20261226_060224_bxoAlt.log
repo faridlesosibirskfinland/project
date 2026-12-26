@@ -1,0 +1,11 @@
+TASK=queueq4 START=2026-12-26T06:02:24+03:00 LOG=logs/queueq4_20261226_060224_bxoAlt.log
+THESIS 2026-12-26T06:02:25+03:00 3f5eb3497b884dabb1567975b45b1c40 0 split · R01 · AB
+THESIS_END 2026-12-26T06:02:25+03:00 3f5eb3497b884dabb1567975b45b1c40 PAUSED
+THESIS 2026-12-26T06:02:25+03:00 3f5eb3497b884dabb1567975b45b1c40 1 split · R01 · GO
+THESIS_END 2026-12-26T06:02:25+03:00 3f5eb3497b884dabb1567975b45b1c40 STOPPED
+PASS 1214 planned operations, gate 0 and 121, no release, pause, reopen, resume, stop, corruption rejected; test markers only
+PASS deleted final step rejected
+THESIS 2026-12-26T06:02:25+03:00 41095b1087e940beb35972bae1f39b1b 0 split · R01 · AB
+THESIS_END 2026-12-26T06:02:25+03:00 41095b1087e940beb35972bae1f39b1b STOPPED
+PASS mid-step cancellation and 1214 committed markers, same id
+END=2026-12-26T06:02:25+03:00 STATUS=PASS EXIT=0

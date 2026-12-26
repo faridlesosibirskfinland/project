@@ -54,6 +54,16 @@
   }catch(e){el('Why').textContent=e.message;for(let k of ['Start','Resume','Pause','Stop'])el(k).disabled=true}finally{busy=false}
  }
  for(let k of ['Start','Resume','Pause','Stop'])el(k).onclick=()=>refresh(k.toLowerCase());
+ el('KS').onclick=async()=>{
+  const b=el('KS'),a=el('SaveKS'),r=el('KSResult');
+  b.disabled=true;a.hidden=true;r.textContent='Проверяю локальные данные…';
+  try{
+   const z=await api('thesis',{action:'check_ks'});
+   if(a.href)URL.revokeObjectURL(a.href);
+   a.href=URL.createObjectURL(new Blob([JSON.stringify(z,null,2)],{type:'application/json'}));a.download=z.log;a.hidden=false;
+   r.textContent=z.status==='COMPONENT_ONLY'?'Проверены обе формулы на переходах KuaiSim. Научный допуск не изменился.':('Проверка не завершена. '+z.reason+' · Проверьте KS.gz и data/verified52/KS. Скачайте JSON для разбора.');
+  }catch(e){r.textContent=e.message}finally{b.disabled=false}
+ };
  el('Find').oninput=el('Filter').onchange=show;
  document.querySelector('[data-go="thesis"]').addEventListener('click',()=>refresh());
  setInterval(()=>{if(!document.getElementById('thesis').hidden)refresh()},3500)

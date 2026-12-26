@@ -93,7 +93,13 @@ def main():
                         if p == "/api/thesis":
                             if real.busy() or jobs.snapshot()["running"]:
                                 raise Rejected("Завершите техническую операцию.")
-                            return self.send(study.command(json.loads(self.rfile.read(n))),202)
+                            request=json.loads(self.rfile.read(n))
+                            if request=={"action":"check_ks"}:
+                                if study.busy():
+                                    raise Rejected("Завершите научную операцию.")
+                                from ks_checks import local
+                                return self.send(local(ROOT))
+                            return self.send(study.command(request),202)
                         if study.busy():
                             raise Rejected("Остановите научную серию.")
                         return self.send(real.act(json.loads(self.rfile.read(n))), 202)

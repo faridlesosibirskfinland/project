@@ -30,7 +30,9 @@ for fn in ["blind.json", "coreq.json"]:
         joined[key] = fn
 assert len(joined) == 60 and len(set(k[2] for k in joined)) == 23
 extra = [
-    "content.json", "factors.json", "seq3.json",
+    "content.json",
+    "factors.json",
+    "seq3.json",
     "graph.json",
     "ratings.json",
     "prefix.json",
@@ -50,6 +52,35 @@ calls = load("contracts538.json")
 contracts = {(r["task"], r["profile"], r["method"]): r for r in calls}
 assert len(calls) == 538 and set(contracts) == keys
 assert all("error" not in r and len(r["output"]) == 64 for r in calls)
+
+
+def by_key(rows):
+    indexed = {(r["task"], r["profile"], r["method"]): r for r in rows}
+    assert len(indexed) == len(rows)
+    return indexed
+
+
+audit = by_key(load("q4_audit.json"))
+fix = by_key(load("q4_corrected.json"))
+assert set(audit) == keys - set(joined) == set(map(tuple, load("q4_scope.json")))
+assert len(audit) == 98 and len(fix) == 22 and fix.keys() <= audit.keys()
+for key, r in audit.items():
+    if r["status"] == "INPUT_MISSING":
+        assert key[:2] == ("X08", "KS")
+        continue
+    assert r["input"] == contracts[key]["input"] and len(r["output"]) == 64
+    if r["output"] != contracts[key]["output"]:
+        print("CHANGED_BYTES", key)
+    if r["status"] in ("RANKING_ONLY", "PROTOTYPE_ONLY"):
+        continue
+    if key in fix:
+        assert fix[key]["check"] and fix[key]["check"] != "COLLISION_SUFFIX_ONLY"
+        joined[key] = "q4_corrected.json"
+    elif r["status"] == "REPLAY" and r.get("check"):
+        joined[key] = "q4_audit.json"
+    else:
+        raise ValueError(key)
+extra += ["q4_scope.json", "q4_audit.json", "q4_corrected.json", "q4_sources.json"]
 assert len(load("origins.json")) == 8
 for d, r in load("windows.json").items():
     assert 0 < r["validation"]["eligible"] <= r["validation"]["active_positive"]

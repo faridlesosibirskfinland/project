@@ -59,6 +59,7 @@ def compatible_release(old, current):
     if expected.get("to") != current["code"]:
         return False
     approved = {
+        "570e86ceb78feef7be0082b4c7b91ff82ff2d63d8263adc5d3419ce61df8f928",
         "a51ad5b9a375485e6ccfb876758aa1d8c0a1e0706d209bf27595ac64caf0454b",
         "725a245dc1f341fe426cf22f010d20edcf235995e405216007e752bc4db46ec4",
         "4c38027ee0c42d6b4b2d886ea815bd85339fa97ad431ace6a7015d43f42f0265",

@@ -18,9 +18,14 @@
     "MAG_REAL/science/neural.json": "a45acbc4c0477358735c16a918eb35a2f4a3349d71ecc06cf394cb52334cc794",
     "MAG_REAL/science/bandit.json": "63483d896be30d32ae9d035e402cf90d51c6a91d0f211fc1ce9326fb84bfe41d",
     "MAG_REAL/science/target.json": "d59c63ee2a29a7abdc8f2894735367bdb91b6942c04252c776f436fbd7b3fc4d",
+    "MAG_REAL/science/q4_scope.json": "0e4f8481954a5342c50a7af742f21e0419efed3b65effc49349af16f2362dd1b",
+    "MAG_REAL/science/q4_audit.json": "8c7482a86b0dcb966f6e661b33a772d9598b513f3fe3796fabbe1d1c4968c9c8",
+    "MAG_REAL/science/q4_corrected.json": "87421f6fb2a555600b5c11ca4cf7869954bc9c740c4a73a5dea5a89ff7f860b8",
+    "MAG_REAL/science/q4_sources.json": "eed5c1ba1f772134c413cd58c98a75ce873bc79092aa411c6b21a655c6ee6b50",
     "MAG_REAL/science/contracts538.json": "89a14af273b3a9f5c895994ad3b45f00cf84ae448b06a671d04ad994af97ed9d",
     "MAG_REAL/scripts/bandit_core.py": "ffd4c1901548f6756397094bdc91391b412b465931c7fd5c4d9052130678882e",
     "MAG_REAL/scripts/content_core.py": "8db1916b29dee5b188f6ff6bb2badd5c5d627453a53a02339b984d8f97ef7b3b",
+    "MAG_REAL/scripts/executor_core.py": "722cec13f522dbfebe59f4f154dae54c65b7644e37afd57174cfe0838399b152",
     "MAG_REAL/scripts/explicit_core.py": "21b563dcfbcaa320b616ab590180a973c2f14d9be39dcc0a11f4e8de0e967d80",
     "MAG_REAL/scripts/graph_core.py": "68c74af11912b76fb2e07367d3f80b43d1added91bff52b76e5282fde8736675",
     "MAG_REAL/scripts/list_core.py": "313aa9d552699081509b4a2887f2c8c719b391c25def179bd828e30fbebd4f28",
@@ -28,8 +33,10 @@
     "MAG_REAL/scripts/playlist_core.py": "1f6bb21bab897f9726bd68dfd58205f3209eb875adcd037f87307397e8150f12",
     "MAG_REAL/scripts/policy_core.py": "9f7956c6ba3a39f7673c2b1d8b948aaafef5cf273a1ce2d932062d014f17d890",
     "MAG_REAL/scripts/prefix_core.py": "e9869df9e2034832a3ea3e43da73d123abe5a06e1c154deaedca1dbd0f47a604",
+    "MAG_REAL/scripts/research_core.py": "1819565c1e4c7d0f150bc682c1554c02ba622d2fdb6fcdc7b423f7ba74b61757",
     "MAG_REAL/scripts/target_core.py": "864cac9485a68915439f2138d5aeef7705344d42e6950a7d0597df3a6a0a8961",
     "MAG_REAL/scripts/factor_checks.py": "7e22c25324c2d30efa8458f7de3f5c644d542be6f6b3c19e3565cd7e6546a60a",
+    "MAG_REAL/scripts/ks_checks.py": "f01f43fb9c08cb469c00d94e008f6aeee81f3a22994ce3657ad1274b98e85589",
     "MAG_REAL/scripts/sequence_checks.py": "b314d3ee05c2a8df13dd2d239842eb85e4d485ce87b1871ca694c4d7435d6f5b"
   },
   "cells": [
@@ -49,7 +56,7 @@
       "task": "R01",
       "dataset": "AB",
       "method": "DiffRec",
-      "component": null
+      "component": "q4_corrected.json"
     },
     {
       "task": "R01",
@@ -61,7 +68,7 @@
       "task": "R01",
       "dataset": "AB",
       "method": "IRGAN",
-      "component": null
+      "component": "q4_audit.json"
     },
     {
       "task": "R01",
@@ -115,7 +122,7 @@
       "task": "R01",
       "dataset": "AB",
       "method": "NGCF",
-      "component": null
+      "component": "q4_corrected.json"
     },
     {
       "task": "R01",
@@ -151,7 +158,7 @@
       "task": "R01",
       "dataset": "AB",
       "method": "RecVAE",
-      "component": null
+      "component": "q4_audit.json"
     },
     {
       "task": "R01",
@@ -163,7 +170,7 @@
       "task": "R01",
       "dataset": "AB",
       "method": "SGL",
-      "component": null
+      "component": "q4_audit.json"
     },
     {
       "task": "R01",
@@ -175,7 +182,7 @@
       "task": "R01",
       "dataset": "AB",
       "method": "Two-Tower",
-      "component": null
+      "component": "q4_audit.json"
     },
     {
       "task": "R01",
@@ -205,7 +212,7 @@
       "task": "R01",
       "dataset": "GO",
       "method": "DiffRec",
-      "component": null
+      "component": "q4_corrected.json"
     },
     {
       "task": "R01",
@@ -217,7 +224,7 @@
       "task": "R01",
       "dataset": "GO",
       "method": "IRGAN",
-      "component": null
+      "component": "q4_audit.json"
     },
     {
       "task": "R01",
@@ -271,7 +278,7 @@
       "task": "R01",
       "dataset": "GO",
       "method": "NGCF",
-      "component": null
+      "component": "q4_corrected.json"
     },
     {
       "task": "R01",
@@ -307,7 +314,7 @@
       "task": "R01",
       "dataset": "GO",
       "method": "RecVAE",
-      "component": null
+      "component": "q4_audit.json"
     },
     {
       "task": "R01",
@@ -319,7 +326,7 @@
       "task": "R01",
       "dataset": "GO",
       "method": "SGL",
-      "component": null
+      "component": "q4_audit.json"
     },
     {
       "task": "R01",
@@ -331,7 +338,7 @@
       "task": "R01",
       "dataset": "GO",
       "method": "Two-Tower",
-      "component": null
+      "component": "q4_audit.json"
     },
     {
       "task": "R01",
@@ -361,7 +368,7 @@
       "task": "R01",
       "dataset": "ML1",
       "method": "DiffRec",
-      "component": null
+      "component": "q4_corrected.json"
     },
     {
       "task": "R01",
@@ -373,7 +380,7 @@
       "task": "R01",
       "dataset": "ML1",
       "method": "IRGAN",
-      "component": null
+      "component": "q4_audit.json"
     },
     {
       "task": "R01",
@@ -427,7 +434,7 @@
       "task": "R01",
       "dataset": "ML1",
       "method": "NGCF",
-      "component": null
+      "component": "q4_corrected.json"
     },
     {
       "task": "R01",
@@ -463,7 +470,7 @@
       "task": "R01",
       "dataset": "ML1",
       "method": "RecVAE",
-      "component": null
+      "component": "q4_audit.json"
     },
     {
       "task": "R01",
@@ -475,7 +482,7 @@
       "task": "R01",
       "dataset": "ML1",
       "method": "SGL",
-      "component": null
+      "component": "q4_audit.json"
     },
     {
       "task": "R01",
@@ -487,7 +494,7 @@
       "task": "R01",
       "dataset": "ML1",
       "method": "Two-Tower",
-      "component": null
+      "component": "q4_audit.json"
     },
     {
       "task": "R01",
@@ -517,7 +524,7 @@
       "task": "R01",
       "dataset": "ML20",
       "method": "DiffRec",
-      "component": null
+      "component": "q4_corrected.json"
     },
     {
       "task": "R01",
@@ -529,7 +536,7 @@
       "task": "R01",
       "dataset": "ML20",
       "method": "IRGAN",
-      "component": null
+      "component": "q4_audit.json"
     },
     {
       "task": "R01",
@@ -583,7 +590,7 @@
       "task": "R01",
       "dataset": "ML20",
       "method": "NGCF",
-      "component": null
+      "component": "q4_corrected.json"
     },
     {
       "task": "R01",
@@ -619,7 +626,7 @@
       "task": "R01",
       "dataset": "ML20",
       "method": "RecVAE",
-      "component": null
+      "component": "q4_audit.json"
     },
     {
       "task": "R01",
@@ -631,7 +638,7 @@
       "task": "R01",
       "dataset": "ML20",
       "method": "SGL",
-      "component": null
+      "component": "q4_audit.json"
     },
     {
       "task": "R01",
@@ -643,7 +650,7 @@
       "task": "R01",
       "dataset": "ML20",
       "method": "Two-Tower",
-      "component": null
+      "component": "q4_audit.json"
     },
     {
       "task": "R01",
@@ -673,7 +680,7 @@
       "task": "R01",
       "dataset": "OR",
       "method": "DiffRec",
-      "component": null
+      "component": "q4_corrected.json"
     },
     {
       "task": "R01",
@@ -685,7 +692,7 @@
       "task": "R01",
       "dataset": "OR",
       "method": "IRGAN",
-      "component": null
+      "component": "q4_audit.json"
     },
     {
       "task": "R01",
@@ -739,7 +746,7 @@
       "task": "R01",
       "dataset": "OR",
       "method": "NGCF",
-      "component": null
+      "component": "q4_corrected.json"
     },
     {
       "task": "R01",
@@ -775,7 +782,7 @@
       "task": "R01",
       "dataset": "OR",
       "method": "RecVAE",
-      "component": null
+      "component": "q4_audit.json"
     },
     {
       "task": "R01",
@@ -787,7 +794,7 @@
       "task": "R01",
       "dataset": "OR",
       "method": "SGL",
-      "component": null
+      "component": "q4_audit.json"
     },
     {
       "task": "R01",
@@ -799,7 +806,7 @@
       "task": "R01",
       "dataset": "OR",
       "method": "Two-Tower",
-      "component": null
+      "component": "q4_audit.json"
     },
     {
       "task": "R01",
@@ -1141,13 +1148,13 @@
       "task": "R04",
       "dataset": "AB",
       "method": "TextEncoder-Cos",
-      "component": null
+      "component": "q4_audit.json"
     },
     {
       "task": "R04",
       "dataset": "AB",
       "method": "Two-Tower",
-      "component": null
+      "component": "q4_audit.json"
     },
     {
       "task": "R04",
@@ -1189,13 +1196,13 @@
       "task": "R04",
       "dataset": "AS",
       "method": "TextEncoder-Cos",
-      "component": null
+      "component": "q4_audit.json"
     },
     {
       "task": "R04",
       "dataset": "AS",
       "method": "Two-Tower",
-      "component": null
+      "component": "q4_audit.json"
     },
     {
       "task": "R04",
@@ -1237,13 +1244,13 @@
       "task": "R04",
       "dataset": "AZ",
       "method": "TextEncoder-Cos",
-      "component": null
+      "component": "q4_audit.json"
     },
     {
       "task": "R04",
       "dataset": "AZ",
       "method": "Two-Tower",
-      "component": null
+      "component": "q4_audit.json"
     },
     {
       "task": "R05",
@@ -1255,7 +1262,7 @@
       "task": "R05",
       "dataset": "ML1",
       "method": "DemoFM",
-      "component": null
+      "component": "q4_audit.json"
     },
     {
       "task": "R05",
@@ -1285,7 +1292,7 @@
       "task": "R05",
       "dataset": "ML100",
       "method": "DemoFM",
-      "component": null
+      "component": "q4_audit.json"
     },
     {
       "task": "R05",
@@ -1339,7 +1346,7 @@
       "task": "R06",
       "dataset": "ML1",
       "method": "Two-Tower",
-      "component": null
+      "component": "q4_audit.json"
     },
     {
       "task": "R06",
@@ -1375,7 +1382,7 @@
       "task": "R06",
       "dataset": "ML20",
       "method": "Two-Tower",
-      "component": null
+      "component": "q4_audit.json"
     },
     {
       "task": "R07",
@@ -1735,7 +1742,7 @@
       "task": "R09",
       "dataset": "DG",
       "method": "NARM",
-      "component": null
+      "component": "q4_audit.json"
     },
     {
       "task": "R09",
@@ -1753,7 +1760,7 @@
       "task": "R09",
       "dataset": "DG",
       "method": "SR-GNN",
-      "component": null
+      "component": "q4_audit.json"
     },
     {
       "task": "R09",
@@ -1789,7 +1796,7 @@
       "task": "R09",
       "dataset": "YC",
       "method": "NARM",
-      "component": null
+      "component": "q4_audit.json"
     },
     {
       "task": "R09",
@@ -1807,7 +1814,7 @@
       "task": "R09",
       "dataset": "YC",
       "method": "SR-GNN",
-      "component": null
+      "component": "q4_audit.json"
     },
     {
       "task": "R09",
@@ -1819,7 +1826,7 @@
       "task": "R10",
       "dataset": "IC",
       "method": "DREAM",
-      "component": null
+      "component": "q4_audit.json"
     },
     {
       "task": "R10",
@@ -1855,7 +1862,7 @@
       "task": "R10",
       "dataset": "OR",
       "method": "DREAM",
-      "component": null
+      "component": "q4_audit.json"
     },
     {
       "task": "R10",
@@ -1891,7 +1898,7 @@
       "task": "R10",
       "dataset": "TF",
       "method": "DREAM",
-      "component": null
+      "component": "q4_audit.json"
     },
     {
       "task": "R10",
@@ -2029,7 +2036,7 @@
       "task": "R12",
       "dataset": "GO",
       "method": "STAN",
-      "component": null
+      "component": "q4_corrected.json"
     },
     {
       "task": "R12",
@@ -2065,7 +2072,7 @@
       "task": "R12",
       "dataset": "NY",
       "method": "STAN",
-      "component": null
+      "component": "q4_corrected.json"
     },
     {
       "task": "R12",
@@ -2101,13 +2108,13 @@
       "task": "R12",
       "dataset": "TK",
       "method": "STAN",
-      "component": null
+      "component": "q4_corrected.json"
     },
     {
       "task": "R13",
       "dataset": "UR",
       "method": "CaseKNN",
-      "component": null
+      "component": "q4_audit.json"
     },
     {
       "task": "R13",
@@ -2131,7 +2138,7 @@
       "task": "R13",
       "dataset": "UR",
       "method": "WeightedUtility",
-      "component": null
+      "component": "q4_audit.json"
     },
     {
       "task": "R14",
@@ -2143,19 +2150,19 @@
       "task": "R14",
       "dataset": "KA",
       "method": "CKE",
-      "component": null
+      "component": "q4_audit.json"
     },
     {
       "task": "R14",
       "dataset": "KA",
       "method": "KGAT",
-      "component": null
+      "component": "q4_audit.json"
     },
     {
       "task": "R14",
       "dataset": "KA",
       "method": "KGCN",
-      "component": null
+      "component": "q4_audit.json"
     },
     {
       "task": "R14",
@@ -2173,7 +2180,7 @@
       "task": "R14",
       "dataset": "KA",
       "method": "RippleNet",
-      "component": null
+      "component": "q4_audit.json"
     },
     {
       "task": "R14",
@@ -2185,19 +2192,19 @@
       "task": "R14",
       "dataset": "KL",
       "method": "CKE",
-      "component": null
+      "component": "q4_audit.json"
     },
     {
       "task": "R14",
       "dataset": "KL",
       "method": "KGAT",
-      "component": null
+      "component": "q4_audit.json"
     },
     {
       "task": "R14",
       "dataset": "KL",
       "method": "KGCN",
-      "component": null
+      "component": "q4_audit.json"
     },
     {
       "task": "R14",
@@ -2215,7 +2222,7 @@
       "task": "R14",
       "dataset": "KL",
       "method": "RippleNet",
-      "component": null
+      "component": "q4_audit.json"
     },
     {
       "task": "R14",
@@ -2227,19 +2234,19 @@
       "task": "R14",
       "dataset": "KY",
       "method": "CKE",
-      "component": null
+      "component": "q4_audit.json"
     },
     {
       "task": "R14",
       "dataset": "KY",
       "method": "KGAT",
-      "component": null
+      "component": "q4_audit.json"
     },
     {
       "task": "R14",
       "dataset": "KY",
       "method": "KGCN",
-      "component": null
+      "component": "q4_audit.json"
     },
     {
       "task": "R14",
@@ -2257,7 +2264,7 @@
       "task": "R14",
       "dataset": "KY",
       "method": "RippleNet",
-      "component": null
+      "component": "q4_audit.json"
     },
     {
       "task": "R15",
@@ -2269,7 +2276,7 @@
       "task": "R15",
       "dataset": "MB",
       "method": "FREEDOM",
-      "component": null
+      "component": "q4_audit.json"
     },
     {
       "task": "R15",
@@ -2281,7 +2288,7 @@
       "task": "R15",
       "dataset": "MB",
       "method": "MMGCN",
-      "component": null
+      "component": "q4_audit.json"
     },
     {
       "task": "R15",
@@ -2293,7 +2300,7 @@
       "task": "R15",
       "dataset": "MB",
       "method": "VBPR",
-      "component": null
+      "component": "q4_audit.json"
     },
     {
       "task": "R15",
@@ -2305,7 +2312,7 @@
       "task": "R15",
       "dataset": "MS",
       "method": "FREEDOM",
-      "component": null
+      "component": "q4_audit.json"
     },
     {
       "task": "R15",
@@ -2317,7 +2324,7 @@
       "task": "R15",
       "dataset": "MS",
       "method": "MMGCN",
-      "component": null
+      "component": "q4_audit.json"
     },
     {
       "task": "R15",
@@ -2329,13 +2336,13 @@
       "task": "R15",
       "dataset": "MS",
       "method": "VBPR",
-      "component": null
+      "component": "q4_audit.json"
     },
     {
       "task": "R16",
       "dataset": "TM",
       "method": "AllEvents-BPR",
-      "component": null
+      "component": "q4_audit.json"
     },
     {
       "task": "R16",
@@ -2347,7 +2354,7 @@
       "task": "R16",
       "dataset": "TM",
       "method": "MBGCN",
-      "component": null
+      "component": "q4_audit.json"
     },
     {
       "task": "R16",
@@ -2365,19 +2372,19 @@
       "task": "R17",
       "dataset": "CD",
       "method": "CMF",
-      "component": null
+      "component": "q4_audit.json"
     },
     {
       "task": "R17",
       "dataset": "CD",
       "method": "CoNet",
-      "component": null
+      "component": "q4_audit.json"
     },
     {
       "task": "R17",
       "dataset": "CD",
       "method": "EMCDR",
-      "component": null
+      "component": "q4_corrected.json"
     },
     {
       "task": "R17",
@@ -2395,19 +2402,19 @@
       "task": "R17",
       "dataset": "DC",
       "method": "CMF",
-      "component": null
+      "component": "q4_audit.json"
     },
     {
       "task": "R17",
       "dataset": "DC",
       "method": "CoNet",
-      "component": null
+      "component": "q4_audit.json"
     },
     {
       "task": "R17",
       "dataset": "DC",
       "method": "EMCDR",
-      "component": null
+      "component": "q4_corrected.json"
     },
     {
       "task": "R17",
@@ -2419,7 +2426,7 @@
       "task": "R18",
       "dataset": "WE",
       "method": "GroupIM",
-      "component": null
+      "component": "q4_audit.json"
     },
     {
       "task": "R18",
@@ -2437,7 +2444,7 @@
       "task": "R18",
       "dataset": "WE",
       "method": "MostPopular",
-      "component": null
+      "component": "q4_audit.json"
     },
     {
       "task": "R19",
@@ -2575,7 +2582,7 @@
       "task": "R23",
       "dataset": "ML1",
       "method": "BiasedMF",
-      "component": null
+      "component": "q4_corrected.json"
     },
     {
       "task": "R23",
@@ -2629,7 +2636,7 @@
       "task": "R23",
       "dataset": "ML1",
       "method": "SVD++",
-      "component": null
+      "component": "q4_corrected.json"
     },
     {
       "task": "R23",
@@ -2647,7 +2654,7 @@
       "task": "R23",
       "dataset": "ML20",
       "method": "BiasedMF",
-      "component": null
+      "component": "q4_corrected.json"
     },
     {
       "task": "R23",
@@ -2701,7 +2708,7 @@
       "task": "R23",
       "dataset": "ML20",
       "method": "SVD++",
-      "component": null
+      "component": "q4_corrected.json"
     },
     {
       "task": "R23",
@@ -2929,13 +2936,13 @@
       "task": "X02",
       "dataset": "CI",
       "method": "SocialMF",
-      "component": null
+      "component": "q4_audit.json"
     },
     {
       "task": "X02",
       "dataset": "CI",
       "method": "TrustSVD",
-      "component": null
+      "component": "q4_audit.json"
     },
     {
       "task": "X02",
@@ -2959,13 +2966,13 @@
       "task": "X02",
       "dataset": "EP",
       "method": "SocialMF",
-      "component": null
+      "component": "q4_audit.json"
     },
     {
       "task": "X02",
       "dataset": "EP",
       "method": "TrustSVD",
-      "component": null
+      "component": "q4_audit.json"
     },
     {
       "task": "X03",

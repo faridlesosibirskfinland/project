@@ -1,0 +1,48 @@
+{
+  "P5": {
+    "tree": "https://github.com/jeykigung/P5/tree/1fa28ba7bb3946da94677013cc88e392cfc760ca",
+    "sha256": {
+      "src/modeling_p5.py": "d8438c1ca4f39b95f7daed5465a77486ffb52ea061be1632f00f0a56d326afcd",
+      "src/all_amazon_templates.py": "bd9c6b27a64268d1c10fedd13dc8b3ecacd436f227c79e77b15dbb220f4f7066",
+      "snap/CHECKPOINTS.md": "33f379efdf80987a11044c92ee0d268ff8067751fd6d3cf356970793330267f2"
+    },
+    "probe": {
+      "Beauty": {
+        "http": "404",
+        "header_only": true,
+        "signature": "3c68746d",
+        "curl": 0
+      },
+      "Toys": {
+        "http": "404",
+        "header_only": true,
+        "signature": "3c68746d",
+        "curl": 0
+      },
+      "Sports": {
+        "http": "404",
+        "header_only": true,
+        "signature": "3c68746d",
+        "curl": 0
+      }
+    }
+  },
+  "KBRD": {
+    "tree": "https://github.com/THUDM/KBRD/tree/9c6374d9906dc88a33ca7a8d6bbd8f4a1b55892b",
+    "sha256": {
+      "parlai/agents/kbrd/modules.py": "a5bb88c2ff3290322a9c3c15dbb1f0e1671b816f5cbdd9a87a36e050131684d3",
+      "README.md": "3255b62575755cb9742b6e4b44bd53970e7f7f478e65ba306d9a1c8108e24bd1"
+    }
+  },
+  "KGSF": {
+    "tree": "https://github.com/Lancelot39/KGSF/tree/a10c02cf31dd70d55e972c9ad046df16886f88e1",
+    "sha256": {
+      "model.py": "d3391de2082f942cfad536c219cd864ed19d69390351f88d8cc9193356c04246",
+      "dataset.py": "49fd58d7370d68d91b2b3b97fcc31936e0cdf5ed7b00876a51cb043793ce66d3"
+    }
+  },
+  "TIGER": {
+    "paper": "https://arxiv.org/abs/2305.05065",
+    "status": "NO_QUALIFIED_ADAPTER"
+  }
+}

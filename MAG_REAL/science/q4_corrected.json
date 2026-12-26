@@ -1,0 +1,166 @@
+[
+  {
+    "task": "R01",
+    "profile": "AB",
+    "method": "DiffRec",
+    "check": "GAUSSIAN_POSTERIOR_ONLY",
+    "steps": 8
+  },
+  {
+    "task": "R01",
+    "profile": "AB",
+    "method": "NGCF",
+    "check": "LAYER_CONCAT",
+    "width": 12
+  },
+  {
+    "task": "R01",
+    "profile": "GO",
+    "method": "DiffRec",
+    "check": "GAUSSIAN_POSTERIOR_ONLY",
+    "steps": 8
+  },
+  {
+    "task": "R01",
+    "profile": "GO",
+    "method": "NGCF",
+    "check": "LAYER_CONCAT",
+    "width": 12
+  },
+  {
+    "task": "R01",
+    "profile": "ML1",
+    "method": "DiffRec",
+    "check": "GAUSSIAN_POSTERIOR_ONLY",
+    "steps": 8
+  },
+  {
+    "task": "R01",
+    "profile": "ML1",
+    "method": "NGCF",
+    "check": "LAYER_CONCAT",
+    "width": 12
+  },
+  {
+    "task": "R01",
+    "profile": "ML20",
+    "method": "DiffRec",
+    "check": "GAUSSIAN_POSTERIOR_ONLY",
+    "steps": 8
+  },
+  {
+    "task": "R01",
+    "profile": "ML20",
+    "method": "NGCF",
+    "check": "LAYER_CONCAT",
+    "width": 12
+  },
+  {
+    "task": "R01",
+    "profile": "OR",
+    "method": "DiffRec",
+    "check": "GAUSSIAN_POSTERIOR_ONLY",
+    "steps": 8
+  },
+  {
+    "task": "R01",
+    "profile": "OR",
+    "method": "NGCF",
+    "check": "LAYER_CONCAT",
+    "width": 12
+  },
+  {
+    "task": "R08",
+    "profile": "AB",
+    "method": "TIGER",
+    "check": "COLLISION_SUFFIX_ONLY",
+    "unique": 160,
+    "before": 10
+  },
+  {
+    "task": "R08",
+    "profile": "AS",
+    "method": "TIGER",
+    "check": "COLLISION_SUFFIX_ONLY",
+    "unique": 160,
+    "before": 8
+  },
+  {
+    "task": "R08",
+    "profile": "AT",
+    "method": "TIGER",
+    "check": "COLLISION_SUFFIX_ONLY",
+    "unique": 160,
+    "before": 8
+  },
+  {
+    "task": "R12",
+    "profile": "GO",
+    "method": "STAN",
+    "check": "DIRECT_CDIST",
+    "distances": 847872,
+    "score_change": 0.42856597900390625
+  },
+  {
+    "task": "R12",
+    "profile": "NY",
+    "method": "STAN",
+    "check": "DIRECT_CDIST",
+    "distances": 847872,
+    "score_change": 0.36087799072265625
+  },
+  {
+    "task": "R12",
+    "profile": "TK",
+    "method": "STAN",
+    "check": "DIRECT_CDIST",
+    "distances": 847872,
+    "score_change": 0.5830574035644531
+  },
+  {
+    "task": "R17",
+    "profile": "CD",
+    "method": "EMCDR",
+    "check": "SHARED_TRAIN_ONLY",
+    "shared": 58
+  },
+  {
+    "task": "R17",
+    "profile": "DC",
+    "method": "EMCDR",
+    "check": "SHARED_TRAIN_ONLY",
+    "shared": 63
+  },
+  {
+    "task": "R23",
+    "profile": "ML1",
+    "method": "BiasedMF",
+    "check": "VISIBLE_RATINGS_RESUME",
+    "predictions": 4228,
+    "ratings": 6012
+  },
+  {
+    "task": "R23",
+    "profile": "ML1",
+    "method": "SVD++",
+    "check": "VISIBLE_RATINGS_RESUME",
+    "predictions": 4228,
+    "ratings": 6012
+  },
+  {
+    "task": "R23",
+    "profile": "ML20",
+    "method": "BiasedMF",
+    "check": "VISIBLE_RATINGS_RESUME",
+    "predictions": 5065,
+    "ratings": 5175
+  },
+  {
+    "task": "R23",
+    "profile": "ML20",
+    "method": "SVD++",
+    "check": "VISIBLE_RATINGS_RESUME",
+    "predictions": 5065,
+    "ratings": 5175
+  }
+]

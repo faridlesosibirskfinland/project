@@ -1,0 +1,266 @@
+[
+  {
+    "profile": "ML1",
+    "method": "TFIDF-Cos",
+    "task": "R03",
+    "check": "FEATURE_COLUMN_ORDER",
+    "rows": 64,
+    "nonconstant": 64
+  },
+  {
+    "profile": "ML1",
+    "method": "LightFM",
+    "task": "R03",
+    "check": "LIGHTFM_1.17_BPR",
+    "rows": 64,
+    "nonconstant": 64
+  },
+  {
+    "profile": "ML1",
+    "method": "CF+CBF",
+    "task": "R03",
+    "check": "FEATURE_COLUMN_ORDER",
+    "rows": 64,
+    "nonconstant": 64
+  },
+  {
+    "profile": "ML1",
+    "method": "SwitchHybrid",
+    "task": "R03",
+    "check": "FEATURE_COLUMN_ORDER",
+    "rows": 64,
+    "nonconstant": 64
+  },
+  {
+    "profile": "ML20",
+    "method": "TFIDF-Cos",
+    "task": "R03",
+    "check": "FEATURE_COLUMN_ORDER",
+    "rows": 64,
+    "nonconstant": 64
+  },
+  {
+    "profile": "ML20",
+    "method": "LightFM",
+    "task": "R03",
+    "check": "LIGHTFM_1.17_BPR",
+    "rows": 64,
+    "nonconstant": 64
+  },
+  {
+    "profile": "ML20",
+    "method": "CF+CBF",
+    "task": "R03",
+    "check": "FEATURE_COLUMN_ORDER",
+    "rows": 64,
+    "nonconstant": 64
+  },
+  {
+    "profile": "ML20",
+    "method": "SwitchHybrid",
+    "task": "R03",
+    "check": "FEATURE_COLUMN_ORDER",
+    "rows": 64,
+    "nonconstant": 64
+  },
+  {
+    "profile": "AB",
+    "method": "TFIDF-Cos",
+    "task": "R04",
+    "check": "FEATURE_COLUMN_ORDER",
+    "rows": 64,
+    "nonconstant": 50
+  },
+  {
+    "profile": "AB",
+    "method": "LightFM",
+    "task": "R04",
+    "check": "LIGHTFM_1.17_BPR",
+    "rows": 64,
+    "nonconstant": 64
+  },
+  {
+    "profile": "AB",
+    "method": "CF+CBF",
+    "task": "R04",
+    "check": "FEATURE_COLUMN_ORDER",
+    "rows": 64,
+    "nonconstant": 50
+  },
+  {
+    "profile": "AS",
+    "method": "TFIDF-Cos",
+    "task": "R04",
+    "check": "FEATURE_COLUMN_ORDER",
+    "rows": 64,
+    "nonconstant": 46
+  },
+  {
+    "profile": "AS",
+    "method": "LightFM",
+    "task": "R04",
+    "check": "LIGHTFM_1.17_BPR",
+    "rows": 64,
+    "nonconstant": 64
+  },
+  {
+    "profile": "AS",
+    "method": "CF+CBF",
+    "task": "R04",
+    "check": "FEATURE_COLUMN_ORDER",
+    "rows": 64,
+    "nonconstant": 46
+  },
+  {
+    "profile": "AZ",
+    "method": "TFIDF-Cos",
+    "task": "R04",
+    "check": "FEATURE_COLUMN_ORDER",
+    "rows": 64,
+    "nonconstant": 28
+  },
+  {
+    "profile": "AZ",
+    "method": "LightFM",
+    "task": "R04",
+    "check": "LIGHTFM_1.17_BPR",
+    "rows": 64,
+    "nonconstant": 64
+  },
+  {
+    "profile": "AZ",
+    "method": "CF+CBF",
+    "task": "R04",
+    "check": "FEATURE_COLUMN_ORDER",
+    "rows": 64,
+    "nonconstant": 29
+  },
+  {
+    "profile": "ML100",
+    "method": "CohortPop",
+    "task": "R05",
+    "check": "COHORT_COLUMN_ORDER",
+    "rows": 64,
+    "nonconstant": 64
+  },
+  {
+    "profile": "ML100",
+    "method": "LightFM",
+    "task": "R05",
+    "check": "LIGHTFM_1.17_BPR",
+    "rows": 64,
+    "nonconstant": 64
+  },
+  {
+    "profile": "ML1",
+    "method": "CohortPop",
+    "task": "R05",
+    "check": "COHORT_COLUMN_ORDER",
+    "rows": 64,
+    "nonconstant": 64
+  },
+  {
+    "profile": "ML1",
+    "method": "LightFM",
+    "task": "R05",
+    "check": "LIGHTFM_1.17_BPR",
+    "rows": 64,
+    "nonconstant": 64
+  },
+  {
+    "profile": "ML1",
+    "method": "LightFM",
+    "task": "R06",
+    "check": "LIGHTFM_1.17_BPR",
+    "rows": 64,
+    "nonconstant": 64
+  },
+  {
+    "profile": "ML1",
+    "method": "SwitchHybrid",
+    "task": "R06",
+    "check": "FEATURE_COLUMN_ORDER",
+    "rows": 64,
+    "nonconstant": 64
+  },
+  {
+    "profile": "ML20",
+    "method": "LightFM",
+    "task": "R06",
+    "check": "LIGHTFM_1.17_BPR",
+    "rows": 64,
+    "nonconstant": 64
+  },
+  {
+    "profile": "ML20",
+    "method": "SwitchHybrid",
+    "task": "R06",
+    "check": "FEATURE_COLUMN_ORDER",
+    "rows": 64,
+    "nonconstant": 64
+  },
+  {
+    "profile": "NY",
+    "method": "ContextPop",
+    "task": "R12",
+    "check": "FUTURE_TIME_AND_LOCATION",
+    "rows": 64,
+    "nonconstant": 64
+  },
+  {
+    "profile": "NY",
+    "method": "GeoPop",
+    "task": "R12",
+    "check": "FUTURE_TIME_AND_LOCATION",
+    "rows": 64,
+    "nonconstant": 64
+  },
+  {
+    "profile": "TK",
+    "method": "ContextPop",
+    "task": "R12",
+    "check": "FUTURE_TIME_AND_LOCATION",
+    "rows": 64,
+    "nonconstant": 64
+  },
+  {
+    "profile": "TK",
+    "method": "GeoPop",
+    "task": "R12",
+    "check": "FUTURE_TIME_AND_LOCATION",
+    "rows": 64,
+    "nonconstant": 64
+  },
+  {
+    "profile": "GO",
+    "method": "ContextPop",
+    "task": "R12",
+    "check": "FUTURE_TIME_AND_LOCATION",
+    "rows": 64,
+    "nonconstant": 64
+  },
+  {
+    "profile": "GO",
+    "method": "GeoPop",
+    "task": "R12",
+    "check": "FUTURE_TIME_AND_LOCATION",
+    "rows": 64,
+    "nonconstant": 64
+  },
+  {
+    "profile": "ML1",
+    "method": "LightFM",
+    "task": "R23",
+    "check": "LIGHTFM_1.17_BPR",
+    "rows": 64,
+    "nonconstant": 64
+  },
+  {
+    "profile": "ML20",
+    "method": "LightFM",
+    "task": "R23",
+    "check": "LIGHTFM_1.17_BPR",
+    "rows": 64,
+    "nonconstant": 64
+  }
+]

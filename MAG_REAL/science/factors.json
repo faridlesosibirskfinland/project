@@ -1,0 +1,126 @@
+[
+  {
+    "task": "X01",
+    "profile": "ML100",
+    "method": "NMF",
+    "check": "MASKED_LOSS",
+    "train": 3049
+  },
+  {
+    "task": "X01",
+    "profile": "ML100",
+    "method": "CoClustering",
+    "check": "ALTERNATING_LOSS",
+    "train": 3049
+  },
+  {
+    "task": "X01",
+    "profile": "ML100",
+    "method": "BPMF",
+    "check": "POSTERIOR_MEAN_ONLY",
+    "train": 3049
+  },
+  {
+    "task": "X01",
+    "profile": "ML100",
+    "method": "GC-MC",
+    "check": "RELATION_MASK",
+    "train": 3049
+  },
+  {
+    "task": "X01",
+    "profile": "ML1",
+    "method": "NMF",
+    "check": "MASKED_LOSS",
+    "train": 3645
+  },
+  {
+    "task": "X01",
+    "profile": "ML1",
+    "method": "CoClustering",
+    "check": "ALTERNATING_LOSS",
+    "train": 3645
+  },
+  {
+    "task": "X01",
+    "profile": "ML1",
+    "method": "BPMF",
+    "check": "POSTERIOR_MEAN_ONLY",
+    "train": 3645
+  },
+  {
+    "task": "X01",
+    "profile": "ML1",
+    "method": "GC-MC",
+    "check": "RELATION_MASK",
+    "train": 3645
+  },
+  {
+    "task": "R01",
+    "method": "SLIM",
+    "profile": "ML1",
+    "check": "KKT_NNLS",
+    "max_error": 9.95792552624386e-07,
+    "sweeps": 454
+  },
+  {
+    "task": "X01",
+    "profile": "ML20",
+    "method": "NMF",
+    "check": "MASKED_LOSS",
+    "train": 3142
+  },
+  {
+    "task": "X01",
+    "profile": "ML20",
+    "method": "CoClustering",
+    "check": "ALTERNATING_LOSS",
+    "train": 3142
+  },
+  {
+    "task": "X01",
+    "profile": "ML20",
+    "method": "BPMF",
+    "check": "POSTERIOR_MEAN_ONLY",
+    "train": 3142
+  },
+  {
+    "task": "X01",
+    "profile": "ML20",
+    "method": "GC-MC",
+    "check": "RELATION_MASK",
+    "train": 3142
+  },
+  {
+    "task": "R01",
+    "method": "SLIM",
+    "profile": "ML20",
+    "check": "KKT_NNLS",
+    "max_error": 9.812719312801699e-07,
+    "sweeps": 266
+  },
+  {
+    "task": "R01",
+    "method": "SLIM",
+    "profile": "OR",
+    "check": "KKT_NNLS",
+    "max_error": 9.940856546680754e-07,
+    "sweeps": 119
+  },
+  {
+    "task": "R01",
+    "method": "SLIM",
+    "profile": "AB",
+    "check": "KKT_NNLS",
+    "max_error": 9.267726200634652e-07,
+    "sweeps": 112
+  },
+  {
+    "task": "R01",
+    "method": "SLIM",
+    "profile": "GO",
+    "check": "KKT_NNLS",
+    "max_error": 9.56146768385513e-07,
+    "sweeps": 283
+  }
+]

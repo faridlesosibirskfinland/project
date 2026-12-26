@@ -1,0 +1,142 @@
+[
+  {
+    "profile": "ML1",
+    "task": "R07",
+    "method": "BPR-MF",
+    "check": "PREFIX_TRAIN_ONLY",
+    "prefixes": 711
+  },
+  {
+    "profile": "ML1",
+    "task": "R07",
+    "method": "FPMC",
+    "check": "PREFIX_TRAIN_ONLY",
+    "prefixes": 711
+  },
+  {
+    "profile": "ML1",
+    "task": "R07",
+    "method": "Caser",
+    "check": "PREFIX_TRAIN_ONLY",
+    "prefixes": 711
+  },
+  {
+    "profile": "ML1",
+    "task": "R07",
+    "method": "BERT4Rec",
+    "check": "PREFIX_TRAIN_ONLY",
+    "prefixes": 711
+  },
+  {
+    "profile": "ML1",
+    "task": "R07",
+    "method": "RepeatNet",
+    "check": "PREFIX_TRAIN_ONLY",
+    "prefixes": 711
+  },
+  {
+    "profile": "AB",
+    "task": "R07",
+    "method": "BPR-MF",
+    "check": "PREFIX_TRAIN_ONLY",
+    "prefixes": 54
+  },
+  {
+    "profile": "AB",
+    "task": "R07",
+    "method": "FPMC",
+    "check": "PREFIX_TRAIN_ONLY",
+    "prefixes": 54
+  },
+  {
+    "profile": "AB",
+    "task": "R07",
+    "method": "Caser",
+    "check": "PREFIX_TRAIN_ONLY",
+    "prefixes": 54
+  },
+  {
+    "profile": "AB",
+    "task": "R07",
+    "method": "BERT4Rec",
+    "check": "PREFIX_TRAIN_ONLY",
+    "prefixes": 54
+  },
+  {
+    "profile": "AB",
+    "task": "R07",
+    "method": "RepeatNet",
+    "check": "PREFIX_TRAIN_ONLY",
+    "prefixes": 54
+  },
+  {
+    "profile": "AS",
+    "task": "R07",
+    "method": "BPR-MF",
+    "check": "PREFIX_TRAIN_ONLY",
+    "prefixes": 13
+  },
+  {
+    "profile": "AS",
+    "task": "R07",
+    "method": "FPMC",
+    "check": "PREFIX_TRAIN_ONLY",
+    "prefixes": 13
+  },
+  {
+    "profile": "AS",
+    "task": "R07",
+    "method": "Caser",
+    "check": "PREFIX_TRAIN_ONLY",
+    "prefixes": 13
+  },
+  {
+    "profile": "AS",
+    "task": "R07",
+    "method": "BERT4Rec",
+    "check": "PREFIX_TRAIN_ONLY",
+    "prefixes": 13
+  },
+  {
+    "profile": "AS",
+    "task": "R07",
+    "method": "RepeatNet",
+    "check": "PREFIX_TRAIN_ONLY",
+    "prefixes": 13
+  },
+  {
+    "profile": "AT",
+    "task": "R07",
+    "method": "BPR-MF",
+    "check": "PREFIX_TRAIN_ONLY",
+    "prefixes": 77
+  },
+  {
+    "profile": "AT",
+    "task": "R07",
+    "method": "FPMC",
+    "check": "PREFIX_TRAIN_ONLY",
+    "prefixes": 77
+  },
+  {
+    "profile": "AT",
+    "task": "R07",
+    "method": "Caser",
+    "check": "PREFIX_TRAIN_ONLY",
+    "prefixes": 77
+  },
+  {
+    "profile": "AT",
+    "task": "R07",
+    "method": "BERT4Rec",
+    "check": "PREFIX_TRAIN_ONLY",
+    "prefixes": 77
+  },
+  {
+    "profile": "AT",
+    "task": "R07",
+    "method": "RepeatNet",
+    "check": "PREFIX_TRAIN_ONLY",
+    "prefixes": 77
+  }
+]

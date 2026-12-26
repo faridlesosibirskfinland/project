@@ -148,6 +148,8 @@ files += [p / n for n in extra + ["contracts538.json"]]
 files += sorted(f for f in (p.parent / "scripts").glob("*_core.py") if f not in files)
 files += sorted((p.parent / "scripts").glob("*_checks.py"))
 files.append(p.parent / "scripts" / "full_sources.json")
+files.extend(p.parent/"scripts"/f for f in ("library_catalog.py","library_engine.py","online_ddpg.py"))
+files.append(p/"engine_controls.json")
 import csv
 
 with (p / "coverage.csv").open("w", encoding="utf-8-sig", newline="") as fh:

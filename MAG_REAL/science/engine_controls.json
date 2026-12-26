@@ -1,0 +1,593 @@
+{
+  "scope": "ENGINE_CONTROLS_ONLY",
+  "operator_report_sha256": "fcd147ef4493ca754252098db0b89b13430f704c7b6572c42af018bf18f0ab42",
+  "full_inputs": 35,
+  "versions": {
+    "torch": "2.8.0+cpu",
+    "recbole": "1.2.1",
+    "numpy": "1.26.4",
+    "scipy": "1.11.4",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.10.0",
+    "colorlog": "6.12.0",
+    "colorama": "0.4.6",
+    "tqdm": "4.70.2",
+    "pyyaml": "6.0.5",
+    "tensorboard": "2.22.0",
+    "thop": "0.1.1-2209072238",
+    "tabulate": "0.10.0",
+    "plotly": "7.3.0",
+    "texttable": "1.7.6",
+    "psutil": "7.2.2",
+    "setuptools": "80.10.2"
+  },
+  "registry": [
+    {
+      "method": "NeuMF",
+      "original": "REDUCED",
+      "status": "TRAINING_REPLAY",
+      "profiles": [
+        "ML1"
+      ],
+      "remaining": "Проверить независимость эмбеддингов GMF и MLP, объединение ветвей и loss оригинала.",
+      "admission": "PENDING"
+    },
+    {
+      "method": "RecVAE",
+      "original": "REDUCED",
+      "status": "TRAINING_REPLAY",
+      "profiles": [
+        "ML1"
+      ],
+      "remaining": "Снимок prior до обучения. Проверить обновление предыдущего энкодера и чередование фаз.",
+      "admission": "PENDING"
+    },
+    {
+      "method": "NGCF",
+      "original": "REDUCED",
+      "status": "TRAINING_REPLAY",
+      "profiles": [
+        "ML1"
+      ],
+      "remaining": "Проверить объединение слоёв, нормировку и сообщения с поэлементными произведениями.",
+      "admission": "PENDING"
+    },
+    {
+      "method": "DiffRec",
+      "original": "REDUCED",
+      "status": "TRAINING_REPLAY",
+      "profiles": [
+        "ML1"
+      ],
+      "remaining": "Три шага эвристического восстановления. Сверить прямой процесс и обратное распределение.",
+      "admission": "PENDING"
+    },
+    {
+      "method": "IRGAN",
+      "original": "REDUCED",
+      "status": "OPEN",
+      "profiles": [],
+      "remaining": "Проверить раздельные обновления генератора и дискриминатора и оценку градиента политики.",
+      "admission": "PENDING"
+    },
+    {
+      "method": "TextEncoder-Cos",
+      "original": "REDUCED",
+      "status": "OPEN",
+      "profiles": [],
+      "remaining": "Двухслойное отображение текста. Описать входной словарь и контроль без обучения.",
+      "admission": "PENDING"
+    },
+    {
+      "method": "LightFM",
+      "original": "REDUCED",
+      "status": "OPEN",
+      "profiles": [],
+      "remaining": "Сумма признаковых факторов с bias. Сверить нормировку и выбранную потерю с библиотечной моделью.",
+      "admission": "PENDING"
+    },
+    {
+      "method": "Caser",
+      "original": "REDUCED",
+      "status": "TRAINING_REPLAY",
+      "profiles": [
+        "ML1"
+      ],
+      "remaining": "Проверить вертикальные и горизонтальные фильтры, padding и горизонты.",
+      "admission": "PENDING"
+    },
+    {
+      "method": "SASRec",
+      "original": "REDUCED",
+      "status": "TRAINING_REPLAY",
+      "profiles": [
+        "ML1"
+      ],
+      "remaining": "Проверить причинность внимания и loss по каждому префиксу.",
+      "admission": "PENDING"
+    },
+    {
+      "method": "BERT4Rec",
+      "original": "REDUCED",
+      "status": "TRAINING_REPLAY",
+      "profiles": [
+        "ML1"
+      ],
+      "remaining": "Проверить случайную маскировку при обучении и маску конца при прогнозе.",
+      "admission": "PENDING"
+    },
+    {
+      "method": "RepeatNet",
+      "original": "REDUCED",
+      "status": "TRAINING_REPLAY",
+      "profiles": [
+        "ML1"
+      ],
+      "remaining": "Проверить разделение вероятностей повторного и нового выбора, пустые множества.",
+      "admission": "PENDING"
+    },
+    {
+      "method": "TIGER",
+      "original": "PROTOTYPE",
+      "status": "OPEN",
+      "profiles": [],
+      "remaining": "Оценка готовых кодов вместо свободной генерации. Проверить коллизии, RQ-VAE и допустимость ID.",
+      "admission": "PENDING"
+    },
+    {
+      "method": "P5",
+      "original": "PROTOTYPE",
+      "status": "OPEN",
+      "profiles": [],
+      "remaining": "Цифровые коды и малый Transformer. Отсутствуют исходные предобученные веса и набор инструкций P5.",
+      "admission": "PENDING"
+    },
+    {
+      "method": "NARM",
+      "original": "REDUCED",
+      "status": "TRAINING_REPLAY",
+      "profiles": [
+        "DG"
+      ],
+      "remaining": "Проверить локальное внимание и глобальное состояние сессии.",
+      "admission": "PENDING"
+    },
+    {
+      "method": "SR-GNN",
+      "original": "REDUCED",
+      "status": "TRAINING_REPLAY",
+      "profiles": [
+        "DG"
+      ],
+      "remaining": "Сверить направленные переходы, повторные вершины и обновления графа.",
+      "admission": "PENDING"
+    },
+    {
+      "method": "DREAM",
+      "original": "REDUCED",
+      "status": "OPEN",
+      "profiles": [],
+      "remaining": "Проверить объединение товаров корзины и целевую потерю по переходам.",
+      "admission": "PENDING"
+    },
+    {
+      "method": "NeuCMFi",
+      "original": "REDUCED",
+      "status": "OPEN",
+      "profiles": [],
+      "remaining": "Сверить роль контекста в ветвях и прогноз на отложенных парах.",
+      "admission": "PENDING"
+    },
+    {
+      "method": "STAN",
+      "original": "REDUCED",
+      "status": "OPEN",
+      "profiles": [],
+      "remaining": "Проверить пространственные и временные интервалы, маски будущих мест.",
+      "admission": "PENDING"
+    },
+    {
+      "method": "CKE",
+      "original": "REDUCED",
+      "status": "TRAINING_REPLAY",
+      "profiles": [
+        "KL"
+      ],
+      "remaining": "Сверить типы сущностей, эмбеддинги отношений и компоненту совместной оптимизации.",
+      "admission": "PENDING"
+    },
+    {
+      "method": "KGCN",
+      "original": "REDUCED",
+      "status": "TRAINING_REPLAY",
+      "profiles": [
+        "KL"
+      ],
+      "remaining": "Проверить пользовательские веса отношений и глубину агрегации.",
+      "admission": "PENDING"
+    },
+    {
+      "method": "KGAT",
+      "original": "REDUCED",
+      "status": "TRAINING_REPLAY",
+      "profiles": [
+        "KL"
+      ],
+      "remaining": "Проверить распространение внимания по объединённому графу и раздельные цели.",
+      "admission": "PENDING"
+    },
+    {
+      "method": "RippleNet",
+      "original": "REDUCED",
+      "status": "TRAINING_REPLAY",
+      "profiles": [
+        "KL"
+      ],
+      "remaining": "Проверить многошаговую память, достижимость и обработку пустых путей.",
+      "admission": "PENDING"
+    },
+    {
+      "method": "SocialMF",
+      "original": "REDUCED",
+      "status": "OPEN",
+      "profiles": [],
+      "remaining": "Проверить нормировку направленного доверия и регуляризацию пользователей без соседей.",
+      "admission": "PENDING"
+    },
+    {
+      "method": "TrustSVD",
+      "original": "REDUCED",
+      "status": "OPEN",
+      "profiles": [],
+      "remaining": "Сверить явные и неявные факторы доверия и регуляризацию по числу контактов.",
+      "admission": "PENDING"
+    },
+    {
+      "method": "VBPR",
+      "original": "REDUCED",
+      "status": "OPEN",
+      "profiles": [],
+      "remaining": "Визуальная проекция плюс факторы. Сверить визуальный bias и парную потерю.",
+      "admission": "PENDING"
+    },
+    {
+      "method": "MMGCN",
+      "original": "REDUCED",
+      "status": "OPEN",
+      "profiles": [],
+      "remaining": "Сверить графы модальностей, глубину и объединение сообщений.",
+      "admission": "PENDING"
+    },
+    {
+      "method": "FREEDOM",
+      "original": "REDUCED",
+      "status": "OPEN",
+      "profiles": [],
+      "remaining": "Граф top-5 и прореживание. Сверить правило удаления рёбер и заморозку признаков.",
+      "admission": "PENDING"
+    },
+    {
+      "method": "MBGCN",
+      "original": "REDUCED",
+      "status": "OPEN",
+      "profiles": [],
+      "remaining": "Проверить порядок и веса вспомогательных событий и временное отсечение.",
+      "admission": "PENDING"
+    },
+    {
+      "method": "EMCDR",
+      "original": "REDUCED",
+      "status": "OPEN",
+      "profiles": [],
+      "remaining": "Проверить обучение отображения только на общих обучающих пользователях.",
+      "admission": "PENDING"
+    },
+    {
+      "method": "CoNet",
+      "original": "REDUCED",
+      "status": "OPEN",
+      "profiles": [],
+      "remaining": "Проверить направления переноса, слои связи и изоляцию целевых взаимодействий.",
+      "admission": "PENDING"
+    },
+    {
+      "method": "GroupIM",
+      "original": "REDUCED",
+      "status": "OPEN",
+      "profiles": [],
+      "remaining": "Проверить отрицательные группы, внимание и оценку взаимной информации.",
+      "admission": "PENDING"
+    },
+    {
+      "method": "KBRD",
+      "original": "PROTOTYPE",
+      "status": "OPEN",
+      "profiles": [],
+      "remaining": "Проверить соответствие R-GCN и диалогового компонента. Реализована только проба ранжирования.",
+      "admission": "PENDING"
+    },
+    {
+      "method": "KGSF",
+      "original": "PROTOTYPE",
+      "status": "OPEN",
+      "profiles": [],
+      "remaining": "Проверить взаимную информацию графов и связь слов с репликами, а не только названиями фильмов.",
+      "admission": "PENDING"
+    },
+    {
+      "method": "NRMS",
+      "original": "REDUCED",
+      "status": "OPEN",
+      "profiles": [],
+      "remaining": "Разнести показы обучения и теста. Проверить маски внимания и заголовки.",
+      "admission": "PENDING"
+    },
+    {
+      "method": "NAML",
+      "original": "REDUCED",
+      "status": "OPEN",
+      "profiles": [],
+      "remaining": "Разнести показы обучения и теста. Сверить представления текста и категорий.",
+      "admission": "PENDING"
+    },
+    {
+      "method": "LSTUR",
+      "original": "REDUCED",
+      "status": "OPEN",
+      "profiles": [],
+      "remaining": "Разнести показы обучения и теста. Проверить долговременный профиль и порядок кликов.",
+      "admission": "PENDING"
+    },
+    {
+      "method": "LongTail-xQuAD",
+      "original": "REDUCED",
+      "status": "OPEN",
+      "profiles": [],
+      "remaining": "Порог медианы и затухание 0,5. Сверить вероятностную модель покрытия аспектов.",
+      "admission": "PENDING"
+    },
+    {
+      "method": "BPMF",
+      "original": "REDUCED",
+      "status": "OPEN",
+      "profiles": [],
+      "remaining": "Четыре шага Гиббса, усреднение трёх. Проверить гиперприоры, смешивание и эффективный объём.",
+      "admission": "PENDING"
+    },
+    {
+      "method": "GC-MC",
+      "original": "REDUCED",
+      "status": "OPEN",
+      "profiles": [],
+      "remaining": "Проверить граф по уровням рейтингов и отсутствие тестовых рёбер в энкодере.",
+      "admission": "PENDING"
+    },
+    {
+      "method": "IndNeuMF",
+      "original": "REDUCED",
+      "status": "OPEN",
+      "profiles": [],
+      "remaining": "Проверить независимость параметров по аспектам и разделение по парам.",
+      "admission": "PENDING"
+    },
+    {
+      "method": "MONeuMF",
+      "original": "REDUCED",
+      "status": "OPEN",
+      "profiles": [],
+      "remaining": "Проверить общие слои, веса аспектов и отсутствие целевой оценки во входах.",
+      "admission": "PENDING"
+    },
+    {
+      "method": "DCN-V2",
+      "original": "REDUCED",
+      "status": "TRAINING_REPLAY",
+      "profiles": [
+        "AV",
+        "CR"
+      ],
+      "remaining": "Проверить число перекрёстных слоёв, матричные веса и выбранную архитектуру.",
+      "admission": "PENDING"
+    },
+    {
+      "method": "DDPG",
+      "original": "PROTOTYPE",
+      "status": "CONTROL_ENVIRONMENT_ONLY",
+      "profiles": [],
+      "remaining": "Два обновления по офлайн-трассе. Проверить пространство действий, целевые сети и оценку возврата на независимых траекториях.",
+      "admission": "PENDING"
+    }
+  ],
+  "records": [
+    {
+      "method": "DCN-V2",
+      "train_rows": 1024,
+      "shape": [
+        4
+      ],
+      "source": "5da487e3494c232cc88b2fd18c419bcc732305ae4800422d427cc911683672c4",
+      "resume_max_abs": 0.0,
+      "scope": "TRAINING_CONTROL_ONLY",
+      "profile": "AV"
+    },
+    {
+      "method": "DCN-V2",
+      "train_rows": 1024,
+      "shape": [
+        4
+      ],
+      "source": "5da487e3494c232cc88b2fd18c419bcc732305ae4800422d427cc911683672c4",
+      "resume_max_abs": 0.0,
+      "scope": "TRAINING_CONTROL_ONLY",
+      "profile": "CR"
+    },
+    {
+      "method": "CKE",
+      "train_rows": 924,
+      "shape": [
+        4,
+        717
+      ],
+      "source": "06ebbe1c9bb13be5df64f70e1cab61bce88f48ec74db6033ecc94fcc4eace700",
+      "resume_max_abs": 0.0,
+      "scope": "TRAINING_CONTROL_ONLY",
+      "profile": "KL"
+    },
+    {
+      "method": "KGAT",
+      "train_rows": 924,
+      "shape": [
+        4,
+        717
+      ],
+      "source": "aa387aebd80892968cdd3792e5895a1a30deabf69c98f5ca8933c93311d99577",
+      "resume_max_abs": 0.0,
+      "scope": "TRAINING_CONTROL_ONLY",
+      "profile": "KL"
+    },
+    {
+      "method": "KGCN",
+      "train_rows": 924,
+      "shape": [
+        4,
+        717
+      ],
+      "source": "26dcd98e017f14e7cc6f876a5ff2050c8ccf9279e0bcdb6898af37731c82f1f7",
+      "resume_max_abs": 0.0,
+      "scope": "TRAINING_CONTROL_ONLY",
+      "profile": "KL"
+    },
+    {
+      "method": "RippleNet",
+      "train_rows": 924,
+      "shape": [
+        4,
+        717
+      ],
+      "source": "72ca894475a61c7a8ff882360dcd53a977e691882e7f77c452dc96187664330a",
+      "resume_max_abs": 0.0,
+      "scope": "TRAINING_CONTROL_ONLY",
+      "profile": "KL"
+    },
+    {
+      "method": "BERT4Rec",
+      "train_rows": 3901,
+      "shape": [
+        4,
+        1291
+      ],
+      "source": "d7136bee1b5e20c10766f4f3c5d0281859ccaf06c3ff77be5ec0ecfbae2a5c82",
+      "resume_max_abs": 0.0,
+      "scope": "TRAINING_CONTROL_ONLY",
+      "profile": "ML1"
+    },
+    {
+      "method": "Caser",
+      "train_rows": 3901,
+      "shape": [
+        4,
+        1291
+      ],
+      "source": "ba8746d4c325e7d2031e756fc2f7051530b00ad1ea17c0854b4c2004ce14e1b9",
+      "resume_max_abs": 0.0,
+      "scope": "TRAINING_CONTROL_ONLY",
+      "profile": "ML1"
+    },
+    {
+      "method": "DiffRec",
+      "train_rows": 3951,
+      "shape": [
+        4,
+        1291
+      ],
+      "source": "effcf2e8cb54d96734be7ab021d04bb467c69ac44827e4407bd2dd89000c5ffa",
+      "resume_max_abs": 0.0,
+      "scope": "TRAINING_CONTROL_ONLY",
+      "profile": "ML1"
+    },
+    {
+      "method": "NGCF",
+      "train_rows": 3951,
+      "shape": [
+        4,
+        1291
+      ],
+      "source": "c121385d4d6cf46cd8115e23a3276daea129c18f15427bc451e7e6cee723a13d",
+      "resume_max_abs": 0.0,
+      "scope": "TRAINING_CONTROL_ONLY",
+      "profile": "ML1"
+    },
+    {
+      "method": "NeuMF",
+      "train_rows": 3951,
+      "shape": [
+        4,
+        1291
+      ],
+      "source": "f247040256ec9824cf4df052f1dc2c002fb9e918dc5fae8d4b4b0292cd1eb7a4",
+      "resume_max_abs": 0.0,
+      "scope": "TRAINING_CONTROL_ONLY",
+      "profile": "ML1"
+    },
+    {
+      "method": "RecVAE",
+      "train_rows": 3951,
+      "shape": [
+        4,
+        1291
+      ],
+      "source": "270a7ff2ef63a8d90b3c2e441d2ddb0c8fb065907e4a90342981fb80b93615f0",
+      "resume_max_abs": 0.0,
+      "scope": "TRAINING_CONTROL_ONLY",
+      "profile": "ML1"
+    },
+    {
+      "method": "RepeatNet",
+      "train_rows": 3901,
+      "shape": [
+        4,
+        1291
+      ],
+      "source": "fb1e508bdc502c7e521c08708e1544f4df0d15937a031f0c8ec56a45998cfa5c",
+      "resume_max_abs": 0.0,
+      "scope": "TRAINING_CONTROL_ONLY",
+      "profile": "ML1"
+    },
+    {
+      "method": "SASRec",
+      "train_rows": 3901,
+      "shape": [
+        4,
+        1291
+      ],
+      "source": "2e62bda44f1972116d4f33c3753b43c05f87b7477ed26b6fa9e8b171ce8866e5",
+      "resume_max_abs": 0.0,
+      "scope": "TRAINING_CONTROL_ONLY",
+      "profile": "ML1"
+    },
+    {
+      "method": "NARM",
+      "train_rows": 5721,
+      "shape": [
+        4,
+        4181
+      ],
+      "source": "885d3e497a162019353858427d79a1a286aff04b5b543812c0291028bd0e7961",
+      "resume_max_abs": 0.0,
+      "scope": "TRAINING_CONTROL_ONLY",
+      "profile": "DG"
+    },
+    {
+      "method": "SR-GNN",
+      "train_rows": 5721,
+      "shape": [
+        4,
+        4181
+      ],
+      "source": "9015c5ccee99c14e9684974cd36875f8f8d0d7a38a843c9243c3a0d8f6b53366",
+      "resume_max_abs": 0.0,
+      "scope": "TRAINING_CONTROL_ONLY",
+      "profile": "DG"
+    }
+  ]
+}

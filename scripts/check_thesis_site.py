@@ -101,6 +101,9 @@ with sync_playwright() as pw:
             "document.querySelectorAll('#vRows tr').length===122", timeout=12000
         )
         assert page.locator("#vStage").is_visible()
+        assert page.locator("#vEngineRows tr").count()==43
+        assert "15 из 43" in page.locator("#vTrainSummary").inner_text()
+        print("PASS 43 controls, 15 replayed methods")
         page.locator("#vStage summary").first.click()
         assert page.locator("#vMatrix tr").count() == 538
         assert page.locator("#vMethods").inner_text() == "122 / 122"
@@ -187,6 +190,7 @@ with sync_playwright() as pw:
             assert z.testzip() is None and len(json.loads(z.read("queue.json"))) == 1214
             assert len(json.loads(z.read("stage.json"))["cells"]) == 538
             assert len(json.loads(z.read("blind.json"))) == 25
+            assert len(json.loads(z.read("engine_controls.json"))["records"])==16
             assert len(json.loads(z.read("full_keys.json"))) == 35
             assert len(json.loads(z.read("full_sources.json"))) == 5
             assert "results.json" not in z.namelist()

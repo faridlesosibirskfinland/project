@@ -26,6 +26,11 @@
 <p>Для двух проверок X08 нужны локальные KS.gz и переходы KuaiSim. Подготовьте их через «Реальную серию». Проверка читает только локальные данные. Она не запускает ВКР и не меняет прогресс.</p>
 <div class="vbar"><button class="btn" id="vKS">Проверить KS · 2 метода</button><a id="vSaveKS" hidden>Скачать проверку JSON</a></div>
 <p role="status" id="vKSResult"></p></div>
+<div class="card" id="vEngines"><h2>Проверка новых реализаций</h2>
+<p id="vTrainSummary" role="status"></p>
+<p>На Linux проверены обучение и восстановление после завершённой эпохи. Использованы контрольные фрагменты реальных данных. Полные расчёты и проверка качества ВКР не проводились.</p>
+<details><summary>Посмотреть все 43 позиции и оставшиеся проверки</summary>
+<div class="vlist"><table><thead><tr><th>Метод</th><th>Проверка</th><th>Данные</th><th>Что проверить</th></tr></thead><tbody id="vEngineRows"></tbody></table></div></details></div>
 <div class="card" id="vStage"><h2>Проверки компонентов научной версии</h2>
 <div class="vcounters">
 <div><b id="vContracts">…</b>формат выхода проверен</div>

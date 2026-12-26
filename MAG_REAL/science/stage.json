@@ -29,7 +29,7 @@
     "MAG_REAL/scripts/bandit_core.py": "ffd4c1901548f6756397094bdc91391b412b465931c7fd5c4d9052130678882e",
     "MAG_REAL/scripts/basket_core.py": "b2372b507ce8dc31e64083c649ee42080b7c1c986e75726340e516acba4d0e70",
     "MAG_REAL/scripts/content_core.py": "8db1916b29dee5b188f6ff6bb2badd5c5d627453a53a02339b984d8f97ef7b3b",
-    "MAG_REAL/scripts/executor_core.py": "98cb6219ad1ea75c9b1c0d1da86c7331a09e1fdc176741bb2ab4577bc6f52305",
+    "MAG_REAL/scripts/executor_core.py": "904ed63f69e373109f54dcd7dca276a95d708ea733e3964d75dbe46e0af3ae0a",
     "MAG_REAL/scripts/explicit_core.py": "21b563dcfbcaa320b616ab590180a973c2f14d9be39dcc0a11f4e8de0e967d80",
     "MAG_REAL/scripts/full_core.py": "de439abb9cde8be431818d0a322e2d9639bb9a553d3944e58d7aae189e77ad37",
     "MAG_REAL/scripts/graph_core.py": "68c74af11912b76fb2e07367d3f80b43d1added91bff52b76e5282fde8736675",
@@ -46,7 +46,11 @@
     "MAG_REAL/scripts/factor_checks.py": "7e22c25324c2d30efa8458f7de3f5c644d542be6f6b3c19e3565cd7e6546a60a",
     "MAG_REAL/scripts/ks_checks.py": "88785d70838bd4d01fb352afcf23edf49b30256b15e3e9e81acff00e3a4b3a4e",
     "MAG_REAL/scripts/sequence_checks.py": "b314d3ee05c2a8df13dd2d239842eb85e4d485ce87b1871ca694c4d7435d6f5b",
-    "MAG_REAL/scripts/full_sources.json": "661f318aeb45c4a61f28187a36354fd2b2f2d631dc92ac3ea93c989d1068384a"
+    "MAG_REAL/scripts/full_sources.json": "661f318aeb45c4a61f28187a36354fd2b2f2d631dc92ac3ea93c989d1068384a",
+    "MAG_REAL/scripts/library_engine.py": "8d238b1089af0719070ee24ed520737668b382df41e10a52651ad26fd02025cb",
+    "MAG_REAL/scripts/library_catalog.py": "77fecb321170b0263b1854dd3e5a45fbdc5d1c4a06a1cdd42e78343472bce834",
+    "MAG_REAL/scripts/online_ddpg.py": "742b7f02b9126540f6cb7b4dec25cf6d1b325f188ff8de2dfb4cf98cee06b647",
+    "MAG_REAL/science/engine_controls.json": "c8be6e21e92b4405f2800ae0ae3987bc1261fbd3865d6f3bd96b1ad717fea520"
   },
   "cells": [
     {

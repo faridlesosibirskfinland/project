@@ -4,6 +4,16 @@
  let rows=[],state=null,busy=false;
  const cell=(tr,s)=>{let c=tr.insertCell();c.textContent=s;return c};
  function matrix(){
+  const controls=rows.map(x=>x.engine_control).filter(Boolean);
+  const successful=controls.filter(x=>x.status==='TRAINING_REPLAY');
+  el('TrainSummary').textContent='Обучение и восстановление — '+successful.length+' из '+controls.length+' методов. DDPG проверен только в контрольной среде. Научный допуск показан отдельно.';
+  el('EngineRows').replaceChildren();
+  const states={TRAINING_REPLAY:'Восстановление проверено',CONTROL_ENVIRONMENT_ONLY:'Контрольная среда',OPEN:'Открыто'};
+  for(const x of controls){
+   const tr=el('EngineRows').insertRow();
+   for(const v of [x.method,states[x.status],x.profiles.join(', ')||'—',x.remaining])cell(tr,v);
+   tr.lastChild.style.whiteSpace='normal';
+  }
   const data=rows.flatMap(m=>m.coverage.map(c=>({...c,method:m.method})));
   el('Contracts').textContent=data.length+' / 538';
   el('Methods').textContent=rows.filter(m=>m.components.length).length+' / 122';

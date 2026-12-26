@@ -96,7 +96,11 @@ class Study:
             and all("error" not in z for z in contracts),
             "OUTPUT_CONTRACT",
         )
+        controls = read(BASE / "engine_controls.json")["registry"]
+        table = {r["method"]:r for r in controls}
+        need(len(table)==len(controls)==43 and set(table)=={m["method"] for m in self.rows if m["tier"]!="CORE"}, "CONTROL_SCOPE")
         for r in self.rows:
+            r["engine_control"]=table.get(r["method"])
             r["coverage"] = [
                 dict(
                     task=t,

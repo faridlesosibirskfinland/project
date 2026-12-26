@@ -1,0 +1,10 @@
+TASK=guard9 START=2026-12-26T08:03:08+03:00 LOG=logs/guard9_20261226_080308_JTga25.log
+test_allowed_once_only (__main__.Migration.test_allowed_once_only) ... ok
+test_transaction_rejects_changes (__main__.Migration.test_transaction_rejects_changes) ... ok
+test_unknown_build_environment_or_scope (__main__.Migration.test_unknown_build_environment_or_scope) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.205s
+
+OK
+END=2026-12-26T08:03:09+03:00 STATUS=PASS EXIT=0

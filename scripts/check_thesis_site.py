@@ -105,6 +105,22 @@ with sync_playwright() as pw:
         assert page.locator("#vMatrix tr").count() == 538
         assert page.locator("#vMethods").inner_text() == "122 / 122"
         assert page.locator("#vCovered").inner_text() == "538 / 538"
+        page.locator("#vInputStart").click()
+        page.locator("#vInputStop").click(timeout=10000)
+        page.locator('#vInputResume:enabled').wait_for(timeout=20000)
+        a=page.request.get(url+'api/thesis').json()['audit']
+        assert a['state']=='STOPPED'
+        close()
+        start()
+        page.locator('[data-go="thesis"]').click()
+        page.locator("#vStage summary").first.click()
+        page.locator("#vInputResume").click()
+        page.locator("#vInputResume:disabled").wait_for(timeout=10000)
+        page.locator('#vInputSave:visible').wait_for(timeout=90000)
+        report=page.request.get(url+"api/thesis-inputs.json").json()
+        assert report['id']==a['id'] and len(report['cells'])==538 and report['state'] in ('DONE','PARTIAL'), report.get('error')
+        assert len(set(tuple(r['key']) for r in report['cells']))==538
+        print("INPUTS", report['state'],sum(r['inputs_ok'] for r in report['cells']),len(report['files']))
         page.locator("#vKS").click()
         page.locator("#vSaveKS").wait_for(state="visible",timeout=30000)
         with page.expect_download() as downloaded:

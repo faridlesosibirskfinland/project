@@ -5,6 +5,13 @@
 <div class="vhead"><div><small>ВКР магистра · научная серия</small><h1 id="vTitle">Проверка допуска</h1><p id="vWhy">Научная серия требует проверки всего состава.</p>
 <div class="vbar"><button class="btn primary" id="vStart" disabled>Запустить все 122</button><button class="btn" id="vPause" disabled>Пауза</button><button class="btn" id="vStop" disabled>Остановить</button><button class="btn" id="vResume" disabled>Продолжить</button></div></div>
 <a class="btn" href="/api/thesis.zip">Скачать аудит и план ZIP</a><progress id="vProgress" max="122" value="0"></progress><span id="vCount"></span></div>
+<div class="card"><h2>Готовность файлов на этом компьютере</h2>
+<p>Проверка читает локальные файлы и сверяет SHA-256. Обучение и скачивание не запускаются. Для ручных источников используется локальная ведомость. Каждый новый запуск заменяет предыдущую сводку проверки файлов.</p>
+<div class="vbar"><button id="vInputStart" class="btn primary" disabled>Проверить данные для 538 сочетаний</button>
+<button id="vInputStop" class="btn" disabled>Остановить проверку</button>
+<button id="vInputResume" class="btn" disabled>Продолжить проверку</button>
+<a id="vInputSave" class="btn" href="/api/thesis-inputs.json" download hidden>Скачать MAG_INPUTS.json</a></div>
+<p role="status" id="vInputText"></p><progress id="vInputMeter" value="0" max="1"></progress></div>
 <div class="card"><h2>Проверка KuaiRand на этом компьютере</h2>
 <p>Для двух проверок X08 нужны локальные KS.gz и переходы KuaiSim. Подготовьте их через «Реальную серию». Проверка читает только локальные данные. Она не запускает ВКР и не меняет прогресс.</p>
 <div class="vbar"><button class="btn" id="vKS">Проверить KS · 2 метода</button><a id="vSaveKS" hidden>Скачать проверку JSON</a></div>

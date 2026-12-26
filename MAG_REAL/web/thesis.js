@@ -41,19 +41,29 @@
  async function refresh(action){
   if(busy)return;busy=true;
   try{
-    if(action)await api('thesis',{action,id:state.id});
+    if(action && action.startsWith('input:')) await api('thesis',{audit:action.slice(6),id:state.audit.id});
+    else if(action)await api('thesis',{action,id:state.id});
     if(!rows.length){rows=await api('thesis-methods');matrix();show()}
     const s=state=await api('thesis'),blocked=s.state==='BLOCKED';
+    const a=s.audit,running=['RUNNING','STOPPING'].includes(a.state);
+    const labels={IDLE:'Проверка не запускалась',RUNNING:'Идёт проверка',STOPPING:'Остановка',STOPPED:'Остановлено',INTERRUPTED:'Прервано',DONE:'Все файлы сверены',PARTIAL:'Есть недоступные или повреждённые файлы',INVALID:'Сводка повреждена',ERROR:'Ошибка '+a.error};
+    el('InputText').textContent=labels[a.state]+' · файлов '+a.done+' / '+a.total+(['PARTIAL','DONE'].includes(a.state)?' · сочетаний с проверенными файлами '+a.ok+' / 538':'');
+    el('InputMeter').max=a.total||1;el('InputMeter').value=a.done;
+    el('InputStart').disabled=running||s.state==='RUNNING';
+    el('InputStop').disabled=a.state!=='RUNNING';
+    el('InputResume').disabled=!['STOPPED','ERROR','INTERRUPTED'].includes(a.state);
+    el('InputSave').hidden=running||!a.id;
     el('Title').textContent=blocked?'Запуск заблокирован':s.state+' · '+s.id;
-    el('Why').textContent=blocked?'Нет утверждённого исполнителя и полного набора независимых проверок. Внизу указано покрытие отдельных компонентов. Требуется допуск 122 методов по всем 538 сочетаниям. Частичный запуск отключён.':s.active||s.error||'Сохранение после каждого шага';
+    el('Why').textContent=blocked?('Ожидают допуска: '+s.pending+'. '+(s.reviewed_release?'':'Нет утверждённой версии исполнителя. ')+'Счётчик компонентов не даёт допуска. Сначала проверьте файлы ниже. Проверка не открывает запуск автоматически.'):s.active||s.error||'Сохранение после каждого шага';
     el('Progress').max=blocked?122:s.total;el('Progress').value=blocked?s.qualified:s.done;
     el('Count').textContent=blocked?s.qualified+' / 122 допущено':s.done+' / '+s.total;
-    el('Start').disabled=s.state!=='READY';
+    el('Start').disabled=running||s.state!=='READY';
     for(let k of ['Pause','Stop'])el(k).disabled=s.state!=='RUNNING';
     el('Resume').disabled=!['STOPPED','PAUSED','INTERRUPTED','ERROR'].includes(s.state)
   }catch(e){el('Why').textContent=e.message;for(let k of ['Start','Resume','Pause','Stop'])el(k).disabled=true}finally{busy=false}
  }
  for(let k of ['Start','Resume','Pause','Stop'])el(k).onclick=()=>refresh(k.toLowerCase());
+ for(const op of ['Start','Stop','Resume']) el('Input'+op).onclick=()=>refresh('input:'+op.toLowerCase());
  el('KS').onclick=async()=>{
   const b=el('KS'),a=el('SaveKS'),r=el('KSResult');
   b.disabled=true;a.hidden=true;r.textContent='Проверяю локальные данные…';

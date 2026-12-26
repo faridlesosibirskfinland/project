@@ -81,6 +81,58 @@ class Execution:
         self.indices = {tuple(job): i for i, job in enumerate(plan)}
         need(len(self.indices) == len(plan) == 1214, "PLAN")
 
+    def verify(self, key):
+        """Check reviewed evidence against the exact adapter, plan and protocol."""
+        row = self.evidence.get(key)
+        block = self.blocks.get(key[:2])
+        grid = self.adapters.get(key[2])
+        if not isinstance(row, dict) or not grid or block is None:
+            return False
+        if not all(
+            callable(getattr(block, n, None))
+            for n in ("prepare", "validate_trial_set", "analyze")
+        ):
+            return False
+        if not callable(getattr(self.isolated, "evaluate", None)) or not callable(
+            self.report
+        ):
+            return False
+        if (
+            row.get("key") != list(key)
+            or row.get("plan") != self.plan_sha
+            or row.get("code") != self.signature
+            or row.get("grid") != digest(list(grid.items()))
+        ):
+            return False
+        records = row.get("records", {})
+        required = {
+            "protocol",
+            "source",
+            "license",
+            "split",
+            "reference",
+            "implementation",
+            "leakage",
+            "metrics",
+            "budget",
+            "isolation",
+            "recovery",
+        }
+        if not isinstance(records, dict) or set(records) != required:
+            return False
+        for label, record in records.items():
+            if (
+                not isinstance(record, dict)
+                or record.get("status") != "PASS"
+                or record.get("key") != list(key)
+                or record.get("kind") != label
+                or not record.get("artifact")
+            ):
+                return False
+        return records["reference"]["artifact"] != records["implementation"][
+            "artifact"
+        ] and row.get("review_sha") == digest(records)
+
     def execute_interruptible(self, rid, job, previous, stop):
         if stop():
             raise InterruptedError()

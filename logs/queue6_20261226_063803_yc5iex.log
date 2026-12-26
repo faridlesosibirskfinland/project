@@ -1,0 +1,11 @@
+TASK=queue6 START=2026-12-26T06:38:03+03:00 LOG=logs/queue6_20261226_063803_yc5iex.log
+THESIS 2026-12-26T06:38:03+03:00 90926459a1184946940ebd3bccea6aca 0 split · R01 · AB
+THESIS_END 2026-12-26T06:38:03+03:00 90926459a1184946940ebd3bccea6aca PAUSED
+THESIS 2026-12-26T06:38:03+03:00 90926459a1184946940ebd3bccea6aca 1 split · R01 · GO
+THESIS_END 2026-12-26T06:38:03+03:00 90926459a1184946940ebd3bccea6aca STOPPED
+PASS 1214 planned operations, gate 0 and 121, no release, pause, reopen, resume, stop, corruption rejected; test markers only
+PASS deleted final step rejected
+THESIS 2026-12-26T06:38:03+03:00 c4e4c638a7f14f1eaf3401d8ea7b60ac 0 split · R01 · AB
+THESIS_END 2026-12-26T06:38:03+03:00 c4e4c638a7f14f1eaf3401d8ea7b60ac STOPPED
+PASS mid-step cancellation and 1214 committed markers, same id
+END=2026-12-26T06:38:04+03:00 STATUS=PASS EXIT=0

@@ -42,18 +42,21 @@ def main():
     from queue_real import Real
 
     from thesis import Study
-    real = study = None
+    from preflight_core import Preflight
+    real = study = audit = None
     orig = server.Store
 
     class WithReal(orig):
         def __init__(self, path):
-            nonlocal real, study
+            nonlocal real, study, audit
             super().__init__(path)
             real = Real(ROOT, path, jobs, versions)
             study = Study(path,real.scope,real.version)
+            audit = Preflight(ROOT,path,study.plan)
 
         def close(self):
             try:
+                audit.close()
                 study.close()
                 real.close()
             finally:
@@ -94,17 +97,23 @@ def main():
                             if real.busy() or jobs.snapshot()["running"]:
                                 raise Rejected("Завершите техническую операцию.")
                             request=json.loads(self.rfile.read(n))
+                            if isinstance(request,dict) and set(request)=={"audit","id"}:
+                                if study.busy():
+                                    raise Rejected("Завершите научную операцию.")
+                                return self.send(audit.command(request["audit"],request["id"]),202)
+                            if audit.busy():
+                                raise Rejected("Дождитесь проверки данных.")
                             if request=={"action":"check_ks"}:
                                 if study.busy():
                                     raise Rejected("Завершите научную операцию.")
                                 from ks_checks import local
                                 return self.send(local(ROOT))
                             return self.send(study.command(request),202)
-                        if study.busy():
+                        if study.busy() or audit.busy():
                             raise Rejected("Остановите научную серию.")
                         return self.send(real.act(json.loads(self.rfile.read(n))), 202)
                 with real.guard:
-                    if (real.busy() or study.busy()) and p in (
+                    if (real.busy() or study.busy() or audit.busy()) and p in (
                         "/api/datasets",
                         "/api/start",
                         "/api/resume",
@@ -114,7 +123,9 @@ def main():
             if p == "/api/real":
                 return self.send(real.snapshot(rid))
             if p == "/api/thesis":
-                return self.send(study.snapshot())
+                return self.send(dict(study.snapshot(),audit=audit.snapshot()))
+            if p=="/api/thesis-inputs.json":
+                return self.send(audit.export().encode(),200,"application/json","MAG_INPUTS.json")
             if p == "/api/thesis-methods":
                 return self.send(study.rows)
             if p == "/api/thesis.zip":

@@ -160,7 +160,18 @@ class Study:
             return dict(
                 id=rid,
                 state=state if self.allowed() else "BLOCKED",
-                qualified=sum(r["admission"] == "QUALIFIED" for r in self.rows),
+                qualified=sum(
+                    r["admission"] == "QUALIFIED"
+                    and self.release is not None
+                    and all(
+                        self.release.verify(tuple(j[1:])) is True
+                        for j in self.plan
+                        if j[0] == "test" and j[3] == r["method"]
+                    )
+                    for r in self.rows
+                ),
+                reviewed_release=bool(self.release and self.release.approved),
+                pending=sum(r["admission"] != "QUALIFIED" for r in self.rows),
                 done=n,
                 total=len(self.plan),
                 active=self.active,

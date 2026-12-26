@@ -108,6 +108,12 @@ for key, r in q5.items():
         }
     joined[key] = "q5.json"
 extra.append("q5.json")
+numeric = by_key(load("q6.json"))
+assert len(numeric) == 35 and numeric.keys() <= keys
+for (t, d, m), row in numeric.items():
+    assert t == "R01" and row["source"] == load("windows.json")[d]["sha256"]
+    assert row["scope"] == "TRAIN_SCORE_ONLY" and 0 <= row["max_error"] < 1e-9
+extra.append("q6.json")
 assert len(load("origins.json")) == 8
 for d, r in load("windows.json").items():
     assert 0 < r["validation"]["eligible"] <= r["validation"]["active_positive"]

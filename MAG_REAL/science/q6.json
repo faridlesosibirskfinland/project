@@ -1,0 +1,492 @@
+[
+  {
+    "task": "R01",
+    "profile": "ML1",
+    "method": "MostPopular",
+    "source": "a6898adb50b9ca05aa231689da44c217cb524e7ebd39d264c56e2832f2c54e20",
+    "cut": 1041270591,
+    "shape": [
+      40,
+      36
+    ],
+    "positive": 1051,
+    "max_error": 0.0,
+    "scope": "TRAIN_SCORE_ONLY"
+  },
+  {
+    "task": "R01",
+    "profile": "ML1",
+    "method": "ItemKNN",
+    "source": "a6898adb50b9ca05aa231689da44c217cb524e7ebd39d264c56e2832f2c54e20",
+    "cut": 1041270591,
+    "shape": [
+      40,
+      36
+    ],
+    "positive": 1051,
+    "max_error": 2.1316282072803006e-14,
+    "scope": "TRAIN_SCORE_ONLY"
+  },
+  {
+    "task": "R01",
+    "profile": "ML1",
+    "method": "UserKNN",
+    "source": "a6898adb50b9ca05aa231689da44c217cb524e7ebd39d264c56e2832f2c54e20",
+    "cut": 1041270591,
+    "shape": [
+      40,
+      36
+    ],
+    "positive": 1051,
+    "max_error": 1.4210854715202004e-14,
+    "scope": "TRAIN_SCORE_ONLY"
+  },
+  {
+    "task": "R01",
+    "profile": "ML1",
+    "method": "EASE",
+    "source": "a6898adb50b9ca05aa231689da44c217cb524e7ebd39d264c56e2832f2c54e20",
+    "cut": 1041270591,
+    "shape": [
+      40,
+      36
+    ],
+    "positive": 1051,
+    "max_error": 2.19824158875781e-14,
+    "scope": "TRAIN_SCORE_ONLY"
+  },
+  {
+    "task": "R01",
+    "profile": "ML1",
+    "method": "PureSVD",
+    "source": "a6898adb50b9ca05aa231689da44c217cb524e7ebd39d264c56e2832f2c54e20",
+    "cut": 1041270591,
+    "shape": [
+      40,
+      36
+    ],
+    "positive": 1051,
+    "max_error": 3.552713678800501e-15,
+    "scope": "TRAIN_SCORE_ONLY"
+  },
+  {
+    "task": "R01",
+    "profile": "ML1",
+    "method": "iALS",
+    "source": "a6898adb50b9ca05aa231689da44c217cb524e7ebd39d264c56e2832f2c54e20",
+    "cut": 1041270591,
+    "shape": [
+      40,
+      36
+    ],
+    "positive": 1051,
+    "max_error": 1.5987211554602254e-14,
+    "scope": "TRAIN_SCORE_ONLY"
+  },
+  {
+    "task": "R01",
+    "profile": "ML1",
+    "method": "BPR-MF",
+    "source": "a6898adb50b9ca05aa231689da44c217cb524e7ebd39d264c56e2832f2c54e20",
+    "cut": 1041270591,
+    "shape": [
+      40,
+      36
+    ],
+    "positive": 1051,
+    "max_error": 2.0816681711721685e-17,
+    "scope": "TRAIN_SCORE_ONLY"
+  },
+  {
+    "task": "R01",
+    "profile": "ML20",
+    "method": "MostPopular",
+    "source": "96f243c338a8665f6bcc89c53edf6ee39162a846940de6b7c8c48aeada765ff3",
+    "cut": 1422600003,
+    "shape": [
+      40,
+      36
+    ],
+    "positive": 890,
+    "max_error": 0.0,
+    "scope": "TRAIN_SCORE_ONLY"
+  },
+  {
+    "task": "R01",
+    "profile": "ML20",
+    "method": "ItemKNN",
+    "source": "96f243c338a8665f6bcc89c53edf6ee39162a846940de6b7c8c48aeada765ff3",
+    "cut": 1422600003,
+    "shape": [
+      40,
+      36
+    ],
+    "positive": 890,
+    "max_error": 1.0658141036401503e-14,
+    "scope": "TRAIN_SCORE_ONLY"
+  },
+  {
+    "task": "R01",
+    "profile": "ML20",
+    "method": "UserKNN",
+    "source": "96f243c338a8665f6bcc89c53edf6ee39162a846940de6b7c8c48aeada765ff3",
+    "cut": 1422600003,
+    "shape": [
+      40,
+      36
+    ],
+    "positive": 890,
+    "max_error": 1.0658141036401503e-14,
+    "scope": "TRAIN_SCORE_ONLY"
+  },
+  {
+    "task": "R01",
+    "profile": "ML20",
+    "method": "EASE",
+    "source": "96f243c338a8665f6bcc89c53edf6ee39162a846940de6b7c8c48aeada765ff3",
+    "cut": 1422600003,
+    "shape": [
+      40,
+      36
+    ],
+    "positive": 890,
+    "max_error": 1.0325074129013956e-14,
+    "scope": "TRAIN_SCORE_ONLY"
+  },
+  {
+    "task": "R01",
+    "profile": "ML20",
+    "method": "PureSVD",
+    "source": "96f243c338a8665f6bcc89c53edf6ee39162a846940de6b7c8c48aeada765ff3",
+    "cut": 1422600003,
+    "shape": [
+      40,
+      36
+    ],
+    "positive": 890,
+    "max_error": 5.218048215738236e-15,
+    "scope": "TRAIN_SCORE_ONLY"
+  },
+  {
+    "task": "R01",
+    "profile": "ML20",
+    "method": "iALS",
+    "source": "96f243c338a8665f6bcc89c53edf6ee39162a846940de6b7c8c48aeada765ff3",
+    "cut": 1422600003,
+    "shape": [
+      40,
+      36
+    ],
+    "positive": 890,
+    "max_error": 1.361497720120397e-14,
+    "scope": "TRAIN_SCORE_ONLY"
+  },
+  {
+    "task": "R01",
+    "profile": "ML20",
+    "method": "BPR-MF",
+    "source": "96f243c338a8665f6bcc89c53edf6ee39162a846940de6b7c8c48aeada765ff3",
+    "cut": 1422600003,
+    "shape": [
+      40,
+      36
+    ],
+    "positive": 890,
+    "max_error": 1.0408340855860843e-17,
+    "scope": "TRAIN_SCORE_ONLY"
+  },
+  {
+    "task": "R01",
+    "profile": "AB",
+    "method": "MostPopular",
+    "source": "17d5232b90444beecfe758ce1446e5300230491f3a88ac802992ca95fc4c150f",
+    "cut": 1400889601,
+    "shape": [
+      30,
+      36
+    ],
+    "positive": 81,
+    "max_error": 0.0,
+    "scope": "TRAIN_SCORE_ONLY"
+  },
+  {
+    "task": "R01",
+    "profile": "AB",
+    "method": "ItemKNN",
+    "source": "17d5232b90444beecfe758ce1446e5300230491f3a88ac802992ca95fc4c150f",
+    "cut": 1400889601,
+    "shape": [
+      30,
+      36
+    ],
+    "positive": 81,
+    "max_error": 8.881784197001252e-16,
+    "scope": "TRAIN_SCORE_ONLY"
+  },
+  {
+    "task": "R01",
+    "profile": "AB",
+    "method": "UserKNN",
+    "source": "17d5232b90444beecfe758ce1446e5300230491f3a88ac802992ca95fc4c150f",
+    "cut": 1400889601,
+    "shape": [
+      30,
+      36
+    ],
+    "positive": 81,
+    "max_error": 2.220446049250313e-16,
+    "scope": "TRAIN_SCORE_ONLY"
+  },
+  {
+    "task": "R01",
+    "profile": "AB",
+    "method": "EASE",
+    "source": "17d5232b90444beecfe758ce1446e5300230491f3a88ac802992ca95fc4c150f",
+    "cut": 1400889601,
+    "shape": [
+      30,
+      36
+    ],
+    "positive": 81,
+    "max_error": 3.2751579226442118e-15,
+    "scope": "TRAIN_SCORE_ONLY"
+  },
+  {
+    "task": "R01",
+    "profile": "AB",
+    "method": "PureSVD",
+    "source": "17d5232b90444beecfe758ce1446e5300230491f3a88ac802992ca95fc4c150f",
+    "cut": 1400889601,
+    "shape": [
+      30,
+      36
+    ],
+    "positive": 81,
+    "max_error": 2.1094237467877974e-15,
+    "scope": "TRAIN_SCORE_ONLY"
+  },
+  {
+    "task": "R01",
+    "profile": "AB",
+    "method": "iALS",
+    "source": "17d5232b90444beecfe758ce1446e5300230491f3a88ac802992ca95fc4c150f",
+    "cut": 1400889601,
+    "shape": [
+      30,
+      36
+    ],
+    "positive": 81,
+    "max_error": 1.6653345369377348e-15,
+    "scope": "TRAIN_SCORE_ONLY"
+  },
+  {
+    "task": "R01",
+    "profile": "AB",
+    "method": "BPR-MF",
+    "source": "17d5232b90444beecfe758ce1446e5300230491f3a88ac802992ca95fc4c150f",
+    "cut": 1400889601,
+    "shape": [
+      30,
+      36
+    ],
+    "positive": 81,
+    "max_error": 6.938893903907228e-18,
+    "scope": "TRAIN_SCORE_ONLY"
+  },
+  {
+    "task": "R01",
+    "profile": "GO",
+    "method": "MostPopular",
+    "source": "c1c3e19effba649b6c89aeab3c1f9459fad88cfdc2b460fc70fd54e295d83ea0",
+    "cut": 1282627327,
+    "shape": [
+      35,
+      36
+    ],
+    "positive": 114,
+    "max_error": 0.0,
+    "scope": "TRAIN_SCORE_ONLY"
+  },
+  {
+    "task": "R01",
+    "profile": "GO",
+    "method": "ItemKNN",
+    "source": "c1c3e19effba649b6c89aeab3c1f9459fad88cfdc2b460fc70fd54e295d83ea0",
+    "cut": 1282627327,
+    "shape": [
+      35,
+      36
+    ],
+    "positive": 114,
+    "max_error": 4.440892098500626e-16,
+    "scope": "TRAIN_SCORE_ONLY"
+  },
+  {
+    "task": "R01",
+    "profile": "GO",
+    "method": "UserKNN",
+    "source": "c1c3e19effba649b6c89aeab3c1f9459fad88cfdc2b460fc70fd54e295d83ea0",
+    "cut": 1282627327,
+    "shape": [
+      35,
+      36
+    ],
+    "positive": 114,
+    "max_error": 2.6645352591003757e-15,
+    "scope": "TRAIN_SCORE_ONLY"
+  },
+  {
+    "task": "R01",
+    "profile": "GO",
+    "method": "EASE",
+    "source": "c1c3e19effba649b6c89aeab3c1f9459fad88cfdc2b460fc70fd54e295d83ea0",
+    "cut": 1282627327,
+    "shape": [
+      35,
+      36
+    ],
+    "positive": 114,
+    "max_error": 1.1379786002407855e-14,
+    "scope": "TRAIN_SCORE_ONLY"
+  },
+  {
+    "task": "R01",
+    "profile": "GO",
+    "method": "PureSVD",
+    "source": "c1c3e19effba649b6c89aeab3c1f9459fad88cfdc2b460fc70fd54e295d83ea0",
+    "cut": 1282627327,
+    "shape": [
+      35,
+      36
+    ],
+    "positive": 114,
+    "max_error": 2.3314683517128287e-15,
+    "scope": "TRAIN_SCORE_ONLY"
+  },
+  {
+    "task": "R01",
+    "profile": "GO",
+    "method": "iALS",
+    "source": "c1c3e19effba649b6c89aeab3c1f9459fad88cfdc2b460fc70fd54e295d83ea0",
+    "cut": 1282627327,
+    "shape": [
+      35,
+      36
+    ],
+    "positive": 114,
+    "max_error": 1.7208456881689926e-15,
+    "scope": "TRAIN_SCORE_ONLY"
+  },
+  {
+    "task": "R01",
+    "profile": "GO",
+    "method": "BPR-MF",
+    "source": "c1c3e19effba649b6c89aeab3c1f9459fad88cfdc2b460fc70fd54e295d83ea0",
+    "cut": 1282627327,
+    "shape": [
+      35,
+      36
+    ],
+    "positive": 114,
+    "max_error": 1.3877787807814457e-17,
+    "scope": "TRAIN_SCORE_ONLY"
+  },
+  {
+    "task": "R01",
+    "profile": "OR",
+    "method": "MostPopular",
+    "source": "572e36277c2390fbfde10664750731e0a86f55e33470d91919085f0408e67bfb",
+    "cut": 1318251001,
+    "shape": [
+      40,
+      36
+    ],
+    "positive": 607,
+    "max_error": 0.0,
+    "scope": "TRAIN_SCORE_ONLY"
+  },
+  {
+    "task": "R01",
+    "profile": "OR",
+    "method": "ItemKNN",
+    "source": "572e36277c2390fbfde10664750731e0a86f55e33470d91919085f0408e67bfb",
+    "cut": 1318251001,
+    "shape": [
+      40,
+      36
+    ],
+    "positive": 607,
+    "max_error": 3.552713678800501e-15,
+    "scope": "TRAIN_SCORE_ONLY"
+  },
+  {
+    "task": "R01",
+    "profile": "OR",
+    "method": "UserKNN",
+    "source": "572e36277c2390fbfde10664750731e0a86f55e33470d91919085f0408e67bfb",
+    "cut": 1318251001,
+    "shape": [
+      40,
+      36
+    ],
+    "positive": 607,
+    "max_error": 3.552713678800501e-15,
+    "scope": "TRAIN_SCORE_ONLY"
+  },
+  {
+    "task": "R01",
+    "profile": "OR",
+    "method": "EASE",
+    "source": "572e36277c2390fbfde10664750731e0a86f55e33470d91919085f0408e67bfb",
+    "cut": 1318251001,
+    "shape": [
+      40,
+      36
+    ],
+    "positive": 607,
+    "max_error": 1.0047518372857667e-14,
+    "scope": "TRAIN_SCORE_ONLY"
+  },
+  {
+    "task": "R01",
+    "profile": "OR",
+    "method": "PureSVD",
+    "source": "572e36277c2390fbfde10664750731e0a86f55e33470d91919085f0408e67bfb",
+    "cut": 1318251001,
+    "shape": [
+      40,
+      36
+    ],
+    "positive": 607,
+    "max_error": 3.1086244689504383e-15,
+    "scope": "TRAIN_SCORE_ONLY"
+  },
+  {
+    "task": "R01",
+    "profile": "OR",
+    "method": "iALS",
+    "source": "572e36277c2390fbfde10664750731e0a86f55e33470d91919085f0408e67bfb",
+    "cut": 1318251001,
+    "shape": [
+      40,
+      36
+    ],
+    "positive": 607,
+    "max_error": 4.884981308350689e-15,
+    "scope": "TRAIN_SCORE_ONLY"
+  },
+  {
+    "task": "R01",
+    "profile": "OR",
+    "method": "BPR-MF",
+    "source": "572e36277c2390fbfde10664750731e0a86f55e33470d91919085f0408e67bfb",
+    "cut": 1318251001,
+    "shape": [
+      40,
+      36
+    ],
+    "positive": 607,
+    "max_error": 1.3877787807814457e-17,
+    "scope": "TRAIN_SCORE_ONLY"
+  }
+]

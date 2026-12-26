@@ -1,0 +1,254 @@
+{
+  "scope": "COMPONENT_ONLY",
+  "reports": [
+    "ac9e90914bb64effad2e3c29ae0a7c417e12aff15937f13711c389fdbd743902",
+    "e627615c47b2ac56dcdee0f291e104e2f8656808433bde22a69a6a1a5db451c5"
+  ],
+  "records": [
+    {
+      "method": "NeuCMFi",
+      "profile": "DP",
+      "scope": "BATCH_REPLAY",
+      "shape": [
+        861,
+        1
+      ],
+      "sha256": "5b8a064de46d13611ed73308129253a6f763a9a2add12fdad3644aa9ec8910d7"
+    },
+    {
+      "method": "IndNeuMF",
+      "profile": "YM",
+      "scope": "BATCH_REPLAY",
+      "shape": [
+        462,
+        5
+      ],
+      "sha256": "f68b151fd95c99cbef229ad0cbdef51a9ca672529be3df2cdfc15d64a7b04f32"
+    },
+    {
+      "method": "MONeuMF",
+      "profile": "YM",
+      "scope": "BATCH_REPLAY",
+      "shape": [
+        462,
+        5
+      ],
+      "sha256": "5cfbd6a9fde36070ced87178c7d425cd7b64ee1c7ba6410d586fa038f96fdc29"
+    },
+    {
+      "method": "NRMS",
+      "profile": "MI",
+      "scope": "BATCH_REPLAY",
+      "shape": [
+        2188
+      ],
+      "sha256": "ddf0196a26756b0396a6b6a03a42287897a8d9688880de518741cd17d77e1771"
+    },
+    {
+      "method": "NAML",
+      "profile": "MI",
+      "scope": "BATCH_REPLAY",
+      "shape": [
+        2188
+      ],
+      "sha256": "a1d687406e2310a8c162f40396bc4dfee63834b6d7741d35c855d0a19b4e6506"
+    },
+    {
+      "method": "LSTUR",
+      "profile": "MI",
+      "scope": "BATCH_REPLAY",
+      "shape": [
+        2188
+      ],
+      "sha256": "14341a9ed24f2df82912987481feaa1fd0c9fafb4b4c4eb919e4b984d4ac8fa3"
+    },
+    {
+      "method": "GC-MC",
+      "profile": "ML1",
+      "scope": "BATCH_REPLAY",
+      "shape": [
+        64,
+        160
+      ],
+      "sha256": "bf67b0b44b4dd549dee1aae644d9be3c8efd54946e73cd16ef65dfe1140444ea"
+    },
+    {
+      "method": "VBPR",
+      "profile": "MB",
+      "scope": "BATCH_REPLAY",
+      "shape": [
+        64,
+        160
+      ],
+      "sha256": "0efc1c0e02f9daca19d54f5feb2c9ea940097b7dfb30e5e3d7976afb43f35cd8"
+    },
+    {
+      "method": "MMGCN",
+      "profile": "MB",
+      "scope": "BATCH_REPLAY",
+      "shape": [
+        64,
+        160
+      ],
+      "sha256": "83683c1951bce7a56add9e56eadeb9eeabe102fd6f32de1f3aa467fdaadc4fda"
+    },
+    {
+      "method": "FREEDOM",
+      "profile": "MB",
+      "scope": "BATCH_REPLAY",
+      "shape": [
+        64,
+        160
+      ],
+      "sha256": "756e058bdec281359ba21db0356d9ecbf74024eb109c05fa393935246f6f218e"
+    },
+    {
+      "method": "STAN",
+      "profile": "NY",
+      "scope": "BATCH_REPLAY",
+      "shape": [
+        64,
+        160
+      ],
+      "sha256": "61a43852a97c8ef890ad82d381519c96ea704e5051462714a7c29b413fb7c4c1"
+    },
+    {
+      "method": "TextEncoder-Cos",
+      "profile": "AB",
+      "scope": "BATCH_REPLAY",
+      "shape": [
+        64,
+        160
+      ],
+      "sha256": "8a8a761cfc7ea96e6575747644836cd2684256e10416aacbc1aeca3c2aef6e64"
+    },
+    {
+      "method": "DREAM",
+      "profile": "TF",
+      "scope": "BATCH_REPLAY",
+      "shape": [
+        64,
+        160
+      ],
+      "sha256": "5d0cb6eb28b1e2cd9a38549cd1a14f918168b8534c5cfc75a0ab5af9fd5b5c5d"
+    },
+    {
+      "method": "SocialMF",
+      "profile": "EP",
+      "scope": "BATCH_REPLAY",
+      "shape": [
+        64,
+        160
+      ],
+      "sha256": "ffd7819e23c6a8dbe7cd6ecd6003c4a5133273cf0be4c0bf101996f596f6b7a5"
+    },
+    {
+      "method": "TrustSVD",
+      "profile": "EP",
+      "scope": "BATCH_REPLAY",
+      "shape": [
+        64,
+        160
+      ],
+      "sha256": "fc447d29282ad4ef9d5ccc6b1e19df03c0c32e03a81ddb25eb6795d5794c49cc"
+    },
+    {
+      "method": "GroupIM",
+      "profile": "WE",
+      "scope": "BATCH_REPLAY",
+      "shape": [
+        64,
+        160
+      ],
+      "sha256": "3f88fa6d153be89b6a1d7a1b5e59df003717e1dbe22dfe338ca321156445cd24"
+    },
+    {
+      "method": "MBGCN",
+      "profile": "TM",
+      "scope": "BATCH_REPLAY",
+      "shape": [
+        64,
+        160
+      ],
+      "sha256": "1c1b4452e15bd5fc1355c9785ac86802bac5f7673896dd1b2e593ef9d61c1d8b"
+    },
+    {
+      "method": "EMCDR",
+      "profile": "CD",
+      "scope": "BATCH_REPLAY",
+      "shape": [
+        64,
+        160
+      ],
+      "sha256": "455363f7cf1f52c24da4fc717c35fba92ccd7d80fc6ea2854a618c6fa3b6000d"
+    },
+    {
+      "method": "CoNet",
+      "profile": "CD",
+      "scope": "BATCH_REPLAY",
+      "shape": [
+        64,
+        160
+      ],
+      "sha256": "3c7dcb0c0e62883c2da1843720d9087b46944211794c13edce023f8691028d11"
+    },
+    {
+      "method": "IRGAN",
+      "profile": "ML1",
+      "scope": "BATCH_REPLAY",
+      "shape": [
+        64,
+        160
+      ],
+      "sha256": "4df19d47489eb9f6998da1a994557bab746604f47c22f3fb3762e914599f726b"
+    },
+    {
+      "method": "BPMF",
+      "profile": "ML1",
+      "scope": "BATCH_REPLAY",
+      "shape": [
+        64,
+        160
+      ],
+      "sha256": "fd8604bab14e1411a992f70d979d8099f4335fca2bdc48b0413f466f06c2d71c"
+    },
+    {
+      "method": "LightFM",
+      "profile": "ML1",
+      "scope": "LIBRARY_SCORE_AND_REPEAT"
+    },
+    {
+      "method": "LongTail-xQuAD",
+      "profile": "ML1",
+      "scope": "INDEPENDENT_BINARY_COVERAGE"
+    },
+    {
+      "method": "DDPG",
+      "profile": "KS",
+      "scope": "RESPONSE_CONTROL",
+      "steps": 96,
+      "stop": 45,
+      "episodes": 12,
+      "response": "e0ce32de2c914f8e42c8e5248921fb3e3a0a25b51d39b4a180a4eb0bb1a79588"
+    }
+  ],
+  "prefix_counts": {
+    "AB": 1655,
+    "AS": 797,
+    "AT": 2188,
+    "RD": 31875
+  },
+  "tiger_ab_control": {
+    "catalog": 160,
+    "collisions": 145,
+    "generated": 137,
+    "distinct": 47,
+    "invalid": 0
+  },
+  "open_models": [
+    "KBRD",
+    "KGSF",
+    "P5",
+    "TIGER"
+  ]
+}

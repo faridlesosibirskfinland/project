@@ -150,6 +150,8 @@ files += sorted((p.parent / "scripts").glob("*_checks.py"))
 files.append(p.parent / "scripts" / "full_sources.json")
 files.extend(p.parent/"scripts"/f for f in ("library_catalog.py","library_engine.py","online_ddpg.py"))
 files.append(p/"engine_controls.json")
+files.append(p/"q10.json")
+files.extend(p.parent/"scripts"/f for f in ("q10_models.py","q10_solvers.py","kuai_control.py","generative_inputs.py","semantic_control.py"))
 import csv
 
 with (p / "coverage.csv").open("w", encoding="utf-8-sig", newline="") as fh:

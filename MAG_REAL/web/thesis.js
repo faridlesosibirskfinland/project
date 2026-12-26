@@ -5,10 +5,10 @@
  const cell=(tr,s)=>{let c=tr.insertCell();c.textContent=s;return c};
  function matrix(){
   const controls=rows.map(x=>x.engine_control).filter(Boolean);
-  const successful=controls.filter(x=>x.status==='TRAINING_REPLAY');
-  el('TrainSummary').textContent='Обучение и восстановление — '+successful.length+' из '+controls.length+' методов. DDPG проверен только в контрольной среде. Научный допуск показан отдельно.';
+  const n=k=>controls.filter(x=>x.status===k).length;
+  el('TrainSummary').textContent='Всего '+controls.length+'. Восстановление после эпохи — '+n('TRAINING_REPLAY')+', внутри расчёта — '+n('BATCH_REPLAY')+', в симуляторе — '+n('RESPONSE_CONTROL')+'. Отдельные расчёты — '+(n('LIBRARY_SCORE_AND_REPEAT')+n('INDEPENDENT_BINARY_COVERAGE'))+'. Генерация кодов — '+n('GENERATION_CONTROL')+'. Только входы — '+n('PREFIX_ONLY')+'.';
   el('EngineRows').replaceChildren();
-  const states={TRAINING_REPLAY:'Восстановление проверено',CONTROL_ENVIRONMENT_ONLY:'Контрольная среда',OPEN:'Открыто'};
+  const states={GENERATION_CONTROL:'Генерация кодов AB',TRAINING_REPLAY:'После эпохи',BATCH_REPLAY:'Внутри расчёта',RESPONSE_CONTROL:'Симулятор отклика',LIBRARY_SCORE_AND_REPEAT:'Сверка с LightFM',INDEPENDENT_BINARY_COVERAGE:'Сверка переранжирования',PREFIX_ONLY:'Только история'};
   for(const x of controls){
    const tr=el('EngineRows').insertRow();
    for(const v of [x.method,states[x.status],x.profiles.join(', ')||'—',x.remaining])cell(tr,v);
@@ -100,6 +100,12 @@
    r.textContent=z.status==='COMPONENT_ONLY'?'Проверены обе формулы на переходах KuaiSim. Научный допуск не изменился.':('Проверка не завершена. '+z.reason+' · Проверьте KS.gz и data/verified52/KS. Скачайте JSON для разбора.');
   }catch(e){r.textContent=e.message}finally{b.disabled=false}
  };
+ el('OpenMethods').onclick=()=>{
+  el('Engines').querySelector('details').open=true;
+  el('Engines').scrollIntoView({block:'start'});
+  el('Engines').querySelector('summary').focus({preventScroll:true});
+ };
+ el('OpenData').onclick=()=>el('FullPanel').scrollIntoView({block:'start'});
  el('Find').oninput=el('Filter').onchange=show;
  document.querySelector('[data-go="thesis"]').addEventListener('click',()=>refresh());
  setInterval(()=>{if(!document.getElementById('thesis').hidden)refresh()},3500)

@@ -1,0 +1,11 @@
+TASK=queue10b START=2026-12-26T08:32:47+03:00 LOG=logs/queue10b_20261226_083247_ECeZGg.log
+THESIS 2026-12-26T08:32:47+03:00 7ffc6d84b86a4a9e81b9ed0c66e3be45 0 split · R01 · AB
+THESIS_END 2026-12-26T08:32:47+03:00 7ffc6d84b86a4a9e81b9ed0c66e3be45 PAUSED
+THESIS 2026-12-26T08:32:47+03:00 7ffc6d84b86a4a9e81b9ed0c66e3be45 1 split · R01 · GO
+THESIS_END 2026-12-26T08:32:47+03:00 7ffc6d84b86a4a9e81b9ed0c66e3be45 STOPPED
+PASS 1214 planned operations, gate 0 and 121, no release, pause, reopen, resume, stop, corruption rejected; test markers only
+PASS deleted final step rejected
+THESIS 2026-12-26T08:32:47+03:00 bd8e6853045c4f9286c3cba2a725f54a 0 split · R01 · AB
+THESIS_END 2026-12-26T08:32:47+03:00 bd8e6853045c4f9286c3cba2a725f54a STOPPED
+PASS mid-step cancellation and 1214 committed markers, same id
+END=2026-12-26T08:32:48+03:00 STATUS=PASS EXIT=0

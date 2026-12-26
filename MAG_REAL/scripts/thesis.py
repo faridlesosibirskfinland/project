@@ -99,6 +99,22 @@ class Study:
         controls = read(BASE / "engine_controls.json")["registry"]
         table = {r["method"]:r for r in controls}
         need(len(table)==len(controls)==43 and set(table)=={m["method"] for m in self.rows if m["tier"]!="CORE"}, "CONTROL_SCOPE")
+        extra = read(BASE / "q10.json")
+        pending = {name for name,r in table.items() if r["status"]!="TRAINING_REPLAY"}
+        opened = set(extra["open_models"])
+        need(extra["scope"]=="COMPONENT_ONLY" and len(extra["records"])==24 and
+             {r["method"] for r in extra["records"]}==pending-opened and
+             opened=={"TIGER","P5","KBRD","KGSF"}, "Q10_REGISTRY")
+        for record in extra["records"]:
+            name = record["method"]
+            need(any((d,m)==(record["profile"],name) for t,d,m in ledger), "Q10_PROFILE")
+            table[name].update(status=record["scope"], profiles=[record["profile"]])
+        for name in opened:
+            table[name].update(status="PREFIX_ONLY",profiles=sorted({d for t,d,m in ledger if m==name}))
+        m = extra["tiger_ab_control"]
+        table["TIGER"].update(status="GENERATION_CONTROL",profiles=["AB"],
+            remaining=f"На фрагменте AB получено {m['distinct']} разных кодов за {m['generated']} запросов. Коллизий до суффикса — {m['collisions']}. Проверить исходный кодировщик и независимую выборку AB, AS, AT.")
+        table["DDPG"]["remaining"]="Проверить пространство действий, калибровку симулятора и возврат на независимых траекториях."
         for r in self.rows:
             r["engine_control"]=table.get(r["method"])
             r["coverage"] = [
@@ -256,7 +272,10 @@ class Study:
                 or digest([rid, i, self.plan[i], payload]) != check
             ):
                 raise Rejected("Повреждён шаг ВКР")
-            previous.append(json.loads(payload))
+            item=json.loads(payload)
+            if self.release is None or self.release.validate(self.plan[i],item) is not True:
+                raise Rejected("Результат не соответствует шагу ВКР")
+            previous.append(item)
         if db.execute(
             "SELECT completed FROM progress WHERE id=?", (rid,)
         ).fetchone() != (len(previous),):

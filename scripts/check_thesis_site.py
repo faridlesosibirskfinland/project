@@ -102,8 +102,14 @@ with sync_playwright() as pw:
         )
         assert page.locator("#vStage").is_visible()
         assert page.locator("#vEngineRows tr").count()==43
-        assert "15 из 43" in page.locator("#vTrainSummary").inner_text()
-        print("PASS 43 controls, 15 replayed methods")
+        page.locator("#vOpenMethods").click()
+        assert page.locator("#vEngineRows").is_visible()
+        assert "внутри расчёта — 21" in page.locator("#vTrainSummary").inner_text()
+        assert page.locator("#vEngineRows").inner_text().count("Только история")==3
+        assert "Генерация кодов AB" in page.locator("#vEngineRows").inner_text()
+        page.locator("#vOpenData").click()
+        assert "35 сочетаний" in page.locator("#vFullPanel h2").inner_text()
+        print("PASS 43 controls, 35 full input cells, navigation")
         page.locator("#vStage summary").first.click()
         assert page.locator("#vMatrix tr").count() == 538
         assert page.locator("#vMethods").inner_text() == "122 / 122"
@@ -187,6 +193,7 @@ with sync_playwright() as pw:
         with zipfile.ZipFile(
             io.BytesIO(page.request.get(url + "api/thesis.zip").body())
         ) as z:
+            assert len(json.loads(z.read("q10.json"))["records"])==24
             assert z.testzip() is None and len(json.loads(z.read("queue.json"))) == 1214
             assert len(json.loads(z.read("stage.json"))["cells"]) == 538
             assert len(json.loads(z.read("blind.json"))) == 25

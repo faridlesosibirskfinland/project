@@ -50,7 +50,13 @@
     "MAG_REAL/scripts/library_engine.py": "8d238b1089af0719070ee24ed520737668b382df41e10a52651ad26fd02025cb",
     "MAG_REAL/scripts/library_catalog.py": "77fecb321170b0263b1854dd3e5a45fbdc5d1c4a06a1cdd42e78343472bce834",
     "MAG_REAL/scripts/online_ddpg.py": "742b7f02b9126540f6cb7b4dec25cf6d1b325f188ff8de2dfb4cf98cee06b647",
-    "MAG_REAL/science/engine_controls.json": "c8be6e21e92b4405f2800ae0ae3987bc1261fbd3865d6f3bd96b1ad717fea520"
+    "MAG_REAL/science/engine_controls.json": "c8be6e21e92b4405f2800ae0ae3987bc1261fbd3865d6f3bd96b1ad717fea520",
+    "MAG_REAL/science/q10.json": "a03fc97f61f758eb46acac85359732d83158cd27cb8778d9052c13907f123361",
+    "MAG_REAL/scripts/q10_models.py": "a8d59b582d5c55bd59530155937ca08c497a1d596139a91414d932c61031dc85",
+    "MAG_REAL/scripts/q10_solvers.py": "31f8d58a185a2314fd39ded820d62e1812c2caf2254b246ffa1332a0fb1cd1ee",
+    "MAG_REAL/scripts/kuai_control.py": "de2caea6fe02c242ac59906d886a440dad03a6c4be8f5936bc9bdc1744547c92",
+    "MAG_REAL/scripts/generative_inputs.py": "a15e4bc36bda7492e68f5ee0e56d476719f545bf1c93c9c8e4f32d759b9c0c69",
+    "MAG_REAL/scripts/semantic_control.py": "7bc258fdcb798e85382c4324851834175806993a30776e2621c742688ac94ea1"
   },
   "cells": [
     {

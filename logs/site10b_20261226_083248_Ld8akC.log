@@ -1,0 +1,18 @@
+TASK=site10b START=2026-12-26T08:32:48+03:00 LOG=logs/site10b_20261226_083248_Ld8akC.log
+TASK=MAG_WEB START=2026-12-26T08:32:49+03:00 LOG=logs/mag_windows_web_20261226_083249_140eb132.log
+TASK=SITE_REAL START=2026-12-26T08:32:50+03:00 LOG=logs/site_real_20261226_083250_dd71fd4c.log
+LIBS {'numpy': '1.26.4', 'scipy': '1.11.4', 'torch': '2.8.0+cpu', 'lightgbm': '4.6.0', 'pyarrow': '19.0.1'}
+PASS 43 controls, 35 full input cells, navigation
+END=2026-12-26T08:32:54+03:00 STATUS=PASS EXIT=0
+END=2026-12-26T08:32:54+03:00 STATUS=PASS EXIT=0
+TASK=MAG_WEB START=2026-12-26T08:32:55+03:00 LOG=logs/mag_windows_web_20261226_083255_dbd78d83.log
+TASK=SITE_REAL START=2026-12-26T08:32:56+03:00 LOG=logs/site_real_20261226_083256_ad0d4b57.log
+LIBS {'numpy': '1.26.4', 'scipy': '1.11.4', 'torch': '2.8.0+cpu', 'lightgbm': '4.6.0', 'pyarrow': '19.0.1'}
+INPUTS PARTIAL 278 54
+KS BLOCKED MISSING_KS
+Запуск ВКР закрыт до научного допуска всех 122 методов и проверки всех 538 сочетаний
+Запуск ВКР закрыт до научного допуска всех 122 методов и проверки всех 538 сочетаний
+PASS 122 rows, search, server denial start/resume, ZIP, navigation
+END=2026-12-26T08:33:03+03:00 STATUS=PASS EXIT=0
+END=2026-12-26T08:33:03+03:00 STATUS=PASS EXIT=0
+END=2026-12-26T08:33:05+03:00 STATUS=PASS EXIT=0

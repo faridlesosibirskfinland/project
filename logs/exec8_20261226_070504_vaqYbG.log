@@ -1,0 +1,9 @@
+TASK=exec8 START=2026-12-26T07:05:04+03:00 LOG=logs/exec8_20261226_070504_vaqYbG.log
+PASS 538 choices, missing row, query drift, catalog drift, code drift, test injection rejected
+PASS catalog ties, unseen filtering, interrupt/resume, future inputs and corrupted tail
+PASS fixture only X08, no real KS result
+PASS executor 1214 dispatches with control markers only, altered selection denied
+R01 VALIDATION 7 paths, independent metrics, restart, leakage and seen exclusions PASS
+R01 controlled outcome: seven scorers, seed aggregation, paired comparisons, parameter drift and missing unit PASS
+PASS full stream consumed, shortened stream refused
+END=2026-12-26T07:05:24+03:00 STATUS=PASS EXIT=0

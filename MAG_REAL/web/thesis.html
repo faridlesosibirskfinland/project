@@ -5,7 +5,16 @@
 <div class="vhead"><div><small>ВКР магистра · научная серия</small><h1 id="vTitle">Проверка допуска</h1><p id="vWhy">Научная серия требует проверки всего состава.</p>
 <div class="vbar"><button class="btn primary" id="vStart" disabled>Запустить все 122</button><button class="btn" id="vPause" disabled>Пауза</button><button class="btn" id="vStop" disabled>Остановить</button><button class="btn" id="vResume" disabled>Продолжить</button></div></div>
 <a class="btn" href="/api/thesis.zip">Скачать аудит и план ZIP</a><progress id="vProgress" max="122" value="0"></progress><span id="vCount"></span></div>
-<div class="card"><h2>Готовность файлов на этом компьютере</h2>
+<div class="card" id="vFullPanel"><h2>Полные данные для 35 сочетаний</h2>
+<p>Загрузите архивы Instacart, Avazu, Criteo и Spotify MPD. Для KuaiRand-Pure программа сначала проверит имеющийся KS.gz. Потребуется до 12,4 ГБ трафика и свободного места для архивов. Учитывайте условия поставщиков. Данные останутся в папке data/full. Прежняя серия сохранится.</p>
+<div class="vbar"><button class="btn primary" id="vFullStart" disabled>Подготовить полные данные</button>
+<button class="btn" id="vFullStop" disabled>Остановить загрузку</button>
+<button class="btn" id="vFullResume" disabled>Продолжить загрузку</button>
+<a class="btn" id="vFullSave" href="/api/thesis-full.json" download hidden>Скачать MAG_FULL.json</a></div>
+<p role="status" id="vFullText"></p><progress id="vFullMeter" max="1" value="0"></progress>
+<div class="vcounters" id="vFullProfiles"></div>
+<p>Проверяется целостность полных входов. Для KS отдельно требуется проверка симулятора. Готовность данных не открывает научный запуск.</p></div>
+<div class="card"><h2>Файлы технической серии на этом компьютере</h2>
 <p>Проверка читает локальные файлы и сверяет SHA-256. Обучение и скачивание не запускаются. Для ручных источников используется локальная ведомость. Каждый новый запуск заменяет предыдущую сводку проверки файлов. Даже при 538/538 в технической версии IC, MP, AV, CR и KS используются ограниченные выборки для 35 сочетаний.</p>
 <div class="vbar"><button id="vInputStart" class="btn primary" disabled>Проверить данные для 538 сочетаний</button>
 <button id="vInputStop" class="btn" disabled>Остановить проверку</button>

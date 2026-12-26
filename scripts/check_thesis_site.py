@@ -107,6 +107,33 @@ with sync_playwright() as pw:
         assert page.locator("#vCovered").inner_text() == "538 / 538"
         assert page.locator("#vMatrix").inner_text().count("Сверено в Windows")==2
         assert "2 из 2" in page.locator("#vKSEvidence").inner_text()
+        page.locator("#vFullStart:enabled").wait_for(timeout=10000)
+        if all((ROOT/"data/full"/n).is_file() for n in ("IC.zip","AV.zip","CR.tar.gz","MP.zip")):
+            for op in ("Start", "Resume"):
+                page.locator("#vFull"+op).click()
+                page.locator("#vFullStop").click(timeout=15000)
+                page.locator("#vFullResume:enabled").wait_for(timeout=20000)
+                report=page.request.get(url+"api/thesis-full.json").json()
+                assert report["state"]=="STOPPED" and len(report["cells"])==35
+                if op=="Start":
+                    full_id=report["id"]
+                assert report["id"]==full_id
+            print("PASS full data start, stop, resume same ID, stop, export 35")
+            if (ROOT/"data/full/KS.gz").is_file():
+                page.locator("#vFullResume").click()
+                page.locator("#vFullStop:enabled").wait_for(timeout=15000)
+                page.locator("#vFullSave:visible").wait_for(timeout=240000)
+                with page.expect_download() as save:
+                    page.locator("#vFullSave").click()
+                payload=save.value.path().read_bytes()
+                report=json.loads(payload)
+                assert report["state"]=="DONE" and report["id"]==full_id,report["files"]
+                assert all(c["inputs_ok"] for c in report["cells"]) and len(report["cells"])==35
+                assert page.locator("#vStart").is_disabled()
+                if len(sys.argv)>2:
+                    with Path(sys.argv[2]).open("xb") as out:
+                        out.write(payload)
+                print("FULL DONE 35/35", report["files"]["KS"]["counts"])
         page.locator("#vInputStart").click()
         page.locator("#vInputStop").click(timeout=10000)
         page.locator('#vInputResume:enabled').wait_for(timeout=20000)
@@ -160,6 +187,8 @@ with sync_playwright() as pw:
             assert z.testzip() is None and len(json.loads(z.read("queue.json"))) == 1214
             assert len(json.loads(z.read("stage.json"))["cells"]) == 538
             assert len(json.loads(z.read("blind.json"))) == 25
+            assert len(json.loads(z.read("full_keys.json"))) == 35
+            assert len(json.loads(z.read("full_sources.json"))) == 5
             assert "results.json" not in z.namelist()
             assert json.loads(z.read("ks_windows.json"))["admission"] is False
             assert {

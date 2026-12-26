@@ -43,19 +43,23 @@ def main():
 
     from thesis import Study
     from preflight_core import Preflight
-    real = study = audit = None
+    from full_core import FullInputs
+    real = study = audit = full = None
     orig = server.Store
 
     class WithReal(orig):
         def __init__(self, path):
-            nonlocal real, study, audit
+            nonlocal real, study, audit, full
             super().__init__(path)
             real = Real(ROOT, path, jobs, versions)
             study = Study(path,real.scope,real.version)
             audit = Preflight(ROOT,path,study.plan)
+            full=FullInputs(ROOT,path,study.plan)
+            study.full_inputs=full
 
         def close(self):
             try:
+                full.close()
                 audit.close()
                 study.close()
                 real.close()
@@ -97,6 +101,12 @@ def main():
                             if real.busy() or jobs.snapshot()["running"]:
                                 raise Rejected("Завершите техническую операцию.")
                             request=json.loads(self.rfile.read(n))
+                            if isinstance(request,dict) and set(request)=={"full","id"}:
+                                if study.busy() or audit.busy():
+                                    raise Rejected("Завершите текущую проверку или серию.")
+                                return self.send(full.command(request["full"],request["id"]),202)
+                            if full.busy():
+                                raise Rejected("Сначала остановите подготовку полных данных.")
                             if isinstance(request,dict) and set(request)=={"audit","id"}:
                                 if study.busy():
                                     raise Rejected("Завершите научную операцию.")
@@ -109,11 +119,11 @@ def main():
                                 from ks_checks import local
                                 return self.send(local(ROOT))
                             return self.send(study.command(request),202)
-                        if study.busy() or audit.busy():
+                        if study.busy() or audit.busy() or full.busy():
                             raise Rejected("Остановите научную серию.")
                         return self.send(real.act(json.loads(self.rfile.read(n))), 202)
                 with real.guard:
-                    if (real.busy() or study.busy() or audit.busy()) and p in (
+                    if (real.busy() or study.busy() or audit.busy() or full.busy()) and p in (
                         "/api/datasets",
                         "/api/start",
                         "/api/resume",
@@ -123,7 +133,9 @@ def main():
             if p == "/api/real":
                 return self.send(real.snapshot(rid))
             if p == "/api/thesis":
-                return self.send(dict(study.snapshot(),audit=audit.snapshot()))
+                return self.send(dict(study.snapshot(),audit=audit.snapshot(),full=full.snapshot()))
+            if p=="/api/thesis-full.json":
+                return self.send(full.export().encode(),200,"application/json","MAG_FULL.json")
             if p=="/api/thesis-inputs.json":
                 return self.send(audit.export().encode(),200,"application/json","MAG_INPUTS.json")
             if p == "/api/thesis-methods":

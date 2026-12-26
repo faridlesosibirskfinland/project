@@ -69,7 +69,17 @@ class Execution:
 
     approved = False
 
-    def __init__(self, plan, signature, blocks, adapters, evidence, isolated, report):
+    def __init__(
+        self,
+        plan,
+        signature,
+        blocks,
+        adapters,
+        evidence,
+        isolated,
+        report,
+        full_inputs=None,
+    ):
         self.plan = plan
         self.plan_sha = digest(plan)
         self.signature = signature
@@ -78,6 +88,7 @@ class Execution:
         self.blocks = blocks
         self.isolated = isolated
         self.report = report
+        self.full_inputs = full_inputs
         self.indices = {tuple(job): i for i, job in enumerate(plan)}
         need(len(self.indices) == len(plan) == 1214, "PLAN")
 
@@ -104,6 +115,12 @@ class Execution:
             or row.get("grid") != digest(list(grid.items()))
         ):
             return False
+        if self.full_inputs is not None and key[1] in self.full_inputs.sources:
+            if (
+                not callable(getattr(block, "prepare_full", None))
+                or row.get("source_sha256") != self.full_inputs.sources[key[1]]["sha"]
+            ):
+                return False
         records = row.get("records", {})
         required = {
             "protocol",
@@ -132,6 +149,30 @@ class Execution:
         return records["reference"]["artifact"] != records["implementation"][
             "artifact"
         ] and row.get("review_sha") == digest(records)
+
+    def split_full(self, block, rid, key, stop):
+        src = self.full_inputs
+        need(src.ready(), "FULL_INPUT_REQUIRED")
+        first = next(k for k in src.keys if k[:2] == list(key))
+        complete = False
+        count = 0
+
+        def records():
+            nonlocal complete, count
+            for record in src.rows(first, stop):
+                count += 1
+                yield record
+            complete = True
+
+        with contextlib.closing(records()) as stream:
+            result = block.prepare_full(rid, stream, stop)
+        if stop():
+            raise InterruptedError()
+        need(complete and count > 0 and src.ready(), "INCOMPLETE_STREAM")
+        need(isinstance(result, dict) and result, "NO_SPLIT")
+        return dict(
+            result, source_sha256=src.sources[key[1]]["sha"], source_records=count
+        )
 
     def execute_interruptible(self, rid, job, previous, stop):
         if stop():
@@ -167,7 +208,10 @@ class Execution:
         else:
             block = self.blocks[tuple(key[:2])]
             if phase == "split":
-                body = block.prepare(rid, stop)
+                if self.full_inputs is not None and key[1] in self.full_inputs.sources:
+                    body = self.split_full(block, rid, key, stop)
+                else:
+                    body = block.prepare(rid, stop)
             elif phase == "validation":
                 body = block.validate_trial_set(
                     rid, key, self.adapters[key[2]], fetch("split", *key[:2]), stop

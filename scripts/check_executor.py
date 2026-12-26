@@ -221,3 +221,26 @@ with tempfile.TemporaryDirectory() as tmp:
     print(
         "R01 controlled outcome: seven scorers, seed aggregation, paired comparisons, parameter drift and missing unit PASS"
     )
+
+class Feed:
+    sources={"IC":{"sha":"a"*64}}
+    keys=[["R10","IC","MostPopular"]]
+    def ready(self):
+        return True
+    def rows(self,key,stop):
+        yield from range(10001)
+
+class Basket:
+    def prepare_full(self,rid,rows,stop):
+        return dict(value=sum(rows))
+
+class Cut(Basket):
+    def prepare_full(self,rid,rows,stop):
+        return dict(value=next(rows))
+
+run.full_inputs=Feed()
+def split(b):
+    return run.split_full(b,"control",["R10","IC"],lambda:False)
+refuses(lambda:split(Cut()))
+assert split(Basket())==dict(value=50005000,source_records=10001,source_sha256="a"*64)
+print("PASS full stream consumed, shortened stream refused")

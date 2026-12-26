@@ -305,7 +305,15 @@ class FullInputs(Preflight):
                                 "KS_ROW",
                             )
                             counts[n] = counts.get(n, 0) + 1
-                        need(len(counts) == 3 and min(counts.values()) > 0, "KS_LOGS")
+                        need(
+                            counts
+                            == {
+                                "log_standard_4_08_to_4_21_pure.csv": 1141112,
+                                "log_standard_4_22_to_5_08_pure.csv": 295497,
+                                "log_random_4_22_to_5_08_pure.csv": 1186059,
+                            },
+                            "KS_LOGS",
+                        )
                     item = dict(
                         status="OK",
                         stamp=path.stat().st_mtime_ns,

@@ -113,6 +113,7 @@ class Study:
                 for (t, d, m), v in ledger.items()
                 if m == r["method"] and v
             ]
+        self.full_inputs = None
         self.release = approved_release()
         self.env = env
         self.path = state / "thesis.sqlite3"
@@ -146,6 +147,11 @@ class Study:
         return self.worker is not None and self.worker.is_alive()
 
     def allowed(self):
+        if self.full_inputs is not None and (
+            not self.full_inputs.ready()
+            or getattr(self.release, "full_inputs", None) is not self.full_inputs
+        ):
+            return False
         return check_release(self.rows, self.plan, self.release)
 
     def snapshot(self):
@@ -324,6 +330,10 @@ class Study:
             s = self.snapshot()
             z.writestr("state.json", encode(s))
             z.writestr("queue.json", encode(self.plan))
+            if self.full_inputs is not None:
+                z.writestr("full_inputs.json", encode(self.full_inputs.snapshot()))
+                z.writestr("full_sources.json", encode(self.full_inputs.sources))
+                z.writestr("full_keys.json", encode(self.full_inputs.keys))
             if self.allowed() and s["id"]:
                 z.writestr("results.json", encode(self.verify(db, s["id"])))
         return buf.getvalue()

@@ -1,0 +1,19 @@
+TASK=siteq8 START=2026-12-26T07:07:25+03:00 LOG=logs/siteq8_20261226_070725_780eFy.log
+TASK=MAG_WEB START=2026-12-26T07:07:27+03:00 LOG=logs/mag_windows_web_20261226_070727_3536e60b.log
+TASK=SITE_REAL START=2026-12-26T07:07:27+03:00 LOG=logs/site_real_20261226_070727_2538b3d2.log
+LIBS {'numpy': '2.5.5', 'scipy': '1.18.1', 'torch': '2.8.0+cpu', 'lightgbm': '4.6.0', 'pyarrow': '25.0.1'}
+PASS full data start, stop, resume same ID, stop, export 35
+FULL DONE 35/35 {'log_standard_4_08_to_4_21_pure.csv': 1141112, 'log_random_4_22_to_5_08_pure.csv': 1186059, 'log_standard_4_22_to_5_08_pure.csv': 295497}
+END=2026-12-26T07:08:14+03:00 STATUS=PASS EXIT=0
+END=2026-12-26T07:08:14+03:00 STATUS=PASS EXIT=0
+TASK=MAG_WEB START=2026-12-26T07:08:15+03:00 LOG=logs/mag_windows_web_20261226_070815_11297c85.log
+TASK=SITE_REAL START=2026-12-26T07:08:16+03:00 LOG=logs/site_real_20261226_070816_2ac7b86e.log
+LIBS {'numpy': '2.5.5', 'scipy': '1.18.1', 'torch': '2.8.0+cpu', 'lightgbm': '4.6.0', 'pyarrow': '25.0.1'}
+INPUTS PARTIAL 503 54
+KS BLOCKED MISSING_KS
+Запуск ВКР закрыт до научного допуска всех 122 методов и проверки всех 538 сочетаний
+Запуск ВКР закрыт до научного допуска всех 122 методов и проверки всех 538 сочетаний
+PASS 122 rows, search, server denial start/resume, ZIP, navigation
+END=2026-12-26T07:08:36+03:00 STATUS=PASS EXIT=0
+END=2026-12-26T07:08:36+03:00 STATUS=PASS EXIT=0
+END=2026-12-26T07:08:38+03:00 STATUS=PASS EXIT=0

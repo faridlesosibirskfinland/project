@@ -137,3 +137,38 @@ assert history[-1]["body"] == {"total": 538}
 print(
     "PASS executor 1214 dispatches with control markers only, altered selection denied"
 )
+
+from validation_core import R01Validation, evaluate
+from unittest.mock import patch
+
+with tempfile.TemporaryDirectory() as tmp:
+    past = [(1, 1, 1, 1), (1, 2, 2, 1), (1, 2, 3, 1), (2, 3, 2, 1)]
+    valid = [(3, 1, 3, 1), (4, 1, 4, 1), (4, 2, 1, 1), (4, 3, 2, 1)]
+    go = lambda: False
+    refuses(lambda: R01Validation(tmp, past + valid + [(5, 1, 2, 1)], 3, 5, 2, "unit"))
+    block = R01Validation(tmp, past + valid, 3, 5, 2, "unit")
+
+    def check(method):
+        return block.validate_trial_set(
+            "unit",
+            ["R01", "ML1", method],
+            {"a": {"rank": 1}},
+            block.prepare("unit", go),
+            go,
+        )["trials"][0]["metrics"]
+
+    result = check("MostPopular")
+    assert (
+        abs(result["ndcg"] - (1 + 1 / np.log2(3)) / 2) < 1e-14
+        and result["eligible"] == 2
+        and result["excluded"] == 1
+        and result["recall"] == 1
+    )
+    with patch("executor_core.fit", side_effect=AssertionError):
+        assert check("MostPopular") == result
+    for method in ("ItemKNN", "UserKNN", "PureSVD", "EASE", "BPR-MF", "iALS"):
+        assert 0 <= check(method)["ndcg"] <= 1
+    refuses(lambda: evaluate([[1, [1, 3]], [2, [1]], [3, [1, 3]]], past, valid, 2, go))
+    print(
+        "R01 VALIDATION 7 paths, independent metrics, restart, leakage and seen exclusions PASS"
+    )

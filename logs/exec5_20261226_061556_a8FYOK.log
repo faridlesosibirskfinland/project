@@ -1,0 +1,7 @@
+TASK=exec5 START=2026-12-26T06:15:56+03:00 LOG=logs/exec5_20261226_061556_a8FYOK.log
+PASS 538 choices, missing row, query drift, catalog drift, code drift, test injection rejected
+PASS catalog ties, unseen filtering, interrupt/resume, future inputs and corrupted tail
+PASS fixture only X08, no real KS result
+PASS executor 1214 dispatches with control markers only, altered selection denied
+R01 VALIDATION 7 paths, independent metrics, restart, leakage and seen exclusions PASS
+END=2026-12-26T06:16:08+03:00 STATUS=PASS EXIT=0

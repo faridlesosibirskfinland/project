@@ -22,6 +22,7 @@
     "MAG_REAL/science/q4_audit.json": "8c7482a86b0dcb966f6e661b33a772d9598b513f3fe3796fabbe1d1c4968c9c8",
     "MAG_REAL/science/q4_corrected.json": "87421f6fb2a555600b5c11ca4cf7869954bc9c740c4a73a5dea5a89ff7f860b8",
     "MAG_REAL/science/q4_sources.json": "eed5c1ba1f772134c413cd58c98a75ce873bc79092aa411c6b21a655c6ee6b50",
+    "MAG_REAL/science/q5.json": "882c3a3e49d8acd7c6cc449c8332f9f6fec3a8e2ccea6820927fc15e3434f7da",
     "MAG_REAL/science/contracts538.json": "89a14af273b3a9f5c895994ad3b45f00cf84ae448b06a671d04ad994af97ed9d",
     "MAG_REAL/scripts/bandit_core.py": "ffd4c1901548f6756397094bdc91391b412b465931c7fd5c4d9052130678882e",
     "MAG_REAL/scripts/content_core.py": "8db1916b29dee5b188f6ff6bb2badd5c5d627453a53a02339b984d8f97ef7b3b",
@@ -35,8 +36,9 @@
     "MAG_REAL/scripts/prefix_core.py": "e9869df9e2034832a3ea3e43da73d123abe5a06e1c154deaedca1dbd0f47a604",
     "MAG_REAL/scripts/research_core.py": "1819565c1e4c7d0f150bc682c1554c02ba622d2fdb6fcdc7b423f7ba74b61757",
     "MAG_REAL/scripts/target_core.py": "864cac9485a68915439f2138d5aeef7705344d42e6950a7d0597df3a6a0a8961",
+    "MAG_REAL/scripts/validation_core.py": "5e7c94ddb723f5f227011344729f6e9c93b830cef04b69f9eb77de088e2d156c",
     "MAG_REAL/scripts/factor_checks.py": "7e22c25324c2d30efa8458f7de3f5c644d542be6f6b3c19e3565cd7e6546a60a",
-    "MAG_REAL/scripts/ks_checks.py": "f01f43fb9c08cb469c00d94e008f6aeee81f3a22994ce3657ad1274b98e85589",
+    "MAG_REAL/scripts/ks_checks.py": "88785d70838bd4d01fb352afcf23edf49b30256b15e3e9e81acff00e3a4b3a4e",
     "MAG_REAL/scripts/sequence_checks.py": "b314d3ee05c2a8df13dd2d239842eb85e4d485ce87b1871ca694c4d7435d6f5b"
   },
   "cells": [
@@ -1640,7 +1642,7 @@
       "task": "R08",
       "dataset": "AB",
       "method": "P5",
-      "component": null
+      "component": "q5.json"
     },
     {
       "task": "R08",
@@ -1652,7 +1654,7 @@
       "task": "R08",
       "dataset": "AB",
       "method": "TIGER",
-      "component": null
+      "component": "q5.json"
     },
     {
       "task": "R08",
@@ -1670,7 +1672,7 @@
       "task": "R08",
       "dataset": "AS",
       "method": "P5",
-      "component": null
+      "component": "q5.json"
     },
     {
       "task": "R08",
@@ -1682,7 +1684,7 @@
       "task": "R08",
       "dataset": "AS",
       "method": "TIGER",
-      "component": null
+      "component": "q5.json"
     },
     {
       "task": "R08",
@@ -1700,7 +1702,7 @@
       "task": "R08",
       "dataset": "AT",
       "method": "P5",
-      "component": null
+      "component": "q5.json"
     },
     {
       "task": "R08",
@@ -1712,7 +1714,7 @@
       "task": "R08",
       "dataset": "AT",
       "method": "TIGER",
-      "component": null
+      "component": "q5.json"
     },
     {
       "task": "R09",
@@ -2450,13 +2452,13 @@
       "task": "R19",
       "dataset": "RD",
       "method": "KBRD",
-      "component": null
+      "component": "q5.json"
     },
     {
       "task": "R19",
       "dataset": "RD",
       "method": "KGSF",
-      "component": null
+      "component": "q5.json"
     },
     {
       "task": "R19",
@@ -3260,13 +3262,13 @@
       "task": "X08",
       "dataset": "KS",
       "method": "MyopicPolicy",
-      "component": null
+      "component": "q5.json"
     },
     {
       "task": "X08",
       "dataset": "KS",
       "method": "UniformPolicy",
-      "component": null
+      "component": "q5.json"
     }
   ]
 }

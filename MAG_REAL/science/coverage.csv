@@ -265,19 +265,19 @@ R07,ML1,RepeatNet,OUTPUT_CHECKED,seq3.json,last_time_group,0,0,"Проверит
 R07,ML1,SASRec,OUTPUT_CHECKED,neural.json,last_time_group,0,0,Проверить причинность внимания и loss по каждому префиксу.,PENDING
 R08,AB,ItemKNN,OUTPUT_CHECKED,prefix.json,last_time_group,36,0,Агрегация по исходящим соседям. Проверить направление отсечения top-k и отдельные ветви R09/R11.,PENDING
 R08,AB,MostPopular,OUTPUT_CHECKED,prefix.json,last_time_group,53,0,"Разные счётчики для корзин, реплик и бинарных матриц. Сверить частоты только до границы. В холодном каталоге проверить долю ничьих.",PENDING
-R08,AB,P5,OUTPUT_CHECKED,,last_time_group,0,0,Цифровые коды и малый Transformer. Отсутствуют исходные предобученные веса и набор инструкций P5.,PENDING
+R08,AB,P5,OUTPUT_CHECKED,q5.json,last_time_group,0,0,Цифровые коды и малый Transformer. Отсутствуют исходные предобученные веса и набор инструкций P5.,PENDING
 R08,AB,SASRec,OUTPUT_CHECKED,neural.json,last_time_group,0,0,Проверить причинность внимания и loss по каждому префиксу.,PENDING
-R08,AB,TIGER,OUTPUT_CHECKED,,last_time_group,53,0,"Оценка готовых кодов вместо свободной генерации. Проверить коллизии, RQ-VAE и допустимость ID.",PENDING
+R08,AB,TIGER,OUTPUT_CHECKED,q5.json,last_time_group,53,0,"Оценка готовых кодов вместо свободной генерации. Проверить коллизии, RQ-VAE и допустимость ID.",PENDING
 R08,AS,ItemKNN,OUTPUT_CHECKED,prefix.json,last_time_group,51,0,Агрегация по исходящим соседям. Проверить направление отсечения top-k и отдельные ветви R09/R11.,PENDING
 R08,AS,MostPopular,OUTPUT_CHECKED,prefix.json,last_time_group,52,0,"Разные счётчики для корзин, реплик и бинарных матриц. Сверить частоты только до границы. В холодном каталоге проверить долю ничьих.",PENDING
-R08,AS,P5,OUTPUT_CHECKED,,last_time_group,0,0,Цифровые коды и малый Transformer. Отсутствуют исходные предобученные веса и набор инструкций P5.,PENDING
+R08,AS,P5,OUTPUT_CHECKED,q5.json,last_time_group,0,0,Цифровые коды и малый Transformer. Отсутствуют исходные предобученные веса и набор инструкций P5.,PENDING
 R08,AS,SASRec,OUTPUT_CHECKED,neural.json,last_time_group,0,0,Проверить причинность внимания и loss по каждому префиксу.,PENDING
-R08,AS,TIGER,OUTPUT_CHECKED,,last_time_group,52,0,"Оценка готовых кодов вместо свободной генерации. Проверить коллизии, RQ-VAE и допустимость ID.",PENDING
+R08,AS,TIGER,OUTPUT_CHECKED,q5.json,last_time_group,52,0,"Оценка готовых кодов вместо свободной генерации. Проверить коллизии, RQ-VAE и допустимость ID.",PENDING
 R08,AT,ItemKNN,OUTPUT_CHECKED,prefix.json,last_time_group,32,0,Агрегация по исходящим соседям. Проверить направление отсечения top-k и отдельные ветви R09/R11.,PENDING
 R08,AT,MostPopular,OUTPUT_CHECKED,prefix.json,last_time_group,0,0,"Разные счётчики для корзин, реплик и бинарных матриц. Сверить частоты только до границы. В холодном каталоге проверить долю ничьих.",PENDING
-R08,AT,P5,OUTPUT_CHECKED,,last_time_group,0,0,Цифровые коды и малый Transformer. Отсутствуют исходные предобученные веса и набор инструкций P5.,PENDING
+R08,AT,P5,OUTPUT_CHECKED,q5.json,last_time_group,0,0,Цифровые коды и малый Transformer. Отсутствуют исходные предобученные веса и набор инструкций P5.,PENDING
 R08,AT,SASRec,OUTPUT_CHECKED,neural.json,last_time_group,0,0,Проверить причинность внимания и loss по каждому префиксу.,PENDING
-R08,AT,TIGER,OUTPUT_CHECKED,,last_time_group,56,0,"Оценка готовых кодов вместо свободной генерации. Проверить коллизии, RQ-VAE и допустимость ID.",PENDING
+R08,AT,TIGER,OUTPUT_CHECKED,q5.json,last_time_group,56,0,"Оценка готовых кодов вместо свободной генерации. Проверить коллизии, RQ-VAE и допустимость ID.",PENDING
 R09,DG,GRU4Rec,OUTPUT_CHECKED,neural.json,last_time_group,0,0,"Проверить сброс состояния, отрицательные примеры и обучение на всех допустимых префиксах.",PENDING
 R09,DG,ItemKNN,OUTPUT_CHECKED,prefix.json,last_time_group,8,0,Агрегация по исходящим соседям. Проверить направление отсечения top-k и отдельные ветви R09/R11.,PENDING
 R09,DG,Markov-1,OUTPUT_CHECKED,prefix.json,last_time_group,8,0,"Проверить нормировку переходов, равные метки времени и отсутствие переходов между сессиями.",PENDING
@@ -400,8 +400,8 @@ R18,WE,GroupIM,OUTPUT_CHECKED,q4_audit.json,IO,0,0,"Проверить отри�
 R18,WE,LeastMisery,OUTPUT_CHECKED,lists.json,IO,35,0,Сверить покомпонентный минимум и обработку членов без истории.,PENDING
 R18,WE,MeanGroup,OUTPUT_CHECKED,lists.json,IO,3,0,Проверить равные веса членов и отсутствие группового ответа в индивидуальных признаках.,PENDING
 R18,WE,MostPopular,OUTPUT_CHECKED,q4_audit.json,IO,44,0,"Разные счётчики для корзин, реплик и бинарных матриц. Сверить частоты только до границы. В холодном каталоге проверить долю ничьих.",PENDING
-R19,RD,KBRD,OUTPUT_CHECKED,,IO,0,0,Проверить соответствие R-GCN и диалогового компонента. Реализована только проба ранжирования.,PENDING
-R19,RD,KGSF,OUTPUT_CHECKED,,IO,0,0,"Проверить взаимную информацию графов и связь слов с репликами, а не только названиями фильмов.",PENDING
+R19,RD,KBRD,OUTPUT_CHECKED,q5.json,IO,0,0,Проверить соответствие R-GCN и диалогового компонента. Реализована только проба ранжирования.,PENDING
+R19,RD,KGSF,OUTPUT_CHECKED,q5.json,IO,0,0,"Проверить взаимную информацию графов и связь слов с репликами, а не только названиями фильмов.",PENDING
 R19,RD,MentionKNN,OUTPUT_CHECKED,target.json,IO,4,0,Проверить разделение диалогов и использование только предыдущих реплик.,PENDING
 R19,RD,MostPopular,OUTPUT_CHECKED,target.json,IO,4,0,"Разные счётчики для корзин, реплик и бинарных матриц. Сверить частоты только до границы. В холодном каталоге проверить долю ничьих.",PENDING
 R20,MI,LSTUR,OUTPUT_CHECKED,blind.json,IO,0,0,Разнести показы обучения и теста. Проверить долговременный профиль и порядок кликов.,PENDING
@@ -535,5 +535,5 @@ X07,OB,LinUCB,OUTPUT_CHECKED,bandit.json,IO,,,Общая пакетная рег
 X07,OB,SoftmaxPolicy,OUTPUT_CHECKED,bandit.json,IO,,,"Проверить температуру, нормировку и независимую оценку по журналу.",PENDING
 X07,OB,UniformPolicy,OUTPUT_CHECKED,bandit.json,IO,,,Проверить вероятности на допустимых действиях и поддержку журналирующей политики.,PENDING
 X08,KS,DDPG,OUTPUT_CHECKED,policy.json,IO,,,"Два обновления по офлайн-трассе. Проверить пространство действий, целевые сети и оценку возврата на независимых траекториях.",PENDING
-X08,KS,MyopicPolicy,OUTPUT_CHECKED,,IO,,,Проверить источник мгновенной награды и отсутствие доступа к будущим кликам.,PENDING
-X08,KS,UniformPolicy,OUTPUT_CHECKED,,IO,,,Проверить вероятности на допустимых действиях и поддержку журналирующей политики.,PENDING
+X08,KS,MyopicPolicy,OUTPUT_CHECKED,q5.json,IO,,,Проверить источник мгновенной награды и отсутствие доступа к будущим кликам.,PENDING
+X08,KS,UniformPolicy,OUTPUT_CHECKED,q5.json,IO,,,Проверить вероятности на допустимых действиях и поддержку журналирующей политики.,PENDING

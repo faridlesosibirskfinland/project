@@ -81,6 +81,33 @@ for key, r in audit.items():
     else:
         raise ValueError(key)
 extra += ["q4_scope.json", "q4_audit.json", "q4_corrected.json", "q4_sources.json"]
+q5 = by_key(load("q5.json"))
+assert set(q5) == keys - joined.keys() and len(q5) == 10
+for key, r in q5.items():
+    assert (
+        len(r["input"]) == 64
+        if key[1] == "KS"
+        else r["input"] and all(len(a[2]) == 64 for a in r["input"].values())
+    )
+    if key[1] == "KS":
+        assert r["raw_replay"] is False and r["controls"] == 2112
+        assert r["check"] == (
+            "PROPERTY_ONLY_NO_RAW_REPLAY"
+            if key[2] == "MyopicPolicy"
+            else "WINDOWS_SCORE_HASH_AND_FORMULA"
+        )
+    elif key[1] == "RD":
+        assert r["dialogs"] == 8 and r["check"] in {
+            "AUTHOR_RGCN_ATTENTION_CE",
+            "MASKED_ATTENTION_GCN_GATE",
+        }
+    else:
+        assert r["candidates"] >= 3 and r["check"] in {
+            "AUTHOR_ENCODER_CE_PREFIX",
+            "RQ_VAE_NN_SUFFIX_T5_PREFIX",
+        }
+    joined[key] = "q5.json"
+extra.append("q5.json")
 assert len(load("origins.json")) == 8
 for d, r in load("windows.json").items():
     assert 0 < r["validation"]["eligible"] <= r["validation"]["active_positive"]

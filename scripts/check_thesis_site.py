@@ -103,8 +103,8 @@ with sync_playwright() as pw:
         assert page.locator("#vStage").is_visible()
         page.locator("#vStage summary").first.click()
         assert page.locator("#vMatrix tr").count() == 538
-        assert page.locator("#vMethods").inner_text() == "117 / 122"
-        assert page.locator("#vCovered").inner_text() == "528 / 538"
+        assert page.locator("#vMethods").inner_text() == "122 / 122"
+        assert page.locator("#vCovered").inner_text() == "538 / 538"
         page.locator("#vKS").click()
         page.locator("#vSaveKS").wait_for(state="visible",timeout=30000)
         with page.expect_download() as downloaded:
@@ -115,10 +115,11 @@ with sync_playwright() as pw:
         print("KS",result["status"],result.get("reason",""))
         assert page.locator("#vStart").is_disabled()
         page.locator("#vGaps").check()
-        assert page.locator("#vMatrix tr").count() == 10
+        assert page.locator("#vMatrix tr").count() == 0
+        page.locator("#vGaps").uncheck()
         page.locator("#vTask").select_option("R08")
         page.locator("#vProfile").select_option("AB")
-        assert page.locator("#vMatrix tr").count() == 2
+        assert page.locator("#vMatrix tr").count() == 5
         assert "TIGER" in page.locator("#vMatrix").inner_text()
         page.locator("#vStage summary").first.click()
         assert "coreq.json" in page.locator("#vRows").text_content()

@@ -17,7 +17,7 @@
   el('Matrix').replaceChildren();
   for(const c of visible){
    const tr=el('Matrix').insertRow();
-   for(const v of [c.task,c.profile,c.method,c.file||'Открыто',c.ties??'—'])cell(tr,v);
+   for(const v of [c.task,c.profile,c.method,c.profile==='KS'&&c.method==='MyopicPolicy'?'Только свойства формулы':c.profile==='KS'&&c.method==='UniformPolicy'?'Формула и хеш Windows':c.file||'Открыто',c.ties??'—'])cell(tr,v);
   }
  }
  for(const id of ['Task','Profile','Gaps'])el(id).onchange=matrix;
@@ -45,7 +45,7 @@
     if(!rows.length){rows=await api('thesis-methods');matrix();show()}
     const s=state=await api('thesis'),blocked=s.state==='BLOCKED';
     el('Title').textContent=blocked?'Запуск заблокирован':s.state+' · '+s.id;
-    el('Why').textContent=blocked?'Научный исполнитель пока не установлен. Проверки компонентов не дают допуска. Требуется допуск 122 методов по всем 538 сочетаниям. Частичный запуск отключён.':s.active||s.error||'Сохранение после каждого шага';
+    el('Why').textContent=blocked?'Нет утверждённого исполнителя и полного набора независимых проверок. Внизу указано покрытие отдельных компонентов. Требуется допуск 122 методов по всем 538 сочетаниям. Частичный запуск отключён.':s.active||s.error||'Сохранение после каждого шага';
     el('Progress').max=blocked?122:s.total;el('Progress').value=blocked?s.qualified:s.done;
     el('Count').textContent=blocked?s.qualified+' / 122 допущено':s.done+' / '+s.total;
     el('Start').disabled=s.state!=='READY';

@@ -1,0 +1,14 @@
+TASK=r01_windows_targeted_controls START=2026-12-28T11:11:34+03:00 LOG=logs/r01_windows_targeted_controls_20261228_111134_Rbt5eY.log
+NON_NATIVE_ORCHESTRATOR_CONTROLS; no Windows/ML acceptance claimed
+test_cmd_preserves_runtime_exit_and_is_controller_only (__main__.WindowsCheckControls.test_cmd_preserves_runtime_exit_and_is_controller_only) ... ok
+test_timeout_and_interrupt_reap_the_isolated_child (__main__.WindowsCheckControls.test_timeout_and_interrupt_reap_the_isolated_child) ... CONTROL WAITING_CONTROL
+STOP_ISOLATED_CONTROL_PROCESS
+STOP_ISOLATED_CONTROL_PROCESS
+STOP_ISOLATED_CONTROL_PROCESS
+ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.268s
+
+OK
+END=2026-12-28T11:11:34+03:00 STATUS=PASS EXIT=0

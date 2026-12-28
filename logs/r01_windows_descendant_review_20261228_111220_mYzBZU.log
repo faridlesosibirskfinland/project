@@ -1,0 +1,10 @@
+TASK=r01_windows_descendant_review START=2026-12-28T11:12:20+03:00 LOG=logs/r01_windows_descendant_review_20261228_111220_mYzBZU.log
+PURPOSE: bounded local check of cleanup after a child leader exits; no native acceptance
+CONTROL OWNED_GROUP 13
+CONTROL OWNED_DESCENDANT 15
+OBSERVED_ERROR RuntimeError CONTROL_OUTPUT_THREAD_DID_NOT_STOP
+OWNED_DESCENDANT_STILL_RUNNING True
+FINDING: exited group leader prevents _stop_tree from reaping its descendant
+REVIEW_FIXTURE_CLEANUP: only the recorded own process group was terminated
+REVIEW_STATUS: FINDING_REPRODUCED
+END=2026-12-28T11:12:25+03:00 STATUS=PASS EXIT=0

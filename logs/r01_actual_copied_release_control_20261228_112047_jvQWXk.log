@@ -1,0 +1,30 @@
+TASK=r01_actual_copied_release_control START=2026-12-28T11:20:47+03:00 LOG=logs/r01_actual_copied_release_control_20261228_112047_jvQWXk.log
+TASK=R01_COMPONENT_ACCEPTANCE START=2026-12-28T08:20:47+00:00 LOG=logs/r01_windows_20261228T082047Z_ba868100.log
+PURPOSE: copied tiny production-adapter/catalogue/disk controls; no pilot or scientific run
+MODE NON_NATIVE_LOCAL_CONTROL
+COMMIT e197f7b312e6c9ae3bbcd03e95ec2c0486025cbc
+RELEASE_FILES 596 TEMP_EOL_NORMALIZED 0
+RUNTIME_SIGNATURE NON_NATIVE_LOCAL_INTERPRETER
+COMMAND_ROLE RUNTIME_VERSION_PROBE; installed environment only in native mode
+CONTROL R01_RUNTIME_JSON={"python": "3.12.16", "numpy": "2.2.6", "scipy": "1.15.3", "torch": "2.8.0+cpu", "platform": "Linux", "training_device": "cpu"}
+COMMAND_ROLE scripts/check_r01_catalog_integration.py --include-neural -v
+CONTROL test_approved_three_methods_validation_freeze_predictions_truth_and_analysis (__main__.CatalogIntegration.test_approved_three_methods_validation_freeze_predictions_truth_and_analysis) ... ok
+CONTROL test_approved_three_routes_full_catalog_mask_and_cache (__main__.CatalogIntegration.test_approved_three_routes_full_catalog_mask_and_cache) ... ok
+CONTROL test_neural_routes_real_fit_catalog_mask_and_cached_replay (__main__.CatalogIntegration.test_neural_routes_real_fit_catalog_mask_and_cached_replay) ... ok
+CONTROL test_real_block_validation_freeze_predictions_truth_and_analysis (__main__.CatalogIntegration.test_real_block_validation_freeze_predictions_truth_and_analysis) ... ok
+CONTROL test_seven_new_classical_routes_match_independent_catalog_oracles (__main__.CatalogIntegration.test_seven_new_classical_routes_match_independent_catalog_oracles) ... ok
+CONTROL test_source_pins_and_interrupted_predictions_preserve_earlier_rows (__main__.CatalogIntegration.test_source_pins_and_interrupted_predictions_preserve_earlier_rows) ... ok
+CONTROL test_static_scope_lazy_optional_import_and_explicit_parameters (__main__.CatalogIntegration.test_static_scope_lazy_optional_import_and_explicit_parameters) ... PASS: full registry metadata without importing Torch
+CONTROL ok
+CONTROL 
+CONTROL ----------------------------------------------------------------------
+CONTROL Ran 7 tests in 8.237s
+CONTROL 
+CONTROL OK
+PASS verified source bytes and Git HEAD unchanged
+END=2026-12-28T08:21:05+00:00 STATUS=PASS_NON_NATIVE EXIT=0
+SEND_ARCHIVE=logs/r01_windows_20261228T082047Z_ba868100.zip
+RECEIPT=logs/r01_windows_20261228T082047Z_ba868100.json
+SEND_LOG=logs/r01_windows_20261228T082047Z_ba868100.log
+No scientific admission, full-data runtime estimate or researcher acceptance is granted.
+END=2026-12-28T11:21:05+03:00 STATUS=PASS EXIT=0

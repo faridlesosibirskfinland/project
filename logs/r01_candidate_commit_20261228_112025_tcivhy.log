@@ -1,0 +1,10 @@
+TASK=r01_candidate_commit START=2026-12-28T11:20:25+03:00 LOG=logs/r01_candidate_commit_20261228_112025_tcivhy.log
+original.json 79
+extension.json 129
+SHA256SUMS 596
+[work/q10-windows-handoff e197f7b] Package R01 components and isolated Windows acceptance
+LOCAL_CANDIDATE_COMMIT: e197f7b312e6c9ae3bbcd03e95ec2c0486025cbc
+INVENTORY: logs/r01_candidate_files_20261228T082026Z_8ed7d562.json
+STATUS: ''
+REMOTE_PUBLICATION: NOT_REQUESTED
+END=2026-12-28T11:20:27+03:00 STATUS=PASS EXIT=0

@@ -1,0 +1,69 @@
+{
+  "status": "PASS_COMPONENT_ORCHESTRATION_ONLY",
+  "reviewer": "pilot_code_compat_design",
+  "source_sha256": {
+    "scripts/check_r01_windows.py": "8ab0b8a9faae98506217cecd9636c992d6c23c437232561ddffa1281a7a68be9",
+    "CHECK_R01.cmd": "13355280631d9b7177424229c55e5c9e2bbeff4fd2066b08ca60cbc181067078",
+    "scripts/check_r01_windows_controls.py": "1a7598dcd19b5384acb273e8386bc0c5819336ec4e94a09b6f7fd17120379455",
+    "scripts/check_q10_windows.py": "7a6c06d92917d39efec1df40e8d478f6724ae06d609673220ffc965e6ce3fca6",
+    "scripts/check_r01_catalog_integration.py": "2252126e54c948eb6fb202fb52946004b5bde72b366d1c84b7d917246c96827c",
+    "runtime/python313._pth": "35ddf94682ff9aa713a8d63557242ad00f3f28fdd39337f02c3bda4c0f791577"
+  },
+  "evidence_sha256": {
+    "logs/r01_windows_orchestrator_controls_20261228_111107_M6HDI5.log": "dd9ecca1b249572a33b94ca7c472f5fcfe0d4d7f2a1e6e605ce1f08d243573b7",
+    "logs/r01_windows_targeted_controls_20261228_111134_Rbt5eY.log": "7b046ffb806b9cac5a121907200910c4f1b9a757762f3130d235ab09506a8416",
+    "logs/r01_windows_descendant_review_20261228_111220_mYzBZU.log": "ef5bb58fdd2b1bbb2e1acf3548fe5960bea3cc2265c75818be7ee7780e9f7901",
+    "logs/r01_windows_artifact_collision_review_20261228_111342_J36aus.log": "38c79ca6b0aa3f6137bb9be859b688f8be1e4135611c3ba0239efbf3b74ad558",
+    "logs/r01_windows_reviewfix_controls_20261228_111754_p7MBQr.log": "65b94e9861f26182d44592a0b942aa7888de1cf442b1e3e011faea87494c6dbd",
+    "logs/r01_windows_cpython_primary_20261228_111807_teGYo5.log": "3efb32d138476eac52a819b6a5e8963ac82121b39d6cf5efa2024c748bdee115"
+  },
+  "integration_review": "logs/r01_26_integration_independent_review_20261228T080846Z_c81323fa.json",
+  "closed_findings": [
+    {
+      "id": "EXITED_LEADER_DESCENDANT_LEAK",
+      "reproduced_by_reviewer": true,
+      "before": "Exited leader caused early cleanup return; live descendant retained output pipe",
+      "after": "POSIX owned process group is terminated independently of leader status; Windows owned Job Object closes descendants; guarded child release follows successful assignment"
+    },
+    {
+      "id": "FOREIGN_RECEIPT_OVERWRITE",
+      "reproduced_by_reviewer": true,
+      "before": "Failed exclusive JSON create was followed by unconditional overwrite in artifact-error fallback",
+      "after": "Only own partial JSON/ZIP files are removed; existing receipt remains intact; error receipt uses a fresh exclusive filename"
+    }
+  ],
+  "remaining_blocking_findings": [],
+  "review_scope": [
+    "CMD exit-code propagation and unique log",
+    "prepared environment selection and version probe",
+    "manifest verification and copied suite with relocated temporary/cache directories",
+    "native dependency override refusal and explicit NON_NATIVE maintainer branch",
+    "actual original source SHA and Git HEAD recheck",
+    "only check.log/result.json in ZIP",
+    "copy-only bare runtime ._pth guard; no ML before Job assignment",
+    "Win32 handle rights, ctypes field layout and KILL_ON_JOB_CLOSE",
+    "timeout/interrupt/normal cleanup",
+    "collision ownership and partial publication cleanup"
+  ],
+  "author_orchestration_groups": 12,
+  "targeted_delta_groups_read": 6,
+  "reviewer_reexecuted_successful_suites": false,
+  "native_windows_executed": false,
+  "win32_api_tests": "mocked ABI and call-order only; actual Windows acceptance remains pending",
+  "cpython_primary": {
+    "url": "https://raw.githubusercontent.com/python/cpython/v3.13.0/Modules/getpath.py",
+    "sha256": "e6a8e46cacb1916d0e8640a26606e1d2eb210a936562888c95633e5c9540aeb2",
+    "source_executed": false
+  },
+  "microsoft_primary_sources": [
+    "https://learn.microsoft.com/en-us/windows/win32/procthread/job-objects",
+    "https://learn.microsoft.com/en-us/windows/win32/api/jobapi2/nf-jobapi2-assignprocesstojobobject",
+    "https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-winnt-jobobject_extended_limit_information",
+    "https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-winnt-jobobject_basic_limit_information"
+  ],
+  "scientific_qualification": false,
+  "windows_acceptance": "PENDING",
+  "os_final_label_isolation": false,
+  "study_runtime_or_ram_claim": false,
+  "production_files_modified_by_reviewer": false
+}

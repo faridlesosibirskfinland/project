@@ -1,0 +1,35 @@
+{
+  "purpose": "Final engineering evidence; no scientific release or publication claim",
+  "tested_candidate": "e197f7b312e6c9ae3bbcd03e95ec2c0486025cbc",
+  "source_manifest_sha256": "82b63c116aece61f01c3d48e6c860f8dc63094faeb303e453c7d855509baf89c",
+  "copied_release_control": "logs/r01_windows_20261228T082047Z_ba868100.json",
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "torch": "2.8.0+cpu",
+    "platform": "Linux",
+    "training_device": "cpu"
+  },
+  "native_windows_acceptance": "PENDING",
+  "owner_publication": "PENDING",
+  "scientific_admission": "0/122",
+  "evidence": {
+    "logs/finish_r01_release_evidence_20261228_017aac8d.py": "b3b5acf577175aeee2c37f0cf67a2dacf5bb51f3a174adda1e3f1654996c27a0",
+    "logs/r01_actual_copied_release_control_20261228_112047_jvQWXk.log": "0e9970a7b048a133a51503973c2bf5b6318019923362f78a806b3e4b96922fbb",
+    "logs/r01_candidate_commit_20261228_112025_tcivhy.log": "d81bc0024546fdef98b2e748d5a90c9e373d617559f82093a3c77e32e8131886",
+    "logs/r01_windows_20261228T082047Z_ba868100.json": "a8b4770696740f63f04fa80613ddfbecfda560988bc7f2c1a5b4f782e516cc13",
+    "logs/r01_windows_20261228T082047Z_ba868100.log": "d25317d7182e4b3e14ebc4bfe8716fcf79999372f64fabd2e03044661d6d016a",
+    "logs/r01_windows_20261228T082047Z_ba868100.zip": "e7c2a72ff6b625ee0362441f3777574e54e06287c5b41b3a2ee89ac75d331b35",
+    "logs/r01_windows_artifact_collision_review_20261228_111342_J36aus.log": "38c79ca6b0aa3f6137bb9be859b688f8be1e4135611c3ba0239efbf3b74ad558",
+    "logs/r01_windows_cpython_primary_20261228_111807_teGYo5.log": "3efb32d138476eac52a819b6a5e8963ac82121b39d6cf5efa2024c748bdee115",
+    "logs/r01_windows_descendant_review_20261228_111220_mYzBZU.log": "ef5bb58fdd2b1bbb2e1acf3548fe5960bea3cc2265c75818be7ee7780e9f7901",
+    "logs/r01_windows_final_independent_review_20261228_112023_R2PnG0.log": "0bbf0864c3f48ce370ade3d1886aa8bd86bacb210ea188b6ee837c70d6c80d97",
+    "logs/r01_windows_independent_review_20261228T082023Z_5479d1ce.json": "bda6a0b6d922e7d4afb8ffd53e2b2aa003bddc708d0d39fedf444dd79778954c",
+    "logs/r01_windows_independent_review_20261228T082023Z_5479d1ce.md": "875743a5abc10843da77ab6ffd2201e693d40d450cde8429cedbc2c305a340c3",
+    "logs/r01_windows_orchestrator_controls_20261228_111107_M6HDI5.log": "dd9ecca1b249572a33b94ca7c472f5fcfe0d4d7f2a1e6e605ce1f08d243573b7",
+    "logs/r01_windows_reviewfix_controls_20261228_111754_p7MBQr.log": "65b94e9861f26182d44592a0b942aa7888de1cf442b1e3e011faea87494c6dbd",
+    "logs/r01_windows_targeted_controls_20261228_111134_Rbt5eY.log": "7b046ffb806b9cac5a121907200910c4f1b9a757762f3130d235ab09506a8416"
+  },
+  "closed_review": "logs/r01_windows_independent_review_20261228T082023Z_5479d1ce.json"
+}

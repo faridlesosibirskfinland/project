@@ -1,0 +1,8 @@
+TASK=r01_windows_artifact_collision_review START=2026-12-28T11:13:42+03:00 LOG=logs/r01_windows_artifact_collision_review_20261228_111342_J36aus.log
+PURPOSE: own temporary fixture checks whether exclusive receipt collision is preserved
+CHECKER_EXIT 1
+PREEXISTING_RECEIPT_PRESERVED False
+FINDING: artifact-error fallback rewrites pre-existing JSON after exclusive create refused it
+FIXTURE_CLEANUP_COMPLETE; production sources/state never modified
+REVIEW_STATUS: FINDING_REPRODUCED
+END=2026-12-28T11:13:43+03:00 STATUS=PASS EXIT=0

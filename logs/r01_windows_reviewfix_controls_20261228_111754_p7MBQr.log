@@ -1,0 +1,15 @@
+TASK=r01_windows_reviewfix_controls START=2026-12-28T11:17:54+03:00 LOG=logs/r01_windows_reviewfix_controls_20261228_111754_p7MBQr.log
+NON_NATIVE_ORCHESTRATOR_CONTROLS; no Windows/ML acceptance claimed
+test_descendant_is_stopped_after_its_parent_has_exited (__main__.WindowsCheckControls.test_descendant_is_stopped_after_its_parent_has_exited) ... ok
+test_existing_receipt_is_preserved_and_partial_archive_is_removed (__main__.WindowsCheckControls.test_existing_receipt_is_preserved_and_partial_archive_is_removed) ... ok
+test_windows_job_api_contract_without_claiming_native_execution (__main__.WindowsCheckControls.test_windows_job_api_contract_without_claiming_native_execution) ... ok
+test_bootstrap_release_follows_assignment_and_installed_child_exit (__main__.WindowsCheckControls.test_bootstrap_release_follows_assignment_and_installed_child_exit) ... ok
+test_timeout_and_interrupt_reap_the_isolated_child (__main__.WindowsCheckControls.test_timeout_and_interrupt_reap_the_isolated_child) ... CONTROL WAITING_CONTROL
+ok
+test_real_local_copy_child_log_receipt_and_private_state (__main__.WindowsCheckControls.test_real_local_copy_child_log_receipt_and_private_state) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.252s
+
+OK
+END=2026-12-28T11:17:56+03:00 STATUS=PASS EXIT=0

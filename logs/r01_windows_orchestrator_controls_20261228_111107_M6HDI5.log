@@ -1,0 +1,27 @@
+TASK=r01_windows_orchestrator_controls START=2026-12-28T11:11:07+03:00 LOG=logs/r01_windows_orchestrator_controls_20261228_111107_M6HDI5.log
+NON_NATIVE_ORCHESTRATOR_CONTROLS; no Windows/ML acceptance claimed
+test_child_failure_not_masked_and_source_mutation_refused (__main__.WindowsCheckControls.test_child_failure_not_masked_and_source_mutation_refused) ... ok
+test_cmd_preserves_runtime_exit_and_is_controller_only (__main__.WindowsCheckControls.test_cmd_preserves_runtime_exit_and_is_controller_only) ... FAIL
+test_manifest_mismatch_and_native_dependency_override_refused (__main__.WindowsCheckControls.test_manifest_mismatch_and_native_dependency_override_refused) ... ok
+test_missing_native_environment_blocks_without_install (__main__.WindowsCheckControls.test_missing_native_environment_blocks_without_install) ... ok
+test_native_refuses_linux_before_git_copy_or_child (__main__.WindowsCheckControls.test_native_refuses_linux_before_git_copy_or_child) ... ok
+test_native_uses_installed_env_for_probe_and_integration (__main__.WindowsCheckControls.test_native_uses_installed_env_for_probe_and_integration) ... ok
+test_real_local_copy_child_log_receipt_and_private_state (__main__.WindowsCheckControls.test_real_local_copy_child_log_receipt_and_private_state) ... ok
+test_timeout_and_interrupt_reap_the_isolated_child (__main__.WindowsCheckControls.test_timeout_and_interrupt_reap_the_isolated_child) ... CONTROL WAITING_CONTROL
+STOP_ISOLATED_CONTROL_PROCESS
+STOP_ISOLATED_CONTROL_PROCESS
+ok
+
+======================================================================
+FAIL: test_cmd_preserves_runtime_exit_and_is_controller_only (__main__.WindowsCheckControls.test_cmd_preserves_runtime_exit_and_is_controller_only)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/506e1841ab37/project/scripts/check_r01_windows_controls.py", line 196, in test_cmd_preserves_runtime_exit_and_is_controller_only
+    self.assertNotIn("git ", command)
+AssertionError: 'git ' unexpectedly found in '@echo off\nsetlocal EnableExtensions DisableDelayedExpansion\npushd "%~dp0" || exit /b 1\nchcp 65001 >nul\npowershell.exe -NoLogo -NoProfile -Command "$ErrorActionPreference=\'Continue\'; $rc=1; $log=$null; function Emit([string]$s) { [Console]::WriteLine($s); if($log) { Add-Content -LiteralPath $log -Value $s -Encoding UTF8 -ErrorAction Stop } }; try { if(-not(Test-Path -LiteralPath \'logs\' -PathType Container)) { New-Item -ItemType Directory -Path \'logs\' -ErrorAction Stop | Out-Null }; $name=\'r01_boot_\'+(Get-Date -Format \'yyyyMMdd_HHmmss\')+\'_\'+[guid]::NewGuid().ToString(\'N\')+\'.log\'; $path=Join-Path \'logs\' $name; New-Item -ItemType File -Path $path -ErrorAction Stop | Out-Null; $log=$path; Emit (\'TASK=R01_BOOT START=\'+(Get-Date -Format o)+\' LOG=\'+$log); Emit \'PURPOSE: isolated R01 component acceptance; no speed pilot or scientific run\'; if(-not(Test-Path -LiteralPath \'runtime\\python.exe\' -PathType Leaf)) { throw \'Missing embedded Python. Use the complete Git working copy.\' }; if(-not(Test-Path -LiteralPath \'scripts\\check_r01_windows.py\' -PathType Leaf)) { throw \'Missing R01 checker. Complete git pull first.\' }; & \'.\\runtime\\python.exe\' -I -X utf8 -B -u \'scripts\\check_r01_windows.py\' 2>&1 | ForEach-Object { Emit ([string]$_) }; $rc=$LASTEXITCODE; if($null -eq $rc) { $rc=1 } } catch { $rc=1; Emit (\'ERROR: \'+$_.Exception.Message) } finally { $status=\'FAIL\'; if($rc -eq 0) { $status=\'PASS_NATIVE_COMPONENTS\' }; if($rc -eq 2) { $status=\'BLOCKED\' }; if($rc -eq 130) { $status=\'INTERRUPTED\' }; Emit (\'END=\'+(Get-Date -Format o)+\' STATUS=\'+$status+\' EXIT=\'+$rc); if($log) { Emit (\'BOOT_LOG=\'+$log) } }; exit $rc"\nset "rc=%errorlevel%"\npopd\nif not defined MAG_R01_NO_PAUSE pause\nexit /b %rc%\n'
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.566s
+
+FAILED (failures=1)
+END=2026-12-28T11:11:07+03:00 STATUS=FAILED EXIT=1

@@ -1,0 +1,4 @@
+TASK=r01_windows_cpython_primary START=2026-12-28T11:18:07+03:00 LOG=logs/r01_windows_cpython_primary_20261228_111807_teGYo5.log
+{"url": "https://raw.githubusercontent.com/python/cpython/v3.13.0/Modules/getpath.py", "sha256": "e6a8e46cacb1916d0e8640a26606e1d2eb210a936562888c95633e5c9540aeb2", "bytes": 35229, "executed": false, "copied_to_repository": false}
+REVIEWED_PTH_BLOCK 33966 34466 site_import explicitly set 0 then 1 for active import site
+END=2026-12-28T11:18:11+03:00 STATUS=PASS EXIT=0

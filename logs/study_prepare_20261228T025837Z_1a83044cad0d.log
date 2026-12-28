@@ -1,0 +1,65 @@
+PURPOSE: Target resources and new components; not a scientific run
+START_UTC: 2026-12-28T02:58:37+00:00
+LOG: logs/study_prepare_20261228T025837Z_1a83044cad0d.log
+MACHINE: {"platform": "Linux", "release": "6.18.64", "architecture": "x86_64", "cpu_model": "x86_64", "logical_cpus": 9, "memory": {"total_bytes": 10451402752, "available_bytes_at_capture": 8600866816}, "project_volume": {"total_bytes": 20957446144, "free_bytes_at_capture": 19724746752}, "nvidia_gpu": {"status": "NVIDIA_SMI_NOT_FOUND", "devices": []}, "other_gpu": "NOT_QUERIED", "scope": "OS observation; scheduler/job/container limits and sustained speed unmeasured", "warnings": []}
+GIT_HEAD: b0681bd7319db39693006767e7ce09bc53d3921e
+TRACKED_WORKTREE_CHANGES: True
+RUNTIME: {"python": "3.12.16", "numpy": "2.3.5", "scipy": "1.17.0"}
+COMMAND: python3.12 -I -B -u scripts/check_r01_block.py
+PURPOSE: synthetic R01Block numerical, barrier, binding and recovery controls
+test_boolean_readers_and_failed_candidate (__main__.R01BlockChecks.test_boolean_readers_and_failed_candidate) ... ok
+test_explicit_settings_and_windows (__main__.R01BlockChecks.test_explicit_settings_and_windows) ... ok
+test_first_truth_must_match_predeclared_hash (__main__.R01BlockChecks.test_first_truth_must_match_predeclared_hash) ... ok
+test_freeze_selection_hashes_and_coverage (__main__.R01BlockChecks.test_freeze_selection_hashes_and_coverage) ... ok
+test_interruption_and_prediction_recovery (__main__.R01BlockChecks.test_interruption_and_prediction_recovery) ... ok
+test_numeric_full_block_and_barrier (__main__.R01BlockChecks.test_numeric_full_block_and_barrier) ... ok
+test_sealed_prediction_corruption_never_retrains (__main__.R01BlockChecks.test_sealed_prediction_corruption_never_retrains) ... ok
+test_timeout_receipts_and_no_successful_selection (__main__.R01BlockChecks.test_timeout_receipts_and_no_successful_selection) ... ok
+test_truth_window_change_and_stop (__main__.R01BlockChecks.test_truth_window_change_and_stop) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 2.302s
+
+OK
+CHECK_EXIT: scripts/check_r01_block.py 0
+COMMAND: python3.12 -I -B -u scripts/check_ctr_full_block.py
+PURPOSE: bounded full CTR input-layer controls; no study or admission
+test_archive_replacement_between_hash_and_reader_is_rejected (__main__.Controls.test_archive_replacement_between_hash_and_reader_is_rejected) ... ok
+test_artifact_tampering_is_rejected (__main__.Controls.test_artifact_tampering_is_rejected) ... ok
+test_av_suffix_cannot_fit_training_features (__main__.Controls.test_av_suffix_cannot_fit_training_features) ... ok
+test_bounded_lookup_cache_preserves_rare_unknown_and_outputs (__main__.Controls.test_bounded_lookup_cache_preserves_rare_unknown_and_outputs) ... ok
+test_completed_source_is_distinct_from_completed_materialization (__main__.Controls.test_completed_source_is_distinct_from_completed_materialization) ... ok
+test_cr_stream_and_explicit_row_split (__main__.Controls.test_cr_stream_and_explicit_row_split) ... ok
+test_excluded_rows_are_consumed_and_groups_not_split (__main__.Controls.test_excluded_rows_are_consumed_and_groups_not_split) ... ok
+test_group_integrity_is_enforced (__main__.Controls.test_group_integrity_is_enforced) ... ok
+test_interrupted_derived_database_is_rebuilt_from_durable_shards (__main__.Controls.test_interrupted_derived_database_is_rebuilt_from_durable_shards) ... ok
+test_interruption_resume_is_byte_comparable (__main__.Controls.test_interruption_resume_is_byte_comparable) ... ok
+test_process_crash_during_raw_publication_recovers (__main__.Controls.test_process_crash_during_raw_publication_recovers) ... ok
+test_resume_rejects_changed_prefix_source_and_truncation (__main__.Controls.test_resume_rejects_changed_prefix_source_and_truncation) ... ok
+test_settings_are_required_and_not_guessed (__main__.Controls.test_settings_are_required_and_not_guessed) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 1.054s
+
+OK
+CHECK_EXIT: scripts/check_ctr_full_block.py 0
+COMMAND: python3.12 -I -B -u scripts/check_conet_core.py
+PURPOSE: Independent numerical validation of new CoNet component
+START_UTC: 2026-12-28T02:58:42.477935+00:00
+LOG: logs/conet_core_20261228T025842Z_156efb9d.log
+forward_and_gradients: PASS {"finite_difference_max_abs": 1.0544066099838628e-09, "finite_difference_parameters": 92, "minimum_relu_distance": 0.34942081667727837, "scalar_forward_max_tolerance": 3e-13}
+masks_and_inference: PASS {"both_cross_directions_exercised": true, "padding_ignored": true, "shared_user_namespace": true, "single_domain_inference": true}
+optimization: PASS {"dense_gradient_clip_bound": 0.0001000000000000026, "separate_optimizer_slots": true, "sgd_equation": true, "tf1_adam_two_steps": true}
+objective_edges: PASS {"joint_weights_only": true, "known_loss": 8.317766166719343, "large_common_logit_offsets": [0.0, 1e+16, -1e+16], "zero_joint_weight_preserves_single_update": true}
+persistence: PASS {"checkpoint_includes": ["parameters", "three_optimizer_histories", "PCG64", "permutation", "cursor", "training_data_hash", "implementation_hash"], "fresh_process_exact": true, "invalid_input_is_atomic": true, "same_process_exact": true}
+FINISH_UTC: 2026-12-28T02:58:42.810112+00:00
+STATUS: PASS EXIT: 0
+EVIDENCE: COMPONENT_ONLY; scientific admission unchanged
+SEND_LOG: logs/conet_core_20261228T025842Z_156efb9d.log
+REPORT: logs/conet_core_20261228T025842Z_156efb9d.json
+CHECK_EXIT: scripts/check_conet_core.py 0
+SCIENTIFIC_LAUNCH: BLOCKED; 122/122 joint admission retained
+FINISH_UTC: 2026-12-28T02:58:42+00:00
+STATUS: PASS_COMPONENTS EXIT: 0
+REPORT: logs/study_prepare_20261228T025837Z_1a83044cad0d.json
+SEND_ARCHIVE: logs/study_prepare_20261228T025837Z_1a83044cad0d.zip

@@ -1,0 +1,73 @@
+{
+  "purpose": "Target resources and new components; not a scientific run",
+  "start_utc": "2026-12-28T02:58:37+00:00",
+  "scientific_launch": "BLOCKED",
+  "admission_changed": false,
+  "compute_budget": "NOT_DECLARED",
+  "checks": [
+    {
+      "script": "scripts/check_r01_block.py",
+      "exit": 0,
+      "status": "PASS_COMPONENT"
+    },
+    {
+      "script": "scripts/check_ctr_full_block.py",
+      "exit": 0,
+      "status": "PASS_COMPONENT"
+    },
+    {
+      "script": "scripts/check_conet_core.py",
+      "exit": 0,
+      "status": "PASS_COMPONENT"
+    }
+  ],
+  "machine": {
+    "platform": "Linux",
+    "release": "6.18.64",
+    "architecture": "x86_64",
+    "cpu_model": "x86_64",
+    "logical_cpus": 9,
+    "memory": {
+      "total_bytes": 10451402752,
+      "available_bytes_at_capture": 8600866816
+    },
+    "project_volume": {
+      "total_bytes": 20957446144,
+      "free_bytes_at_capture": 19724746752
+    },
+    "nvidia_gpu": {
+      "status": "NVIDIA_SMI_NOT_FOUND",
+      "devices": []
+    },
+    "other_gpu": "NOT_QUERIED",
+    "scope": "OS observation; scheduler/job/container limits and sustained speed unmeasured",
+    "warnings": []
+  },
+  "git_head": "b0681bd7319db39693006767e7ce09bc53d3921e",
+  "tracked_worktree_changes": true,
+  "source_sha256": {
+    "scripts/check_r01_block.py": "b1baa3034c53a1d3eb3c0a793d949adc91fbe291d118fb969071e84666c5c806",
+    "scripts/check_ctr_full_block.py": "dd73e76dea61eb164cf36fffb13f9b04bb594aff5c13dcd881fda6d05cfffb14",
+    "scripts/check_conet_core.py": "d5050db9e43ea315311656ec7f7335959d372217ea0b0ffa85314ed6cfdb7644",
+    "MAG_REAL/scripts/r01_block.py": "bcbe2e361d3a79e122d7599c2400a552ca580bbef974d599b6b4aa8ad1faca84",
+    "MAG_REAL/scripts/ctr_full_block.py": "e4bad24371cd371c5d3779ce4cb1b2debfa5dae65b827725a7748cd11cccb43b",
+    "MAG_REAL/scripts/conet_core.py": "eb5327f73d719afd6606b39364071e9b9576ecb7276a331de52b28b14ab577d4",
+    "MAG_REAL/scripts/executor_core.py": "904ed63f69e373109f54dcd7dca276a95d708ea733e3964d75dbe46e0af3ae0a",
+    "MAG_REAL/scripts/validation_core.py": "ba6e637ce2d45b8bc37c7b87c2ca5f41f9ad1b22c1f9cb1b8c76e829480214a2",
+    "MAG_REAL/scripts/outcome_core.py": "8be814065e8c8658e63bd8eb5c5a7feb7ab8c0f312bad91af04b9828c5674275",
+    "MAG_REAL/scripts/ranking_core.py": "03b85143d668df4de5529bd060d48dda4e917a22cfc2ed1314f7b27074f080ec",
+    "MAG_REAL/scripts/study_metrics.py": "fd77558bddf2f631bd59c1e83110124dbe78110f38cb510adabc562a89e37379",
+    "MAG_REAL/scripts/full_core.py": "de439abb9cde8be431818d0a322e2d9639bb9a553d3944e58d7aae189e77ad37",
+    "MAG_REAL/scripts/library_engine.py": "8d238b1089af0719070ee24ed520737668b382df41e10a52651ad26fd02025cb",
+    "MAG_REAL/scripts/library_catalog.py": "77fecb321170b0263b1854dd3e5a45fbdc5d1c4a06a1cdd42e78343472bce834",
+    "scripts/prepare_study.py": "fb93463692342a46958e7cdb68feae586a4bc344ca88ea8bb25a82347b06534b"
+  },
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "finish_utc": "2026-12-28T02:58:42+00:00",
+  "status": "PASS_COMPONENTS",
+  "exit": 0
+}

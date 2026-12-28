@@ -1,0 +1,7 @@
+TASK=study_prepare_runtime_receipt START=2026-12-28T05:59:42+03:00 LOG=logs/study_prepare_runtime_receipt_20261228_055942_VlxuYK.log
+PASS child stdout/stderr captured; failed child cannot produce PASS; archive contains receipt
+PASS unique runs, missing component refusal, resource-only mode without child execution
+PASS archive failure propagates to JSON, terminal and saved log
+PASS canonical manifest selects installed runtime after CRLF conversion; wrong READY refused
+PASS STUDY_PREPARATION_LAUNCHER_FIXTURES; native Windows acceptance remains open
+END=2026-12-28T05:59:43+03:00 STATUS=PASS EXIT=0

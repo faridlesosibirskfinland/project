@@ -1,0 +1,21 @@
+TASK=ctr_full_controls_bounded_cache START=2026-12-28T05:57:40+03:00 LOG=logs/ctr_full_controls_bounded_cache_20261228_055740_YiSdRx.log
+PURPOSE: bounded full CTR input-layer controls; no study or admission
+test_archive_replacement_between_hash_and_reader_is_rejected (__main__.Controls.test_archive_replacement_between_hash_and_reader_is_rejected) ... ok
+test_artifact_tampering_is_rejected (__main__.Controls.test_artifact_tampering_is_rejected) ... ok
+test_av_suffix_cannot_fit_training_features (__main__.Controls.test_av_suffix_cannot_fit_training_features) ... ok
+test_bounded_lookup_cache_preserves_rare_unknown_and_outputs (__main__.Controls.test_bounded_lookup_cache_preserves_rare_unknown_and_outputs) ... ok
+test_completed_source_is_distinct_from_completed_materialization (__main__.Controls.test_completed_source_is_distinct_from_completed_materialization) ... ok
+test_cr_stream_and_explicit_row_split (__main__.Controls.test_cr_stream_and_explicit_row_split) ... ok
+test_excluded_rows_are_consumed_and_groups_not_split (__main__.Controls.test_excluded_rows_are_consumed_and_groups_not_split) ... ok
+test_group_integrity_is_enforced (__main__.Controls.test_group_integrity_is_enforced) ... ok
+test_interrupted_derived_database_is_rebuilt_from_durable_shards (__main__.Controls.test_interrupted_derived_database_is_rebuilt_from_durable_shards) ... ok
+test_interruption_resume_is_byte_comparable (__main__.Controls.test_interruption_resume_is_byte_comparable) ... ok
+test_process_crash_during_raw_publication_recovers (__main__.Controls.test_process_crash_during_raw_publication_recovers) ... ok
+test_resume_rejects_changed_prefix_source_and_truncation (__main__.Controls.test_resume_rejects_changed_prefix_source_and_truncation) ... ok
+test_settings_are_required_and_not_guessed (__main__.Controls.test_settings_are_required_and_not_guessed) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 1.187s
+
+OK
+END=2026-12-28T05:57:41+03:00 STATUS=PASS EXIT=0

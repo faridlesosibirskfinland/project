@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import sys
 import uuid
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -17,7 +18,8 @@ def sha(path):
 
 
 def main():
-    entries = json.loads((AREA / "library_final_save_receipt.json").read_text(encoding="utf-8"))
+    metadata_name = sys.argv[1] if len(sys.argv) > 1 else "library_final_save_receipt.json"
+    entries = json.loads((AREA / metadata_name).read_text(encoding="utf-8"))
     active = {}
     for item in entries:
         path = Path(item["local_path"])

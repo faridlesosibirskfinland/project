@@ -13,7 +13,9 @@ def git(*args):
 
 
 def main():
-    if git("rev-parse", "HEAD") != TARGET or git("diff", "--cached", "--name-only"):
+    git("merge-base", "--is-ancestor", TARGET, "HEAD")
+    previous_delta = git("diff", "--name-only", TARGET, "HEAD").splitlines()
+    if any(not name.startswith("logs/") for name in previous_delta) or git("diff", "--cached", "--name-only"):
         raise RuntimeError("Unexpected state before recording the prepared delivery")
     changed = git("diff", "--name-only").splitlines()
     if any(not name.startswith("logs/") for name in changed):

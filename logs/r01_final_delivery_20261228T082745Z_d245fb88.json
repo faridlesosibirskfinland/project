@@ -1,0 +1,33 @@
+{
+  "purpose": "Ready R01 engineering handoff; publication remains the owner's action",
+  "prepared_target": "49488999e4f2cbd3fe15e0903db3078f323fb960",
+  "base": "45fc198d633c69e2ea4646a2262fa453025da747",
+  "files": {
+    "UPDATE_MAG_STUDY_4948899.py": {
+      "sha256": "803645e030140fa874f88b2d3bc95af734b12d159c9bf20f9de92c83dd44deb1",
+      "bytes": 657918,
+      "saved": true,
+      "metadata_verified": true
+    },
+    "STUDENT_UPDATE_RESEARCH_4948899.py": {
+      "sha256": "f8eae63ec10ae779b7b36d10db773aba8f8ef2f79bc5e3ca8ecd1973c9608281",
+      "bytes": 21764,
+      "saved": true,
+      "metadata_verified": true
+    },
+    "NEXT_R01_STEPS_RU.md": {
+      "sha256": "693975fcc7369a33d7a6b9806ada636cf7988abe601fbf4ca2d76d1abe9e529b",
+      "bytes": 8542,
+      "saved": true,
+      "metadata_verified": true
+    }
+  },
+  "student_alias": "Versioned filename, unchanged tested Python bytes",
+  "owner_publication": "PENDING",
+  "native_windows_acceptance": "PENDING",
+  "scientific_launch": "NOT_READY",
+  "scientific_admission": "0/122",
+  "verified_local_handoff": "logs/r01_final_bundle_install_verify_20261228_112251_aN1Q8N.log",
+  "verified_named_entry": "logs/r01_final_named_owner_verify_20261228_112251_3TpxZE.log",
+  "verified_actual_copied_controls": "logs/r01_actual_copied_release_control_20261228_112047_jvQWXk.log"
+}

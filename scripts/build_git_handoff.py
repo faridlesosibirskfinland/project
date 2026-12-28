@@ -43,6 +43,7 @@ import base64
 from datetime import datetime, timezone
 import gzip
 import hashlib
+import json
 import os
 from pathlib import Path
 import queue
@@ -193,9 +194,19 @@ def ensure_clean(git):
                           "before updating. No files have been reset or stashed.")
     raw = git.run(["ls-files", "--others", "--exclude-standard", "-z"],
                   visible=False)[0]
-    unexpected = [name for name in raw.split("\0")
-                  if name and name not in ALLOWED_UNTRACKED]
+    untracked = [name for name in raw.split("\0") if name]
+    for name in untracked:
+        if name in ALLOWED_UNTRACKED:
+            path = git.root / name
+            if path.is_symlink() or not path.is_file():
+                raise Blocked("An approved updater artifact must be a regular file, "
+                              "not a symbolic link: " + json.dumps(name, ensure_ascii=True))
+    unexpected = [name for name in untracked if name not in ALLOWED_UNTRACKED]
     if unexpected:
+        for name in unexpected[:50]:
+            git.emit("UNTRACKED: " + json.dumps(name, ensure_ascii=True))
+        if len(unexpected) > 50:
+            git.emit("UNTRACKED_REMAINING_COUNT: " + str(len(unexpected) - 50))
         raise Blocked("Untracked files outside the two updater files: "
                       + str(len(unexpected))
                       + ". Keep the downloaded ZIP outside the repository.")

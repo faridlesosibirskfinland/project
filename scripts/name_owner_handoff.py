@@ -12,6 +12,14 @@ import re
 
 
 PAYLOAD_FIELDS = {"BASE", "TARGET", "BUNDLE_SHA256", "BUNDLE_SIZE", "BUNDLE_DATA"}
+# Exact artifacts already supplied to the owner. They may stay in the clone;
+# they are never read, executed, moved, added, or committed by the new updater.
+# No wildcard exemption is made for unrelated scripts or archives.
+PREVIOUS_OWNER_ARTIFACTS = {
+    "UPDATE_MAG_STUDY_c0e3969.py",
+    "MAG_STUDY_UPDATE_c0e3969.zip",
+    "MAG_STUDY_UPDATE_20261228T032749Z_e0052c62.zip",
+}
 
 
 def fields(data):
@@ -40,10 +48,12 @@ def prepare(source, destination, expected_target):
     old_allowlist = 'ALLOWED_UNTRACKED = {"UPDATE_MAG_Q10.py", "UPDATE_MAG_Q10.cmd"}'
     if text.count(old_allowlist) != 1:
         raise ValueError("Unsupported updater template; keep the original file")
-    text = text.replace(old_allowlist, old_allowlist[:-1] + ', "' + name + '"}')
+    approved = metadata["ALLOWED_UNTRACKED"] | PREVIOUS_OWNER_ARTIFACTS | {name}
+    allowlist = "ALLOWED_UNTRACKED = {" + ", ".join(repr(item) for item in sorted(approved)) + "}"
+    text = text.replace(old_allowlist, allowlist)
     text = text.replace("Owner on Ubuntu: extract UPDATE_MAG_Q10.py", "Owner on Ubuntu: save " + name)
     text = text.replace("Run: python3 UPDATE_MAG_Q10.py", "Run: python3 " + name)
-    text = text.replace("outside the two updater files", "outside the approved updater files")
+    text = text.replace("outside the two updater files", "outside the approved updater artifacts")
     text = text.replace("Place the two updater files in the root", "Place the updater file in the root")
     purpose = 'emit("PURPOSE: Owner publication of the prepared MAG project update to GitHub")'
     if text.count(purpose) != 1:
@@ -54,7 +64,7 @@ def prepare(source, destination, expected_target):
     changed = fields(data)
     if any(changed[key] != metadata[key] for key in PAYLOAD_FIELDS):
         raise ValueError("Payload or commit binding changed")
-    if changed["ALLOWED_UNTRACKED"] != metadata["ALLOWED_UNTRACKED"] | {name}:
+    if changed["ALLOWED_UNTRACKED"] != approved:
         raise ValueError("Unexpected worktree exception")
     compile(data, name, "exec")
     destination.parent.mkdir(parents=True, exist_ok=True)

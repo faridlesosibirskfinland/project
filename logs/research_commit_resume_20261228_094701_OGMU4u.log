@@ -1,0 +1,78 @@
+TASK=research_commit_resume START=2026-12-28T09:47:01+03:00 LOG=logs/research_commit_resume_20261228_094701_OGMU4u.log
+MAG_REAL/scripts/full_study_approval.py
+MAG_REAL/scripts/full_study_executor.py
+MAG_REAL/scripts/full_study_release.py
+MAG_REAL/scripts/thesis.py
+logs/full_executor_delta_independent_review_20261228T064226Z_af6164f9.json
+logs/full_executor_delta_review_20261228_094226_gU4qbF.log
+logs/full_study_executor_controls_20261228T063327Z_74004f96.log
+logs/full_study_executor_controls_20261228T063427Z_d80269b6.log
+logs/full_study_executor_controls_20261228T063547Z_a4e37c63.log
+logs/full_study_executor_controls_20261228T064107Z_bed8d601.log
+logs/full_study_executor_independent_review_20261228_4d440559.json
+logs/full_study_release_controls_20261228T063740Z_cee35492.log
+logs/full_study_release_controls_20261228T063750Z_271c41e3.log
+logs/full_study_release_controls_20261228T064107Z_14ec87c8.log
+logs/full_study_release_independent_review_20261228T063949Z_2e26782f.json
+logs/full_study_release_independent_review_20261228T063949Z_2e26782f.md
+scripts/check_full_study_executor.py
+scripts/check_full_study_release.py
+[work/q10-windows-handoff 130fba1] Connect the reviewed full-study loader and immutable 1214-step coordinator
+ 18 files changed, 1840 insertions(+), 18 deletions(-)
+ create mode 100644 MAG_REAL/scripts/full_study_approval.py
+ create mode 100644 MAG_REAL/scripts/full_study_executor.py
+ create mode 100644 MAG_REAL/scripts/full_study_release.py
+ create mode 100644 logs/full_executor_delta_independent_review_20261228T064226Z_af6164f9.json
+ create mode 100644 logs/full_executor_delta_review_20261228_094226_gU4qbF.log
+ create mode 100644 logs/full_study_executor_controls_20261228T063327Z_74004f96.log
+ create mode 100644 logs/full_study_executor_controls_20261228T063427Z_d80269b6.log
+ create mode 100644 logs/full_study_executor_controls_20261228T063547Z_a4e37c63.log
+ create mode 100644 logs/full_study_executor_controls_20261228T064107Z_bed8d601.log
+ create mode 100644 logs/full_study_executor_independent_review_20261228_4d440559.json
+ create mode 100644 logs/full_study_release_controls_20261228T063740Z_cee35492.log
+ create mode 100644 logs/full_study_release_controls_20261228T063750Z_271c41e3.log
+ create mode 100644 logs/full_study_release_controls_20261228T064107Z_14ec87c8.log
+ create mode 100644 logs/full_study_release_independent_review_20261228T063949Z_2e26782f.json
+ create mode 100644 logs/full_study_release_independent_review_20261228T063949Z_2e26782f.md
+ create mode 100644 scripts/check_full_study_executor.py
+ create mode 100644 scripts/check_full_study_release.py
+130fba13733874d12fcbbaf484bf46cc8b0f404a
+RECORDED_COMMIT: 130fba13733874d12fcbbaf484bf46cc8b0f404a
+[work/q10-windows-handoff 65e1669] Replace the main site with the full research route and clear instructions
+ 26 files changed, 1065 insertions(+), 441 deletions(-)
+ create mode 100644 logs/full_study_site_browser_20261228_093615_dFfpS5.log
+ create mode 100644 logs/full_study_site_browser_review_20261228_093642_7XArVv.log
+ create mode 100644 logs/full_study_site_development_20261228_093502_5j3k04.log
+ create mode 100644 logs/full_study_site_final_20261228_094313_peFfmP.log
+ create mode 100644 logs/full_study_ui_dom_20261228_093806_PVB6IM.log
+ create mode 100644 logs/full_study_ui_final_review_20261228T064246Z_161480d2.json
+ create mode 100644 logs/full_study_ui_final_review_20261228_094246_lIAALv.log
+ create mode 100644 logs/full_study_ui_freshness_guard_20261228_094215_08yvE6.log
+ create mode 100644 logs/full_study_ui_independent_review_20261228T064056Z_77d09080.json
+ create mode 100644 logs/full_study_ui_independent_review_20261228_094056_PfbYGg.log
+ create mode 100644 logs/full_study_ui_reviewfix_20261228_094116_Ja4Xm3.log
+ create mode 100644 project/FULL_STUDY_DELIVERY_STATUS.md
+ create mode 100644 project/RUN_FULL_STUDY_RU.md
+ create mode 100644 scripts/check_full_study_site.py
+ create mode 100644 scripts/check_full_study_ui.cjs
+65e1669c1525b6e20f19dfd3e6f47f84ad87bea9
+RECORDED_COMMIT: 65e1669c1525b6e20f19dfd3e6f47f84ad87bea9
+[work/q10-windows-handoff 45fc198] Package the research site update without starting the cancelled pilot
+ 16 files changed, 764 insertions(+), 25 deletions(-)
+ create mode 100644 logs/build_student_research_20261228_c9b573d4.py
+ create mode 100644 logs/commit_research_release_20261228_c9b573d4.py
+ create mode 100644 logs/full_study_manifest_final_20261228_094311_npbFhP.log
+ create mode 100644 logs/full_study_manifest_prepare_20261228_094236_BcNZUJ.log
+ create mode 100644 logs/research_delivery_bindings_20261228T064551Z_3b955544.json
+ create mode 100644 logs/research_delivery_gate_20261228_094545_EDLkeS.log
+ create mode 100644 logs/research_delivery_manifest_20261228_094528_9csVhs.log
+ create mode 100644 logs/research_shipped_manifest_20261228_094615_kPeKZ1.log
+ create mode 100644 logs/student_research_build_20261228_094239_Oa16aQ.log
+ create mode 100644 logs/student_research_controls_20261228_094313_TXPPTz.log
+ create mode 100644 logs/verify_research_delivery_20261228_c9b573d4.py
+ create mode 100644 scripts/check_student_update_research.py
+ create mode 100644 scripts/student_update_research.py
+45fc198d633c69e2ea4646a2262fa453025da747
+RECORDED_COMMIT: 45fc198d633c69e2ea4646a2262fa453025da747
+STATUS: PASS_LOCAL_COMMITS; SCIENTIFIC_LAUNCH: BLOCKED; NETWORK_WRITES: none
+END=2026-12-28T09:47:01+03:00 STATUS=PASS EXIT=0

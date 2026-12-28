@@ -1,0 +1,55 @@
+TASK=ease_release_commits START=2026-12-28T09:23:35+03:00 LOG=logs/ease_release_commits_20261228_092335_pCU87P.log
+[work/q10-windows-handoff ea66e65] Fix EASE scoring copies and preserve the calibrated plan across the exact code update
+ 20 files changed, 1640 insertions(+), 32 deletions(-)
+ create mode 100644 logs/ease_layout_check_20261228T061624Z_28c56ca2.json
+ create mode 100644 logs/ease_layout_check_20261228T061624Z_28c56ca2.log
+ create mode 100644 logs/ease_layout_check_20261228T061624Z_3e7d9997.json
+ create mode 100644 logs/ease_layout_check_20261228T061624Z_3e7d9997.log
+ create mode 100644 logs/ease_layout_probe_20261228T061337Z_64367fea.json
+ create mode 100644 logs/ease_layout_probe_20261228_091329_nwmveM.log
+ create mode 100644 logs/ease_layout_probe_20261228_4d440559.py
+ create mode 100644 logs/ease_layout_review_20261228_4d440559.md
+ create mode 100644 logs/pilot_code_compat_controls_20261228T061935Z_0fc7fe06.log
+ create mode 100644 logs/pilot_code_policy_build_20261228T061932Z_9a4d11aa.log
+ create mode 100644 logs/pilot_layout_independent_review_20261228_4d440559.json
+ create mode 100644 logs/pilot_layout_independent_review_20261228_4d440559.md
+ create mode 100644 logs/pilot_queue_layout_regressions_20261228T062005Z_f0d48efd.log
+ create mode 100644 logs/pilot_windows_io_layout_review_20261228_091951_mh1Zhx.log
+ create mode 100644 scripts/check_ease_layout.py
+ create mode 100644 scripts/check_pilot_code_compat.py
+ create mode 100644 scripts/pilot_code_compat.json
+ea66e65b13779c0609453d4a314c4000b556954f
+RECORDED_COMMIT: ea66e65b13779c0609453d4a314c4000b556954f
+[work/q10-windows-handoff 687ae4f] Deliver the EASE update while preserving all 37 native pilot results
+ 15 files changed, 511 insertions(+), 28 deletions(-)
+ create mode 100644 logs/owner_ease_legacy_entry_20261228_091621_K4IyIf.log
+ create mode 100644 logs/student_ease_delivery_20261228T062054Z_2137767c.json
+ create mode 100644 logs/student_ease_delivery_20261228T062145Z_f9091ff2.json
+ create mode 100644 logs/student_ease_delivery_bindings_20261228_092054_ky3Vvp.log
+ create mode 100644 logs/student_ease_delivery_final_bindings_20261228_092145_FEWjbP.log
+ create mode 100644 logs/student_ease_independent_bindings_20261228_092209_CBu3UX.log
+ create mode 100644 logs/student_ease_independent_review_20261228T062209Z_5bef8daf.json
+ create mode 100644 logs/student_ease_independent_review_20261228_4d440559.md
+ create mode 100644 logs/student_ease_update_controls_20261228_091952_6QICTq.log
+ create mode 100644 logs/student_ease_update_review_controls_20261228_092013_f9MXAm.log
+ create mode 100644 logs/verify_student_ease_delivery_20261228_709e852c.py
+687ae4f73412abec5d8c9c86ed2b7734225a1145
+RECORDED_COMMIT: 687ae4f73412abec5d8c9c86ed2b7734225a1145
+[work/q10-windows-handoff 06c0064] Explain the pilot route and record the three-hour continuation release
+ 22 files changed, 3294 insertions(+), 71 deletions(-)
+ create mode 100644 logs/commit_ease_fixes_20261228_c9b573d4.py
+ create mode 100644 logs/ease_release_bindings_20261228T062210Z_f1008d97.json
+ create mode 100644 logs/ease_release_gate_20261228_092203_J7RUzz.log
+ create mode 100644 logs/ease_release_manifest_20261228_092200_7IfTfv.log
+ create mode 100644 logs/pilot_route_doc_20261228_091648_lhMRca.log
+ create mode 100644 logs/pilot_third_archive_review_20261228T061237Z_a7506727.json
+ create mode 100644 logs/pilot_third_archive_review_20261228T061237Z_a7506727.md
+ create mode 100644 logs/pilot_third_archive_review_20261228_091237_ASHn0N.log
+ create mode 100644 logs/review_third_pilot_archive_20261228_709e852c.py
+ create mode 100644 logs/verify_ease_release_20261228_c9b573d4.py
+ create mode 100644 project/PILOT_ROUTE_RU.md
+ create mode 100644 project/THIRD_PILOT_REVIEW.md
+06c00645b3402768ba9e2963f5da3b554a8726ac
+RECORDED_COMMIT: 06c00645b3402768ba9e2963f5da3b554a8726ac
+STATUS: PASS_LOCAL_COMMITS; NETWORK_WRITES: none
+END=2026-12-28T09:23:36+03:00 STATUS=PASS EXIT=0

@@ -1,0 +1,24 @@
+TASK=research_commit_receipts START=2026-12-28T09:46:26+03:00 LOG=logs/research_commit_receipts_20261228_094626_Hvk9w0.log
+[work/q10-windows-handoff 50cb997] Connect explicit Random and SLIM routes to the R01 scientific workflow
+ 10 files changed, 1350 insertions(+), 4 deletions(-)
+ create mode 100644 MAG_REAL/scripts/r01_native_adapters.py
+ create mode 100644 logs/r01_integration_inventory_20261228_4d440559.md
+ create mode 100644 logs/r01_native_adapters_20261228_093210_0g9r8N.log
+ create mode 100644 logs/r01_native_existing_routes_20261228_093232_vOpiE6.log
+ create mode 100644 logs/r01_route_inventory_20261228T063338Z_52ca3acf.json
+ create mode 100644 logs/r01_route_inventory_20261228_093337_FPe81U.log
+ create mode 100644 scripts/check_r01_native_adapters.py
+50cb99723b2f352ba023c5048d425c787c5dbaca
+RECORDED_COMMIT: 50cb99723b2f352ba023c5048d425c787c5dbaca
+Traceback (most recent call last):
+  File "/workspace/scratch/506e1841ab37/project/logs/commit_research_release_20261228_c9b573d4.py", line 35, in <module>
+    commit("Connect the reviewed full-study loader and immutable 1214-step coordinator", [
+  File "/workspace/scratch/506e1841ab37/project/logs/commit_research_release_20261228_c9b573d4.py", line 25, in commit
+    git("diff", "--cached", "--check")
+  File "/workspace/scratch/506e1841ab37/project/logs/commit_research_release_20261228_c9b573d4.py", line 10, in git
+    result = subprocess.run(["git", *args], cwd=ROOT, check=True, text=True,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'diff', '--cached', '--check']' returned non-zero exit status 2.
+END=2026-12-28T09:46:27+03:00 STATUS=FAILED EXIT=1

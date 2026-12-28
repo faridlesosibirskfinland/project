@@ -1,0 +1,9 @@
+TASK=research_owner_build START=2026-12-28T09:47:08+03:00 LOG=logs/research_owner_build_20261228_094708_F3skH5.log
+BASE: e210e3635c06828ebcb5e693ca56a4fba5307dc2
+TARGET: 45fc198d633c69e2ea4646a2262fa453025da747
+BUNDLE_SHA256: 47ec3c254a6ba2594faa75b77d170d35e818df5c80405eb3c822eb12b85700f0
+ARCHIVE: logs/research_owner_handoff_45fc198/MAG_STUDY_UPDATE_20261228T064708Z_9ee81bbf.zip
+ARCHIVE_SHA256: 71d3ea38d7bd51604b75c32ad1088032c737e1afb77b8223a440b46385677b51
+NEXT: Ubuntu owner extracts UPDATE_MAG_Q10.py into the existing clone root and runs python3 UPDATE_MAG_Q10.py
+NETWORK_ACTIONS: none; repository refs and commits were not changed
+END=2026-12-28T09:47:08+03:00 STATUS=PASS EXIT=0

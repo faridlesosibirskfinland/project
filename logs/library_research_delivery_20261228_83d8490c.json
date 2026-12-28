@@ -1,0 +1,86 @@
+{
+  "target": "45fc198d633c69e2ea4646a2262fa453025da747",
+  "base": "e210e3635c06828ebcb5e693ca56a4fba5307dc2",
+  "results": [
+    {
+      "operation": "create_library_file",
+      "status": "succeeded",
+      "path": "/UPDATE_MAG_STUDY_45fc198.py",
+      "file_id": "file_00000000806c92108b63768a2c0a3a57",
+      "library_file_id": "libfile_fde3_f-1499aa9ca95081919c663b79181170bc_ebdce3bd4e2c8191b4185ed494c7f7be",
+      "file_name": "UPDATE_MAG_STUDY_45fc198.py",
+      "current_version_number": 0,
+      "restored_from_version_number": null,
+      "xattrs": [
+        {
+          "name": "user.library-file-version",
+          "value": "0"
+        }
+      ],
+      "directory_id": "personal-root:v1",
+      "mime_type": "text/x-python",
+      "library_artifact_type": "other",
+      "file_size_bytes": 589393
+    },
+    {
+      "operation": "create_library_file",
+      "status": "succeeded",
+      "path": "/STUDENT_UPDATE_RESEARCH.py",
+      "file_id": "file_00000000fabc9210b4cda0799fc05bab",
+      "library_file_id": "libfile_fde3_f-293f73f801308191ab2596e24ac45cd6_ebdce3bd4e2c8191b4185ed494c7f7be",
+      "file_name": "STUDENT_UPDATE_RESEARCH.py",
+      "current_version_number": 0,
+      "restored_from_version_number": null,
+      "xattrs": [
+        {
+          "name": "user.library-file-version",
+          "value": "0"
+        }
+      ],
+      "directory_id": "personal-root:v1",
+      "mime_type": "text/x-python",
+      "library_artifact_type": "other",
+      "file_size_bytes": 21750
+    },
+    {
+      "operation": "create_library_file",
+      "status": "succeeded",
+      "path": "/RUN_FULL_STUDY_RU.md",
+      "file_id": "file_00000000c0fc921085b9678ee4592cee",
+      "library_file_id": "libfile_fde3_f-80401a8354748191ac6c55aa67b8a1bc_ebdce3bd4e2c8191b4185ed494c7f7be",
+      "file_name": "RUN_FULL_STUDY_RU.md",
+      "current_version_number": 0,
+      "restored_from_version_number": null,
+      "xattrs": [
+        {
+          "name": "user.library-file-version",
+          "value": "0"
+        }
+      ],
+      "directory_id": "personal-root:v1",
+      "mime_type": "text/markdown",
+      "library_artifact_type": "other",
+      "file_size_bytes": 10084
+    },
+    {
+      "operation": "create_library_file",
+      "status": "succeeded",
+      "path": "/FULL_STUDY_DELIVERY_STATUS.md",
+      "file_id": "file_00000000fa589210b699cc82c9df83a7",
+      "library_file_id": "libfile_fde3_f-25b35cc670d481918140911e1ed53c1a_ebdce3bd4e2c8191b4185ed494c7f7be",
+      "file_name": "FULL_STUDY_DELIVERY_STATUS.md",
+      "current_version_number": 0,
+      "restored_from_version_number": null,
+      "xattrs": [
+        {
+          "name": "user.library-file-version",
+          "value": "0"
+        }
+      ],
+      "directory_id": "personal-root:v1",
+      "mime_type": "text/markdown",
+      "library_artifact_type": "other",
+      "file_size_bytes": 6947
+    }
+  ]
+}

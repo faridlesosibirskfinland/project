@@ -1,0 +1,68 @@
+{
+  "purpose": "Final engineering delivery; full scientific launch is not provided",
+  "created_utc": "2026-12-28T06:50:09.507388+00:00",
+  "prepared_base": "e210e3635c06828ebcb5e693ca56a4fba5307dc2",
+  "prepared_target": "45fc198d633c69e2ea4646a2262fa453025da747",
+  "shipped_files_verified": 568,
+  "artifacts": [
+    {
+      "name": "UPDATE_MAG_STUDY_45fc198.py",
+      "size": 589393,
+      "sha256": "2761d9ac58323fe2707bf627b70561a07e59c77af5c4b2d6ca4d202c6b88faed",
+      "library_file_id": "libfile_fde3_f-1499aa9ca95081919c663b79181170bc_ebdce3bd4e2c8191b4185ed494c7f7be",
+      "library_version": 0,
+      "attributes_verified": true
+    },
+    {
+      "name": "STUDENT_UPDATE_RESEARCH.py",
+      "size": 21750,
+      "sha256": "975e1a32c3ea36bbf51f4d49339bdf7dc5e634c593e041fb34b96cf93fd5d76b",
+      "library_file_id": "libfile_fde3_f-293f73f801308191ab2596e24ac45cd6_ebdce3bd4e2c8191b4185ed494c7f7be",
+      "library_version": 0,
+      "attributes_verified": true
+    },
+    {
+      "name": "RUN_FULL_STUDY_RU.md",
+      "size": 10084,
+      "sha256": "8cabc4177ae404fd412c2b0212e82a911cc22920467fc8f38d3d181ecceb75fc",
+      "library_file_id": "libfile_fde3_f-80401a8354748191ac6c55aa67b8a1bc_ebdce3bd4e2c8191b4185ed494c7f7be",
+      "library_version": 0,
+      "attributes_verified": true
+    },
+    {
+      "name": "FULL_STUDY_DELIVERY_STATUS.md",
+      "size": 6947,
+      "sha256": "6135e143d2b1f01ed0e078b6ab7df42bd3d06a70993b71492c6ff8c7885ac245",
+      "library_file_id": "libfile_fde3_f-25b35cc670d481918140911e1ed53c1a_ebdce3bd4e2c8191b4185ed494c7f7be",
+      "library_version": 0,
+      "attributes_verified": true
+    }
+  ],
+  "evidence": [
+    {
+      "path": "logs/research_owner_build_20261228_094708_F3skH5.log",
+      "sha256": "4d16d9a1fd0e1697481a45f6c5784d00510f67d27bced9fd5b9cb3a198a92dfa"
+    },
+    {
+      "path": "logs/research_owner_named_20261228_094911_1CR5yH.log",
+      "sha256": "799671743c56b4ee83c333c0d00526ac009be12c052a661cd02d5ac1fb061db1"
+    },
+    {
+      "path": "logs/research_owner_bundle_verify_20261228_094913_JI0GHO.log",
+      "sha256": "e87dc547755e9bf2e6cf5592ff3d0068fefc5b443daa31cea57c7dcc9cb14c58"
+    },
+    {
+      "path": "logs/research_owner_actual_entry_20261228_094913_d6ImsQ.log",
+      "sha256": "1a86b3094d28d680da01189ca058686a0ee34cd1adbe63d72e2eb61e94dbc120"
+    }
+  ],
+  "scientific_launch": "BLOCKED",
+  "user_requested_full_launch_fulfilled": false,
+  "pilot_launch_requested": false,
+  "native_windows_acceptance": "PENDING",
+  "publication": "OWNER_ACTION_REQUIRED; no remote writes by this session",
+  "student_update": "after owner PASS; existing C:\\MAG; opens site only",
+  "preserved_pilot_results": 37,
+  "owner_command": "python3 -I -X utf8 -B -u UPDATE_MAG_STUDY_45fc198.py",
+  "student_command": ".\\runtime\\python.exe -I -X utf8 -B -u .\\STUDENT_UPDATE_RESEARCH.py"
+}

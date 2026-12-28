@@ -1,0 +1,20 @@
+TASK=research_owner_actual_entry START=2026-12-28T09:49:13+03:00 LOG=logs/research_owner_actual_entry_20261228_094913_d6ImsQ.log
+PURPOSE: Owner publication of STUDY 45fc198 to GitHub
+UPDATER_FILE: UPDATE_MAG_STUDY_45fc198.py
+START_UTC: 2026-12-28T06:49:14+00:00
+LOG: logs/github_update_20261228T064914Z_92bb0813.log
+LOCAL_HEAD: e210e3635c06828ebcb5e693ca56a4fba5307dc2
+PREPARED_BASE: e210e3635c06828ebcb5e693ca56a4fba5307dc2
+PREPARED_TARGET: 45fc198d633c69e2ea4646a2262fa453025da747
+PAYLOAD_SHA256: 47ec3c254a6ba2594faa75b77d170d35e818df5c80405eb3c822eb12b85700f0
+DRY_RUN: local checks passed; remote state is not checked; no fetch, merge, or push was performed
+FINISH_UTC: 2026-12-28T06:49:14+00:00
+STATUS: DRY_RUN EXIT: 0
+SEND_LOG: logs/github_update_20261228T064914Z_92bb0813.log
+PASS: unique entry accepted beside exact Q10/STUDY c0/e210 legacy files and ZIPs; all files and HEAD preserved
+PASS: unrelated untracked work is named in the log, refused and preserved
+PASS: a different target-named updater is refused; no wildcard script exemption
+PASS: a symlink with an approved archive name is refused without network or refs changes
+ENTRY_SHA256: 2761d9ac58323fe2707bf627b70561a07e59c77af5c4b2d6ca4d202c6b88faed
+STATUS: PASS_NAMED_OWNER_ENTRY; NETWORK_ACTIONS: none
+END=2026-12-28T09:49:15+03:00 STATUS=PASS EXIT=0

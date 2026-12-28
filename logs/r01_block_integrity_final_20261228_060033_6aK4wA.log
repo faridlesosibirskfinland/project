@@ -1,0 +1,18 @@
+TASK=r01_block_integrity_final START=2026-12-28T06:00:33+03:00 LOG=logs/r01_block_integrity_final_20261228_060033_6aK4wA.log
+PURPOSE: synthetic R01Block numerical, barrier, binding and recovery controls
+test_boolean_readers_and_failed_candidate (__main__.R01BlockChecks.test_boolean_readers_and_failed_candidate) ... ok
+test_explicit_settings_and_windows (__main__.R01BlockChecks.test_explicit_settings_and_windows) ... ok
+test_first_truth_must_match_predeclared_hash (__main__.R01BlockChecks.test_first_truth_must_match_predeclared_hash) ... ok
+test_freeze_selection_hashes_and_coverage (__main__.R01BlockChecks.test_freeze_selection_hashes_and_coverage) ... ok
+test_interruption_and_prediction_recovery (__main__.R01BlockChecks.test_interruption_and_prediction_recovery) ... ok
+test_numeric_full_block_and_barrier (__main__.R01BlockChecks.test_numeric_full_block_and_barrier) ... ok
+test_sealed_prediction_corruption_never_retrains (__main__.R01BlockChecks.test_sealed_prediction_corruption_never_retrains) ... ok
+test_timeout_receipts_and_no_successful_selection (__main__.R01BlockChecks.test_timeout_receipts_and_no_successful_selection) ... ok
+test_truth_window_change_and_stop (__main__.R01BlockChecks.test_truth_window_change_and_stop) ... ok
+test_validation_checkpoint_corruption_stops_block (__main__.R01BlockChecks.test_validation_checkpoint_corruption_stops_block) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 2.412s
+
+OK
+END=2026-12-28T06:00:37+03:00 STATUS=PASS EXIT=0

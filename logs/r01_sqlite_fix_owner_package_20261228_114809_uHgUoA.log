@@ -1,0 +1,19 @@
+TASK=r01_sqlite_fix_owner_package START=2026-12-28T11:48:09+03:00 LOG=logs/r01_sqlite_fix_owner_package_20261228_114809_uHgUoA.log
+BASE: 49488999e4f2cbd3fe15e0903db3078f323fb960
+TARGET: e402f9980d769de43ab349445be123d9be3ebcd4
+BUNDLE_SHA256: 3885f158f5be39c46d42ccae4a6519df6bcd85c14da2a9bfacb0003868329cc3
+ARCHIVE: logs/r01_sqlite_fix_handoff_20261228/MAG_STUDY_UPDATE_20261228T084809Z_ceb136b8.zip
+ARCHIVE_SHA256: 7a8cfd4c2e0a53427f4a38cf6b98ea33c4df1968afac27a2d3767d550657c27e
+NEXT: Ubuntu owner extracts UPDATE_MAG_Q10.py into the existing clone root and runs python3 UPDATE_MAG_Q10.py
+NETWORK_ACTIONS: none; repository refs and commits were not changed
+ENTRY: /workspace/scratch/506e1841ab37/delivery_R01_SQLITE_FIX_20261228/UPDATE_MAG_STUDY_e402f99.py
+BASE: 49488999e4f2cbd3fe15e0903db3078f323fb960
+TARGET: e402f9980d769de43ab349445be123d9be3ebcd4
+PAYLOAD_SHA256: 3885f158f5be39c46d42ccae4a6519df6bcd85c14da2a9bfacb0003868329cc3
+ENTRY_SHA256: 0f0a63363990afa4ecb5e8e90137dfdddaf91a76fbf2bba74aebb5b57f8ada28
+SOURCE_UNCHANGED: True
+PUBLICATION_ACTIONS: none
+DIRECT_ENTRY: /workspace/scratch/506e1841ab37/delivery_R01_SQLITE_FIX_20261228/UPDATE_MAG_STUDY_e402f99.py
+RECEIPT: logs/r01_sqlite_fix_delivery_20261228T084810Z_a71917ed.json
+STATUS: PREPARED; publication and corrected native acceptance remain pending
+END=2026-12-28T11:48:10+03:00 STATUS=PASS EXIT=0

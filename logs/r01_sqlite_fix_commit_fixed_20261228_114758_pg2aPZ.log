@@ -1,0 +1,22 @@
+TASK=r01_sqlite_fix_commit_fixed START=2026-12-28T11:47:58+03:00 LOG=logs/r01_sqlite_fix_commit_fixed_20261228_114758_pg2aPZ.log
+logs/native_r01_4948899_20261228/r01_boot_20261228_153429_f78838f0ef66442baf3b501fa3ca2130.log:21: trailing whitespace.
++CONTROL 
+logs/native_r01_4948899_20261228/r01_boot_20261228_153429_f78838f0ef66442baf3b501fa3ca2130.log:28: trailing whitespace.
++CONTROL 
+logs/native_r01_4948899_20261228/r01_boot_20261228_153429_f78838f0ef66442baf3b501fa3ca2130.log:30: trailing whitespace.
++CONTROL 
+logs/native_r01_4948899_20261228/r01_boot_20261228_153429_f78838f0ef66442baf3b501fa3ca2130.log:41: trailing whitespace.
++CONTROL 
+logs/native_r01_4948899_20261228/r01_boot_20261228_153429_f78838f0ef66442baf3b501fa3ca2130.log:44: trailing whitespace.
++CONTROL 
+logs/native_r01_4948899_20261228/r01_windows_20261228T083429Z_ca92e44a.log:19: trailing whitespace.
++CONTROL 
+logs/native_r01_4948899_20261228/r01_windows_20261228T083429Z_ca92e44a.log:26: trailing whitespace.
++CONTROL 
+logs/native_r01_4948899_20261228/r01_windows_20261228T083429Z_ca92e44a.log:28: trailing whitespace.
++CONTROL 
+logs/native_r01_4948899_20261228/r01_windows_20261228T083429Z_ca92e44a.log:39: trailing whitespace.
++CONTROL 
+logs/native_r01_4948899_20261228/r01_windows_20261228T083429Z_ca92e44a.log:42: trailing whitespace.
++CONTROL 
+END=2026-12-28T11:47:58+03:00 STATUS=FAILED EXIT=2

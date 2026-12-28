@@ -1,0 +1,45 @@
+{
+  "purpose": "Verified owner package and exact student retry route",
+  "created_utc": "2026-12-28T08:49:21.516139+00:00",
+  "base": "49488999e4f2cbd3fe15e0903db3078f323fb960",
+  "delivered_target": "e402f9980d769de43ab349445be123d9be3ebcd4",
+  "owner_entry": "UPDATE_MAG_STUDY_e402f99.py",
+  "owner_entry_sha256": "0f0a63363990afa4ecb5e8e90137dfdddaf91a76fbf2bba74aebb5b57f8ada28",
+  "owner_entry_bytes": 114890,
+  "library_saved_and_identity_verified": true,
+  "handoff_status": "PASS_LOCAL_HANDOFF",
+  "named_entry_status": "PASS_NAMED_OWNER_ENTRY",
+  "shipped_files_verified": 597,
+  "previous_owner_entry_preserved": "UPDATE_MAG_STUDY_4948899.py",
+  "student_entry": "scripts/student_update_research.py",
+  "student_sequence": [
+    "stop running MAG with Ctrl+C",
+    "run existing updater",
+    "wait for site to open",
+    "double-click CHECK_R01.cmd",
+    "send the new SEND_ARCHIVE ZIP"
+  ],
+  "publication": "PENDING_OWNER_RUN",
+  "corrected_native_windows_acceptance": "PENDING_STUDENT_RUN",
+  "received_native_result": "4948899: 6 OK; 1 ERROR; FAIL / EXIT 1",
+  "scientific_qualification": "PENDING 122; QUALIFIED 0",
+  "read_only_delivery_review": "PASS: scoped claims and platform roles; production unchanged",
+  "format_check_failures_preserved": {
+    "reason": "Original Windows logs include CRLF and trailing spaces; never normalized",
+    "resolution": "Whitespace check scoped to authored files; native evidence retained byte-exact",
+    "logs": [
+      "logs/r01_sqlite_fix_commit_20261228_114732_4itlPW.log",
+      "logs/r01_sqlite_fix_commit_fixed_20261228_114758_pg2aPZ.log"
+    ]
+  },
+  "evidence": [
+    "logs/r01_sqlite_fix_commit_20261228_114732_4itlPW.log",
+    "logs/r01_sqlite_fix_commit_fixed_20261228_114758_pg2aPZ.log",
+    "logs/r01_sqlite_fix_commit_release_20261228_114807_lXNTUs.log",
+    "logs/r01_sqlite_fix_owner_package_20261228_114809_uHgUoA.log",
+    "logs/r01_sqlite_fix_handoff_verify_20261228_114814_qQ4hI7.log",
+    "logs/r01_sqlite_fix_named_entry_verify_20261228_114814_nt18gA.log",
+    "logs/r01_sqlite_fix_delivery_20261228T084810Z_a71917ed.json",
+    "logs/record_r01_sqlite_fix_delivery_20261228.py"
+  ]
+}

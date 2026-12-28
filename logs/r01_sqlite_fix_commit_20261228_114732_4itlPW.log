@@ -1,0 +1,210 @@
+TASK=r01_sqlite_fix_commit START=2026-12-28T11:47:32+03:00 LOG=logs/r01_sqlite_fix_commit_20261228_114732_4itlPW.log
+logs/native_r01_4948899_20261228/r01_boot_20261228_153429_f78838f0ef66442baf3b501fa3ca2130.log:1: trailing whitespace.
++﻿TASK=R01_BOOT START=2026-12-28T15:34:29.2465114+07:00 LOG=logs\r01_boot_20261228_153429_f78838f0ef66442baf3b501fa3ca2130.log
+logs/native_r01_4948899_20261228/r01_boot_20261228_153429_f78838f0ef66442baf3b501fa3ca2130.log:2: trailing whitespace.
++PURPOSE: isolated R01 component acceptance; no speed pilot or scientific run
+logs/native_r01_4948899_20261228/r01_boot_20261228_153429_f78838f0ef66442baf3b501fa3ca2130.log:3: trailing whitespace.
++TASK=R01_COMPONENT_ACCEPTANCE START=2026-12-28T08:34:29+00:00 LOG=logs/r01_windows_20261228T083429Z_ca92e44a.log
+logs/native_r01_4948899_20261228/r01_boot_20261228_153429_f78838f0ef66442baf3b501fa3ca2130.log:4: trailing whitespace.
++PURPOSE: copied tiny production-adapter/catalogue/disk controls; no pilot or scientific run
+logs/native_r01_4948899_20261228/r01_boot_20261228_153429_f78838f0ef66442baf3b501fa3ca2130.log:5: trailing whitespace.
++MODE NATIVE_WINDOWS
+logs/native_r01_4948899_20261228/r01_boot_20261228_153429_f78838f0ef66442baf3b501fa3ca2130.log:6: trailing whitespace.
++COMMIT 49488999e4f2cbd3fe15e0903db3078f323fb960
+logs/native_r01_4948899_20261228/r01_boot_20261228_153429_f78838f0ef66442baf3b501fa3ca2130.log:7: trailing whitespace.
++RELEASE_FILES 596 TEMP_EOL_NORMALIZED 0
+logs/native_r01_4948899_20261228/r01_boot_20261228_153429_f78838f0ef66442baf3b501fa3ca2130.log:8: trailing whitespace.
++RUNTIME_SIGNATURE 5cccfe8e0ab942774f1635cbc74468ffe8b4409c03d527688723c799bfd13c2d
+logs/native_r01_4948899_20261228/r01_boot_20261228_153429_f78838f0ef66442baf3b501fa3ca2130.log:9: trailing whitespace.
++COMMAND_ROLE RUNTIME_VERSION_PROBE; installed environment only in native mode
+logs/native_r01_4948899_20261228/r01_boot_20261228_153429_f78838f0ef66442baf3b501fa3ca2130.log:10: trailing whitespace.
++CONTROL R01_RUNTIME_JSON={"python": "3.13.17", "numpy": "2.2.6", "scipy": "1.15.3", "torch": "2.8.0+cpu", "platform": "Windows", "training_device": "cpu"}
+logs/native_r01_4948899_20261228/r01_boot_20261228_153429_f78838f0ef66442baf3b501fa3ca2130.log:11: trailing whitespace.
++COMMAND_ROLE scripts/check_r01_catalog_integration.py --include-neural -v
+logs/native_r01_4948899_20261228/r01_boot_20261228_153429_f78838f0ef66442baf3b501fa3ca2130.log:12: trailing whitespace.
++ISOLATED_CONTROL_STILL_RUNNING
+logs/native_r01_4948899_20261228/r01_boot_20261228_153429_f78838f0ef66442baf3b501fa3ca2130.log:13: trailing whitespace.
++CONTROL test_approved_three_methods_validation_freeze_predictions_truth_and_analysis (__main__.CatalogIntegration.test_approved_three_methods_validation_freeze_predictions_truth_and_analysis) ... ok
+logs/native_r01_4948899_20261228/r01_boot_20261228_153429_f78838f0ef66442baf3b501fa3ca2130.log:14: trailing whitespace.
++CONTROL test_approved_three_routes_full_catalog_mask_and_cache (__main__.CatalogIntegration.test_approved_three_routes_full_catalog_mask_and_cache) ... ok
+logs/native_r01_4948899_20261228/r01_boot_20261228_153429_f78838f0ef66442baf3b501fa3ca2130.log:15: trailing whitespace.
++CONTROL test_neural_routes_real_fit_catalog_mask_and_cached_replay (__main__.CatalogIntegration.test_neural_routes_real_fit_catalog_mask_and_cached_replay) ... ok
+logs/native_r01_4948899_20261228/r01_boot_20261228_153429_f78838f0ef66442baf3b501fa3ca2130.log:16: trailing whitespace.
++CONTROL test_real_block_validation_freeze_predictions_truth_and_analysis (__main__.CatalogIntegration.test_real_block_validation_freeze_predictions_truth_and_analysis) ... ok
+logs/native_r01_4948899_20261228/r01_boot_20261228_153429_f78838f0ef66442baf3b501fa3ca2130.log:17: trailing whitespace.
++CONTROL test_seven_new_classical_routes_match_independent_catalog_oracles (__main__.CatalogIntegration.test_seven_new_classical_routes_match_independent_catalog_oracles) ... ok
+logs/native_r01_4948899_20261228/r01_boot_20261228_153429_f78838f0ef66442baf3b501fa3ca2130.log:18: trailing whitespace.
++CONTROL test_source_pins_and_interrupted_predictions_preserve_earlier_rows (__main__.CatalogIntegration.test_source_pins_and_interrupted_predictions_preserve_earlier_rows) ... ERROR
+logs/native_r01_4948899_20261228/r01_boot_20261228_153429_f78838f0ef66442baf3b501fa3ca2130.log:19: trailing whitespace.
++CONTROL test_static_scope_lazy_optional_import_and_explicit_parameters (__main__.CatalogIntegration.test_static_scope_lazy_optional_import_and_explicit_parameters) ... PASS: full registry metadata without importing Torch
+logs/native_r01_4948899_20261228/r01_boot_20261228_153429_f78838f0ef66442baf3b501fa3ca2130.log:20: trailing whitespace.
++CONTROL ok
+logs/native_r01_4948899_20261228/r01_boot_20261228_153429_f78838f0ef66442baf3b501fa3ca2130.log:21: trailing whitespace.
++CONTROL 
+logs/native_r01_4948899_20261228/r01_boot_20261228_153429_f78838f0ef66442baf3b501fa3ca2130.log:22: trailing whitespace.
++CONTROL ======================================================================
+logs/native_r01_4948899_20261228/r01_boot_20261228_153429_f78838f0ef66442baf3b501fa3ca2130.log:23: trailing whitespace.
++CONTROL ERROR: test_source_pins_and_interrupted_predictions_preserve_earlier_rows (__main__.CatalogIntegration.test_source_pins_and_interrupted_predictions_preserve_earlier_rows)
+logs/native_r01_4948899_20261228/r01_boot_20261228_153429_f78838f0ef66442baf3b501fa3ca2130.log:24: trailing whitespace.
++CONTROL ----------------------------------------------------------------------
+logs/native_r01_4948899_20261228/r01_boot_20261228_153429_f78838f0ef66442baf3b501fa3ca2130.log:25: trailing whitespace.
++CONTROL Traceback (most recent call last):
+logs/native_r01_4948899_20261228/r01_boot_20261228_153429_f78838f0ef66442baf3b501fa3ca2130.log:26: trailing whitespace.
++CONTROL   File "shutil.py", line 625, in _rmtree_unsafe
+logs/native_r01_4948899_20261228/r01_boot_20261228_153429_f78838f0ef66442baf3b501fa3ca2130.log:27: trailing whitespace.
++CONTROL PermissionError: [WinError 32] Процесс не может получить доступ к файлу, так как этот файл занят другим процессом: 'C:\\Users\\Admin\\AppData\\Local\\Temp\\mag-r01-control-41h9op6k\\logs\\r01_catalog_controls_r5xzper2\\partial.sqlite'
+logs/native_r01_4948899_20261228/r01_boot_20261228_153429_f78838f0ef66442baf3b501fa3ca2130.log:28: trailing whitespace.
++CONTROL 
+logs/native_r01_4948899_20261228/r01_boot_20261228_153429_f78838f0ef66442baf3b501fa3ca2130.log:29: trailing whitespace.
++CONTROL During handling of the above exception, another exception occurred:
+logs/native_r01_4948899_20261228/r01_boot_20261228_153429_f78838f0ef66442baf3b501fa3ca2130.log:30: trailing whitespace.
++CONTROL 
+logs/native_r01_4948899_20261228/r01_boot_20261228_153429_f78838f0ef66442baf3b501fa3ca2130.log:31: trailing whitespace.
++CONTROL Traceback (most recent call last):
+logs/native_r01_4948899_20261228/r01_boot_20261228_153429_f78838f0ef66442baf3b501fa3ca2130.log:32: trailing whitespace.
++CONTROL   File "<isolated-copy>\scripts\check_r01_catalog_integration.py", line 75, in tearDown
+logs/native_r01_4948899_20261228/r01_boot_20261228_153429_f78838f0ef66442baf3b501fa3ca2130.log:33: trailing whitespace.
++CONTROL     self.tmp.cleanup()
+logs/native_r01_4948899_20261228/r01_boot_20261228_153429_f78838f0ef66442baf3b501fa3ca2130.log:34: trailing whitespace.
++CONTROL     ~~~~~~~~~~~~~~~~^^
+logs/native_r01_4948899_20261228/r01_boot_20261228_153429_f78838f0ef66442baf3b501fa3ca2130.log:35: trailing whitespace.
++CONTROL   File "tempfile.py", line 956, in cleanup
+logs/native_r01_4948899_20261228/r01_boot_20261228_153429_f78838f0ef66442baf3b501fa3ca2130.log:36: trailing whitespace.
++CONTROL   File "tempfile.py", line 936, in _rmtree
+logs/native_r01_4948899_20261228/r01_boot_20261228_153429_f78838f0ef66442baf3b501fa3ca2130.log:37: trailing whitespace.
++CONTROL   File "shutil.py", line 790, in rmtree
+logs/native_r01_4948899_20261228/r01_boot_20261228_153429_f78838f0ef66442baf3b501fa3ca2130.log:38: trailing whitespace.
++CONTROL   File "shutil.py", line 629, in _rmtree_unsafe
+logs/native_r01_4948899_20261228/r01_boot_20261228_153429_f78838f0ef66442baf3b501fa3ca2130.log:39: trailing whitespace.
++CONTROL   File "tempfile.py", line 911, in onexc
+logs/native_r01_4948899_20261228/r01_boot_20261228_153429_f78838f0ef66442baf3b501fa3ca2130.log:40: trailing whitespace.
++CONTROL PermissionError: [WinError 32] Процесс не может получить доступ к файлу, так как этот файл занят другим процессом: 'C:\\Users\\Admin\\AppData\\Local\\Temp\\mag-r01-control-41h9op6k\\logs\\r01_catalog_controls_r5xzper2\\partial.sqlite'
+logs/native_r01_4948899_20261228/r01_boot_20261228_153429_f78838f0ef66442baf3b501fa3ca2130.log:41: trailing whitespace.
++CONTROL 
+logs/native_r01_4948899_20261228/r01_boot_20261228_153429_f78838f0ef66442baf3b501fa3ca2130.log:42: trailing whitespace.
++CONTROL ----------------------------------------------------------------------
+logs/native_r01_4948899_20261228/r01_boot_20261228_153429_f78838f0ef66442baf3b501fa3ca2130.log:43: trailing whitespace.
++CONTROL Ran 7 tests in 29.047s
+logs/native_r01_4948899_20261228/r01_boot_20261228_153429_f78838f0ef66442baf3b501fa3ca2130.log:44: trailing whitespace.
++CONTROL 
+logs/native_r01_4948899_20261228/r01_boot_20261228_153429_f78838f0ef66442baf3b501fa3ca2130.log:45: trailing whitespace.
++CONTROL FAILED (errors=1)
+logs/native_r01_4948899_20261228/r01_boot_20261228_153429_f78838f0ef66442baf3b501fa3ca2130.log:46: trailing whitespace.
++ERROR ChildFailure: CONTROL_EXIT 1
+logs/native_r01_4948899_20261228/r01_boot_20261228_153429_f78838f0ef66442baf3b501fa3ca2130.log:47: trailing whitespace.
++PASS verified source bytes and Git HEAD unchanged
+logs/native_r01_4948899_20261228/r01_boot_20261228_153429_f78838f0ef66442baf3b501fa3ca2130.log:48: trailing whitespace.
++END=2026-12-28T08:35:23+00:00 STATUS=FAIL EXIT=1
+logs/native_r01_4948899_20261228/r01_boot_20261228_153429_f78838f0ef66442baf3b501fa3ca2130.log:49: trailing whitespace.
++SEND_ARCHIVE=logs/r01_windows_20261228T083429Z_ca92e44a.zip
+logs/native_r01_4948899_20261228/r01_boot_20261228_153429_f78838f0ef66442baf3b501fa3ca2130.log:50: trailing whitespace.
++RECEIPT=logs/r01_windows_20261228T083429Z_ca92e44a.json
+logs/native_r01_4948899_20261228/r01_boot_20261228_153429_f78838f0ef66442baf3b501fa3ca2130.log:51: trailing whitespace.
++SEND_LOG=logs/r01_windows_20261228T083429Z_ca92e44a.log
+logs/native_r01_4948899_20261228/r01_boot_20261228_153429_f78838f0ef66442baf3b501fa3ca2130.log:52: trailing whitespace.
++No scientific admission, full-data runtime estimate or researcher acceptance is granted.
+logs/native_r01_4948899_20261228/r01_boot_20261228_153429_f78838f0ef66442baf3b501fa3ca2130.log:53: trailing whitespace.
++END=2026-12-28T15:35:23.4205647+07:00 STATUS=FAIL EXIT=1
+logs/native_r01_4948899_20261228/r01_boot_20261228_153429_f78838f0ef66442baf3b501fa3ca2130.log:54: trailing whitespace.
++BOOT_LOG=logs\r01_boot_20261228_153429_f78838f0ef66442baf3b501fa3ca2130.log
+logs/native_r01_4948899_20261228/r01_windows_20261228T083429Z_ca92e44a.log:1: trailing whitespace.
++TASK=R01_COMPONENT_ACCEPTANCE START=2026-12-28T08:34:29+00:00 LOG=logs/r01_windows_20261228T083429Z_ca92e44a.log
+logs/native_r01_4948899_20261228/r01_windows_20261228T083429Z_ca92e44a.log:2: trailing whitespace.
++PURPOSE: copied tiny production-adapter/catalogue/disk controls; no pilot or scientific run
+logs/native_r01_4948899_20261228/r01_windows_20261228T083429Z_ca92e44a.log:3: trailing whitespace.
++MODE NATIVE_WINDOWS
+logs/native_r01_4948899_20261228/r01_windows_20261228T083429Z_ca92e44a.log:4: trailing whitespace.
++COMMIT 49488999e4f2cbd3fe15e0903db3078f323fb960
+logs/native_r01_4948899_20261228/r01_windows_20261228T083429Z_ca92e44a.log:5: trailing whitespace.
++RELEASE_FILES 596 TEMP_EOL_NORMALIZED 0
+logs/native_r01_4948899_20261228/r01_windows_20261228T083429Z_ca92e44a.log:6: trailing whitespace.
++RUNTIME_SIGNATURE 5cccfe8e0ab942774f1635cbc74468ffe8b4409c03d527688723c799bfd13c2d
+logs/native_r01_4948899_20261228/r01_windows_20261228T083429Z_ca92e44a.log:7: trailing whitespace.
++COMMAND_ROLE RUNTIME_VERSION_PROBE; installed environment only in native mode
+logs/native_r01_4948899_20261228/r01_windows_20261228T083429Z_ca92e44a.log:8: trailing whitespace.
++CONTROL R01_RUNTIME_JSON={"python": "3.13.17", "numpy": "2.2.6", "scipy": "1.15.3", "torch": "2.8.0+cpu", "platform": "Windows", "training_device": "cpu"}
+logs/native_r01_4948899_20261228/r01_windows_20261228T083429Z_ca92e44a.log:9: trailing whitespace.
++COMMAND_ROLE scripts/check_r01_catalog_integration.py --include-neural -v
+logs/native_r01_4948899_20261228/r01_windows_20261228T083429Z_ca92e44a.log:10: trailing whitespace.
++ISOLATED_CONTROL_STILL_RUNNING
+logs/native_r01_4948899_20261228/r01_windows_20261228T083429Z_ca92e44a.log:11: trailing whitespace.
++CONTROL test_approved_three_methods_validation_freeze_predictions_truth_and_analysis (__main__.CatalogIntegration.test_approved_three_methods_validation_freeze_predictions_truth_and_analysis) ... ok
+logs/native_r01_4948899_20261228/r01_windows_20261228T083429Z_ca92e44a.log:12: trailing whitespace.
++CONTROL test_approved_three_routes_full_catalog_mask_and_cache (__main__.CatalogIntegration.test_approved_three_routes_full_catalog_mask_and_cache) ... ok
+logs/native_r01_4948899_20261228/r01_windows_20261228T083429Z_ca92e44a.log:13: trailing whitespace.
++CONTROL test_neural_routes_real_fit_catalog_mask_and_cached_replay (__main__.CatalogIntegration.test_neural_routes_real_fit_catalog_mask_and_cached_replay) ... ok
+logs/native_r01_4948899_20261228/r01_windows_20261228T083429Z_ca92e44a.log:14: trailing whitespace.
++CONTROL test_real_block_validation_freeze_predictions_truth_and_analysis (__main__.CatalogIntegration.test_real_block_validation_freeze_predictions_truth_and_analysis) ... ok
+logs/native_r01_4948899_20261228/r01_windows_20261228T083429Z_ca92e44a.log:15: trailing whitespace.
++CONTROL test_seven_new_classical_routes_match_independent_catalog_oracles (__main__.CatalogIntegration.test_seven_new_classical_routes_match_independent_catalog_oracles) ... ok
+logs/native_r01_4948899_20261228/r01_windows_20261228T083429Z_ca92e44a.log:16: trailing whitespace.
++CONTROL test_source_pins_and_interrupted_predictions_preserve_earlier_rows (__main__.CatalogIntegration.test_source_pins_and_interrupted_predictions_preserve_earlier_rows) ... ERROR
+logs/native_r01_4948899_20261228/r01_windows_20261228T083429Z_ca92e44a.log:17: trailing whitespace.
++CONTROL test_static_scope_lazy_optional_import_and_explicit_parameters (__main__.CatalogIntegration.test_static_scope_lazy_optional_import_and_explicit_parameters) ... PASS: full registry metadata without importing Torch
+logs/native_r01_4948899_20261228/r01_windows_20261228T083429Z_ca92e44a.log:18: trailing whitespace.
++CONTROL ok
+logs/native_r01_4948899_20261228/r01_windows_20261228T083429Z_ca92e44a.log:19: trailing whitespace.
++CONTROL 
+logs/native_r01_4948899_20261228/r01_windows_20261228T083429Z_ca92e44a.log:20: trailing whitespace.
++CONTROL ======================================================================
+logs/native_r01_4948899_20261228/r01_windows_20261228T083429Z_ca92e44a.log:21: trailing whitespace.
++CONTROL ERROR: test_source_pins_and_interrupted_predictions_preserve_earlier_rows (__main__.CatalogIntegration.test_source_pins_and_interrupted_predictions_preserve_earlier_rows)
+logs/native_r01_4948899_20261228/r01_windows_20261228T083429Z_ca92e44a.log:22: trailing whitespace.
++CONTROL ----------------------------------------------------------------------
+logs/native_r01_4948899_20261228/r01_windows_20261228T083429Z_ca92e44a.log:23: trailing whitespace.
++CONTROL Traceback (most recent call last):
+logs/native_r01_4948899_20261228/r01_windows_20261228T083429Z_ca92e44a.log:24: trailing whitespace.
++CONTROL   File "shutil.py", line 625, in _rmtree_unsafe
+logs/native_r01_4948899_20261228/r01_windows_20261228T083429Z_ca92e44a.log:25: trailing whitespace.
++CONTROL PermissionError: [WinError 32] Процесс не может получить доступ к файлу, так как этот файл занят другим процессом: 'C:\\Users\\Admin\\AppData\\Local\\Temp\\mag-r01-control-41h9op6k\\logs\\r01_catalog_controls_r5xzper2\\partial.sqlite'
+logs/native_r01_4948899_20261228/r01_windows_20261228T083429Z_ca92e44a.log:26: trailing whitespace.
++CONTROL 
+logs/native_r01_4948899_20261228/r01_windows_20261228T083429Z_ca92e44a.log:27: trailing whitespace.
++CONTROL During handling of the above exception, another exception occurred:
+logs/native_r01_4948899_20261228/r01_windows_20261228T083429Z_ca92e44a.log:28: trailing whitespace.
++CONTROL 
+logs/native_r01_4948899_20261228/r01_windows_20261228T083429Z_ca92e44a.log:29: trailing whitespace.
++CONTROL Traceback (most recent call last):
+logs/native_r01_4948899_20261228/r01_windows_20261228T083429Z_ca92e44a.log:30: trailing whitespace.
++CONTROL   File "<isolated-copy>\scripts\check_r01_catalog_integration.py", line 75, in tearDown
+logs/native_r01_4948899_20261228/r01_windows_20261228T083429Z_ca92e44a.log:31: trailing whitespace.
++CONTROL     self.tmp.cleanup()
+logs/native_r01_4948899_20261228/r01_windows_20261228T083429Z_ca92e44a.log:32: trailing whitespace.
++CONTROL     ~~~~~~~~~~~~~~~~^^
+logs/native_r01_4948899_20261228/r01_windows_20261228T083429Z_ca92e44a.log:33: trailing whitespace.
++CONTROL   File "tempfile.py", line 956, in cleanup
+logs/native_r01_4948899_20261228/r01_windows_20261228T083429Z_ca92e44a.log:34: trailing whitespace.
++CONTROL   File "tempfile.py", line 936, in _rmtree
+logs/native_r01_4948899_20261228/r01_windows_20261228T083429Z_ca92e44a.log:35: trailing whitespace.
++CONTROL   File "shutil.py", line 790, in rmtree
+logs/native_r01_4948899_20261228/r01_windows_20261228T083429Z_ca92e44a.log:36: trailing whitespace.
++CONTROL   File "shutil.py", line 629, in _rmtree_unsafe
+logs/native_r01_4948899_20261228/r01_windows_20261228T083429Z_ca92e44a.log:37: trailing whitespace.
++CONTROL   File "tempfile.py", line 911, in onexc
+logs/native_r01_4948899_20261228/r01_windows_20261228T083429Z_ca92e44a.log:38: trailing whitespace.
++CONTROL PermissionError: [WinError 32] Процесс не может получить доступ к файлу, так как этот файл занят другим процессом: 'C:\\Users\\Admin\\AppData\\Local\\Temp\\mag-r01-control-41h9op6k\\logs\\r01_catalog_controls_r5xzper2\\partial.sqlite'
+logs/native_r01_4948899_20261228/r01_windows_20261228T083429Z_ca92e44a.log:39: trailing whitespace.
++CONTROL 
+logs/native_r01_4948899_20261228/r01_windows_20261228T083429Z_ca92e44a.log:40: trailing whitespace.
++CONTROL ----------------------------------------------------------------------
+logs/native_r01_4948899_20261228/r01_windows_20261228T083429Z_ca92e44a.log:41: trailing whitespace.
++CONTROL Ran 7 tests in 29.047s
+logs/native_r01_4948899_20261228/r01_windows_20261228T083429Z_ca92e44a.log:42: trailing whitespace.
++CONTROL 
+logs/native_r01_4948899_20261228/r01_windows_20261228T083429Z_ca92e44a.log:43: trailing whitespace.
++CONTROL FAILED (errors=1)
+logs/native_r01_4948899_20261228/r01_windows_20261228T083429Z_ca92e44a.log:44: trailing whitespace.
++ERROR ChildFailure: CONTROL_EXIT 1
+logs/native_r01_4948899_20261228/r01_windows_20261228T083429Z_ca92e44a.log:45: trailing whitespace.
++PASS verified source bytes and Git HEAD unchanged
+logs/native_r01_4948899_20261228/r01_windows_20261228T083429Z_ca92e44a.log:46: trailing whitespace.
++END=2026-12-28T08:35:23+00:00 STATUS=FAIL EXIT=1
+logs/native_r01_4948899_20261228/r01_windows_20261228T083429Z_ca92e44a.log:47: trailing whitespace.
++SEND_ARCHIVE=logs/r01_windows_20261228T083429Z_ca92e44a.zip
+logs/native_r01_4948899_20261228/r01_windows_20261228T083429Z_ca92e44a.log:48: trailing whitespace.
++RECEIPT=logs/r01_windows_20261228T083429Z_ca92e44a.json
+logs/native_r01_4948899_20261228/r01_windows_20261228T083429Z_ca92e44a.log:49: trailing whitespace.
++SEND_LOG=logs/r01_windows_20261228T083429Z_ca92e44a.log
+logs/native_r01_4948899_20261228/r01_windows_20261228T083429Z_ca92e44a.log:50: trailing whitespace.
++No scientific admission, full-data runtime estimate or researcher acceptance is granted.
+END=2026-12-28T11:47:33+03:00 STATUS=FAILED EXIT=2

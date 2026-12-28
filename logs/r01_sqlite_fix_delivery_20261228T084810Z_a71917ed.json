@@ -1,0 +1,20 @@
+{
+  "purpose": "Prepared owner delivery for explicit SQLite test connection closure",
+  "created_utc": "2026-12-28T08:48:10.098749+00:00",
+  "base": "49488999e4f2cbd3fe15e0903db3078f323fb960",
+  "target": "e402f9980d769de43ab349445be123d9be3ebcd4",
+  "owner_entry": "UPDATE_MAG_STUDY_e402f99.py",
+  "owner_entry_sha256": "0f0a63363990afa4ecb5e8e90137dfdddaf91a76fbf2bba74aebb5b57f8ada28",
+  "archive": "logs/r01_sqlite_fix_handoff_20261228/MAG_STUDY_UPDATE_20261228T084809Z_ceb136b8.zip",
+  "archive_sha256": "7a8cfd4c2e0a53427f4a38cf6b98ea33c4df1968afac27a2d3767d550657c27e",
+  "bundle_sha256": "3885f158f5be39c46d42ccae4a6519df6bcd85c14da2a9bfacb0003868329cc3",
+  "manifest_sha256": "899fabf19119c5cc408be62249be898fc2921eaedfae4ce161611cdc9f6ee094",
+  "shipped_files": 597,
+  "production_executor_unchanged": true,
+  "scientific_qualification": "PENDING 122; QUALIFIED 0",
+  "publication": "PENDING_OWNER_RUN",
+  "corrected_native_windows_acceptance": "PENDING_STUDENT_RUN",
+  "local_handoff_verification": "PENDING_SEPARATE_VERIFICATION",
+  "student_update_entry": "scripts/student_update_research.py",
+  "student_action_after_site_opens": "CHECK_R01.cmd"
+}

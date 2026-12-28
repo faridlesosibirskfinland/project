@@ -1,0 +1,18 @@
+TASK=pilot_http_verified START=2026-12-28T06:23:07+03:00 LOG=logs/pilot_http_verified_20261228_062307_LyVJcF.log
+PURPOSE: assembled webapp.main HTTP smoke in isolated state
+START_UTC: 2026-12-28T03:23:07.367158+00:00
+LOG: logs/pilot_http_20261228T032307Z_b8ca13dd.log
+STARTUP_SUBSTITUTIONS: torch metadata/set_num_threads; native booster version only
+MANIFEST_VERIFICATION: REAL_BOOT_VERIFY
+LINE_ENDINGS_RESTORED 0
+LIBS {'numpy': '2.3.5', 'scipy': '1.17.0', 'torch': 'startup-only-stub', 'booster_startup_stub': 'startup-only-stub', 'pyarrow': '25.0.1'}
+PASS: full_main_real_controllers Real, Study, Preflight, FullInputs, Pilot
+PASS: integrated_default_panel_scripts_navigation
+PASS: actual_initial_api_and_scientific_gate
+PASS: real_controller_safe_refusals_no_worker
+CONTROLS_HTTP: 4 / 4
+BOUNDARY: actual webapp.main/Interface/controllers; startup dependency stubs; no browser, Windows runtime, data download or fit
+FINISH_UTC: 2026-12-28T03:23:07.846942+00:00
+STATUS: PASS_HTTP EXIT: 0
+SEND_LOG: logs/pilot_http_20261228T032307Z_b8ca13dd.log
+END=2026-12-28T06:23:07+03:00 STATUS=PASS EXIT=0

@@ -1,0 +1,20 @@
+TASK=pilot_ui_dom_controls START=2026-12-28T06:16:16+03:00 LOG=logs/pilot_ui_dom_controls_20261228_061616_OnMpsV.log
+PURPOSE: shipped pilot UI checks with isolated fixtures
+MODE: NODE_DOM
+START_UTC: 2026-12-28T03:16:16.799945+00:00
+LOG: logs/pilot_ui_20261228T031616Z_e885b34c.log
+RUNTIME: /opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node
+PASS_DOM: defaults_and_registered_fragment
+PASS_DOM: settings_validation_and_decimal_hours
+PASS_DOM: progress_and_untrusted_text
+PASS_DOM: stop_resume_zip_transport_and_new_plan_id
+PASS_DOM: server_refusal_network_and_malformed_response
+PASS_DOM: stale_get_and_no_duplicate_action
+PASS_DOM: controller_terminal_states_and_status_labels
+CONTROLS_DOM: 7 / 7
+BOUNDARY: actual pilot.js in minimal DOM; no browser rendering, native clicks or browser download verified
+BROWSER_STATUS: NOT_RUN in this mode; run without --node-dom in an environment with Chromium
+FINISH_UTC: 2026-12-28T03:16:16.962152+00:00
+STATUS: PASS_DOM EXIT: 0
+SEND_LOG: logs/pilot_ui_20261228T031616Z_e885b34c.log
+END=2026-12-28T06:16:16+03:00 STATUS=PASS EXIT=0

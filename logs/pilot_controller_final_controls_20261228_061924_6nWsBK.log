@@ -1,0 +1,208 @@
+TASK=pilot_controller_final_controls START=2026-12-28T06:19:24+03:00 LOG=logs/pilot_controller_final_controls_20261228_061924_6nWsBK.log
+PURPOSE: real pilot-controller subprocess and HTTP-route fixtures; no scientific series
+test_budget_parts_resume_and_api_shape (__main__.PilotControllerChecks.test_budget_parts_resume_and_api_shape) ... PURPOSE: bounded performance calibration; no scientific metrics
+START_UTC: 2026-12-28T03:19:24+00:00
+FAKE_QUEUE_STDOUT
+FAKE_QUEUE_STDERR
+QUEUE_FINISH_UTC: 2026-12-28T03:19:24+00:00
+QUEUE_EXIT: 0
+PURPOSE: bounded performance calibration; no scientific metrics
+START_UTC: 2026-12-28T03:19:24+00:00
+FAKE_QUEUE_STDOUT
+FAKE_QUEUE_STDERR
+QUEUE_FINISH_UTC: 2026-12-28T03:19:25+00:00
+QUEUE_EXIT: 0
+PURPOSE: controller acceptance of calibration receipts
+START_UTC: 2026-12-28T03:19:24+00:00
+FINISH_UTC: 2026-12-28T03:19:25+00:00
+ERROR: 
+STATUS: PART_COMPLETE EXIT: 0
+PURPOSE: bounded performance calibration; no scientific metrics
+START_UTC: 2026-12-28T03:19:25+00:00
+FAKE_QUEUE_STDOUT
+FAKE_QUEUE_STDERR
+QUEUE_FINISH_UTC: 2026-12-28T03:19:25+00:00
+QUEUE_EXIT: 0
+PURPOSE: bounded performance calibration; no scientific metrics
+START_UTC: 2026-12-28T03:19:25+00:00
+FAKE_QUEUE_STDOUT
+FAKE_QUEUE_STDERR
+QUEUE_FINISH_UTC: 2026-12-28T03:19:25+00:00
+QUEUE_EXIT: 0
+PURPOSE: bounded performance calibration; no scientific metrics
+START_UTC: 2026-12-28T03:19:25+00:00
+FAKE_QUEUE_STDOUT
+FAKE_QUEUE_STDERR
+QUEUE_FINISH_UTC: 2026-12-28T03:19:25+00:00
+QUEUE_EXIT: 0
+PURPOSE: controller acceptance of calibration receipts
+START_UTC: 2026-12-28T03:19:25+00:00
+FINISH_UTC: 2026-12-28T03:19:25+00:00
+ERROR: 
+STATUS: PART_COMPLETE EXIT: 0
+ok
+test_close_reaps_an_unresponsive_owned_queue (__main__.PilotControllerChecks.test_close_reaps_an_unresponsive_owned_queue) ... PURPOSE: bounded performance calibration; no scientific metrics
+START_UTC: 2026-12-28T03:19:25+00:00
+FAKE_QUEUE_STDOUT
+FAKE_QUEUE_STDERR
+QUEUE_FINISH_UTC: 2026-12-28T03:19:25+00:00
+QUEUE_EXIT: -15
+PURPOSE: controller acceptance of calibration receipts
+START_UTC: 2026-12-28T03:19:25+00:00
+FINISH_UTC: 2026-12-28T03:19:25+00:00
+ERROR: Очередь не сохранила итог части. Скачайте журнал.
+STATUS: ERROR EXIT: 1
+ok
+test_export_checksums_and_changed_plan (__main__.PilotControllerChecks.test_export_checksums_and_changed_plan) ... PURPOSE: bounded performance calibration; no scientific metrics
+START_UTC: 2026-12-28T03:19:25+00:00
+FAKE_QUEUE_STDOUT
+FAKE_QUEUE_STDERR
+QUEUE_FINISH_UTC: 2026-12-28T03:19:25+00:00
+QUEUE_EXIT: 0
+PURPOSE: controller acceptance of calibration receipts
+START_UTC: 2026-12-28T03:19:25+00:00
+FINISH_UTC: 2026-12-28T03:19:25+00:00
+ERROR: 
+STATUS: PART_COMPLETE EXIT: 0
+ok
+test_index_validation_and_recovery (__main__.PilotControllerChecks.test_index_validation_and_recovery) ... PURPOSE: bounded performance calibration; no scientific metrics
+START_UTC: 2026-12-28T03:19:25+00:00
+FAKE_QUEUE_STDOUT
+FAKE_QUEUE_STDERR
+QUEUE_FINISH_UTC: 2026-12-28T03:19:25+00:00
+QUEUE_EXIT: 130
+PURPOSE: controller acceptance of calibration receipts
+START_UTC: 2026-12-28T03:19:25+00:00
+FINISH_UTC: 2026-12-28T03:19:25+00:00
+ERROR: 
+STATUS: STOPPED EXIT: 130
+PURPOSE: bounded performance calibration; no scientific metrics
+START_UTC: 2026-12-28T03:19:25+00:00
+FAKE_QUEUE_STDOUT
+FAKE_QUEUE_STDERR
+QUEUE_FINISH_UTC: 2026-12-28T03:19:26+00:00
+QUEUE_EXIT: 0
+PURPOSE: controller acceptance of calibration receipts
+START_UTC: 2026-12-28T03:19:25+00:00
+FINISH_UTC: 2026-12-28T03:19:26+00:00
+ERROR: 
+STATUS: PART_COMPLETE EXIT: 0
+ok
+test_real_http_routing_guards_and_export (__main__.PilotControllerChecks.test_real_http_routing_guards_and_export) ... PURPOSE: bounded performance calibration; no scientific metrics
+START_UTC: 2026-12-28T03:19:26+00:00
+FAKE_QUEUE_STDOUT
+FAKE_QUEUE_STDERR
+QUEUE_FINISH_UTC: 2026-12-28T03:19:26+00:00
+QUEUE_EXIT: 130
+PURPOSE: controller acceptance of calibration receipts
+START_UTC: 2026-12-28T03:19:26+00:00
+FINISH_UTC: 2026-12-28T03:19:26+00:00
+ERROR: 
+STATUS: STOPPED EXIT: 130
+ok
+test_stop_busy_and_close (__main__.PilotControllerChecks.test_stop_busy_and_close) ... PURPOSE: bounded performance calibration; no scientific metrics
+START_UTC: 2026-12-28T03:19:26+00:00
+FAKE_QUEUE_STDOUT
+FAKE_QUEUE_STDERR
+QUEUE_FINISH_UTC: 2026-12-28T03:19:26+00:00
+QUEUE_EXIT: 130
+PURPOSE: controller acceptance of calibration receipts
+START_UTC: 2026-12-28T03:19:26+00:00
+FINISH_UTC: 2026-12-28T03:19:26+00:00
+ERROR: 
+STATUS: STOPPED EXIT: 130
+PURPOSE: bounded performance calibration; no scientific metrics
+START_UTC: 2026-12-28T03:19:26+00:00
+FAKE_QUEUE_STDOUT
+FAKE_QUEUE_STDERR
+QUEUE_FINISH_UTC: 2026-12-28T03:19:26+00:00
+QUEUE_EXIT: 130
+PURPOSE: controller acceptance of calibration receipts
+START_UTC: 2026-12-28T03:19:26+00:00
+FINISH_UTC: 2026-12-28T03:19:26+00:00
+ERROR: 
+STATUS: STOPPED EXIT: 130
+ok
+test_stop_race_before_new_part_marker (__main__.PilotControllerChecks.test_stop_race_before_new_part_marker) ... PURPOSE: bounded performance calibration; no scientific metrics
+START_UTC: 2026-12-28T03:19:26+00:00
+FINISH_UTC: 2026-12-28T03:19:26+00:00
+STATUS: STOPPED EXIT: 130
+PURPOSE: controller acceptance of calibration receipts
+START_UTC: 2026-12-28T03:19:26+00:00
+FINISH_UTC: 2026-12-28T03:19:26+00:00
+ERROR: 
+STATUS: STOPPED EXIT: 130
+ok
+test_summary_contract_rejects_false_success (__main__.PilotControllerChecks.test_summary_contract_rejects_false_success) ... PURPOSE: bounded performance calibration; no scientific metrics
+START_UTC: 2026-12-28T03:19:26+00:00
+FAKE_QUEUE_STDOUT
+FAKE_QUEUE_STDERR
+QUEUE_FINISH_UTC: 2026-12-28T03:19:26+00:00
+QUEUE_EXIT: 7
+PURPOSE: controller acceptance of calibration receipts
+START_UTC: 2026-12-28T03:19:26+00:00
+FINISH_UTC: 2026-12-28T03:19:26+00:00
+ERROR: Статус очереди не совпадает с кодом завершения.
+STATUS: ERROR EXIT: 1
+PURPOSE: bounded performance calibration; no scientific metrics
+START_UTC: 2026-12-28T03:19:26+00:00
+FAKE_QUEUE_STDOUT
+FAKE_QUEUE_STDERR
+QUEUE_FINISH_UTC: 2026-12-28T03:19:26+00:00
+QUEUE_EXIT: 0
+PURPOSE: controller acceptance of calibration receipts
+START_UTC: 2026-12-28T03:19:26+00:00
+FINISH_UTC: 2026-12-28T03:19:26+00:00
+ERROR: Некорректный итог очереди. Скачайте журнал.
+STATUS: ERROR EXIT: 1
+PURPOSE: bounded performance calibration; no scientific metrics
+START_UTC: 2026-12-28T03:19:26+00:00
+FAKE_QUEUE_STDOUT
+FAKE_QUEUE_STDERR
+QUEUE_FINISH_UTC: 2026-12-28T03:19:26+00:00
+QUEUE_EXIT: 0
+PURPOSE: controller acceptance of calibration receipts
+START_UTC: 2026-12-28T03:19:26+00:00
+FINISH_UTC: 2026-12-28T03:19:26+00:00
+ERROR: Итог относится к другому плану.
+STATUS: ERROR EXIT: 1
+PURPOSE: bounded performance calibration; no scientific metrics
+START_UTC: 2026-12-28T03:19:26+00:00
+FAKE_QUEUE_STDOUT
+FAKE_QUEUE_STDERR
+QUEUE_FINISH_UTC: 2026-12-28T03:19:26+00:00
+QUEUE_EXIT: 0
+PURPOSE: controller acceptance of calibration receipts
+START_UTC: 2026-12-28T03:19:26+00:00
+FINISH_UTC: 2026-12-28T03:19:26+00:00
+ERROR: Некорректные счётчики очереди.
+STATUS: ERROR EXIT: 1
+PURPOSE: bounded performance calibration; no scientific metrics
+START_UTC: 2026-12-28T03:19:27+00:00
+FAKE_QUEUE_STDOUT
+FAKE_QUEUE_STDERR
+QUEUE_FINISH_UTC: 2026-12-28T03:19:27+00:00
+QUEUE_EXIT: 0
+PURPOSE: controller acceptance of calibration receipts
+START_UTC: 2026-12-28T03:19:27+00:00
+FINISH_UTC: 2026-12-28T03:19:27+00:00
+ERROR: Неизвестный статус задания в итоге очереди.
+STATUS: ERROR EXIT: 1
+PURPOSE: bounded performance calibration; no scientific metrics
+START_UTC: 2026-12-28T03:19:27+00:00
+FAKE_QUEUE_STDOUT
+FAKE_QUEUE_STDERR
+QUEUE_FINISH_UTC: 2026-12-28T03:19:27+00:00
+QUEUE_EXIT: 0
+PURPOSE: controller acceptance of calibration receipts
+START_UTC: 2026-12-28T03:19:27+00:00
+FINISH_UTC: 2026-12-28T03:19:27+00:00
+ERROR: Очередь не сохранила итог части. Скачайте журнал.
+STATUS: ERROR EXIT: 1
+ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 2.349s
+
+OK
+END=2026-12-28T06:19:27+03:00 STATUS=PASS EXIT=0

@@ -1,0 +1,17 @@
+TASK=pilot_windows_atomic_review_result START=2026-12-28T06:22:11+03:00 LOG=logs/pilot_windows_atomic_review_result_20261228_062211_8qUeR1.log
+REVIEW_SCOPE: WindowsChild atomic job-list creation, ctypes ABI, handle lifetime, termination
+REVIEW_RESULT: no additional blocking defect found in the reviewed change
+CHECKED: STARTUPINFOEX.cb and pointer layout; DWORD_PTR/SIZE_T signatures; Unicode writable command buffer; job-list array lifetime through Delete; atomic job membership before ResumeThread; own-job termination and last-handle close
+NATIVE_WINDOWS_ACCEPTANCE: OPEN; no Windows execution performed
+CHANGES: none; no test suite repeated
+PRIOR_OFFLINE_RECEIPT:
+test_unsupported_attribute_initialization_fails_closed (__main__.Controls.test_unsupported_attribute_initialization_fails_closed) ... ok
+test_update_failure_deletes_list_without_spawning (__main__.Controls.test_update_failure_deletes_list_without_spawning) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.023s
+
+OK
+END=2026-12-28T06:20:20+03:00 STATUS=PASS EXIT=0
+PRIMARY_DOCS: https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-updateprocthreadattribute https://learn.microsoft.com/en-us/windows/win32/api/winbase/ns-winbase-startupinfoexw https://learn.microsoft.com/en-us/windows/win32/api/jobapi2/nf-jobapi2-terminatejobobject
+END=2026-12-28T06:22:11+03:00 STATUS=PASS EXIT=0

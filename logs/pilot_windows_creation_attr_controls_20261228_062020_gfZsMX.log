@@ -1,0 +1,14 @@
+TASK=pilot_windows_creation_attr_controls START=2026-12-28T06:20:20+03:00 LOG=logs/pilot_windows_creation_attr_controls_20261228_062020_gfZsMX.log
+PURPOSE: offline Windows ctypes/cleanup contracts; NO native Windows acceptance
+test_creation_failure_deletes_attribute_list (__main__.Controls.test_creation_failure_deletes_attribute_list) ... ok
+test_ctypes_abi_and_atomic_creation_membership (__main__.Controls.test_ctypes_abi_and_atomic_creation_membership) ... ok
+test_interrupt_after_native_creation_reclaims_written_handles (__main__.Controls.test_interrupt_after_native_creation_reclaims_written_handles) ... ok
+test_membership_failure_never_resumes_child (__main__.Controls.test_membership_failure_never_resumes_child) ... ok
+test_unsupported_attribute_initialization_fails_closed (__main__.Controls.test_unsupported_attribute_initialization_fails_closed) ... ok
+test_update_failure_deletes_list_without_spawning (__main__.Controls.test_update_failure_deletes_list_without_spawning) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.023s
+
+OK
+END=2026-12-28T06:20:20+03:00 STATUS=PASS EXIT=0

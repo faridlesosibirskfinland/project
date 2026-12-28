@@ -1,0 +1,18 @@
+TASK=pilot_review_resource_fixes START=2026-12-28T06:16:36+03:00 LOG=logs/pilot_review_resource_fixes_20261228_061636_CNxdnf.log
+PURPOSE: bounded MovieLens TRAIN calibration controls, not research metrics
+test_all_five_real_model_fits_and_scores_on_ml20_format (__main__.Controls.test_all_five_real_model_fits_and_scores_on_ml20_format) ... ok
+test_changed_during_train_read_is_rejected (__main__.Controls.test_changed_during_train_read_is_rejected) ... ok
+test_cli_stop_receipt_and_exit_code (__main__.Controls.test_cli_stop_receipt_and_exit_code) ... ok
+test_known_train_statistics_and_popularity_scores (__main__.Controls.test_known_train_statistics_and_popularity_scores) ... ok
+test_native_allocation_failure_is_resource_limit (__main__.Controls.test_native_allocation_failure_is_resource_limit) ... ok
+test_nested_prefixes_and_explicit_caps (__main__.Controls.test_nested_prefixes_and_explicit_caps) ... ok
+test_queue_memory_reason_precedes_cooperative_exit (__main__.Controls.test_queue_memory_reason_precedes_cooperative_exit) ... ok
+test_source_receipt_reuses_only_unchanged_identity (__main__.Controls.test_source_receipt_reuses_only_unchanged_identity) ... ok
+test_stale_sha_and_changed_source_rejected_without_result (__main__.Controls.test_stale_sha_and_changed_source_rejected_without_result) ... ok
+test_stop_time_rss_and_model_guards_publish_no_result (__main__.Controls.test_stop_time_rss_and_model_guards_publish_no_result) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.347s
+
+OK
+END=2026-12-28T06:16:37+03:00 STATUS=PASS EXIT=0

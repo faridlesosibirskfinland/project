@@ -44,27 +44,33 @@ def main():
     from thesis import Study
     from preflight_core import Preflight
     from full_core import FullInputs
-    real = study = audit = full = None
+    from pilot_control import Pilot
+    real = study = audit = full = pilot = None
     orig = server.Store
 
     class WithReal(orig):
         def __init__(self, path):
-            nonlocal real, study, audit, full
+            nonlocal real, study, audit, full, pilot
             super().__init__(path)
             real = Real(ROOT, path, jobs, versions)
             study = Study(path,real.scope,real.version)
             audit = Preflight(ROOT,path,study.plan)
             full=FullInputs(ROOT,path,study.plan)
             study.full_inputs=full
+            pilot = Pilot(ROOT, path)
 
         def close(self):
+            failures = []
             try:
-                full.close()
-                audit.close()
-                study.close()
-                real.close()
+                for component in (pilot, full, audit, study, real):
+                    try:
+                        component.close()
+                    except Exception as error:
+                        failures.append(error)
             finally:
                 super().close()
+            if failures:
+                raise failures[0]
 
     jobs = server.Jobs()
     server.Jobs = lambda: jobs
@@ -81,7 +87,7 @@ def main():
                 return self.send({"error": "Локальный доступ"}, 403)
             rid = parse_qs(url.query).get("id", [None])[0]
             if self.command == "POST":
-                if p in ("/api/real","/api/thesis"):
+                if p in ("/api/real","/api/thesis","/api/pilot"):
                     if (
                         self.headers.get("Origin") != "http://" + host
                         or self.headers.get("X-Mag") != server.TOKEN
@@ -92,11 +98,22 @@ def main():
                     if not 0 < n < 1024:
                         raise Rejected("Неверный размер команды.")
                     with real.guard:
+                        pilot_request = json.loads(self.rfile.read(n)) if p == "/api/pilot" else None
+                        if isinstance(pilot_request, dict) and pilot_request.get("action") == "stop":
+                            return self.send(pilot.command(pilot_request), 202)
                         if any(
                             x["state"] in ("RUNNING", "STOPPING", "PAUSING")
                             for x in self.server.store.snapshot(None)["history"]
                         ):
                             raise Rejected("Сначала завершите демонстрацию.")
+                        if p == "/api/pilot":
+                            request = pilot_request
+                            if isinstance(request, dict) and request.get("action") != "stop":
+                                if real.busy() or study.busy() or audit.busy() or full.busy() or jobs.snapshot()["running"]:
+                                    raise Rejected("Сначала остановите другие расчёты и загрузки.")
+                            return self.send(pilot.command(request), 202)
+                        if pilot.busy():
+                            raise Rejected("Сначала остановите калибровочную часть.")
                         if p == "/api/thesis":
                             if real.busy() or jobs.snapshot()["running"]:
                                 raise Rejected("Завершите техническую операцию.")
@@ -123,7 +140,7 @@ def main():
                             raise Rejected("Остановите научную серию.")
                         return self.send(real.act(json.loads(self.rfile.read(n))), 202)
                 with real.guard:
-                    if (real.busy() or study.busy() or audit.busy() or full.busy()) and p in (
+                    if (real.busy() or study.busy() or audit.busy() or full.busy() or pilot.busy()) and p in (
                         "/api/datasets",
                         "/api/start",
                         "/api/resume",
@@ -132,6 +149,10 @@ def main():
                     return super().serve()
             if p == "/api/real":
                 return self.send(real.snapshot(rid))
+            if p == "/api/pilot":
+                return self.send(pilot.snapshot())
+            if p == "/api/pilot.zip":
+                return self.send(pilot.export(rid), 200, "application/zip", "MAG_PILOT_" + (rid or "") + ".zip")
             if p == "/api/thesis":
                 return self.send(dict(study.snapshot(),audit=audit.snapshot(),full=full.snapshot()))
             if p=="/api/thesis-full.json":
@@ -148,7 +169,7 @@ def main():
                 return self.send(
                     real.export(rid), 200, "application/zip", "MAG_REAL_" + rid + ".zip"
                 )
-            if p in ("/real.css", "/real.js", "/thesis.js"):
+            if p in ("/real.css", "/real.js", "/thesis.js", "/pilot.js"):
                 return self.send(
                     (web / p[1:]).read_bytes(),
                     200,
@@ -162,11 +183,11 @@ def main():
                 )
                 h = h.replace(
                     "</head>",
-                    '<link rel="stylesheet" href="/real.css"><script defer src="/real.js"></script><script defer src="/thesis.js"></script></head>',
+                    '<link rel="stylesheet" href="/real.css"><script defer src="/real.js"></script><script defer src="/thesis.js"></script><script defer src="/pilot.js"></script></head>',
                 )
                 h = h.replace(
                     "<nav>",
-                    '<nav><button data-go="real" class="on">Реальная серия</button><button data-go="thesis">ВКР · наука</button>',
+                    '<nav><button data-go="pilot" class="on">Части расчёта</button><button data-go="real">Реальная серия</button><button data-go="thesis">ВКР · наука</button>',
                 ).replace('class="on" data-go="datasets"', 'data-go="datasets"')
                 h = (
                     h.replace(">Эксперимент</button>", ">Демо</button>")
@@ -175,7 +196,8 @@ def main():
                 )
                 h = h.replace(
                     '<section id="datasets">',
-                    (web / "panel.html").read_text(encoding="utf-8")
+                    (web / "pilot.html").read_text(encoding="utf-8")
+                    + (web / "panel.html").read_text(encoding="utf-8").replace('<section id="real">', '<section id="real" hidden>')
                     + (web / "thesis.html").read_text(encoding="utf-8")
                     + '<section id="datasets" hidden>',
                 )
@@ -193,7 +215,7 @@ def main():
                     .read_text(encoding="utf-8")
                     .replace(
                         "['datasets','series','history','details']",
-                        "['real','thesis','datasets','series','history','details']",
+                        "['pilot','real','thesis','datasets','series','history','details']",
                     )
                 )
                 return self.send(s.encode(), 200, "text/javascript; charset=utf-8")

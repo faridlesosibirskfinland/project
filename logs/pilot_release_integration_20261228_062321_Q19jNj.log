@@ -1,0 +1,86 @@
+TASK=pilot_release_integration START=2026-12-28T06:23:21+03:00 LOG=logs/pilot_release_integration_20261228_062321_Q19jNj.log
+test_controller_queue_worker_and_archive (__main__.Integration.test_controller_queue_worker_and_archive) ... PURPOSE: bounded performance calibration; no scientific metrics
+START_UTC: 2026-12-28T03:23:21+00:00
+PURPOSE: bounded calibration queue; START_UTC: 2026-12-28T03:23:21.334+00:00
+ATTEMPT_START: ML1_100_MostPopular aba6d7efd35745a5a0d1ad0ceb1fa66f
+OWNED_CHILD: 14 OWNED_DIRECT_CHILD; Linux parent-death signal; optional per-process RLIMIT_AS
+{"event": "phase", "job_id": "ML1_100_MostPopular", "phase": "verify", "state": "start"}
+{"event": "phase", "phase": "verify", "reused_receipt": false, "state": "complete"}
+{"event": "phase", "phase": "load", "state": "start"}
+{"accepted_events": 9, "after_cutoff": 1, "event": "phase", "excluded_by_caps": 0, "phase": "load", "positive_events": 7, "prefix_requested": 100, "prefix_satisfied": false, "selected_item_cap_entries": 4, "selected_user_cap_entries": 4, "source_reader_exhausted": true, "source_rows_read": 10, "state": "complete", "train_prefix_events": 9}
+{"event": "phase", "history_nnz": 8, "history_sha256": "590ee7a100165b7dfb3c041581420387291d1e3832bdd944a9305349fa6646ed", "items": 4, "model_estimated_bytes": 248, "nnz": 6, "phase": "prepare", "sha256": "789f84e9d2cf88eadac080a16e94cd1048e6833e2b5f916fbedd11291194e117", "state": "complete", "users": 4}
+{"event": "phase", "method": "MostPopular", "phase": "fit", "state": "start"}
+{"event": "phase", "phase": "fit", "seconds": 0.00038032399970688857, "state": "complete"}
+{"event": "phase", "phase": "score", "requests": 1000, "state": "start"}
+{"completed_requests": 1000, "event": "progress", "phase": "score"}
+{"event": "complete", "job_id": "ML1_100_MostPopular", "phase": "complete", "result": "/workspace/scratch/506e1841ab37/project/logs/pilot_integrated_olwnkgso/logs/study_pilot/2c8ca7a9d7834270a4200341453208bf/queue/attempts/aba6d7efd35745a5a0d1ad0ceb1fa66f/result.json", "status": "COMPLETE", "wall_seconds": 0.4088103949998185}
+ATTEMPT_FINISH: ML1_100_MostPopular COMPLETE EXIT: 0
+ATTEMPT_START: ML1_100_ItemKNN ee0011c346d34c47991a18b8e17db144
+OWNED_CHILD: 23 OWNED_DIRECT_CHILD; Linux parent-death signal; optional per-process RLIMIT_AS
+{"event": "phase", "job_id": "ML1_100_ItemKNN", "phase": "verify", "state": "start"}
+{"event": "phase", "phase": "verify", "reused_receipt": true, "state": "complete"}
+{"event": "phase", "phase": "load", "state": "start"}
+{"accepted_events": 9, "after_cutoff": 1, "event": "phase", "excluded_by_caps": 0, "phase": "load", "positive_events": 7, "prefix_requested": 100, "prefix_satisfied": false, "selected_item_cap_entries": 4, "selected_user_cap_entries": 4, "source_reader_exhausted": true, "source_rows_read": 10, "state": "complete", "train_prefix_events": 9}
+{"event": "phase", "history_nnz": 8, "history_sha256": "590ee7a100165b7dfb3c041581420387291d1e3832bdd944a9305349fa6646ed", "items": 4, "model_estimated_bytes": 3040, "nnz": 6, "phase": "prepare", "sha256": "789f84e9d2cf88eadac080a16e94cd1048e6833e2b5f916fbedd11291194e117", "state": "complete", "users": 4}
+{"event": "phase", "method": "ItemKNN", "phase": "fit", "state": "start"}
+{"event": "phase", "phase": "fit", "seconds": 0.001583990000654012, "state": "complete"}
+{"event": "phase", "phase": "score", "requests": 1000, "state": "start"}
+{"completed_requests": 1000, "event": "progress", "phase": "score"}
+{"event": "complete", "job_id": "ML1_100_ItemKNN", "phase": "complete", "result": "/workspace/scratch/506e1841ab37/project/logs/pilot_integrated_olwnkgso/logs/study_pilot/2c8ca7a9d7834270a4200341453208bf/queue/attempts/ee0011c346d34c47991a18b8e17db144/result.json", "status": "COMPLETE", "wall_seconds": 0.48619203099951847}
+ATTEMPT_FINISH: ML1_100_ItemKNN COMPLETE EXIT: 0
+ATTEMPT_START: ML1_100_iALS 7330296dbc654bef95bb10f42980521c
+OWNED_CHILD: 32 OWNED_DIRECT_CHILD; Linux parent-death signal; optional per-process RLIMIT_AS
+{"event": "phase", "job_id": "ML1_100_iALS", "phase": "verify", "state": "start"}
+{"event": "phase", "phase": "verify", "reused_receipt": true, "state": "complete"}
+{"event": "phase", "phase": "load", "state": "start"}
+{"accepted_events": 9, "after_cutoff": 1, "event": "phase", "excluded_by_caps": 0, "phase": "load", "positive_events": 7, "prefix_requested": 100, "prefix_satisfied": false, "selected_item_cap_entries": 4, "selected_user_cap_entries": 4, "source_reader_exhausted": true, "source_rows_read": 10, "state": "complete", "train_prefix_events": 9}
+{"event": "phase", "history_nnz": 8, "history_sha256": "590ee7a100165b7dfb3c041581420387291d1e3832bdd944a9305349fa6646ed", "items": 4, "model_estimated_bytes": 57712, "nnz": 6, "phase": "prepare", "sha256": "789f84e9d2cf88eadac080a16e94cd1048e6833e2b5f916fbedd11291194e117", "state": "complete", "users": 4}
+{"event": "phase", "method": "iALS", "phase": "fit", "state": "start"}
+{"event": "phase", "phase": "fit", "seconds": 0.0023850980014685774, "state": "complete"}
+{"event": "phase", "phase": "score", "requests": 1000, "state": "start"}
+{"completed_requests": 1000, "event": "progress", "phase": "score"}
+{"event": "complete", "job_id": "ML1_100_iALS", "phase": "complete", "result": "/workspace/scratch/506e1841ab37/project/logs/pilot_integrated_olwnkgso/logs/study_pilot/2c8ca7a9d7834270a4200341453208bf/queue/attempts/7330296dbc654bef95bb10f42980521c/result.json", "status": "COMPLETE", "wall_seconds": 0.3568426179990638}
+ATTEMPT_FINISH: ML1_100_iALS COMPLETE EXIT: 0
+ATTEMPT_START: ML1_100_EASE 7f33954cdbcf4d21bdfba4ced88400cb
+OWNED_CHILD: 41 OWNED_DIRECT_CHILD; Linux parent-death signal; optional per-process RLIMIT_AS
+{"event": "phase", "job_id": "ML1_100_EASE", "phase": "verify", "state": "start"}
+{"event": "phase", "phase": "verify", "reused_receipt": true, "state": "complete"}
+{"event": "phase", "phase": "load", "state": "start"}
+{"accepted_events": 9, "after_cutoff": 1, "event": "phase", "excluded_by_caps": 0, "phase": "load", "positive_events": 7, "prefix_requested": 100, "prefix_satisfied": false, "selected_item_cap_entries": 4, "selected_user_cap_entries": 4, "source_reader_exhausted": true, "source_rows_read": 10, "state": "complete", "train_prefix_events": 9}
+{"event": "phase", "history_nnz": 8, "history_sha256": "590ee7a100165b7dfb3c041581420387291d1e3832bdd944a9305349fa6646ed", "items": 4, "model_estimated_bytes": 1072, "nnz": 6, "phase": "prepare", "sha256": "789f84e9d2cf88eadac080a16e94cd1048e6833e2b5f916fbedd11291194e117", "state": "complete", "users": 4}
+{"event": "phase", "method": "EASE", "phase": "fit", "state": "start"}
+{"event": "phase", "phase": "fit", "seconds": 0.0008435519994236529, "state": "complete"}
+{"event": "phase", "phase": "score", "requests": 1000, "state": "start"}
+{"completed_requests": 1000, "event": "progress", "phase": "score"}
+{"event": "complete", "job_id": "ML1_100_EASE", "phase": "complete", "result": "/workspace/scratch/506e1841ab37/project/logs/pilot_integrated_olwnkgso/logs/study_pilot/2c8ca7a9d7834270a4200341453208bf/queue/attempts/7f33954cdbcf4d21bdfba4ced88400cb/result.json", "status": "COMPLETE", "wall_seconds": 0.3615804670007492}
+ATTEMPT_FINISH: ML1_100_EASE COMPLETE EXIT: 0
+ATTEMPT_START: ML1_100_BPR_MF 7c0b31a4b60643d180e11b74f0b4e9ed
+OWNED_CHILD: 50 OWNED_DIRECT_CHILD; Linux parent-death signal; optional per-process RLIMIT_AS
+{"event": "phase", "job_id": "ML1_100_BPR_MF", "phase": "verify", "state": "start"}
+{"event": "phase", "phase": "verify", "reused_receipt": true, "state": "complete"}
+{"event": "phase", "phase": "load", "state": "start"}
+{"accepted_events": 9, "after_cutoff": 1, "event": "phase", "excluded_by_caps": 0, "phase": "load", "positive_events": 7, "prefix_requested": 100, "prefix_satisfied": false, "selected_item_cap_entries": 4, "selected_user_cap_entries": 4, "source_reader_exhausted": true, "source_rows_read": 10, "state": "complete", "train_prefix_events": 9}
+{"event": "phase", "history_nnz": 8, "history_sha256": "590ee7a100165b7dfb3c041581420387291d1e3832bdd944a9305349fa6646ed", "items": 4, "model_estimated_bytes": 8688, "nnz": 6, "phase": "prepare", "sha256": "789f84e9d2cf88eadac080a16e94cd1048e6833e2b5f916fbedd11291194e117", "state": "complete", "users": 4}
+{"event": "phase", "method": "BPR-MF", "phase": "fit", "state": "start"}
+{"event": "phase", "phase": "fit", "seconds": 0.0012147320012445562, "state": "complete"}
+{"event": "phase", "phase": "score", "requests": 1000, "state": "start"}
+{"completed_requests": 1000, "event": "progress", "phase": "score"}
+{"event": "complete", "job_id": "ML1_100_BPR_MF", "phase": "complete", "result": "/workspace/scratch/506e1841ab37/project/logs/pilot_integrated_olwnkgso/logs/study_pilot/2c8ca7a9d7834270a4200341453208bf/queue/attempts/7c0b31a4b60643d180e11b74f0b4e9ed/result.json", "status": "COMPLETE", "wall_seconds": 0.34312592599962954}
+ATTEMPT_FINISH: ML1_100_BPR_MF COMPLETE EXIT: 0
+FINISH_UTC: 2026-12-28T03:23:24.259+00:00 STATUS: ALL_COMPLETE EXIT: 0
+SUMMARY: logs/study_pilot/2c8ca7a9d7834270a4200341453208bf/20261228T032321Z_c1b6020b_part01.json LOG: /workspace/scratch/506e1841ab37/project/logs/pilot_integrated_olwnkgso/logs/study_pilot/2c8ca7a9d7834270a4200341453208bf/queue/part_20261228T032321Z_345aa2017c58.log
+QUEUE_FINISH_UTC: 2026-12-28T03:23:24+00:00
+QUEUE_EXIT: 0
+PURPOSE: controller acceptance of calibration receipts
+START_UTC: 2026-12-28T03:23:21+00:00
+FINISH_UTC: 2026-12-28T03:23:24+00:00
+ERROR: 
+STATUS: ALL_COMPLETE EXIT: 0
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 3.222s
+
+OK
+REAL_PIPELINE: controller -> subprocess queue -> five real fit/rank jobs -> ZIP -> reuse PASS
+END=2026-12-28T06:23:24+03:00 STATUS=PASS EXIT=0

@@ -1,0 +1,140 @@
+TASK=pilot_controller_regressions START=2026-12-28T06:17:02+03:00 LOG=logs/pilot_controller_regressions_20261228_061702_gCQKB0.log
+PURPOSE: real pilot-controller subprocess and HTTP-route fixtures; no scientific series
+test_budget_parts_resume_and_api_shape (__main__.PilotControllerChecks.test_budget_parts_resume_and_api_shape) ... PURPOSE: bounded performance calibration; no scientific metrics
+START_UTC: 2026-12-28T03:17:03+00:00
+FAKE_QUEUE_STDOUT
+FAKE_QUEUE_STDERR
+FINISH_UTC: 2026-12-28T03:17:03+00:00
+STATUS: PASS EXIT: 0
+PURPOSE: bounded performance calibration; no scientific metrics
+START_UTC: 2026-12-28T03:17:03+00:00
+FAKE_QUEUE_STDOUT
+FAKE_QUEUE_STDERR
+FINISH_UTC: 2026-12-28T03:17:03+00:00
+STATUS: PASS EXIT: 0
+PURPOSE: bounded performance calibration; no scientific metrics
+START_UTC: 2026-12-28T03:17:03+00:00
+FAKE_QUEUE_STDOUT
+FAKE_QUEUE_STDERR
+FINISH_UTC: 2026-12-28T03:17:03+00:00
+STATUS: PASS EXIT: 0
+PURPOSE: bounded performance calibration; no scientific metrics
+START_UTC: 2026-12-28T03:17:03+00:00
+FAKE_QUEUE_STDOUT
+FAKE_QUEUE_STDERR
+FINISH_UTC: 2026-12-28T03:17:03+00:00
+STATUS: PASS EXIT: 0
+PURPOSE: bounded performance calibration; no scientific metrics
+START_UTC: 2026-12-28T03:17:03+00:00
+FAKE_QUEUE_STDOUT
+FAKE_QUEUE_STDERR
+FINISH_UTC: 2026-12-28T03:17:03+00:00
+STATUS: PASS EXIT: 0
+ok
+test_close_reaps_an_unresponsive_owned_queue (__main__.PilotControllerChecks.test_close_reaps_an_unresponsive_owned_queue) ... PURPOSE: bounded performance calibration; no scientific metrics
+START_UTC: 2026-12-28T03:17:03+00:00
+FAKE_QUEUE_STDOUT
+FAKE_QUEUE_STDERR
+FINISH_UTC: 2026-12-28T03:17:03+00:00
+STATUS: ERROR EXIT: -15
+ok
+test_export_checksums_and_changed_plan (__main__.PilotControllerChecks.test_export_checksums_and_changed_plan) ... PURPOSE: bounded performance calibration; no scientific metrics
+START_UTC: 2026-12-28T03:17:03+00:00
+FAKE_QUEUE_STDOUT
+FAKE_QUEUE_STDERR
+FINISH_UTC: 2026-12-28T03:17:04+00:00
+STATUS: PASS EXIT: 0
+ok
+test_index_validation_and_recovery (__main__.PilotControllerChecks.test_index_validation_and_recovery) ... PURPOSE: bounded performance calibration; no scientific metrics
+START_UTC: 2026-12-28T03:17:04+00:00
+FAKE_QUEUE_STDOUT
+FAKE_QUEUE_STDERR
+FINISH_UTC: 2026-12-28T03:17:04+00:00
+STATUS: STOPPED EXIT: 130
+PURPOSE: bounded performance calibration; no scientific metrics
+START_UTC: 2026-12-28T03:17:04+00:00
+FAKE_QUEUE_STDOUT
+FAKE_QUEUE_STDERR
+FINISH_UTC: 2026-12-28T03:17:04+00:00
+STATUS: PASS EXIT: 0
+ok
+test_real_http_routing_guards_and_export (__main__.PilotControllerChecks.test_real_http_routing_guards_and_export) ... PURPOSE: bounded performance calibration; no scientific metrics
+START_UTC: 2026-12-28T03:17:04+00:00
+FAKE_QUEUE_STDOUT
+FAKE_QUEUE_STDERR
+FINISH_UTC: 2026-12-28T03:17:04+00:00
+STATUS: STOPPED EXIT: 130
+ok
+test_stop_busy_and_close (__main__.PilotControllerChecks.test_stop_busy_and_close) ... PURPOSE: bounded performance calibration; no scientific metrics
+START_UTC: 2026-12-28T03:17:04+00:00
+FAKE_QUEUE_STDOUT
+FAKE_QUEUE_STDERR
+FINISH_UTC: 2026-12-28T03:17:04+00:00
+STATUS: STOPPED EXIT: 130
+PURPOSE: bounded performance calibration; no scientific metrics
+START_UTC: 2026-12-28T03:17:04+00:00
+FAKE_QUEUE_STDOUT
+FAKE_QUEUE_STDERR
+FINISH_UTC: 2026-12-28T03:17:04+00:00
+STATUS: STOPPED EXIT: 130
+ok
+test_stop_race_before_new_part_marker (__main__.PilotControllerChecks.test_stop_race_before_new_part_marker) ... PURPOSE: bounded performance calibration; no scientific metrics
+START_UTC: 2026-12-28T03:17:04+00:00
+FINISH_UTC: 2026-12-28T03:17:04+00:00
+STATUS: STOPPED EXIT: 130
+ok
+test_summary_contract_rejects_false_success (__main__.PilotControllerChecks.test_summary_contract_rejects_false_success) ... PURPOSE: bounded performance calibration; no scientific metrics
+START_UTC: 2026-12-28T03:17:04+00:00
+FAKE_QUEUE_STDOUT
+FAKE_QUEUE_STDERR
+FINISH_UTC: 2026-12-28T03:17:04+00:00
+STATUS: ERROR EXIT: 7
+PURPOSE: bounded performance calibration; no scientific metrics
+START_UTC: 2026-12-28T03:17:04+00:00
+FAKE_QUEUE_STDOUT
+FAKE_QUEUE_STDERR
+FINISH_UTC: 2026-12-28T03:17:05+00:00
+STATUS: PASS EXIT: 0
+PURPOSE: bounded performance calibration; no scientific metrics
+START_UTC: 2026-12-28T03:17:05+00:00
+FAKE_QUEUE_STDOUT
+FAKE_QUEUE_STDERR
+FINISH_UTC: 2026-12-28T03:17:05+00:00
+STATUS: PASS EXIT: 0
+PURPOSE: bounded performance calibration; no scientific metrics
+START_UTC: 2026-12-28T03:17:05+00:00
+FAKE_QUEUE_STDOUT
+FAKE_QUEUE_STDERR
+FINISH_UTC: 2026-12-28T03:17:05+00:00
+STATUS: PASS EXIT: 0
+PURPOSE: bounded performance calibration; no scientific metrics
+START_UTC: 2026-12-28T03:17:05+00:00
+FAKE_QUEUE_STDOUT
+FAKE_QUEUE_STDERR
+FINISH_UTC: 2026-12-28T03:17:05+00:00
+STATUS: PASS EXIT: 0
+
+  test_summary_contract_rejects_false_success (__main__.PilotControllerChecks.test_summary_contract_rejects_false_success) (mode='bad_jobs') ... FAIL
+PURPOSE: bounded performance calibration; no scientific metrics
+START_UTC: 2026-12-28T03:17:05+00:00
+FAKE_QUEUE_STDOUT
+FAKE_QUEUE_STDERR
+FINISH_UTC: 2026-12-28T03:17:05+00:00
+STATUS: PASS EXIT: 0
+
+======================================================================
+FAIL: test_summary_contract_rejects_false_success (__main__.PilotControllerChecks.test_summary_contract_rejects_false_success) (mode='bad_jobs')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/506e1841ab37/project/scripts/check_pilot_control.py", line 250, in test_summary_contract_rejects_false_success
+    self.assertEqual(self.pilot.snapshot()["state"], "ERROR")
+AssertionError: 'PART_COMPLETE' != 'ERROR'
+- PART_COMPLETE
++ ERROR
+
+
+----------------------------------------------------------------------
+Ran 8 tests in 2.369s
+
+FAILED (failures=1)
+END=2026-12-28T06:17:05+03:00 STATUS=FAILED EXIT=1

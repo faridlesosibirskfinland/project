@@ -1,0 +1,185 @@
+TASK=ubuntu_owner_builder_scope START=2026-12-28T05:34:52+03:00 LOG=logs/ubuntu_owner_builder_scope_20261228_053452_LvKu8j.log
+LINES 1 80
+1: #!/usr/bin/env python3
+2: """Build an owner-run, exact-commit GitHub update from committed project files.
+3: 
+4: Run from the repository root through scripts/log_task.sh. This builder does not
+5: change Git refs or contact a remote. The generated updater performs publication
+6: only when the owner runs it; --dry-run performs local checks and writes a log.
+7: """
+8: 
+9: import argparse
+10: import base64
+11: from datetime import datetime, timezone
+12: import gzip
+13: import hashlib
+14: from pathlib import Path
+15: import re
+16: import subprocess
+17: import sys
+18: import tempfile
+19: import textwrap
+20: import uuid
+21: import zipfile
+22: 
+23: 
+24: ROOT = Path(__file__).resolve().parents[1]
+25: DEFAULT_BASE = "0a373054308b1dda025dac0d2f8bbe406ca27180"
+26: 
+27: 
+28: UPDATER = r'''#!/usr/bin/env python3
+29: """Owner-run update for faridlesosibirskfinland/project.
+30: 
+31: Extract UPDATE_MAG_Q10.py and UPDATE_MAG_Q10.cmd into the existing repository
+32: root. Keep the downloaded ZIP outside the repository. Run UPDATE_MAG_Q10.cmd
+33: or: runtime/python.exe -I -X utf8 -B -u UPDATE_MAG_Q10.py
+34: 
+35: --dry-run performs local validation only. It writes one diagnostic log but does
+36: not fetch, merge, or push. No mode resets, stashes, force-pushes, or creates a
+37: commit. A failed push leaves the prepared local commit available for a retry.
+38: """
+39: 
+40: import argparse
+41: import base64
+42: from datetime import datetime, timezone
+43: import gzip
+44: import hashlib
+45: import os
+46: from pathlib import Path
+47: import queue
+48: import re
+49: import subprocess
+50: import sys
+51: import tempfile
+52: import threading
+53: import time
+54: from urllib.parse import urlsplit
+55: import uuid
+56: 
+57: BASE = __BASE__
+58: TARGET = __TARGET__
+59: BUNDLE_SHA256 = __BUNDLE_SHA256__
+60: BUNDLE_SIZE = __BUNDLE_SIZE__
+61: BUNDLE_DATA = """__BUNDLE_DATA__"""
+62: ALLOWED_UNTRACKED = {"UPDATE_MAG_Q10.py", "UPDATE_MAG_Q10.cmd"}
+63: 
+64: 
+65: class Blocked(RuntimeError):
+66:     pass
+67: 
+68: 
+69: def now():
+70:     return datetime.now(timezone.utc).isoformat(timespec="seconds")
+71: 
+72: 
+73: def redact(text, root):
+74:     text = str(text).replace(str(root), ".")
+75:     text = re.sub(r"(?i)(https?://)[^\s/@]+@", r"\1[REDACTED]@", text)
+76:     text = re.sub(r"(?i)((?:proxy-)?authorization\s*:)\s*[^\r\n]+",
+77:                   r"\1 [REDACTED]", text)
+78:     text = re.sub(r"\b(?:ghp_|github_pat_)[A-Za-z0-9_]+", "[REDACTED]", text)
+79:     return text
+80: 
+LINES 345 445
+345: setlocal EnableExtensions DisableDelayedExpansion
+346: pushd "%~dp0" || exit /b 1
+347: chcp 65001 >nul
+348: set "MAG_Q10_UPDATER_DRY_RUN="
+349: set "MAG_Q10_UPDATER_ARGS_INVALID="
+350: if /I "%~1"=="--dry-run" set "MAG_Q10_UPDATER_DRY_RUN=1"
+351: if not "%~1"=="" if not defined MAG_Q10_UPDATER_DRY_RUN set "MAG_Q10_UPDATER_ARGS_INVALID=1"
+352: if not "%~2"=="" set "MAG_Q10_UPDATER_ARGS_INVALID=1"
+353: powershell.exe -NoLogo -NoProfile -Command "$ErrorActionPreference='Continue'; $rc=1; $log=$null; function Emit([string]$s) { [Console]::WriteLine($s); if($log) { Add-Content -LiteralPath $log -Value $s -Encoding UTF8 -ErrorAction Stop } }; try { if(-not(Test-Path -LiteralPath 'logs' -PathType Container)) { New-Item -ItemType Directory -Path 'logs' -ErrorAction Stop | Out-Null }; $name='github_update_boot_'+(Get-Date -Format 'yyyyMMdd_HHmmss')+'_'+[guid]::NewGuid().ToString('N')+'.log'; $path=Join-Path 'logs' $name; New-Item -ItemType File -Path $path -ErrorAction Stop | Out-Null; $log=$path; Emit ('TASK=GITHUB_UPDATE_BOOT START='+(Get-Date -Format o)+' LOG='+$log); Emit 'PURPOSE: owner publication of the prepared Q10 update; capture runtime failures'; if($env:MAG_Q10_UPDATER_ARGS_INVALID -eq '1') { throw 'Only the optional --dry-run argument is supported.' }; if(-not(Test-Path -LiteralPath 'runtime\python.exe' -PathType Leaf)) { throw 'Missing embedded Python. Place both updater files in the complete Git clone root.' }; if(-not(Test-Path -LiteralPath 'UPDATE_MAG_Q10.py' -PathType Leaf)) { throw 'Missing UPDATE_MAG_Q10.py. Extract both updater files.' }; $pythonArgs=@(); if($env:MAG_Q10_UPDATER_DRY_RUN -eq '1') { $pythonArgs+= '--dry-run' }; $LASTEXITCODE=$null; & '.\runtime\python.exe' -I -X utf8 -B -u 'UPDATE_MAG_Q10.py' @pythonArgs 2>&1 | ForEach-Object { Emit ([string]$_) }; $rc=$LASTEXITCODE; if($null -eq $rc) { $rc=1 } } catch { $rc=1; Emit ('ERROR: '+$_.Exception.Message) } finally { $status='FAILED'; if($rc -eq 0) { $status='PASS' }; if($rc -eq 2) { $status='BLOCKED' }; if($rc -eq 130) { $status='INTERRUPTED' }; Emit ('END='+(Get-Date -Format o)+' STATUS='+$status+' EXIT='+$rc); if($log) { Emit ('BOOT_LOG='+$log) } }; exit $rc"
+354: set "rc=%errorlevel%"
+355: popd
+356: if not defined MAG_UPDATE_NO_PAUSE pause
+357: exit /b %rc%
+358: '''
+359: 
+360: 
+361: def git(args, root=ROOT):
+362:     result = subprocess.run(["git", *args], cwd=root, stdout=subprocess.PIPE,
+363:                             stderr=subprocess.PIPE, text=True, encoding="utf-8",
+364:                             errors="replace", timeout=120)
+365:     if result.returncode:
+366:         raise RuntimeError("git " + args[0] + " failed; exit=" + str(result.returncode))
+367:     return result.stdout.strip()
+368: 
+369: 
+370: def render_updater(base, target, bundle):
+371:     replacements = {
+372:         "__BASE__": repr(base),
+373:         "__TARGET__": repr(target),
+374:         "__BUNDLE_SHA256__": repr(hashlib.sha256(bundle).hexdigest()),
+375:         "__BUNDLE_SIZE__": str(len(bundle)),
+376:         "__BUNDLE_DATA__": "\n".join(textwrap.wrap(
+377:             base64.b64encode(gzip.compress(bundle, mtime=0)).decode("ascii"), 88)),
+378:     }
+379:     result = UPDATER
+380:     for key, value in replacements.items():
+381:         result = result.replace(key, value)
+382:     compile(result, "UPDATE_MAG_Q10.py", "exec")
+383:     return result.encode("utf-8")
+384: 
+385: 
+386: def build(base, output_directory):
+387:     if not re.fullmatch(r"[0-9a-f]{40}", base):
+388:         raise ValueError("The base must be a full lowercase Git SHA-1 commit ID")
+389:     if Path(git(["rev-parse", "--show-toplevel"])).resolve() != ROOT:
+390:         raise RuntimeError("Run the builder in its Git repository")
+391:     if git(["status", "--porcelain=v1", "--untracked-files=all"]):
+392:         raise RuntimeError("Commit the complete reviewed delivery before building its updater")
+393:     target = git(["rev-parse", "HEAD"])
+394:     if target == base:
+395:         raise RuntimeError("There are no committed changes after the selected base")
+396:     git(["merge-base", "--is-ancestor", base, target])
+397:     destination = (ROOT / output_directory).resolve()
+398:     if not destination.is_relative_to(ROOT / "logs"):
+399:         raise ValueError("The output directory must be within logs/")
+400:     destination.mkdir(parents=True, exist_ok=True)
+401:     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ_") + uuid.uuid4().hex[:8]
+402:     archive = destination / ("MAG_Q10_UPDATE_" + stamp + ".zip")
+403:     with tempfile.TemporaryDirectory(prefix="q10_bundle_", dir=destination) as folder:
+404:         bundle_path = Path(folder) / "update.bundle"
+405:         relative = bundle_path.relative_to(ROOT).as_posix()
+406:         git(["bundle", "create", relative, base + "..HEAD"])
+407:         git(["bundle", "verify", relative])
+408:         if git(["bundle", "list-heads", relative]) != target + " HEAD":
+409:             raise RuntimeError("Unexpected Git bundle refs")
+410:         bundle = bundle_path.read_bytes()
+411:         source = render_updater(base, target, bundle)
+412:         with zipfile.ZipFile(archive, "x", compression=zipfile.ZIP_DEFLATED,
+413:                              compresslevel=9) as output:
+414:             output.writestr("UPDATE_MAG_Q10.py", source)
+415:             output.writestr("UPDATE_MAG_Q10.cmd", CMD.replace("\n", "\r\n").encode("utf-8"))
+416:         with zipfile.ZipFile(archive) as check:
+417:             if check.testzip() is not None or set(check.namelist()) != {
+418:                 "UPDATE_MAG_Q10.py", "UPDATE_MAG_Q10.cmd"
+419:             }:
+420:                 raise RuntimeError("Generated update archive failed its integrity check")
+421:     print("BASE:", base)
+422:     print("TARGET:", target)
+423:     print("BUNDLE_SHA256:", hashlib.sha256(bundle).hexdigest())
+424:     print("ARCHIVE:", archive.relative_to(ROOT).as_posix())
+425:     print("ARCHIVE_SHA256:", hashlib.sha256(archive.read_bytes()).hexdigest())
+426:     print("NEXT: Owner extracts both files into the existing clone root and runs UPDATE_MAG_Q10.cmd")
+427:     print("NETWORK_ACTIONS: none; repository refs and commits were not changed")
+428:     return archive
+429: 
+430: 
+431: def main():
+432:     parser = argparse.ArgumentParser(description=__doc__)
+433:     parser.add_argument("--base", default=DEFAULT_BASE)
+434:     parser.add_argument("--output-directory", default="logs")
+435:     args = parser.parse_args()
+436:     try:
+437:         build(args.base, args.output_directory)
+438:     except Exception as error:
+439:         print("ERROR:", type(error).__name__ + ":", str(error), file=sys.stderr)
+440:         return 1
+441:     return 0
+442: 
+443: 
+444: if __name__ == "__main__":
+445:     sys.exit(main())
+END=2026-12-28T05:34:52+03:00 STATUS=PASS EXIT=0

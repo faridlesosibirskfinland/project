@@ -1,0 +1,28 @@
+TASK=ubuntu_owner_minimum START=2026-12-28T05:33:16+03:00 LOG=logs/ubuntu_owner_minimum_20261228_053316_ao2wE5.log
+FILE scripts/build_git_handoff.py TOP_LEVEL_FUNCTIONS [('git', 361), ('render_updater', 370), ('build', 386), ('main', 431)]
+16: import subprocess
+24: ROOT = Path(__file__).resolve().parents[1]
+49: import subprocess
+62: ALLOWED_UNTRACKED = {"UPDATE_MAG_Q10.py", "UPDATE_MAG_Q10.cmd"}
+196:                   if name and name not in ALLOWED_UNTRACKED]
+EMBEDDED 118:             raise RuntimeError("Git command failed: " + args[0]
+EMBEDDED 171:         raise Blocked("Untracked files outside the two updater files: "
+EMBEDDED 204:     if head not in (BASE, TARGET):
+EMBEDDED 217:     if dry_run:
+EMBEDDED 225:         raise Blocked("Remote main has changed since this update was prepared. "
+EMBEDDED 271:     root = Path(__file__).resolve().parent
+EMBEDDED 273:     if directory.is_symlink():
+FILE scripts/check_git_handoff.py TOP_LEVEL_FUNCTIONS [('require', 23), ('main', 28)]
+14: import subprocess
+20: ROOT = Path(__file__).resolve().parents[1]
+60:         base = git(author, "rev-parse", "HEAD")
+129:         print("PASS strict GitHub origin validation and local-only dry-run with a complete log")
+143:         print("PASS dirty working tree refused before fetch without changing the owner file")
+155:         print("PASS damaged embedded bundle refused before fetch")
+169:         print("PASS exact-target fast-forward publication and repeated NOOP")
+194:         print("PASS failed push preserved the local target; the same updater completed the retry")
+212:         print("PASS newer remote main refused without merging or overwriting it")
+MINIMAL_UBUNTU_COMMAND: python3 -I -X utf8 -B -u UPDATE_MAG_Q10.py
+REQUIRED_LOCATION: UPDATE_MAG_Q10.py in the Git clone root; archive outside clone or in ignored logs/
+NO_WINDOWS_RUNTIME_REQUIRED_BY_PYTHON_UPDATER
+END=2026-12-28T05:33:16+03:00 STATUS=PASS EXIT=0

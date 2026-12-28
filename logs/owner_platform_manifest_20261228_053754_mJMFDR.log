@@ -1,0 +1,5 @@
+TASK=owner_platform_manifest START=2026-12-28T05:37:54+03:00 LOG=logs/owner_platform_manifest_20261228_053754_mJMFDR.log
+original.json 79
+extension.json 108
+SHA256SUMS 517
+END=2026-12-28T05:37:55+03:00 STATUS=PASS EXIT=0

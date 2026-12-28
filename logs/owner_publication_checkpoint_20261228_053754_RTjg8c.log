@@ -1,0 +1,5 @@
+TASK=owner_publication_checkpoint START=2026-12-28T05:37:54+03:00 LOG=logs/owner_publication_checkpoint_20261228_053754_RTjg8c.log
+UNRELEASED_DRAFT_PRESERVED logs/ubuntu_launcher_unreleased_20261228_ae225646.patch
+PUBLICATION_RECEIPT_SAVED logs/owner_publication_receipt_20261228T023607Z.json
+NEXT: student pull and Windows field check; no new publication is needed for ab32ab4
+END=2026-12-28T05:37:54+03:00 STATUS=PASS EXIT=0

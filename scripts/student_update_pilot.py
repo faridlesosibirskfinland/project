@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 r"""Update the student's existing Windows clone, preserve its pilot, then open MAG.
 
-Standalone copy: STUDENT_UPDATE_PILOT_e210e36.py in the existing project root.
-Run with runtime\python.exe -I -X utf8 -B -u STUDENT_UPDATE_PILOT_e210e36.py.
+Standalone copy: STUDENT_UPDATE_PILOT_EASE.py in the existing project root.
+Run with runtime\python.exe -I -X utf8 -B -u STUDENT_UPDATE_PILOT_EASE.py.
 This utility never resets a queue, changes a scientific recipe, or pushes Git.
+The release is identified by its exact installed hashes and fetched origin/main;
+e210e36 is only the minimum required ancestor, not the new release identifier.
 """
 from __future__ import annotations
 
@@ -19,24 +21,62 @@ import sys
 from urllib.parse import urlsplit
 import uuid
 
-FIX_TARGET = "e210e3635c06828ebcb5e693ca56a4fba5307dc2"
+MINIMUM_BASE = "e210e3635c06828ebcb5e693ca56a4fba5307dc2"
 RUN_ID = "ae2c9d06ced84851a9ff6e7bc8e1645e"
 PLAN_SHA = "e86cb86f27ab3994618e33d48f1ebcff3ec25300488403e5149b940a2fbc25fb"
+CORE_PATH = "MAG_REAL/scripts/ranking_core.py"
+PREVIOUS_CORE_SHA = "03b85143d668df4de5529bd060d48dda4e917a22cfc2ed1314f7b27074f080ec"
+PREVIOUS_QUEUE_SHA = "02767ec90c4bda24385d7faffd1ef0055e497188e83fb91d63e499e67b9935cb"
 PINS = {
-    "scripts/pilot_queue.py": "02767ec90c4bda24385d7faffd1ef0055e497188e83fb91d63e499e67b9935cb",
+    "scripts/pilot_queue.py": "416510a766d95ed6d02edd81e0907d68418556815a233ffb81a684645bd84ca5",
     "MAG_REAL/scripts/pilot_control.py": "ed481ba51e6579744f0697aa5635861fda9820103c1b82d80841b2c1e79a5aba",
     "scripts/pilot_queue_compat.json": "9aae03985cbcc3338fd358180475fcb67aeab9ef39803adeff272363c8bd4303",
+    "scripts/pilot_code_compat.json": "aef8d21d079af004722250aeff42ef45a202b902ce55fd6661ef7d901cfd7f3d",
     "scripts/pilot_workload.py": "8b2c5dd5239e6935799b11286a5cb1da604af5b0a7fe93cb8b215106662e45c4",
-    "MAG_REAL/scripts/ranking_core.py": "03b85143d668df4de5529bd060d48dda4e917a22cfc2ed1314f7b27074f080ec",
+    "MAG_REAL/scripts/ranking_core.py": "fb38d8fa00483d1017fd47ac5667db468c78feb07c5bf89ed0e9aae87a8f597e",
     "MAG_REAL/scripts/boot.py": "026100a3fec2506d7b7fcc66a1af0ce52456802957513a99675f61f57c6ec417",
     "MAG_REAL/science/windows.json": "ea67f6b2de0eecbe78395cb973e56533d1826b36f30cced243d6add1acc1959b",
     "checked/inputs.json": "41a09fa5a83f3debf197d8bdeb55da3c73e67a8ed987d113a0885f010af3dbd2",
     "START_MAG.cmd": "99eeeb6030b9301daf2c57c0c19640782d97ba638047895a4d88fbfd662e995c",
 }
 COMPLETED = {
-    "ML1_10000_MostPopular": "b9f0149ed5d8df0d12dcbb1fe65bb03c550dcf4fd1ca2761cfbb535dd87cd6ec",
+    "ML1_1000000_BPR_MF": "c03d9b316dc8f0e3a95e0aa7847e30f3e8ae97d375ab2748dde32a44b8e27de0",
+    "ML1_1000000_EASE": "56c655d497080d130db302537442590a512f9c94734c5294f6545320a5d9078e",
+    "ML1_1000000_ItemKNN": "1ebbe154a8eb5ae4763f52b64ce3a8ec8ffa8793addd8d5bda7f7146cda48314",
+    "ML1_1000000_MostPopular": "be2ded4edaee5a139f91ff571e61a158804a03aa82031d887d995f6df3e9717e",
+    "ML1_1000000_iALS": "215c94fd92297583fa68772e79509f1638bda967eebc526a4807c856be86dae9",
+    "ML1_100000_BPR_MF": "29ee84ca76c31eba154ffd5ac50f370c66d24dc20140d2c61833a0f9ad8c99a0",
+    "ML1_100000_EASE": "c80ae460c2f84caa0d168046bdc1ce9747be7b7e89d49c7ad7796ffa81c5d819",
+    "ML1_100000_ItemKNN": "005543424a3770fbd3894deb53f7edc2f9c15598ca83193df344d37eaa69170f",
+    "ML1_100000_MostPopular": "1111384880619cdaa9cd64e2b095db1c39af59d75d3880159021bb3dd5f89812",
+    "ML1_100000_iALS": "4d21d307dcd111996f11b004db5a1cf474e8b3a546b688f94774ed1a383ebe14",
+    "ML1_10000_BPR_MF": "801b5eca12500b0c11f014a4f496ec0a7e2e55b04fd8e5151314c66de1b1413b",
+    "ML1_10000_EASE": "c8299522593d551edd0b97638b61c15a4626a0c81ac12f62e1b0daaca738243d",
     "ML1_10000_ItemKNN": "bf59cea9d6ca0cacc82fd111e563afc07e336d8ccdd94c99f309fbd15209de9f",
+    "ML1_10000_MostPopular": "b9f0149ed5d8df0d12dcbb1fe65bb03c550dcf4fd1ca2761cfbb535dd87cd6ec",
     "ML1_10000_iALS": "b23740a8e92cb301be953f926081e6ce0966b792413c8b37021f05395f61251b",
+    "ML1_500000_BPR_MF": "d35ac47fc8f7da08c81d5c12436b1d05bab4078730ae711401b6b7565ab9d61c",
+    "ML1_500000_EASE": "47b7c919cc13c9244ca5f3feb09df4c853a295f6fc02d89d2b74e611e963c1d1",
+    "ML1_500000_ItemKNN": "59c5abb26c4cbf20307160a34e1a1f3b94796ccc8631653d3ee4c72770c6d650",
+    "ML1_500000_MostPopular": "8fb0b4dfa3e3b47fe92f7ad20d2894d417b3d2e929925cf1e3cb7710ff4e015a",
+    "ML1_500000_iALS": "88433cdd3fb86aa6c32360b5e830506f5ebe46202788e3c99de89fd975a8508e",
+    "ML20_1000000_BPR_MF": "fde98eb173272dd79863bbe4c41c12325382f56d46873f6c8135abb10e4869aa",
+    "ML20_1000000_ItemKNN": "51ddb4ada81cbf815050cbc0ca3ebc7ae8fbd4328f7f8ebe834b4e162491ec81",
+    "ML20_1000000_MostPopular": "ff3b74e69c471f3effb3c33706269044e7ec91dc1043bf7588f5bbc7aef4076e",
+    "ML20_1000000_iALS": "1a09e6950d70f193b6383dbad72c625e0ff578de3b48606f09b54adf5383dcb7",
+    "ML20_100000_BPR_MF": "01d4356d77282c8530074ea7ecab00725e7ec823a704a363c5802e0320329409",
+    "ML20_100000_ItemKNN": "1b1d8bb407f1209cc28d46ecbbb0257d67d87662d9a2aeb9eabd3673352f9bd0",
+    "ML20_100000_MostPopular": "54665afd3a6a20f94cf39e7a6b31c14984fb25a1986691e5220e2c68d9464f98",
+    "ML20_100000_iALS": "bd4097c88e31e9cbacc3e83c8507e3f9a4f951c6c9d3777a8252936d8d13a5c8",
+    "ML20_10000_BPR_MF": "6e4b02bd1b686de6f9f36c680c1af76d6fbcdaaf04755e000bd0604b093c8429",
+    "ML20_10000_EASE": "23cbbc6c7f1394810c0b3b72831d36424d8e01a063c1f6f174ad7a0426f2a966",
+    "ML20_10000_ItemKNN": "0b187eddc14aa3cde26453b41005a4ae9fce5bb5d3d6fa91655160651e140634",
+    "ML20_10000_MostPopular": "cab4a6e9c647f00a270173c5b17f81663baf2040e80497ba5e0a08c10ee9428c",
+    "ML20_10000_iALS": "a8d29716ab5684a0cf88dcf3ae4f8a0f16a5a7fffbad3716c745332795944f9a",
+    "ML20_500000_BPR_MF": "3264bf0f6207836302dbc026bbd09f71c3ef66f27154e95046a45e9efcc6d12a",
+    "ML20_500000_ItemKNN": "fe738081cc700ebf571b3f22edf1ec46669bd3c7edc0e8d751f33c5d0ea3e286",
+    "ML20_500000_MostPopular": "2395eb33beff73be9b415ae94dc7c26002a111058bd4e4abb10c6ac7ba1df70a",
+    "ML20_500000_iALS": "2fedaba915056a651abb3229d8cfbf58e3c0b961eb78f14cbd20da7457bd7e55",
 }
 
 
@@ -160,7 +200,11 @@ def saved_state(root):
             need(path.is_relative_to(root), "PLAN_INPUT_OUTSIDE_PROJECT")
             if path not in inputs:
                 inputs[path] = file_sha(path)
-            need(inputs[path] == pin["sha256"], "PLAN_INPUT_CHANGED: " + path.relative_to(root).as_posix())
+            relative = path.relative_to(root).as_posix()
+            reviewed_core_transition = (relative == CORE_PATH
+                and pin["sha256"] == PREVIOUS_CORE_SHA and inputs[path] == PINS[CORE_PATH])
+            need(inputs[path] == pin["sha256"] or reviewed_core_transition,
+                 "PLAN_INPUT_CHANGED: " + relative)
     envelope = json.loads(index.read_text(encoding="utf-8"))
     body = envelope["body"]
     need(envelope["sha256"] == digest(body) and body["id"] == RUN_ID
@@ -196,7 +240,7 @@ def saved_state(root):
             need(result.get("job_id") == value["job_id"] and result.get("status") == "COMPLETE",
                  "SAVED_RESULT_BINDING_CHANGED")
             complete[value["job_id"]] = sha
-    need(all(complete.get(job) == sha for job, sha in COMPLETED.items()), "THREE_CONFIRMED_RESULTS_NOT_FOUND")
+    need(all(complete.get(job) == sha for job, sha in COMPLETED.items()), "CONFIRMED_37_RESULTS_NOT_FOUND")
     return snapshot, len(complete)
 
 
@@ -204,7 +248,12 @@ def verify_installed(root):
     for relative, expected in PINS.items():
         need(file_sha(root / relative) == expected, "INSTALLED_VERSION_MISMATCH: " + relative)
     compatibility = json.loads((root / "scripts/pilot_queue_compat.json").read_text(encoding="utf-8"))
-    need(compatibility["to"] == PINS["scripts/pilot_queue.py"], "QUEUE_COMPATIBILITY_MISMATCH")
+    need(compatibility["to"] == PREVIOUS_QUEUE_SHA, "LEGACY_QUEUE_COMPATIBILITY_MISMATCH")
+    code_compatibility = json.loads((root / "scripts/pilot_code_compat.json").read_text(encoding="utf-8"))
+    expected = dict(schema=1, purpose="EASE_CONTIGUOUS_LAYOUT_FIX",
+        from_queue_sha256=PREVIOUS_QUEUE_SHA, to_queue_sha256=PINS["scripts/pilot_queue.py"],
+        input_change=dict(path=CORE_PATH, from_sha256=PREVIOUS_CORE_SHA, to_sha256=PINS[CORE_PATH]))
+    need(code_compatibility == expected, "EASE_CODE_COMPATIBILITY_MISMATCH")
 
 
 def launch_mag(root):
@@ -242,7 +291,7 @@ def update_and_open(root, emit, receipt):
     git.call("fetch", "--no-tags", "origin", "refs/heads/main", visible=True)
     remote, _ = git.call("rev-parse", "FETCH_HEAD^{commit}")
     need(re.fullmatch(r"[0-9a-f]{40}", remote), "INVALID_REMOTE_HEAD")
-    git.call("merge-base", "--is-ancestor", FIX_TARGET, remote)
+    git.call("merge-base", "--is-ancestor", MINIMUM_BASE, remote)
     git.call("merge-base", "--is-ancestor", receipt["local_head_before"], remote)
     require_closed(root)
     need(saved_state(root)[0] == before, "SAVED_STATE_CHANGED_DURING_UPDATE")
@@ -264,7 +313,8 @@ def update_and_open(root, emit, receipt):
     emit("VERIFIED_QUEUE_SHA256: " + PINS["scripts/pilot_queue.py"])
     launch_mag(root)
     receipt["start_mag_launch_requested"] = True
-    emit("START_MAG_LAUNCH_REQUESTED: select 1.5 hours, 1 part, Continue in the existing plan")
+    emit("START_MAG_LAUNCH_REQUESTED: select 3 hours, 1 part, Continue in the existing plan")
+    emit("NEXT_ACTION: after the part stops, use Download logs ZIP and send the archive to the owner")
 
 
 def main():
@@ -275,9 +325,10 @@ def main():
     logs.mkdir(exist_ok=True)
     stem = "student_update_" + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ_") + uuid.uuid4().hex[:8]
     log_path, receipt_path = logs / (stem + ".log"), logs / (stem + ".json")
-    receipt = dict(purpose="Update the exact Windows pilot clone and preserve completed results",
-        start_utc=now(), fix_target=FIX_TARGET, status="BLOCKED", exit=2,
-        native_fix_acceptance="PENDING", network_writes="none")
+    receipt = dict(purpose="Install the reviewed EASE fix in the existing Windows clone and preserve 37 confirmed results",
+        start_utc=now(), minimum_release_base=MINIMUM_BASE, status="BLOCKED", exit=2,
+        release_verification="fetched origin/main plus exact installed file hashes",
+        native_ease_fix_acceptance="PENDING", network_writes="none")
     with log_path.open("x", encoding="utf-8", newline="\n") as log:
         def emit(text):
             log.write(str(text) + "\n")
@@ -289,6 +340,7 @@ def main():
         emit("PURPOSE: " + receipt["purpose"])
         emit("START_UTC: " + receipt["start_utc"])
         emit("PROJECT_ROOT: " + str(root))
+        emit("MINIMUM_RELEASE_BASE: " + MINIMUM_BASE)
         try:
             need(os.name == "nt" and sys.version_info >= (3, 11), "WINDOWS_PYTHON_3_11_OR_NEWER_REQUIRED")
             update_and_open(root, emit, receipt)

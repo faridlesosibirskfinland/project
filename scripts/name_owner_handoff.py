@@ -17,6 +17,7 @@ PAYLOAD_FIELDS = {"BASE", "TARGET", "BUNDLE_SHA256", "BUNDLE_SIZE", "BUNDLE_DATA
 # No wildcard exemption is made for unrelated scripts or archives.
 PREVIOUS_OWNER_ARTIFACTS = {
     "UPDATE_MAG_STUDY_c0e3969.py",
+    "UPDATE_MAG_STUDY_e210e36.py",
     "MAG_STUDY_UPDATE_c0e3969.zip",
     "MAG_STUDY_UPDATE_20261228T032749Z_e0052c62.zip",
 }

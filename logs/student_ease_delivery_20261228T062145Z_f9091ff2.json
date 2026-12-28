@@ -1,0 +1,34 @@
+{
+  "purpose": "Read-only verification of the Windows EASE updater delivery",
+  "start_utc": "2026-12-28T06:21:45.956949+00:00",
+  "finish_utc": "2026-12-28T06:21:45.980349+00:00",
+  "source": "scripts/student_update_pilot.py",
+  "delivery": "delivery_EASE_PILOT/STUDENT_UPDATE_PILOT_EASE.py",
+  "helper_sha256": "b4787267499fc3c19ab5cb8583aa6de341309583cc7144aca57d78877ad24455",
+  "helper_bytes": 20461,
+  "audit_sha256": "4047c858ee2893e407ad39bab72f90f854ce76971e4082c019ab1fb5e090728a",
+  "original_archive_sha256": "afb2cb06a8a92619a0d64c1a617d5dea68e19cea30a7c8b22871afa03dc490cc",
+  "plan_sha256": "e86cb86f27ab3994618e33d48f1ebcff3ec25300488403e5149b940a2fbc25fb",
+  "minimum_release_base": "e210e3635c06828ebcb5e693ca56a4fba5307dc2",
+  "verified_pins": {
+    "scripts/pilot_queue.py": "416510a766d95ed6d02edd81e0907d68418556815a233ffb81a684645bd84ca5",
+    "MAG_REAL/scripts/pilot_control.py": "ed481ba51e6579744f0697aa5635861fda9820103c1b82d80841b2c1e79a5aba",
+    "scripts/pilot_queue_compat.json": "9aae03985cbcc3338fd358180475fcb67aeab9ef39803adeff272363c8bd4303",
+    "scripts/pilot_code_compat.json": "aef8d21d079af004722250aeff42ef45a202b902ce55fd6661ef7d901cfd7f3d",
+    "scripts/pilot_workload.py": "8b2c5dd5239e6935799b11286a5cb1da604af5b0a7fe93cb8b215106662e45c4",
+    "MAG_REAL/scripts/ranking_core.py": "fb38d8fa00483d1017fd47ac5667db468c78feb07c5bf89ed0e9aae87a8f597e",
+    "MAG_REAL/scripts/boot.py": "026100a3fec2506d7b7fcc66a1af0ce52456802957513a99675f61f57c6ec417",
+    "MAG_REAL/science/windows.json": "ea67f6b2de0eecbe78395cb973e56533d1826b36f30cced243d6add1acc1959b",
+    "checked/inputs.json": "41a09fa5a83f3debf197d8bdeb55da3c73e67a8ed987d113a0885f010af3dbd2",
+    "START_MAG.cmd": "99eeeb6030b9301daf2c57c0c19640782d97ba638047895a4d88fbfd662e995c"
+  },
+  "confirmed_results": 37,
+  "code_transition": {
+    "path": "MAG_REAL/scripts/ranking_core.py",
+    "from_sha256": "03b85143d668df4de5529bd060d48dda4e917a22cfc2ed1314f7b27074f080ec",
+    "to_sha256": "fb38d8fa00483d1017fd47ac5667db468c78feb07c5bf89ed0e9aae87a8f597e"
+  },
+  "native_ease_continuation": "PENDING",
+  "status": "PASS_DELIVERY_BINDINGS",
+  "exit": 0
+}

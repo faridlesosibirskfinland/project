@@ -1,0 +1,29 @@
+TASK=owner_ease_legacy_entry START=2026-12-28T09:16:21+03:00 LOG=logs/owner_ease_legacy_entry_20261228_091621_K4IyIf.log
+ENTRY: /workspace/scratch/506e1841ab37/project/logs/owner_template_o1od7ld5/UPDATE_MAG_STUDY_0676604.py
+BASE: e210e3635c06828ebcb5e693ca56a4fba5307dc2
+TARGET: 0676604577f34a05f92beaaf853fcefb753f497b
+PAYLOAD_SHA256: 5b0b68f12fa29df343cd3423e5f13c5fe64a3bbf5c433411b29f73f1c4ec91ad
+ENTRY_SHA256: 55d1c50d96419c315635c3300539c4c4daa30289d1d060a3322d93a090c1af79
+SOURCE_UNCHANGED: True
+PUBLICATION_ACTIONS: none
+PASS: source target mismatch produces no delivery artifact
+PURPOSE: Owner publication of STUDY 0676604 to GitHub
+UPDATER_FILE: UPDATE_MAG_STUDY_0676604.py
+START_UTC: 2026-12-28T06:16:22+00:00
+LOG: logs/github_update_20261228T061622Z_3babe44b.log
+LOCAL_HEAD: e210e3635c06828ebcb5e693ca56a4fba5307dc2
+PREPARED_BASE: e210e3635c06828ebcb5e693ca56a4fba5307dc2
+PREPARED_TARGET: 0676604577f34a05f92beaaf853fcefb753f497b
+PAYLOAD_SHA256: 5b0b68f12fa29df343cd3423e5f13c5fe64a3bbf5c433411b29f73f1c4ec91ad
+DRY_RUN: local checks passed; remote state is not checked; no fetch, merge, or push was performed
+FINISH_UTC: 2026-12-28T06:16:22+00:00
+STATUS: DRY_RUN EXIT: 0
+SEND_LOG: logs/github_update_20261228T061622Z_3babe44b.log
+PASS: unique entry accepted beside exact Q10/STUDY c0/e210 legacy files and ZIPs; all files and HEAD preserved
+PASS: unrelated untracked work is named in the log, refused and preserved
+PASS: a different target-named updater is refused; no wildcard script exemption
+PASS: a symlink with an approved archive name is refused without network or refs changes
+ENTRY_SHA256: 55d1c50d96419c315635c3300539c4c4daa30289d1d060a3322d93a090c1af79
+STATUS: PASS_NAMED_OWNER_ENTRY; NETWORK_ACTIONS: none
+SCOPE: current updater template only; inert payload; final bundle still requires delivery verification
+END=2026-12-28T09:16:23+03:00 STATUS=PASS EXIT=0

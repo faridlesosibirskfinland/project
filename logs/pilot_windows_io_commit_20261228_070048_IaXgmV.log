@@ -1,0 +1,13 @@
+TASK=pilot_windows_io_commit START=2026-12-28T07:00:48+03:00 LOG=logs/pilot_windows_io_commit_20261228_070048_IaXgmV.log
+[work/q10-windows-handoff 9ea61c6] Repair Windows pilot progress I/O and resume preserved results across the exact queue update
+ 12 files changed, 714 insertions(+), 9 deletions(-)
+ create mode 100644 logs/capture_pilot_io_review_20261228_a32c0cfe.py
+ create mode 100644 logs/pilot_controller_windows_io_20261228_065737_VRZafv.log
+ create mode 100644 logs/pilot_io_independent_review_20261228T035929Z_95a875d6.json
+ create mode 100644 logs/pilot_io_independent_review_20261228_065929_VMKDiU.log
+ create mode 100644 logs/pilot_queue_io_regression_20261228_065729_euG4EB.log
+ create mode 100644 logs/pilot_queue_io_reviewfix_20261228_065831_mSVV5O.log
+ create mode 100644 logs/pilot_windows_io_fix_20261228_065719_syoGyA.log
+ create mode 100644 scripts/check_pilot_windows_io.py
+ create mode 100644 scripts/pilot_queue_compat.json
+END=2026-12-28T07:00:48+03:00 STATUS=PASS EXIT=0

@@ -1,0 +1,5 @@
+TASK=owner_handoff_compat_commit START=2026-12-28T07:00:42+03:00 LOG=logs/owner_handoff_compat_commit_20261228_070042_Po0NyH.log
+[work/q10-windows-handoff 7d52c2c] Allow known owner handoff artifacts and identify unrelated untracked files
+ 4 files changed, 126 insertions(+), 14 deletions(-)
+ create mode 100644 logs/owner_handoff_legacy_controls_20261228_065732_AuuIqa.log
+END=2026-12-28T07:00:42+03:00 STATUS=PASS EXIT=0

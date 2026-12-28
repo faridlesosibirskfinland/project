@@ -76,7 +76,7 @@
   "scripts/online_ddpg.py": "742b7f02b9126540f6cb7b4dec25cf6d1b325f188ff8de2dfb4cf98cee06b647",
   "scripts/original.json": "1b0e725347f73189c9e2a855b7a832f3167bc6e3d9e594377510e5ec7ed792c7",
   "scripts/outcome_core.py": "8be814065e8c8658e63bd8eb5c5a7feb7ab8c0f312bad91af04b9828c5674275",
-  "scripts/pilot_control.py": "77e4e8ddda25ac696fb0d1d3de303679591c25dfc38e58158703813f3bcd1882",
+  "scripts/pilot_control.py": "ed481ba51e6579744f0697aa5635861fda9820103c1b82d80841b2c1e79a5aba",
   "scripts/playlist_core.py": "1f6bb21bab897f9726bd68dfd58205f3209eb875adcd037f87307397e8150f12",
   "scripts/policy_core.py": "9f7956c6ba3a39f7673c2b1d8b948aaafef5cf273a1ce2d932062d014f17d890",
   "scripts/prefix_core.py": "e9869df9e2034832a3ea3e43da73d123abe5a06e1c154deaedca1dbd0f47a604",

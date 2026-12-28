@@ -1,0 +1,5 @@
+TASK=owner_study_publication_record START=2026-12-28T06:48:29+03:00 LOG=logs/owner_study_publication_record_20261228_064829_aWKuCV.log
+original.json 79
+extension.json 114
+SHA256SUMS 544
+END=2026-12-28T06:48:30+03:00 STATUS=PASS EXIT=0

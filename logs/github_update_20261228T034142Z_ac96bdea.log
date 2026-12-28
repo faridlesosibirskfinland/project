@@ -1,0 +1,8 @@
+PURPOSE: Owner publication of STUDY c0e3969 to GitHub
+UPDATER_FILE: UPDATE_MAG_STUDY_c0e3969.py
+START_UTC: 2026-12-28T03:41:42+00:00
+LOG: logs/github_update_20261228T034142Z_ac96bdea.log
+ERROR: Untracked files outside the approved updater files: 5. Keep the downloaded ZIP outside the repository.
+FINISH_UTC: 2026-12-28T03:41:42+00:00
+STATUS: BLOCKED EXIT: 2
+SEND_LOG: logs/github_update_20261228T034142Z_ac96bdea.log

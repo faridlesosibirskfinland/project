@@ -1,0 +1,5 @@
+TASK=r01_graph_review_delta START=2026-12-28T10:32:29+03:00 LOG=logs/r01_graph_review_delta_20261228_103229_a8jGGs.log
+GRAPH_DELTA: logs/r01_graph_review_delta_20261228T073229Z_3106d1ef.json
+NEURAL_RUNTIME_METADATA: independent=2.3.5/1.17.0; author=2.2.6/1.15.3; torch=2.8.0+cpu
+STATUS: TARGETED_PASS
+END=2026-12-28T10:32:29+03:00 STATUS=PASS EXIT=0

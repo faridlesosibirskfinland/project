@@ -1,0 +1,14 @@
+TASK=r01_neural_independent_review START=2026-12-28T10:29:24+03:00 LOG=logs/r01_neural_independent_review_20261228_102924_Mp7ukh.log
+Traceback (most recent call last):
+  File "/workspace/scratch/506e1841ab37/project/logs/review_r01_neural_20261228_c9b46da1.py", line 90, in <module>
+    finite_close(model(VALUES)[0], model(VALUES)[0])
+  File "/workspace/scratch/506e1841ab37/project/logs/review_r01_neural_20261228_c9b46da1.py", line 30, in finite_close
+    np.testing.assert_allclose(actual, expected, rtol=2e-13, atol=2e-14)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy/testing/_private/utils.py", line 1709, in assert_allclose
+    actual, desired = np.asanyarray(actual), np.asanyarray(desired)
+                                             ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/506e1841ab37/f04_neural_torch28_cpu/torch/_tensor.py", line 1226, in __array__
+    return self.numpy()
+           ^^^^^^^^^^^^
+RuntimeError: Can't call numpy() on Tensor that requires grad. Use tensor.detach().numpy() instead.
+END=2026-12-28T10:29:26+03:00 STATUS=FAILED EXIT=1

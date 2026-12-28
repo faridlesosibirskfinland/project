@@ -1,0 +1,11 @@
+TASK=r01_neural_independent_review START=2026-12-28T10:29:30+03:00 LOG=logs/r01_neural_independent_review_20261228_102930_OoReC0.log
+PURPOSE: independent neural formulas and registry review on fixed synthetic matrices
+TORCH: 2.8.0+cpu
+PASS: DAE_all_hidden_tanh_and_multinomial_NLL_with_weight_L2
+PASS: VAE_diagonal_Gaussian_KL_annealing_and_posterior_mean_inference
+PASS: LightGCN_symmetric_degree_normalization_weighted_layers_BPR_initial_embedding_L2
+PASS: negative_sampler_exact_uniform_rank_bijection_75_cases
+PASS: registry_source_file_contract
+SOURCE_SHA256: 7a2924e0cb93ad909fcc663fa9b8a533dc9fa124dfea6e8dda68cb02ea840db5
+SCIENTIFIC_QUALIFICATION: NOT_GRANTED
+END=2026-12-28T10:29:33+03:00 STATUS=PASS EXIT=0

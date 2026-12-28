@@ -1,0 +1,14 @@
+TASK=r01_graph_adapters START=2026-12-28T10:24:45+03:00 LOG=logs/r01_graph_adapters_20261228_102445_kI0gCF.log
+test_asymmetric_source_orientation_and_neighbor_ties (__main__.GraphAdapters.test_asymmetric_source_orientation_and_neighbor_ties) ... ok
+test_bm25_weighted_cosine_cancellation_and_nonidentity_to_implicit (__main__.GraphAdapters.test_bm25_weighted_cosine_cancellation_and_nonidentity_to_implicit) ... ok
+test_explicit_parameters_and_strict_inputs (__main__.GraphAdapters.test_explicit_parameters_and_strict_inputs) ... ok
+test_full_catalog_sparse_execution_immutable_input_and_scores (__main__.GraphAdapters.test_full_catalog_sparse_execution_immutable_input_and_scores) ... ok
+test_memory_preflight_retained_growth_and_stop (__main__.GraphAdapters.test_memory_preflight_retained_growth_and_stop) ... ok
+test_registered_legacy_reduction_and_block_seed_invariance (__main__.GraphAdapters.test_registered_legacy_reduction_and_block_seed_invariance) ... ok
+test_walks_hand_rational_values_path_oracle_and_beta_zero (__main__.GraphAdapters.test_walks_hand_rational_values_path_oracle_and_beta_zero) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.186s
+
+OK
+END=2026-12-28T10:24:47+03:00 STATUS=PASS EXIT=0

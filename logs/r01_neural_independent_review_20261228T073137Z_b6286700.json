@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "purpose": "Independent review of R01 neural adapter implementation",
+  "created_utc": "2026-12-28T07:31:37.027941+00:00",
+  "reviewer": "pilot_code_compat_design",
+  "author": "ease_latency_review",
+  "status": "PASS_COMPONENT_ONLY",
+  "source": "MAG_REAL/scripts/r01_neural_adapters.py",
+  "source_sha256": "7a2924e0cb93ad909fcc663fa9b8a533dc9fa124dfea6e8dda68cb02ea840db5",
+  "findings": [
+    {
+      "code": "REGISTRY_SOURCE_BASENAME",
+      "severity": "blocking",
+      "status": "FIXED",
+      "message": "SOURCE_FILES originally contained a project-relative directory; corrected to the basename required by the static registry."
+    }
+  ],
+  "outstanding_blocking_findings": [],
+  "independent_checks": {
+    "log": "logs/r01_neural_independent_review_20261228_102930_OoReC0.log",
+    "groups": 5,
+    "negative_sampler_mapping_cases": 75,
+    "script": "logs/review_r01_neural_20261228_c9b46da1.py",
+    "scope": [
+      "DAE tanh on every hidden layer, multinomial NLL, weight L2; deliberate missing-bottleneck counterexample",
+      "VAE diagonal Gaussian KL, annealing, posterior-mean decoding; fixed manual weights",
+      "LightGCN degree-normalized graph, explicit layer combination, BPR, L2 on initial embeddings",
+      "Uniform-unobserved complement rank mapping, exhaustive nonempty proper subsets of five items",
+      "Runtime registry source-file basename contract"
+    ],
+    "runtime": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "torch": "2.8.0+cpu"
+    }
+  },
+  "author_checks_read_not_repeated": {
+    "log": "logs/r01_neural_adapters_20261228_102920_rKqh87.log",
+    "groups": 9,
+    "scope": [
+      "Gradient finite differences",
+      "Three actual training/restart paths, bitwise recovery after interruption",
+      "RNG/thread isolation",
+      "Cold catalog columns",
+      "All 181 fixture rows",
+      "Memory guard before model allocation",
+      "Bounded dense autoencoder batches and sparse LightGCN training",
+      "Lazy Torch metadata import"
+    ],
+    "runtime": {
+      "numpy": "2.2.6",
+      "scipy": "1.15.3",
+      "torch": "2.8.0+cpu"
+    }
+  },
+  "negative_evidence": [
+    {
+      "log": "logs/r01_neural_independent_review_20261228_102924_Mp7ukh.log",
+      "reason": "Reviewer comparator omitted detach() for expected Tensor; fixed in the review harness only, production unchanged."
+    }
+  ],
+  "boundaries": [
+    "No full-dataset or natural Windows run",
+    "No GPU or cross-platform determinism claim",
+    "No scientific qualification or gate change",
+    "Deterministic full fit restart is not model/optimizer checkpointing",
+    "max_bytes is array estimation rather than an OS RSS limit"
+  ],
+  "checks_sha256": {
+    "logs/r01_neural_independent_review_20261228_102930_OoReC0.log": "5cd13d5e19a023491f59f6b87c6a4f0077d1107dde5b780dff0a2e4c3f2c9f02",
+    "logs/r01_neural_adapters_20261228_102920_rKqh87.log": "dc8a57f5cd1e4a1e6e82cab1232e3f7e8bf50f03dc92c3b9eb25263596d6020a"
+  }
+}

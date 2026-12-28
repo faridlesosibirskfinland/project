@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "purpose": "R01 graph CSR adapters; engineering evidence only",
+  "created_utc": "2026-12-28T07:26:05.777414+00:00",
+  "status": "COMPONENT_CHECKS_PASS_SCIENTIFIC_PENDING",
+  "scientific_qualification_granted": false,
+  "sources": {
+    "asymmetric_cosine": "https://www.math.unipd.it/~aiolli/PAPERS/MSD_final.pdf",
+    "p3_rp3": "https://arxiv.org/pdf/1907.06902",
+    "rp3_original": "https://doi.org/10.1145/2792838.2800180",
+    "author_bm25_code": "https://github.com/benfred/implicit/blob/main/implicit/nearest_neighbours.py"
+  },
+  "sha256": {
+    "MAG_REAL/scripts/r01_graph_adapters.py": "7eef0f07f0211bb4981f2472c4eecbcdf0a05edbcf7348845379c35d69def171",
+    "scripts/check_r01_graph_adapters.py": "26b0d717cab7de16ea1325a5eb5259b1d88e85f299a3509f619b850e187dbe55",
+    "MAG_REAL/scripts/graph_core.py": "68c74af11912b76fb2e07367d3f80b43d1added91bff52b76e5282fde8736675",
+    "scripts/verify_equations.py": "1f2535bdbb7f11f2131ab6056e20257a3f5e1b3757c8b5c490eb2630a0780b78"
+  },
+  "checks_log": "logs/r01_graph_adapters_20261228_102445_kI0gCF.log",
+  "check_groups": 7,
+  "variants": {
+    "P3α": "All nonzero two-hop item weights; alpha on both transitions; zero diagonal; X@W; no pruning or similarity normalization.",
+    "RP3β": "P3α weights divided by recipient item degree**beta; beta=0 equals P3α.",
+    "AsymKNN": "Cooccurrence/(source_degree**alpha * target_degree**(1-alpha)); source-row top-k; X@W.",
+    "ItemKNN-BM25": "Registered smoothed IDF log((m+1)/(user_degree+0.5)); BM25 binary TF; item-row cosine; source-row top-k; X@W."
+  },
+  "limitations": [
+    "BM25 k1/b cancel mathematically for binary input after row cosine.",
+    "alpha=0 for P3/RP3 is rejected: legacy dense 0**0 has no approved sparse convention.",
+    "No scientific grids, isolation, qualification, corpus runs or Windows acceptance provided by these component checks.",
+    "max_bytes is array preflight budgeting, not an operating-system memory limit.",
+    "Cooperative stop checks surround sparse multiplication; one native SciPy call is not interruptible."
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "purpose": "primary source read-only snapshots",
+  "execute_downloaded_code": false,
+  "sources": [
+    {
+      "repo": "MaurizioFD/RecSys2019_DeepLearning_Evaluation",
+      "commit": "0fb6b7f5c396f8525316ed66cf9c9fdb03a5fa9b",
+      "source_path": "GraphBased/P3alphaRecommender.py",
+      "url": "https://raw.githubusercontent.com/MaurizioFD/RecSys2019_DeepLearning_Evaluation/0fb6b7f5c396f8525316ed66cf9c9fdb03a5fa9b/GraphBased/P3alphaRecommender.py",
+      "local": "/workspace/scratch/506e1841ab37/r01_graph_primary_20261228T073006Z_75943c0e/MaurizioFD_RecSys2019_DeepLearning_Evaluation_GraphBased_P3alphaRecommender.py",
+      "bytes": 5345,
+      "sha256": "c7678626710525dffb214f6d41f163c11d1e932ab8f3fccfa467e633380dd68b"
+    },
+    {
+      "repo": "MaurizioFD/RecSys2019_DeepLearning_Evaluation",
+      "commit": "0fb6b7f5c396f8525316ed66cf9c9fdb03a5fa9b",
+      "source_path": "GraphBased/RP3betaRecommender.py",
+      "url": "https://raw.githubusercontent.com/MaurizioFD/RecSys2019_DeepLearning_Evaluation/0fb6b7f5c396f8525316ed66cf9c9fdb03a5fa9b/GraphBased/RP3betaRecommender.py",
+      "local": "/workspace/scratch/506e1841ab37/r01_graph_primary_20261228T073006Z_75943c0e/MaurizioFD_RecSys2019_DeepLearning_Evaluation_GraphBased_RP3betaRecommender.py",
+      "bytes": 5805,
+      "sha256": "f265010c55e78519b75a9bd7ad65e2a0a6f2ade4b5969516640bbce7ab3d42dc"
+    },
+    {
+      "repo": "benfred/implicit",
+      "commit": "8a95dbe24ca675a6edd86aafb3b4cd5ae7287edf",
+      "source_path": "implicit/nearest_neighbours.py",
+      "url": "https://raw.githubusercontent.com/benfred/implicit/8a95dbe24ca675a6edd86aafb3b4cd5ae7287edf/implicit/nearest_neighbours.py",
+      "local": "/workspace/scratch/506e1841ab37/r01_graph_primary_20261228T073006Z_75943c0e/benfred_implicit_implicit_nearest_neighbours.py",
+      "bytes": 8870,
+      "sha256": "b03c51f54755cf632a1667bd89f173660938d1dbb83b96db4aa939aa61da6dac"
+    }
+  ]
+}

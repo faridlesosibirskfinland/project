@@ -1,0 +1,8 @@
+TASK=r01_graph_precision_fix START=2026-12-28T10:32:10+03:00 LOG=logs/r01_graph_precision_fix_20261228_103210_pIYq5W.log
+test_explicit_parameters_and_strict_inputs (__main__.GraphAdapters.test_explicit_parameters_and_strict_inputs) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.003s
+
+OK
+END=2026-12-28T10:32:11+03:00 STATUS=PASS EXIT=0

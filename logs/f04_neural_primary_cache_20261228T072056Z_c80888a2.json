@@ -1,0 +1,26 @@
+{
+  "purpose": "Primary implementation read-only cache outside the shipped repository",
+  "files": [
+    {
+      "path": "/workspace/scratch/506e1841ab37/f04_neural_primary_20261228T071946Z_ac91fb8f/dawenl_vae_cf_LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "bytes": 11357
+    },
+    {
+      "path": "/workspace/scratch/506e1841ab37/f04_neural_primary_20261228T071946Z_ac91fb8f/dawenl_vae_cf_VAE_ML20M_WWW2018.ipynb",
+      "sha256": "8423ae39c88d57216efefb84594dd03d5db9c6feb4b364710a21e0e10df932d8",
+      "bytes": 100414
+    },
+    {
+      "path": "/workspace/scratch/506e1841ab37/f04_neural_primary_20261228T071946Z_ac91fb8f/gusye1234_LightGCN-PyTorch_code_model.py",
+      "sha256": "987351a5071065cddc4acda8fdaeda127a5e180a8716cf63132bf76c34dde32e",
+      "bytes": 8339
+    },
+    {
+      "path": "/workspace/scratch/506e1841ab37/f04_neural_primary_20261228T071946Z_ac91fb8f/gusye1234_LightGCN-PyTorch_code_utils.py",
+      "sha256": "829e31d7ad3d5d0654524d7b8d23cea11950d5e4cde5517f8ef9c91d149101a8",
+      "bytes": 8395
+    }
+  ],
+  "note": "Original source-fetch log preserves exact URLs and commit hashes; LightGCN root LICENSE returned HTTP404. No external implementation code will be copied into production."
+}

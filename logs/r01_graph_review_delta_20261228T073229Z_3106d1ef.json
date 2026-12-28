@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "purpose": "Graph adapter independent-review correction",
+  "source": "MAG_REAL/scripts/r01_graph_adapters.py",
+  "source_sha256": "28f275fc8163a82b70aadec22a72035db5f03c6b1afbd602c9329836cd130025",
+  "check": "scripts/check_r01_graph_adapters.py",
+  "check_sha256": "3564d7e5529b59f9c25fd9c5eb64da405e311860cfd382c71048dcb7d4edfaef",
+  "previous_source_sha256": "7eef0f07f0211bb4981f2472c4eecbcdf0a05edbcf7348845379c35d69def171",
+  "finding": "Validate exact binary values before narrowing float128 to float64",
+  "finding_log": "logs/graph_precision_review_20261228_103142_DJmty4.log",
+  "targeted_pass_log": "logs/r01_graph_precision_fix_20261228_103210_pIYq5W.log",
+  "unchanged_behavior_log": "logs/r01_graph_adapters_20261228_102445_kI0gCF.log",
+  "scientific_qualification_granted": false,
+  "status": "FIXED_TARGETED_PASS_INDEPENDENT_DELTA_PENDING"
+}

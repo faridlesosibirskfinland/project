@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "purpose": "Independent read-only review of four full R01 graph adapters",
+  "source": "MAG_REAL/scripts/r01_graph_adapters.py",
+  "source_sha256": "28f275fc8163a82b70aadec22a72035db5f03c6b1afbd602c9329836cd130025",
+  "controls": "scripts/check_r01_graph_adapters.py",
+  "controls_sha256": "3564d7e5529b59f9c25fd9c5eb64da405e311860cfd382c71048dcb7d4edfaef",
+  "verdict": "PASS_WITH_RECORDED_VARIANT_LIMITS",
+  "remaining_blocking_findings": [],
+  "reviewed": [
+    "P3/RP3 receiver penalty, no hidden top-k, X@W",
+    "Asym/BM25 source-row k and canonical exact tie order, not transposed scoring",
+    "Full sparse catalog and empty-user/cold-column semantics",
+    "Conservative budget before copy/product and retained-block growth",
+    "Stop boundaries before/after SciPy operations; no claimed interrupt inside a call",
+    "Independent scalar/path/dense oracles and meaningful nonidentity counterexamples"
+  ],
+  "finding_closed": {
+    "description": "Nonbinary extended-precision input rounded to 1 before float64 validation",
+    "reproduction": "logs/graph_precision_review_20261228_103142_DJmty4.log",
+    "fix": "Validate matrix.data finite and exact 1 before conversion, after budget guard",
+    "delta_control": "logs/r01_graph_precision_fix_20261228_103210_pIYq5W.log"
+  },
+  "existing_controls_read": [
+    "logs/r01_graph_adapters_20261228_102445_kI0gCF.log",
+    "logs/r01_graph_student_versions_20261228_103256_IZt6ip.log"
+  ],
+  "no_repeat": "Successful seven-group suites not re-run by reviewer; only a new precision counterexample was executed",
+  "variants": [
+    "BM25 smoothed IDF plus cosine; binary TF k1/b cancel, unlike implicit BM25",
+    "P3/RP3 preserve legacy unpruned variant; paper topK normalization not silently added"
+  ],
+  "scientific_admission": "PENDING",
+  "native_windows_acceptance": false
+}

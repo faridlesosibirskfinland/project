@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "status": "PASS_COMPONENT_ONLY",
+  "source": "MAG_REAL/scripts/r01_neural_adapters.py",
+  "source_sha256": "fc71a5307beed35620a5a66d27e5aaef1581e84335e2339fcd8e2962ce9f96b0",
+  "supersedes": "logs/r01_neural_independent_review_20261228T073137Z_b6286700.json",
+  "previous_source_sha256": "7a2924e0cb93ad909fcc663fa9b8a533dc9fa124dfea6e8dda68cb02ea840db5",
+  "reviewer": "pilot_code_compat_design",
+  "delta": "Restrict input dtype to bool/integer/real floating before casting; reject complex input.",
+  "exact_single_line_delta_verified": true,
+  "targeted_pass_log": "logs/r01_neural_real_input_20261228_103316_6t7YCo.log",
+  "mathematical_implementation_unchanged": true,
+  "previously_passed_math_and_training_checks_repeated": false,
+  "outstanding_blocking_findings": [],
+  "scientific_qualification_granted": false
+}

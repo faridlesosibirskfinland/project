@@ -1,0 +1,19 @@
+TASK=r01_neural_adapters START=2026-12-28T10:29:20+03:00 LOG=logs/r01_neural_adapters_20261228_102920_rKqh87.log
+PURPOSE: independent small numerical/contract/recovery controls for three full R01 neural adapters
+VERSIONS: {'numpy': '2.2.6', 'scipy': '1.15.3', 'torch': '2.8.0+cpu'}
+BOUNDARY: synthetic fixture settings only; no scientific admission, full-data training, speed pilot, GPU or Windows acceptance
+test_full_fit_determinism_cold_catalog_and_rng_isolation (__main__.NeuralAdapters.test_full_fit_determinism_cold_catalog_and_rng_isolation) ... ok
+test_full_rows_bounded_dense_batches_stop_and_restart (__main__.NeuralAdapters.test_full_rows_bounded_dense_batches_stop_and_restart) ... ok
+test_lightgcn_normalized_graph_dense_oracle_bpr_and_gradients (__main__.NeuralAdapters.test_lightgcn_normalized_graph_dense_oracle_bpr_and_gradients) ... ok
+test_memory_refusal_before_model_allocation_and_sparse_graph_training (__main__.NeuralAdapters.test_memory_refusal_before_model_allocation_and_sparse_graph_training) ... ok
+test_metadata_import_without_torch_and_explicit_configuration (__main__.NeuralAdapters.test_metadata_import_without_torch_and_explicit_configuration) ... ok
+test_multidae_primary_tanh_multinomial_l2_and_gradient (__main__.NeuralAdapters.test_multidae_primary_tanh_multinomial_l2_and_gradient) ... ok
+test_multivae_elbo_schedule_reparameterization_and_mean_inference (__main__.NeuralAdapters.test_multivae_elbo_schedule_reparameterization_and_mean_inference) ... ok
+test_multivae_matches_existing_checked_component_for_registered_shape (__main__.NeuralAdapters.test_multivae_matches_existing_checked_component_for_registered_shape) ... ok
+test_uniform_unobserved_sampler_exact_complement_mapping (__main__.NeuralAdapters.test_uniform_unobserved_sampler_exact_complement_mapping) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 2.132s
+
+OK
+END=2026-12-28T10:29:28+03:00 STATUS=PASS EXIT=0

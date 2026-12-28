@@ -1,0 +1,174 @@
+{
+  "schema": 1,
+  "purpose": "Explicit adapter fields for optional scientific preregistration; no numerical study values assigned",
+  "source_sha256": "fc71a5307beed35620a5a66d27e5aaef1581e84335e2339fcd8e2962ce9f96b0",
+  "methods": {
+    "LightGCN": {
+      "required": [
+        "adam_beta1",
+        "adam_beta2",
+        "adam_epsilon",
+        "batch_size",
+        "catalog_policy",
+        "device",
+        "dtype",
+        "embedding_std",
+        "epochs",
+        "graph_augmentation",
+        "l2",
+        "layer_weights",
+        "layers",
+        "learning_rate",
+        "loss",
+        "max_bytes",
+        "negative_sampling",
+        "optimizer",
+        "rank",
+        "samples_per_epoch",
+        "sampling",
+        "threads"
+      ],
+      "additional_properties": false
+    },
+    "MultiDAE": {
+      "required": [
+        "adam_beta1",
+        "adam_beta2",
+        "adam_epsilon",
+        "batch_size",
+        "bias_std",
+        "catalog_policy",
+        "device",
+        "dtype",
+        "epochs",
+        "hidden_dims",
+        "input_dropout",
+        "l2",
+        "learning_rate",
+        "loss",
+        "max_bytes",
+        "optimizer",
+        "threads",
+        "weight_init"
+      ],
+      "additional_properties": false
+    },
+    "MultiVAE": {
+      "required": [
+        "adam_beta1",
+        "adam_beta2",
+        "adam_epsilon",
+        "batch_size",
+        "bias_std",
+        "catalog_policy",
+        "decoder_dims",
+        "device",
+        "dtype",
+        "encoder_dims",
+        "epochs",
+        "input_dropout",
+        "kl_max_weight",
+        "kl_warmup_updates",
+        "l2",
+        "learning_rate",
+        "loss",
+        "max_bytes",
+        "optimizer",
+        "threads",
+        "weight_init"
+      ],
+      "additional_properties": false
+    }
+  },
+  "fit_arguments": {
+    "seed": "explicit Python int in [0,2**63)",
+    "stop": "explicit callable",
+    "method": "exact registered method name",
+    "matrix": "complete real binary train matrix; canonical CSR copy"
+  },
+  "common_constraints": {
+    "positive_integer": [
+      "epochs",
+      "batch_size",
+      "threads",
+      "max_bytes"
+    ],
+    "positive_finite": [
+      "learning_rate",
+      "adam_epsilon"
+    ],
+    "nonnegative_finite": [
+      "l2"
+    ],
+    "unit_half_open": [
+      "adam_beta1",
+      "adam_beta2"
+    ],
+    "optimizer": "adam",
+    "device": "cpu",
+    "dtype": [
+      "float32",
+      "float64"
+    ],
+    "catalog_policy": "all_input_columns"
+  },
+  "method_constraints": {
+    "MultiDAE": {
+      "loss": "multinomial_nll",
+      "hidden_dims": "nonempty list of positive integers",
+      "weight_init": "xavier_uniform",
+      "bias_std": "finite >=0; truncated Gaussian at +/-2 std, or exact zero",
+      "input_dropout": "finite in [0,1)"
+    },
+    "MultiVAE": {
+      "loss": "negative_elbo",
+      "encoder_dims": "nonempty positive integer list; last value is latent width",
+      "decoder_dims": "positive integer list, may be empty",
+      "kl_warmup_updates": "integer >=0",
+      "kl_max_weight": "finite in (0,1]",
+      "weight_init": "xavier_uniform",
+      "bias_std": "finite >=0; truncated Gaussian at +/-2 std, or exact zero",
+      "input_dropout": "finite in [0,1)"
+    },
+    "LightGCN": {
+      "loss": "bpr",
+      "rank": "positive integer",
+      "layers": "positive integer",
+      "layer_weights": "layers+1 nonnegative finite values, sum 1 within 1e-12",
+      "embedding_std": "finite >0",
+      "samples_per_epoch": "positive integer",
+      "sampling": "uniform_user_positive",
+      "negative_sampling": "uniform_unobserved",
+      "graph_augmentation": "none"
+    }
+  },
+  "dependencies": [
+    "numpy",
+    "scipy",
+    "torch"
+  ],
+  "source_files": [
+    "r01_neural_adapters.py"
+  ],
+  "tested_versions": {
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "torch": "2.8.0+cpu"
+  },
+  "runtime": "local Linux CPython 3.12; not native Windows/GPU acceptance",
+  "recovery_status": "DETERMINISTIC_FULL_FIT_RESTART",
+  "checkpoint": false,
+  "limitations": [
+    "Any empty-positive user is rejected by all three adapters",
+    "LightGCN rejects the entire fit if any user has no unobserved item; no implicit skip rule",
+    "max_bytes is an adapter-array estimate, not a hard OS RSS limit",
+    "Stop is cooperative between batches/steps; no interruption inside a PyTorch kernel",
+    "Scientific grids and admission remain unassigned/PENDING; F08 checkpoint gate remains open"
+  ],
+  "controls": [
+    "logs/r01_neural_adapters_20261228_102920_rKqh87.log",
+    "logs/r01_neural_real_input_20261228_103316_6t7YCo.log",
+    "logs/r01_neural_independent_review_20261228_102930_OoReC0.log"
+  ],
+  "scientific_admission": "PENDING"
+}

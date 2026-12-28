@@ -1,0 +1,6 @@
+TASK=graph_precision_review START=2026-12-28T10:31:42+03:00 LOG=logs/graph_precision_review_20261228_103142_DJmty4.log
+PURPOSE: independent review of graph binary validation before dtype conversion
+FINDING: nonbinary longdouble input was rounded to binary before validation
+SCORES_FINITE: True
+BOUNDARY: upstream R01 inputs are float64 binary; this affects the adapter's wider advertised CSR contract
+END=2026-12-28T10:31:43+03:00 STATUS=PASS EXIT=0

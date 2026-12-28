@@ -1,0 +1,7 @@
+TASK=r01_graph_source_followup START=2026-12-28T10:30:43+03:00 LOG=logs/r01_graph_source_followup_20261228_103043_ob96Uq.log
+SOURCE_VERIFIED: GraphBased/P3alphaRecommender.py 0fb6b7f5c396f8525316ed66cf9c9fdb03a5fa9b
+SOURCE_VERIFIED: GraphBased/RP3betaRecommender.py 0fb6b7f5c396f8525316ed66cf9c9fdb03a5fa9b
+SOURCE_VERIFIED: implicit/nearest_neighbours.py 8a95dbe24ca675a6edd86aafb3b4cd5ae7287edf
+NOTE_APPENDED: logs/r01_graph_sources_20261228T072605Z_7d86ba60.md
+PRODUCTION_SOURCE_SHA256: 7eef0f07f0211bb4981f2472c4eecbcdf0a05edbcf7348845379c35d69def171
+END=2026-12-28T10:30:43+03:00 STATUS=PASS EXIT=0

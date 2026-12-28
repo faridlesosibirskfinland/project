@@ -1,0 +1,32 @@
+TASK=f04_neural_sources START=2026-12-28T10:19:46+03:00 LOG=logs/f04_neural_sources_20261228_101946_UXqm5b.log
+PURPOSE: primary code/version capture and local synthetic-control dependency probe
+SOURCE {"repo": "dawenl/vae_cf", "commit": "ad103c506c8897a853968e1b98c30f31cf5e30f6", "path": "VAE_ML20M_WWW2018.ipynb", "url": "https://raw.githubusercontent.com/dawenl/vae_cf/ad103c506c8897a853968e1b98c30f31cf5e30f6/VAE_ML20M_WWW2018.ipynb", "artifact": "logs/f04_neural_primary_20261228T071946Z_ac91fb8f/dawenl_vae_cf_VAE_ML20M_WWW2018.ipynb", "sha256": "8423ae39c88d57216efefb84594dd03d5db9c6feb4b364710a21e0e10df932d8", "bytes": 100414}
+SOURCE {"repo": "dawenl/vae_cf", "commit": "ad103c506c8897a853968e1b98c30f31cf5e30f6", "path": "LICENSE", "url": "https://raw.githubusercontent.com/dawenl/vae_cf/ad103c506c8897a853968e1b98c30f31cf5e30f6/LICENSE", "artifact": "logs/f04_neural_primary_20261228T071946Z_ac91fb8f/dawenl_vae_cf_LICENSE", "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4", "bytes": 11357}
+SOURCE {"repo": "gusye1234/LightGCN-PyTorch", "commit": "947ca2b3b1d2d3545b114145710cb06c4e57b3d2", "path": "code/model.py", "url": "https://raw.githubusercontent.com/gusye1234/LightGCN-PyTorch/947ca2b3b1d2d3545b114145710cb06c4e57b3d2/code/model.py", "artifact": "logs/f04_neural_primary_20261228T071946Z_ac91fb8f/gusye1234_LightGCN-PyTorch_code_model.py", "sha256": "987351a5071065cddc4acda8fdaeda127a5e180a8716cf63132bf76c34dde32e", "bytes": 8339}
+SOURCE {"repo": "gusye1234/LightGCN-PyTorch", "commit": "947ca2b3b1d2d3545b114145710cb06c4e57b3d2", "path": "code/utils.py", "url": "https://raw.githubusercontent.com/gusye1234/LightGCN-PyTorch/947ca2b3b1d2d3545b114145710cb06c4e57b3d2/code/utils.py", "artifact": "logs/f04_neural_primary_20261228T071946Z_ac91fb8f/gusye1234_LightGCN-PyTorch_code_utils.py", "sha256": "829e31d7ad3d5d0654524d7b8d23cea11950d5e4cde5517f8ef9c91d149101a8", "bytes": 8395}
+Traceback (most recent call last):
+  File "/workspace/scratch/506e1841ab37/project/logs/f04_neural_sources_20261228_4d440559.py", line 32, in <module>
+    raw = get(url)
+          ^^^^^^^^
+  File "/workspace/scratch/506e1841ab37/project/logs/f04_neural_sources_20261228_4d440559.py", line 19, in get
+    with urllib.request.urlopen(request, timeout=25) as response:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/urllib/request.py", line 215, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/urllib/request.py", line 521, in open
+    response = meth(req, response)
+               ^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/urllib/request.py", line 630, in http_response
+    response = self.parent.error(
+               ^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/urllib/request.py", line 559, in error
+    return self._call_chain(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/urllib/request.py", line 492, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/urllib/request.py", line 639, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 404: Not Found
+END=2026-12-28T10:20:14+03:00 STATUS=FAILED EXIT=1

@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "status": "PASS_AFTER_TWO_FIXES",
+  "reviewer": "third_archive_audit",
+  "scope": "RecentPop latest_contact / linear quantile adapter and focused controls",
+  "source_sha256": {
+    "MAG_REAL/scripts/r01_temporal_adapters.py": "3159148b1674b8105de91c24720f7beb22abbc6c4fb13f9aee6da6fbf0523414",
+    "scripts/check_r01_temporal_adapters.py": "bf40744e22e3f5fe16323bc006c41ab38d7d6d822c8bff5b85f4d0f86c6e7bd0",
+    "logs/r01_temporal_review_counterexamples_20261228_102543_i9d2u4.log": "f298e3f91f766579fda50df23d645dc642a674e25555c083a2052cde472f0795",
+    "logs/r01_temporal_reviewfix_20261228_102633_MEiUxw.log": "95f2a5b8afa3fa5c7ab3e2545f57aa4b984b3c0e2b12006626ae04985349927b"
+  },
+  "controls_rerun_by_reviewer": false,
+  "scientific_admission_changed": false,
+  "acceptance_on_windows": false,
+  "closed_findings": [
+    {
+      "id": "TEMPORAL_COMPLEX_BINARY",
+      "reproduced": true,
+      "fix": "Validate original numeric kind/finite/binary data before float cast"
+    },
+    {
+      "id": "TEMPORAL_NONFINITE_THRESHOLD",
+      "reproduced": true,
+      "fix": "Raise on linear quantile overflow/invalid and require a finite threshold"
+    }
+  ]
+}

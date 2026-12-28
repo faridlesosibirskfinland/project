@@ -1,0 +1,23 @@
+TASK=f04_neural_runtime START=2026-12-28T10:20:56+03:00 LOG=logs/f04_neural_runtime_20261228_102056_V5njmk.log
+PRIMARY_RECEIPT logs/f04_neural_primary_cache_20261228T072056Z_c80888a2.json
+LOCAL_PACKAGE filelock NOT_INSTALLED
+LOCAL_PACKAGE typing_extensions 4.16.0
+LOCAL_PACKAGE sympy 1.14.0
+LOCAL_PACKAGE networkx NOT_INSTALLED
+LOCAL_PACKAGE jinja2 NOT_INSTALLED
+LOCAL_PACKAGE fsspec NOT_INSTALLED
+PURPOSE: isolated torch2.8.0+cpu for synthetic F04 component controls; no student installation
+TARGET /workspace/scratch/506e1841ab37/f04_neural_torch28_cpu
+FREE_BYTES 19526389760
+COMMAND /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -m pip install --disable-pip-version-check --no-deps --target /workspace/scratch/506e1841ab37/f04_neural_torch28_cpu --index-url https://download.pytorch.org/whl/cpu torch==2.8.0+cpu
+Looking in indexes: https://download.pytorch.org/whl/cpu
+Collecting torch==2.8.0+cpu
+  Downloading torch-2.8.0%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (29 kB)
+Downloading torch-2.8.0%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl (183.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 183.9/183.9 MB 31.3 MB/s  0:00:05
+Installing collected packages: torch
+Successfully installed torch-2.8.0+cpu
+TORCH_VERSION 2.8.0+cpu
+TORCH_CPU_TENSOR 3.0
+STATUS: PASS
+END=2026-12-28T10:21:33+03:00 STATUS=PASS EXIT=0

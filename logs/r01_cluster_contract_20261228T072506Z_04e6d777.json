@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "status": "ENGINEERING_CONTROLS_PASS",
+  "methods": [
+    "KMeans-Pop",
+    "KMeans-UserKNN"
+  ],
+  "scientific_admission_assigned": false,
+  "windows_acceptance": "NOT_PERFORMED",
+  "test_groups": 7,
+  "source_sha256": {
+    "MAG_REAL/scripts/r01_cluster_adapters.py": "5b5a8889efb4562c9a65fa5dad74eeaa005af6b9d9b05719376fb39c1fb20fab",
+    "scripts/check_r01_cluster_adapters.py": "4f074ec70d515c04e22d621299b8d54d85b03ce0d81c1da0a75a4e6872316ea3",
+    "MAG_REAL/scripts/graph_core.py": "68c74af11912b76fb2e07367d3f80b43d1added91bff52b76e5282fde8736675",
+    "checked/scripts/core.py": "2ea4ebc5dd6f8fc720022c193e10717231414bce8ebbdaab0c86c16fb9a4ce8b",
+    "MAG_REAL/science/methods.json": "11e8e9c4eb4aee9367cdf7583829d9626db3f68204eea01f093d45d340e770f3",
+    "logs/r01_cluster_final_20261228_102438_gTr9yS.log": "f21a3684bf17bb341b2e861c889b090d18751ad20a899a597c9440afa8e4cc94"
+  },
+  "variant": "graph_core KMeans++ + fixed-point Lloyd; explicit restarts",
+  "open_registration": "Scientific selection differs from historical linspace/six-update registry source",
+  "memory_contract": "CSR/all rows/all catalog; allocation estimate, not OS RSS hard cap",
+  "recovery_status": "DETERMINISTIC_FULL_FIT_RESTART",
+  "defaults_registered": false
+}

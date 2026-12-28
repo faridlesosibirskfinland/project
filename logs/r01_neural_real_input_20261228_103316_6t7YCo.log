@@ -1,0 +1,11 @@
+TASK=r01_neural_real_input START=2026-12-28T10:33:16+03:00 LOG=logs/r01_neural_real_input_20261228_103316_6t7YCo.log
+PURPOSE: independent small numerical/contract/recovery controls for three full R01 neural adapters
+VERSIONS: {'numpy': '2.2.6', 'scipy': '1.15.3', 'torch': '2.8.0+cpu'}
+BOUNDARY: synthetic fixture settings only; no scientific admission, full-data training, speed pilot, GPU or Windows acceptance
+test_memory_refusal_before_model_allocation_and_sparse_graph_training (__main__.NeuralAdapters.test_memory_refusal_before_model_allocation_and_sparse_graph_training) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 1.288s
+
+OK
+END=2026-12-28T10:33:22+03:00 STATUS=PASS EXIT=0

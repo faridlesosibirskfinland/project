@@ -1,0 +1,23 @@
+{
+  "purpose": "Engineering release verification; scientific launch remains blocked",
+  "start_utc": "2026-12-28T06:45:45.126413+00:00",
+  "finish_utc": "2026-12-28T06:45:51.442876+00:00",
+  "status": "PASS_ENGINEERING_DELIVERY",
+  "exit": 0,
+  "scope": {
+    "methods": 122,
+    "cells": 538,
+    "blocks": 68,
+    "operations": 1214
+  },
+  "verified_shipped_files": 567,
+  "preserved_native_pilot_results": 37,
+  "student_pins": 22,
+  "student_delivery_sha256": "975e1a32c3ea36bbf51f4d49339bdf7dc5e634c593e041fb34b96cf93fd5d76b",
+  "published_base": "e210e3635c06828ebcb5e693ca56a4fba5307dc2",
+  "scientific_launch": "BLOCKED",
+  "user_requested_full_launch_fulfilled": false,
+  "scientific_admissions": 0,
+  "native_windows_acceptance": "PENDING",
+  "remote_publication_performed": false
+}

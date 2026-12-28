@@ -1,0 +1,5 @@
+TASK=research_shipped_manifest START=2026-12-28T09:46:15+03:00 LOG=logs/research_shipped_manifest_20261228_094615_kPeKZ1.log
+original.json 79
+extension.json 118
+SHA256SUMS 568
+END=2026-12-28T09:46:15+03:00 STATUS=PASS EXIT=0

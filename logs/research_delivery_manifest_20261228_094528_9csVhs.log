@@ -1,0 +1,5 @@
+TASK=research_delivery_manifest START=2026-12-28T09:45:28+03:00 LOG=logs/research_delivery_manifest_20261228_094528_9csVhs.log
+original.json 79
+extension.json 118
+SHA256SUMS 567
+END=2026-12-28T09:45:28+03:00 STATUS=PASS EXIT=0

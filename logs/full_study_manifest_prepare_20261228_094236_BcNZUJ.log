@@ -1,0 +1,5 @@
+TASK=full_study_manifest_prepare START=2026-12-28T09:42:36+03:00 LOG=logs/full_study_manifest_prepare_20261228_094236_BcNZUJ.log
+original.json 79
+extension.json 118
+SHA256SUMS 564
+END=2026-12-28T09:42:37+03:00 STATUS=PASS EXIT=0

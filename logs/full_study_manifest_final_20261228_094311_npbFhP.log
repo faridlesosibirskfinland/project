@@ -1,0 +1,5 @@
+TASK=full_study_manifest_final START=2026-12-28T09:43:11+03:00 LOG=logs/full_study_manifest_final_20261228_094311_npbFhP.log
+original.json 79
+extension.json 118
+SHA256SUMS 566
+END=2026-12-28T09:43:11+03:00 STATUS=PASS EXIT=0

@@ -1,0 +1,12 @@
+TASK=student_research_controls START=2026-12-28T09:43:13+03:00 LOG=logs/student_research_controls_20261228_094313_TXPPTz.log
+PASS: 22 actual installed file pins; all 37 native results retained; site update does not request training
+test_fast_forward_preserves_state_and_starts_only_after_checks (research_git_controls.StudentUpdateChecks.test_fast_forward_preserves_state_and_starts_only_after_checks) ... ok
+test_modified_published_pin_refuses_launch_after_safe_fast_forward (research_git_controls.StudentUpdateChecks.test_modified_published_pin_refuses_launch_after_safe_fast_forward) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.009s
+
+OK
+DELIVERY_SHA256: 975e1a32c3ea36bbf51f4d49339bdf7dc5e634c593e041fb34b96cf93fd5d76b
+SCOPE: local fixture Git only; no external push, Windows launch or scientific run
+END=2026-12-28T09:43:15+03:00 STATUS=PASS EXIT=0

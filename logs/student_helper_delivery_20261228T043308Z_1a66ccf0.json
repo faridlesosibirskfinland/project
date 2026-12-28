@@ -1,0 +1,16 @@
+{
+  "schema": "MAG_STUDENT_HELPER_DELIVERY_1",
+  "purpose": "Verified direct student update to the already published pilot fix",
+  "created_utc": "2026-12-28T04:33:08+00:00",
+  "artifact": "STUDENT_UPDATE_PILOT_e210e36.py",
+  "bytes": 15823,
+  "sha256": "fdd8a1e3439cad46870d70fa9a02519d521fdfb1ccef124c32be1c6e8671a3d5",
+  "published_fix": "e210e3635c06828ebcb5e693ca56a4fba5307dc2",
+  "verified_pins": 9,
+  "verified_complete_results": 3,
+  "plan_sha256": "e86cb86f27ab3994618e33d48f1ebcff3ec25300488403e5149b940a2fbc25fb",
+  "source": "scripts/student_update_pilot.py",
+  "owner_republication_required": false,
+  "native_helper_execution": "PENDING",
+  "native_fix_acceptance": "PENDING"
+}

@@ -1,0 +1,15 @@
+TASK=student_update_controls START=2026-12-28T07:30:01+03:00 LOG=logs/student_update_controls_20261228_073001_KqQ0Iw.log
+PURPOSE: bounded local Git/state/launch controls; no external network; no MAG process
+test_exact_repository_and_no_embedded_credentials (__main__.OriginChecks.test_exact_repository_and_no_embedded_credentials) ... ok
+test_already_current_is_idempotent_and_preserves_additional_results (__main__.StudentUpdateChecks.test_already_current_is_idempotent_and_preserves_additional_results) ... ok
+test_cim_failure_is_not_treated_as_no_running_process (__main__.StudentUpdateChecks.test_cim_failure_is_not_treated_as_no_running_process) ... ok
+test_fast_forward_preserves_state_and_starts_only_after_checks (__main__.StudentUpdateChecks.test_fast_forward_preserves_state_and_starts_only_after_checks) ... ok
+test_missing_git_and_bad_state_do_not_start_or_mutate (__main__.StudentUpdateChecks.test_missing_git_and_bad_state_do_not_start_or_mutate) ... ok
+test_modified_published_pin_refuses_launch_after_safe_fast_forward (__main__.StudentUpdateChecks.test_modified_published_pin_refuses_launch_after_safe_fast_forward) ... ok
+test_preflight_refuses_dirty_tree_active_server_and_wrong_plan (__main__.StudentUpdateChecks.test_preflight_refuses_dirty_tree_active_server_and_wrong_plan) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.034s
+
+OK
+END=2026-12-28T07:30:02+03:00 STATUS=PASS EXIT=0

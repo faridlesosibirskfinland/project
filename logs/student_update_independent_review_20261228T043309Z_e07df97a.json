@@ -1,0 +1,59 @@
+{
+  "schema": "MAG_STUDENT_UPDATE_INDEPENDENT_REVIEW_1",
+  "started_utc": "2026-12-28T04:33:09.204612+00:00",
+  "finished_utc": "2026-12-28T04:33:09.238217+00:00",
+  "verdict": "PASS_STATIC_AND_EXISTING_FOCUSED_LOG_REVIEW",
+  "native_windows_helper_and_resumed_queue_acceptance": "PENDING",
+  "file_sha256": {
+    "scripts/student_update_pilot.py": "fdd8a1e3439cad46870d70fa9a02519d521fdfb1ccef124c32be1c6e8671a3d5",
+    "scripts/check_student_update_pilot.py": "234f101dc1062a9cdf1b74b5c83291133cd275e59c07dcc0be8c9f781a2a3a67"
+  },
+  "fix_target": "e210e3635c06828ebcb5e693ca56a4fba5307dc2",
+  "unchanged_plan_sha256": "e86cb86f27ab3994618e33d48f1ebcff3ec25300488403e5149b940a2fbc25fb",
+  "verified_pins_from_published_fix_tree": {
+    "scripts/pilot_queue.py": "02767ec90c4bda24385d7faffd1ef0055e497188e83fb91d63e499e67b9935cb",
+    "MAG_REAL/scripts/pilot_control.py": "ed481ba51e6579744f0697aa5635861fda9820103c1b82d80841b2c1e79a5aba",
+    "scripts/pilot_queue_compat.json": "9aae03985cbcc3338fd358180475fcb67aeab9ef39803adeff272363c8bd4303",
+    "scripts/pilot_workload.py": "8b2c5dd5239e6935799b11286a5cb1da604af5b0a7fe93cb8b215106662e45c4",
+    "MAG_REAL/scripts/ranking_core.py": "03b85143d668df4de5529bd060d48dda4e917a22cfc2ed1314f7b27074f080ec",
+    "MAG_REAL/scripts/boot.py": "026100a3fec2506d7b7fcc66a1af0ce52456802957513a99675f61f57c6ec417",
+    "MAG_REAL/science/windows.json": "ea67f6b2de0eecbe78395cb973e56533d1826b36f30cced243d6add1acc1959b",
+    "checked/inputs.json": "41a09fa5a83f3debf197d8bdeb55da3c73e67a8ed987d113a0885f010af3dbd2",
+    "START_MAG.cmd": "99eeeb6030b9301daf2c57c0c19640782d97ba638047895a4d88fbfd662e995c"
+  },
+  "required_preserved_result_sha256": {
+    "ML1_10000_MostPopular": "b9f0149ed5d8df0d12dcbb1fe65bb03c550dcf4fd1ca2761cfbb535dd87cd6ec",
+    "ML1_10000_ItemKNN": "bf59cea9d6ca0cacc82fd111e563afc07e336d8ccdd94c99f309fbd15209de9f",
+    "ML1_10000_iALS": "b23740a8e92cb301be953f926081e6ce0966b792413c8b37021f05395f61251b"
+  },
+  "existing_test_logs_read": [
+    "logs/student_update_review_controls_20261228_073106_rrPUj4.log",
+    "logs/student_update_final_guard_20261228_073229_a6s5Ds.log"
+  ],
+  "test_scope": "Nine local Git/state/launch fixtures passed, then one affected fast-forward fixture passed after final guards. No tests rerun by reviewer.",
+  "reviewed_properties": [
+    "Existing clone and main branch are required; origin must be the exact project and must not contain credentials.",
+    "No git init, reset, clean, stash, forced history change, result rewrite or remote Git push is performed.",
+    "Git fetch followed by explicit ff-only merge permits only a descendant containing the fixed target; installed queue/controller/compatibility and five frozen scientific inputs are verified before launch.",
+    "Saved plan canonical hash and SQLite root binding identify the original Windows clone. Unknown or absent state cannot become a fresh plan.",
+    "Plan, job recipe pins, UI envelope, all SQLite receipt digests and the three exact complete result hashes are checked.",
+    "Every existing pilot-area file and current.json are snapshotted before and after the update; SQLite is inspected through an in-memory copy, and neither state nor results are rewritten.",
+    "Path containment and size bounds precede state content reads. SQLite has an additional direct containment check independent of directory traversal behavior.",
+    "Known root-owned executable with unavailable CommandLine produces an explicit uncertainty block; CIM errors, invalid JSON and timeouts cannot be interpreted as no running MAG.",
+    "The helper checks active processes only for its root and never terminates another process. The helper's own PID is excluded from the ambiguity test.",
+    "Tracked modifications are preserved and named on refusal. An untracked standalone copy does not block the normal fast-forward and remains byte-identical in the fixture.",
+    "Git timeout output is decoded and retained; remote URL output is kept private. The UTF-8 log is written before terminal output, with escaped fallback for an incompatible terminal encoding.",
+    "START_MAG is requested only after remote/local equality, pinned source verification, repeated closed-server checks and complete state preservation. PASS_UPDATE_READY does not claim successful server startup or Windows scientific acceptance."
+  ],
+  "resolved_findings": [
+    "Owned executable with null CommandLine was previously omitted by the process filter; now unknown_owned blocks the operation.",
+    "Pre-existing changed job recipes could pass a before/after-only state check; all unique frozen plan inputs are now verified.",
+    "Explicit SQLite containment now guards the direct read even if Windows junction traversal differs from ordinary directory traversal.",
+    "The fast-forward fixture now contains an untracked standalone helper and asserts preservation of its bytes."
+  ],
+  "limits": [
+    "CIM selection, Windows filesystem behavior and CREATE_NEW_CONSOLE launch were reviewed statically and through local adapters, not executed on native Windows.",
+    "A missing Git clone or unresolved local changes must return a concrete BLOCKED log; this helper does not create a repository or discard existing work.",
+    "External concurrent user changes after the last guard are outside the completed helper check; the student must leave the previous MAG closed until this helper starts it."
+  ]
+}

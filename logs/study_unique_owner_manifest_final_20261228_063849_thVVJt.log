@@ -1,0 +1,5 @@
+TASK=study_unique_owner_manifest_final START=2026-12-28T06:38:49+03:00 LOG=logs/study_unique_owner_manifest_final_20261228_063849_thVVJt.log
+original.json 79
+extension.json 114
+SHA256SUMS 544
+END=2026-12-28T06:38:49+03:00 STATUS=PASS EXIT=0

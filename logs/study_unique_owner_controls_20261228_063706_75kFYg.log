@@ -1,0 +1,18 @@
+TASK=study_unique_owner_controls START=2026-12-28T06:37:06+03:00 LOG=logs/study_unique_owner_controls_20261228_063706_75kFYg.log
+PURPOSE: Owner publication of STUDY c0e3969 to GitHub
+UPDATER_FILE: UPDATE_MAG_STUDY_c0e3969.py
+START_UTC: 2026-12-28T03:37:07+00:00
+LOG: logs/github_update_20261228T033707Z_3a3c3477.log
+LOCAL_HEAD: ab32ab4efc588ac99b6130809000468183d7254c
+PREPARED_BASE: ab32ab4efc588ac99b6130809000468183d7254c
+PREPARED_TARGET: c0e39699264a595f565df1b95a8f10e7a3872de1
+PAYLOAD_SHA256: c578292f826eade9439629cee34b5da3c3d5717f39de6bd628969a664703259f
+DRY_RUN: local checks passed; remote state is not checked; no fetch, merge, or push was performed
+FINISH_UTC: 2026-12-28T03:37:07+00:00
+STATUS: DRY_RUN EXIT: 0
+SEND_LOG: logs/github_update_20261228T033707Z_3a3c3477.log
+PASS: new unique entry accepted beside old updater; old file and HEAD preserved
+PASS: unrelated untracked work is still refused and preserved
+ENTRY_SHA256: 517d198d08182ea80998421f4ef4196df86a9cce216fce0c095ea47b7916af6a
+STATUS: PASS_NAMED_OWNER_ENTRY; NETWORK_ACTIONS: none
+END=2026-12-28T06:37:07+03:00 STATUS=PASS EXIT=0

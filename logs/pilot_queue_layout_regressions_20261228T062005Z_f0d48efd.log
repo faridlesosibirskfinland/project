@@ -1,0 +1,22 @@
+PURPOSE: existing nine queue regression groups after code compatibility change
+START_UTC: 2026-12-28T06:20:05.959355+00:00
+LOG: logs/pilot_queue_layout_regressions_20261228T062005Z_f0d48efd.log
+COMMAND: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -I -X utf8 -B -u scripts/check_pilot_queue.py
+PURPOSE: bounded pilot queue subprocess controls; no scientific series
+PLATFORM: linux ; native Windows JobObject checks require Windows
+test_changed_plan_inputs_and_completed_result (__main__.PilotQueueChecks.test_changed_plan_inputs_and_completed_result) ... ok
+test_checkpoint_corruption_and_max_budget (__main__.PilotQueueChecks.test_checkpoint_corruption_and_max_budget) ... ok
+test_complete_reuse_and_output_receipts (__main__.PilotQueueChecks.test_complete_reuse_and_output_receipts) ... ok
+test_failure_is_not_complete_and_not_retried (__main__.PilotQueueChecks.test_failure_is_not_complete_and_not_retried) ... ok
+test_job_timeout_once_per_part_and_resume (__main__.PilotQueueChecks.test_job_timeout_once_per_part_and_resume) ... ok
+test_operator_stop_and_same_plan_resume (__main__.PilotQueueChecks.test_operator_stop_and_same_plan_resume) ... ok
+test_parent_pipe_eof_interrupts_owned_worker (__main__.PilotQueueChecks.test_parent_pipe_eof_interrupts_owned_worker) ... ok
+test_part_budget_and_resource_status (__main__.PilotQueueChecks.test_part_budget_and_resource_status) ... ok
+test_queue_crash_recovery_preserves_complete_jobs (__main__.PilotQueueChecks.test_queue_crash_recovery_preserves_complete_jobs) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 7.508s
+
+OK
+FINISH_UTC: 2026-12-28T06:20:13.647499+00:00
+STATUS: PASS EXIT: 0

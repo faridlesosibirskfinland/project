@@ -117,6 +117,8 @@ def fit(
         w = solve(g, np.eye(m), assume_a="pos")
         w /= -np.diag(w).copy()
         np.fill_diagonal(w, 0)
+        # CSR matmul flattens in C order; avoid copying all weights per request.
+        w = np.ascontiguousarray(w)
         return lambda u: (x[u] @ w)[0]
     if name == "PureSVD":
         from scipy.sparse.linalg import svds

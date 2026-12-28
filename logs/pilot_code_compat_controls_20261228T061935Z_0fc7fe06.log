@@ -1,0 +1,16 @@
+PURPOSE: exact EASE layout code compatibility; synthetic fixtures only
+START_UTC: 2026-12-28T06:19:35.058+00:00
+LOG: logs/pilot_code_compat_controls_20261228T061935Z_0fc7fe06.log
+test_default_input_check_remains_strict (__main__.CodeCompatibilityChecks.test_default_input_check_remains_strict) ... ok
+test_exact_origins_keep_37_complete_and_resume_only_three (__main__.CodeCompatibilityChecks.test_exact_origins_keep_37_complete_and_resume_only_three) ... ok
+test_existing_transition_rejects_changed_policy_bytes (__main__.CodeCompatibilityChecks.test_existing_transition_rejects_changed_policy_bytes) ... ok
+test_fresh_current_plan_needs_no_transition (__main__.CodeCompatibilityChecks.test_fresh_current_plan_needs_no_transition) ... ok
+test_new_attempt_provenance_cannot_disagree_with_plan (__main__.CodeCompatibilityChecks.test_new_attempt_provenance_cannot_disagree_with_plan) ... ok
+test_successful_worker_with_wrong_core_hash_is_not_complete (__main__.CodeCompatibilityChecks.test_successful_worker_with_wrong_core_hash_is_not_complete) ... ok
+test_unapproved_or_changed_evidence_is_blocked_before_new_attempt (__main__.CodeCompatibilityChecks.test_unapproved_or_changed_evidence_is_blocked_before_new_attempt) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 7.767s
+
+OK
+FINISH_UTC: 2026-12-28T06:19:42.829+00:00 STATUS: PASS EXIT: 0

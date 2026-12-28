@@ -1,0 +1,70 @@
+{
+  "schema": "MAG_PILOT_LAYOUT_INDEPENDENT_REVIEW_1",
+  "status": "PASS_SCOPED_LINUX",
+  "reviewer": "ease_latency_review",
+  "production_sha256": {
+    "scripts/pilot_queue.py": "416510a766d95ed6d02edd81e0907d68418556815a233ffb81a684645bd84ca5",
+    "scripts/pilot_code_compat.json": "aef8d21d079af004722250aeff42ef45a202b902ce55fd6661ef7d901cfd7f3d",
+    "scripts/pilot_queue_compat.json": "9aae03985cbcc3338fd358180475fcb67aeab9ef39803adeff272363c8bd4303",
+    "MAG_REAL/scripts/ranking_core.py": "fb38d8fa00483d1017fd47ac5667db468c78feb07c5bf89ed0e9aae87a8f597e",
+    "scripts/pilot_workload.py": "8b2c5dd5239e6935799b11286a5cb1da604af5b0a7fe93cb8b215106662e45c4"
+  },
+  "reviewer_executed_checks": [
+    {
+      "script": "scripts/check_ease_layout.py",
+      "environment": "NumPy 2.3.5 / SciPy 1.17.0, Linux",
+      "log": "logs/ease_layout_check_20261228T061624Z_3e7d9997.log",
+      "report": "logs/ease_layout_check_20261228T061624Z_3e7d9997.json",
+      "status": "PASS"
+    },
+    {
+      "script": "scripts/check_ease_layout.py",
+      "environment": "isolated NumPy 2.2.6 / SciPy 1.15.3, Linux",
+      "log": "logs/ease_layout_check_20261228T061624Z_28c56ca2.log",
+      "report": "logs/ease_layout_check_20261228T061624Z_28c56ca2.json",
+      "status": "PASS"
+    },
+    {
+      "script": "scripts/check_pilot_windows_io.py",
+      "environment": "Linux, injected Windows errors, real short fixture subprocesses",
+      "log": "logs/pilot_windows_io_layout_review_20261228_091951_mh1Zhx.log",
+      "tests": 7,
+      "seconds": 6.085,
+      "status": "PASS"
+    }
+  ],
+  "reviewer_inspected_author_checks": {
+    "script": "scripts/check_pilot_code_compat.py",
+    "log": "logs/pilot_code_compat_controls_20261228T061935Z_0fc7fe06.log",
+    "tests": 7,
+    "seconds": 7.767,
+    "status": "PASS",
+    "scope": "synthetic receipts, 37 COMPLETE retained, only three jobs executed, repeat is no-op"
+  },
+  "findings_corrected_during_review": [
+    "Legacy COMPLETE results now validate worker/core hashes against unchanged original job pins.",
+    "New execution provenance now validates canonical plan/job, exact effective inputs, aggregate code pins, referenced compatibility receipt and start/finish equality."
+  ],
+  "reviewed_guards": [
+    "Original ec1 queue requires the exact previously recorded ec1-to-027 I/O receipt and unchanged legacy policy bytes.",
+    "Direct 027 origin accepts only the one approved queue transition and exact ranking-core SHA replacement.",
+    "All non-core input hashes remain strict; worker, source, recipe and numeric plan-type changes block.",
+    "New attempts and part receipts record effective execution context; old plan, receipts and result bytes are never rewritten.",
+    "A successful child with wrong worker/core result hashes is FAILED, not COMPLETE.",
+    "A fresh plan using current code needs no migration; ordinary same-code resume still works.",
+    "Reusing a completed migrated plan executes no completed jobs and appends no duplicate migration record.",
+    "Changing policy bytes after a migration blocks receipt replay."
+  ],
+  "io_test_adaptation": {
+    "reason": "Generic I/O fixture is not a released pilot and cannot claim an EASE code transition.",
+    "recovery": "Retain actual current queue binding; verify two COMPLETE results remain byte-identical and only third fixture resumes.",
+    "tamper": "Retain explicit failures for unknown queue/code, root, plan, numeric plan type, input, result and receipt.",
+    "legacy_chain": "Explicitly reject ec1 original binding without prior I/O compatibility receipt."
+  },
+  "limits": [
+    "This review does not constitute native Windows acceptance.",
+    "Synthetic migration controls do not replace the next student ZIP.",
+    "No complete research dataset/model suite or prior 538-call validation was repeated.",
+    "Scientific admission, worker code, per-job budgets and research parameters remain unchanged."
+  ]
+}

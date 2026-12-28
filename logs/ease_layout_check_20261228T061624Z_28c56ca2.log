@@ -1,0 +1,11 @@
+PURPOSE: EASE storage layout, exact scores, ridge oracle and request allocations
+START_UTC: 2026-12-28T06:16:24.691066+00:00
+LOG: logs/ease_layout_check_20261228T061624Z_28c56ca2.log
+LAYOUT_CASE: PASS {"all_users_scores_and_top10_bitwise_equal": true, "closure_C": true, "independent_ridge_max_abs_error": 4.6629367034256575e-15, "score_sha256": "3d4fbaf88a8263299ed44611280c26f07604ddade843c09c6dd59562d30987ca", "shape": [32, 36], "solver_C": false, "solver_F": true, "solver_layout_requested": "native", "weights_bitwise_equal": true}
+LAYOUT_CASE: PASS {"all_users_scores_and_top10_bitwise_equal": true, "closure_C": true, "independent_ridge_max_abs_error": 4.6629367034256575e-15, "score_sha256": "3d4fbaf88a8263299ed44611280c26f07604ddade843c09c6dd59562d30987ca", "shape": [32, 36], "solver_C": false, "solver_F": true, "solver_layout_requested": "F", "weights_bitwise_equal": true}
+LAYOUT_CASE: PASS {"all_users_scores_and_top10_bitwise_equal": true, "closure_C": true, "independent_ridge_max_abs_error": 4.6629367034256575e-15, "score_sha256": "3d4fbaf88a8263299ed44611280c26f07604ddade843c09c6dd59562d30987ca", "shape": [32, 36], "solver_C": true, "solver_F": false, "solver_layout_requested": "C", "weights_bitwise_equal": true}
+REQUEST_ALLOCATION: PASS {"C_ravel_shares_memory": true, "F_ravel_shares_memory": false, "scope": "temporary allocations, not whole-process RSS", "single_predict_traced_peak_bytes": {"fixed_C": 5516, "old_F": 2103036}, "weights_bytes": 2097152}
+FINISH_UTC: 2026-12-28T06:16:26.197096+00:00
+STATUS: PASS EXIT: 0
+SEND_LOG: logs/ease_layout_check_20261228T061624Z_28c56ca2.log
+REPORT: logs/ease_layout_check_20261228T061624Z_28c56ca2.json

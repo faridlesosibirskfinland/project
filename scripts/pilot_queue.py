@@ -49,6 +49,19 @@ RETRYABLE = {"PENDING", "TIMEOUT", "RESOURCE_LIMIT", "INTERRUPTED"}
 WINDOWS_REPLACE_RETRY_DELAYS = (0.01, 0.02, 0.04, 0.08, 0.16, 0.25, 0.25)
 # The sole released queue covered by this I/O-only compatibility repair.
 WINDOWS_IO_COMPAT_FROM_SHA256 = "ec1af5a16c5b0a100565d598c97e99af7d36f2266e0e983b5e8692a3531e7e58"
+WINDOWS_IO_COMPAT_TO_SHA256 = "02767ec90c4bda24385d7faffd1ef0055e497188e83fb91d63e499e67b9935cb"
+WINDOWS_IO_POLICY_SHA256 = "9aae03985cbcc3338fd358180475fcb67aeab9ef39803adeff272363c8bd4303"
+# One reviewed representation change. Formula, recipes and worker stay fixed.
+RANKING_CORE_PATH = "MAG_REAL/scripts/ranking_core.py"
+PILOT_WORKER_PATH = "scripts/pilot_workload.py"
+EASE_LAYOUT_FROM_SHA256 = "03b85143d668df4de5529bd060d48dda4e917a22cfc2ed1314f7b27074f080ec"
+EASE_LAYOUT_TO_SHA256 = "fb38d8fa00483d1017fd47ac5667db468c78feb07c5bf89ed0e9aae87a8f597e"
+PILOT_WORKER_SHA256 = "8b2c5dd5239e6935799b11286a5cb1da604af5b0a7fe93cb8b215106662e45c4"
+
+
+def layout_input_change():
+    return dict(path=RANKING_CORE_PATH, from_sha256=EASE_LAYOUT_FROM_SHA256,
+                to_sha256=EASE_LAYOUT_TO_SHA256)
 
 
 class Blocked(RuntimeError):
@@ -179,6 +192,8 @@ class QueueLock:
 class Store:
     def __init__(self, path, plan):
         self.db = sqlite3.connect(path)
+        self.execution_context = dict(queue_sha256=file_sha(__file__), plan_sha256=digest(plan),
+                                      compatibility_receipt=None, input_changes=[])
         try:
             self.db.execute("pragma synchronous=FULL")
             with self.db:
@@ -188,10 +203,19 @@ class Store:
                 require(digest(json.loads(payload)) == sha, "CHECKPOINT_CORRUPT")
             binding = dict(plan=plan, root=str(ROOT.resolve()), queue_sha256=file_sha(__file__))
             previous = self.get("plan")
-            if previous is None or previous == binding:
+            if previous is None or digest(previous) == digest(binding):
+                for job in plan["jobs"]:
+                    check_inputs(job)
                 self.put("plan", binding)
-            else:
+            elif binding["queue_sha256"] == WINDOWS_IO_COMPAT_TO_SHA256:
                 self.accept_windows_io_fix(previous, binding)
+            else:
+                self.accept_layout_fix(previous, binding)
+            self.execution_context["effective_code_sha256"] = {
+                item["path"]: item["sha256"] for job in plan["jobs"]
+                for item in effective_input_pins(job, self.execution_context["input_changes"])
+                if item["path"] in (PILOT_WORKER_PATH, RANKING_CORE_PATH)
+            }
         except BaseException:
             self.db.close()
             raise
@@ -226,6 +250,55 @@ class Store:
             to_queue_sha256=data["to"], plan_sha256=digest(binding["plan"]),
             original_plan_receipt_sha256=digest(previous), compatibility_file_sha256=file_sha(compatibility),
         ))
+
+    def accept_layout_fix(self, previous, binding):
+        """Append the exact code transition without rewriting plan or old results."""
+        require(type(previous) is dict and set(previous) == set(binding)
+                and digest(previous["plan"]) == digest(binding["plan"])
+                and previous["root"] == binding["root"], "CHANGED_PLAN_OR_RECEIPT:plan")
+        compatibility = Path(__file__).with_name("pilot_code_compat.json")
+        require(compatibility.is_file() and not compatibility.is_symlink(), "CODE_COMPATIBILITY_MISSING")
+        policy = json.loads(compatibility.read_text(encoding="utf-8"))
+        expected_policy = dict(schema=1, purpose="EASE_CONTIGUOUS_LAYOUT_FIX",
+            from_queue_sha256=WINDOWS_IO_COMPAT_TO_SHA256, to_queue_sha256=binding["queue_sha256"],
+            input_change=layout_input_change())
+        require(type(policy) is dict and digest(policy) == digest(expected_policy),
+                "CODE_COMPATIBILITY_NOT_APPROVED")
+        previous_io = None
+        if previous["queue_sha256"] == WINDOWS_IO_COMPAT_FROM_SHA256:
+            old_policy = Path(__file__).with_name("pilot_queue_compat.json")
+            require(old_policy.is_file() and not old_policy.is_symlink()
+                    and file_sha(old_policy) == WINDOWS_IO_POLICY_SHA256, "IO_COMPATIBILITY_POLICY_CHANGED")
+            previous_io_name = "queue_io_compat/" + WINDOWS_IO_COMPAT_FROM_SHA256 + "/" + WINDOWS_IO_COMPAT_TO_SHA256
+            old_receipt = self.get(previous_io_name)
+            expected_io = dict(schema=1, purpose="WINDOWS_PILOT_ATOMIC_IO_FIX",
+                from_queue_sha256=WINDOWS_IO_COMPAT_FROM_SHA256, to_queue_sha256=WINDOWS_IO_COMPAT_TO_SHA256,
+                plan_sha256=digest(binding["plan"]), original_plan_receipt_sha256=digest(previous),
+                compatibility_file_sha256=WINDOWS_IO_POLICY_SHA256)
+            require(old_receipt is not None and digest(old_receipt) == digest(expected_io),
+                    "PREVIOUS_IO_COMPATIBILITY_MISSING_OR_CHANGED")
+            previous_io = dict(name=previous_io_name, sha256=digest(old_receipt))
+        else:
+            require(previous["queue_sha256"] == WINDOWS_IO_COMPAT_TO_SHA256,
+                    "CODE_COMPATIBILITY_ORIGIN_NOT_APPROVED")
+        changes = [layout_input_change()]
+        for job in binding["plan"]["jobs"]:
+            for path, sha in ((RANKING_CORE_PATH, EASE_LAYOUT_FROM_SHA256),
+                              (PILOT_WORKER_PATH, PILOT_WORKER_SHA256)):
+                pins = [item for item in job["inputs"] if item["path"] == path]
+                require(len(pins) == 1 and pins[0]["sha256"] == sha, "CODE_COMPATIBILITY_INPUT_SCOPE:" + path)
+            check_inputs(job, changes)
+        states_from_store(self, binding["plan"])
+        name = "queue_code_compat/" + WINDOWS_IO_COMPAT_TO_SHA256 + "/" + binding["queue_sha256"]
+        receipt = dict(schema=1, purpose="EASE_CONTIGUOUS_LAYOUT_FIX",
+            from_queue_sha256=WINDOWS_IO_COMPAT_TO_SHA256, to_queue_sha256=binding["queue_sha256"],
+            input_change=layout_input_change(), plan_sha256=digest(binding["plan"]),
+            original_plan_receipt_sha256=digest(previous), previous_io_receipt=previous_io,
+            compatibility_file_sha256=file_sha(compatibility))
+        self.put(name, receipt)
+        self.execution_context.update(input_changes=changes,
+            compatibility_receipt=dict(name=name, sha256=digest(receipt)),
+            compatibility_file_sha256=receipt["compatibility_file_sha256"])
 
     def get(self, name):
         row = self.db.execute("select payload,sha256 from receipts where name=?", (name,)).fetchone()
@@ -478,25 +551,86 @@ class WindowsChild:
                     setattr(self, attribute, None)
 
 
-def check_inputs(job):
+def effective_input_pins(job, changes=()):
+    require(not changes or changes == [layout_input_change()], "INPUT_COMPATIBILITY_NOT_APPROVED")
+    effective = []
     for item in job["inputs"]:
+        pin = dict(item)
+        if changes and item["path"] == RANKING_CORE_PATH:
+            require(item["sha256"] == EASE_LAYOUT_FROM_SHA256, "INPUT_COMPATIBILITY_ORIGIN_CHANGED")
+            pin["sha256"] = EASE_LAYOUT_TO_SHA256
+        effective.append(pin)
+    return effective
+
+
+def check_inputs(job, changes=()):
+    effective = effective_input_pins(job, changes)
+    for item in effective:
         path = project_path(item["path"])
         require(path.is_file() and not path.is_symlink() and file_sha(path) == item["sha256"],
                 "CHANGED_INPUT:" + item["path"])
+    return effective
+
+
+def check_result_code(result, effective_inputs):
+    for path, field in ((PILOT_WORKER_PATH, "implementation_sha256"), (RANKING_CORE_PATH, "ranking_core_sha256")):
+        for item in effective_inputs:
+            if item["path"] == path:
+                require(result.get(field) == item["sha256"], "COMPLETE_RESULT_CODE_MISMATCH:" + path)
 
 
 def states_from_store(store, plan):
     states = {job["id"]: "PENDING" for job in plan["jobs"]}
+    jobs = {job["id"]: job for job in plan["jobs"]}
     for attempt in sorted(store.list("attempt_start:"), key=lambda x: x["sequence"]):
         require(attempt["job_id"] in states, "CHECKPOINT_UNKNOWN_JOB")
+        job = jobs[attempt["job_id"]]
+        effective = job["inputs"]
+        if "execution" in attempt:
+            execution = attempt["execution"]
+            require(type(execution) is dict and execution.get("plan_sha256") == digest(plan)
+                    and attempt.get("job_sha256") == digest(job), "ATTEMPT_PLAN_BINDING_CHANGED")
+            changes = execution.get("input_changes")
+            require(type(changes) is list, "ATTEMPT_INPUT_BINDING_CHANGED")
+            effective = effective_input_pins(job, changes)
+            require(digest(execution.get("effective_inputs")) == digest(effective), "ATTEMPT_INPUT_BINDING_CHANGED")
+            expected_code = {item["path"]: item["sha256"] for candidate in plan["jobs"]
+                for item in effective_input_pins(candidate, changes)
+                if item["path"] in (PILOT_WORKER_PATH, RANKING_CORE_PATH)}
+            require(execution.get("effective_code_sha256") == expected_code, "ATTEMPT_CODE_PINS_CHANGED")
+            original = store.get("plan")
+            reference = execution.get("compatibility_receipt")
+            if reference is None:
+                require(not changes and execution.get("queue_sha256") == original["queue_sha256"],
+                        "ATTEMPT_CODE_BINDING_CHANGED")
+            else:
+                require(type(reference) is dict and set(reference) == {"name", "sha256"}
+                        and type(reference["name"]) is str, "ATTEMPT_CODE_BINDING_CHANGED")
+                receipt = store.get(reference["name"])
+                require(changes == [layout_input_change()] and receipt is not None
+                        and reference["sha256"] == digest(receipt)
+                        and reference["name"] == "queue_code_compat/" + WINDOWS_IO_COMPAT_TO_SHA256 + "/"
+                            + str(execution.get("queue_sha256"))
+                        and receipt.get("purpose") == "EASE_CONTIGUOUS_LAYOUT_FIX"
+                        and receipt.get("from_queue_sha256") == WINDOWS_IO_COMPAT_TO_SHA256
+                        and receipt.get("to_queue_sha256") == execution.get("queue_sha256")
+                        and receipt.get("plan_sha256") == digest(plan)
+                        and receipt.get("original_plan_receipt_sha256") == digest(original)
+                        and receipt.get("input_change") == layout_input_change()
+                        and receipt.get("compatibility_file_sha256") == execution.get("compatibility_file_sha256"),
+                        "ATTEMPT_CODE_BINDING_CHANGED")
         finish = store.get("attempt_finish:" + attempt["attempt_id"])
         if finish is None:
             continue
         require(states[attempt["job_id"]] != "COMPLETE", "ATTEMPT_AFTER_COMPLETION")
+        if "execution" in attempt:
+            require("execution" in finish and digest(finish["execution"]) == digest(attempt["execution"]),
+                    "ATTEMPT_EXECUTION_BINDING_CHANGED")
         states[attempt["job_id"]] = finish["status"]
         if finish["status"] == "COMPLETE":
             result = Path(finish["result_file"])
             require(result.is_file() and file_sha(result) == finish["result_sha256"], "COMPLETED_RESULT_CORRUPT")
+            check_result_code(json.loads(result.read_text(encoding="utf-8")), effective)
     return states
 
 
@@ -508,12 +642,15 @@ def recover_unfinished(store):
         process = store.get("attempt_process:" + identifier)
         if process and process.get("linux_starttime"):
             require(process_token(process["pid"]) != process["linux_starttime"], "PREVIOUS_OWNED_WORKER_STILL_RUNNING")
-        store.put("attempt_finish:" + identifier, dict(
+        finish = dict(
             attempt_id=identifier, job_id=attempt["job_id"], part_id=attempt["part_id"],
             status="INTERRUPTED", reason="RECOVERED_UNFINISHED_ATTEMPT", exit=None,
             elapsed_seconds=None, elapsed_status="UNKNOWN_AFTER_PROCESS_LOSS", finished_utc=now(),
             result_file=None, result_sha256=None, log_file=attempt["log_file"],
-        ))
+        )
+        if "execution" in attempt:
+            finish["execution"] = attempt["execution"]
+        store.put("attempt_finish:" + identifier, finish)
 
 
 class StdinWatch:
@@ -549,8 +686,16 @@ class StdinWatch:
         return self.closed
 
 
-def run_attempt(store, job, part_id, directory, part_deadline, grace, requested_stop, memory_bytes, progress):
-    check_inputs(job)
+def run_attempt(store, job, part_id, directory, part_deadline, grace, requested_stop, memory_bytes, progress,
+                *, execution_context=None):
+    context = execution_context or dict(queue_sha256=file_sha(__file__), compatibility_receipt=None, input_changes=[])
+    require(file_sha(__file__) == context["queue_sha256"], "QUEUE_CODE_CHANGED_DURING_PART")
+    if context["compatibility_receipt"] is not None:
+        policy = Path(__file__).with_name("pilot_code_compat.json")
+        require(policy.is_file() and not policy.is_symlink()
+                and file_sha(policy) == context["compatibility_file_sha256"], "CODE_COMPATIBILITY_CHANGED_DURING_PART")
+    effective = check_inputs(job, context["input_changes"])
+    execution = dict(context, effective_inputs=effective)
     identifier = uuid.uuid4().hex
     folder = directory / "attempts" / identifier
     folder.mkdir(parents=True)
@@ -566,7 +711,7 @@ def run_attempt(store, job, part_id, directory, part_deadline, grace, requested_
     budget_reason = "PART_BUDGET" if part_deadline <= started + job["timeout_seconds"] else "JOB_BUDGET"
     start = dict(attempt_id=identifier, job_id=job["id"], job_sha256=digest(job), part_id=part_id,
                  sequence=len(store.list("attempt_start:")), started_utc=now(),
-                 log_file=str(output_path), timeout_seconds=job["timeout_seconds"])
+                 log_file=str(output_path), timeout_seconds=job["timeout_seconds"], execution=execution)
     store.put("attempt_start:" + identifier, start)
     print("ATTEMPT_START:", job["id"], identifier, flush=True)
     reason, status, code, child, forced = None, None, None, None, False
@@ -621,7 +766,9 @@ def run_attempt(store, job, part_id, directory, part_deadline, grace, requested_
             try:
                 result = json.loads(result_path.read_text(encoding="utf-8"))
                 require(type(result) is dict and result.get("status") == "COMPLETE", "WORKER_NOT_COMPLETE")
-            except (OSError, ValueError, Blocked):
+                check_result_code(result, effective)
+            except (OSError, ValueError, Blocked) as exc:
+                print("INVALID_COMPLETE_RESULT:", type(exc).__name__, str(exc), flush=True)
                 status, reason = "FAILED", "MISSING_OR_INVALID_COMPLETE_RESULT"
             else:
                 status = "COMPLETE"
@@ -654,7 +801,7 @@ def run_attempt(store, job, part_id, directory, part_deadline, grace, requested_
                   elapsed_seconds=time.monotonic() - started, finished_utc=now(),
                   result_file=str(result_path) if status == "COMPLETE" else None,
                   result_sha256=file_sha(result_path) if status == "COMPLETE" else None,
-                  log_file=str(output_path), log_sha256=file_sha(output_path))
+                  log_file=str(output_path), log_sha256=file_sha(output_path), execution=execution)
     store.put("attempt_finish:" + identifier, finish)
     atomic_json(folder / "receipt.json", finish)
     print("ATTEMPT_FINISH:", job["id"], status, "EXIT:", code, flush=True)
@@ -710,8 +857,6 @@ def run_queue(plan_path, state_directory, *, budget_seconds=5400, grace_seconds=
                         and 0 <= grace_seconds < budget_seconds, "INVALID_GRACE")
                 require(memory_limit_mib is None or (type(memory_limit_mib) is int and memory_limit_mib > 0), "INVALID_MEMORY_LIMIT")
                 plan = load_plan(plan_path)
-                for job in plan["jobs"]:
-                    check_inputs(job)
                 watcher = StdinWatch(watch_stdin)
 
                 def requested_stop():
@@ -726,10 +871,12 @@ def run_queue(plan_path, state_directory, *, budget_seconds=5400, grace_seconds=
                 deadline = started + budget_seconds
                 with contextlib.nullcontext(locks.enter_context(QueueLock(directory / "queue.lock"))):
                     store = Store(directory / "queue.sqlite", plan)
+                    summary["execution"] = store.execution_context
                     recover_unfinished(store)
                     states = states_from_store(store, plan)
                     store.put("part_start:" + part_id, dict(part_id=part_id, started_utc=summary["started_utc"],
-                              budget_seconds=budget_seconds, grace_seconds=grace_seconds, memory_limit_mib=memory_limit_mib))
+                              budget_seconds=budget_seconds, grace_seconds=grace_seconds, memory_limit_mib=memory_limit_mib,
+                              execution=store.execution_context))
 
                     def progress(active, state):
                         summary.update(state=state, active=active, done=sum(s == "COMPLETE" for s in states.values()),
@@ -751,7 +898,8 @@ def run_queue(plan_path, state_directory, *, budget_seconds=5400, grace_seconds=
                             break
                         progress(job["id"], "RUNNING")
                         finish = run_attempt(store, job, part_id, directory, deadline, grace_seconds, requested_stop,
-                                             None if memory_limit_mib is None else memory_limit_mib * 2**20, progress)
+                                             None if memory_limit_mib is None else memory_limit_mib * 2**20, progress,
+                                             execution_context=store.execution_context)
                         states[job["id"]] = finish["status"]
                         summary["attempts"].append(finish)
                         if finish["status"] == "INTERRUPTED":

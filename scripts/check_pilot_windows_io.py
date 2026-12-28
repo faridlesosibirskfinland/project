@@ -188,7 +188,11 @@ class WindowsIOChecks(unittest.TestCase):
         self.assertIn("ERROR: PermissionError", console)
         self.assertIn("Отказано в доступе", Path(failed["log_file"]).read_text(encoding="utf-8"))
         first_hashes = [a["result_sha256"] for a in failed["attempts"]]
-        original_binding = self.historical_binding(self.state / "queue.sqlite")
+        # This is an I/O recovery control on the current queue. An EASE code
+        # transition needs the specific released pilot inputs and an existing
+        # old I/O receipt; this generic worker must not pretend to have them.
+        with sqlite3.connect(self.state / "queue.sqlite") as db:
+            original_binding = db.execute("select payload,sha256 from receipts where name='plan'").fetchone()
         code, resumed, _ = self.run_part(self.real_replace)
         self.assertEqual((code, resumed["status"], resumed["done"]), (0, "ALL_COMPLETE", 3))
         self.assertEqual([a["job_id"] for a in resumed["attempts"]], ["three"])
@@ -202,23 +206,29 @@ class WindowsIOChecks(unittest.TestCase):
             self.assertEqual(len(recovered), 1)
             self.assertEqual(recovered[0]["elapsed_status"], "UNKNOWN_AFTER_PROCESS_LOSS")
             self.assertIsNone(recovered[0]["elapsed_seconds"])
+            recovered_start = store.get("attempt_start:" + recovered[0]["attempt_id"])
+            self.assertEqual(recovered[0]["execution"], recovered_start["execution"])
             self.assertEqual(store.db.execute("select payload,sha256 from receipts where name='plan'").fetchone(),
                              original_binding)
-            transitions = store.list("queue_io_compat/")
-            self.assertEqual(len(transitions), 1)
-            self.assertEqual(transitions[0]["from_queue_sha256"], queue.WINDOWS_IO_COMPAT_FROM_SHA256)
-            self.assertEqual(transitions[0]["to_queue_sha256"], queue.file_sha(queue.__file__))
-            self.assertEqual(transitions[0]["original_plan_receipt_sha256"], original_binding[1])
+            self.assertEqual(store.list("queue_io_compat/"), [])
+            self.assertEqual(store.list("queue_code_compat/"), [])
         finally:
             store.close()
         code, repeated, _ = self.run_part(self.real_replace)
         self.assertEqual((code, repeated["status"], repeated["done"], repeated["attempts"]),
                          (0, "ALL_COMPLETE", 3, []))
         with sqlite3.connect(self.state / "queue.sqlite") as db:
-            self.assertEqual(db.execute("select count(*) from receipts where name like 'queue_io_compat/%'").fetchone()[0], 1)
+            self.assertEqual(db.execute("select count(*) from receipts where name like 'queue_io_compat/%'").fetchone()[0], 0)
 
-    def test_scoped_code_transition_rejects_changed_evidence(self):
-        for case in ("old_code", "new_code", "root", "plan", "plan_number_type", "input", "result", "receipt", "manifest"):
+    def test_existing_plan_rejects_changed_evidence(self):
+        errors = {"old_code": "CODE_COMPATIBILITY_ORIGIN_NOT_APPROVED",
+                  "new_code": "CODE_COMPATIBILITY_NOT_APPROVED",
+                  "root": "CHANGED_PLAN_OR_RECEIPT:plan",
+                  "plan": "CHANGED_PLAN_OR_RECEIPT:plan",
+                  "plan_number_type": "CHANGED_PLAN_OR_RECEIPT:plan",
+                  "input": "CHANGED_INPUT:", "result": "COMPLETED_RESULT_CORRUPT",
+                  "receipt": "CHECKPOINT_CORRUPT"}
+        for case in ("unchanged", *errors):
             with self.subTest(case=case):
                 folder = self.root / case
                 folder.mkdir()
@@ -234,11 +244,10 @@ class WindowsIOChecks(unittest.TestCase):
                 store.put("attempt_finish:one", dict(attempt_id="one", job_id="one", status="COMPLETE",
                           result_file=str(result), result_sha256=queue.file_sha(result)))
                 store.close()
-                self.historical_binding(db_path)
                 copied_code = folder / "pilot_queue.py"
                 copied_code.write_bytes(Path(queue.__file__).read_bytes())
-                copied_manifest = folder / "pilot_queue_compat.json"
-                copied_manifest.write_bytes(Path(queue.__file__).with_name("pilot_queue_compat.json").read_bytes())
+                for policy_name in ("pilot_queue_compat.json", "pilot_code_compat.json"):
+                    (folder / policy_name).write_bytes(Path(queue.__file__).with_name(policy_name).read_bytes())
                 if case in ("old_code", "root"):
                     with sqlite3.connect(db_path) as db:
                         previous = json.loads(db.execute("select payload from receipts where name='plan'").fetchone()[0])
@@ -260,14 +269,37 @@ class WindowsIOChecks(unittest.TestCase):
                 elif case == "receipt":
                     with sqlite3.connect(db_path) as db:
                         db.execute("update receipts set sha256=? where name='attempt_finish:one'", ("0" * 64,))
-                elif case == "manifest":
-                    data = json.loads(copied_manifest.read_text())
-                    data["extra_transition"] = True
-                    copied_manifest.write_text(json.dumps(data), encoding="utf-8")
-                with patch.object(queue, "__file__", str(copied_code)), self.assertRaises(queue.Blocked):
-                    queue.Store(db_path, plan)
+                with patch.object(queue, "__file__", str(copied_code)):
+                    if case == "unchanged":
+                        store = queue.Store(db_path, plan)
+                        try:
+                            self.assertEqual(queue.states_from_store(store, plan)["one"], "COMPLETE")
+                        finally:
+                            store.close()
+                    else:
+                        with self.assertRaisesRegex(queue.Blocked, errors[case]):
+                            store = queue.Store(db_path, plan)
+                            try:
+                                queue.states_from_store(store, plan)
+                            finally:
+                                store.close()
                 with sqlite3.connect(db_path) as db:
                     self.assertEqual(db.execute("select count(*) from receipts where name like 'queue_io_compat/%'").fetchone()[0], 0)
+                    self.assertEqual(db.execute("select count(*) from receipts where name like 'queue_code_compat/%'").fetchone()[0], 0)
+
+    def test_original_queue_without_prior_io_receipt_cannot_skip_transition(self):
+        plan = self.plan()
+        self.state.mkdir()
+        db_path = self.state / "queue.sqlite"
+        store = queue.Store(db_path, plan)
+        store.close()
+        original_binding = self.historical_binding(db_path)
+        with self.assertRaisesRegex(queue.Blocked, "PREVIOUS_IO_COMPATIBILITY_MISSING_OR_CHANGED"):
+            queue.Store(db_path, plan)
+        with sqlite3.connect(db_path) as db:
+            self.assertEqual(db.execute("select payload,sha256 from receipts where name='plan'").fetchone(),
+                             original_binding)
+            self.assertEqual(db.execute("select count(*) from receipts where name like 'queue_%compat/%'").fetchone()[0], 0)
 
 
 if __name__ == "__main__":

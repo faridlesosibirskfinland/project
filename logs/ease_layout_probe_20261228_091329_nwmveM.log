@@ -1,0 +1,30 @@
+TASK=ease_layout_probe START=2026-12-28T09:13:29+03:00 LOG=logs/ease_layout_probe_20261228_091329_nwmveM.log
+PURPOSE: EASE C/F layout copying and exact score equivalence
+START_UTC: 2026-12-28T06:13:29.136795+00:00
+NUMPY: 2.2.6 SCIPY: 1.15.3 PYTHON: 3.12.16
+THREADS_REQUESTED: 4; synthetic Linux measurement, not Windows acceptance
+CSR_MATMUL_SOURCE:
+    def _matmul_multivector(self, other):
+        M, N = self._shape_as_2d
+        n_vecs = other.shape[-1]  # number of column vectors
+
+        result = np.zeros((M, n_vecs),
+                          dtype=upcast_char(self.dtype.char, other.dtype.char))
+
+        # csr_matvecs or csc_matvecs
+        fn = getattr(_sparsetools, self.format + '_matvecs')
+        fn(M, N, n_vecs, self.indptr, self.indices, self.data,
+           other.ravel(), result.ravel())
+
+        if self.ndim == 1:
+            return result.reshape((n_vecs,))
+        return result
+
+NUMERICAL: {"independent_ridge_reference_max_abs_error": 5.88418203051333e-15, "nnz": 326, "reference_contract": "per-target ridge excluding target column, same as Q6 EASE contract", "reg": 0.1, "score_array_equal": true, "score_sha256_after": "c65ca1133e7b955f54400f1b60d726e61d5fb03fe670166cccafc0a5b207aab8", "score_sha256_before": "c65ca1133e7b955f54400f1b60d726e61d5fb03fe670166cccafc0a5b207aab8", "shape": [32, 36], "top10_array_equal": true}
+CASE: {"candidate_C_contiguous": true, "candidate_median_request_seconds": 4.390734375192551e-05, "candidate_ravel_shares_memory": true, "fit_seconds": 0.04939430199999606, "local_median_speed_ratio": 17.737586607388465, "nnz_per_row": 32, "original_C_contiguous": false, "original_F_contiguous": true, "original_median_request_seconds": 0.0007788103125001555, "original_ravel_shares_memory": false, "per_request_seconds_6_trials_16_requests": {"candidate_C": [5.124850000015613e-05, 3.768399999870553e-05, 4.8575187502564177e-05, 3.923950000128684e-05, 5.950768749940494e-05, 3.3287500002643355e-05], "original_F": [0.0007892808124978501, 0.0007626224999981446, 0.0007575099375003447, 0.0007717573124992327, 0.0007858633125010783, 0.0010815168124977959]}, "score_and_top10_array_equal_all_checked_32_users": true, "shape": [128, 512], "single_conversion_seconds": 0.0011759540000184643, "single_multiply_tracemalloc_peak_bytes": {"candidate_C": 4468, "original_F": 2101988}, "weights_bytes": 2097152}
+CASE: {"candidate_C_contiguous": true, "candidate_median_request_seconds": 7.608349999976838e-05, "candidate_ravel_shares_memory": true, "fit_seconds": 0.07056646899997077, "local_median_speed_ratio": 104.02815204709906, "nnz_per_row": 32, "original_C_contiguous": false, "original_F_contiguous": true, "original_median_request_seconds": 0.007914825906251366, "original_ravel_shares_memory": false, "per_request_seconds_6_trials_16_requests": {"candidate_C": [7.639893750166493e-05, 4.62241874998881e-05, 7.576806249787182e-05, 4.067781249972313e-05, 9.19332500011194e-05, 7.858656249837281e-05], "original_F": [0.007439495249997208, 0.007516241562498749, 0.0076744606250009895, 0.008155191187501742, 0.011133548749999278, 0.00879670443750058]}, "score_and_top10_array_equal_all_checked_32_users": true, "shape": [128, 1024], "single_conversion_seconds": 0.0055941780000239305, "single_multiply_tracemalloc_peak_bytes": {"candidate_C": 8564, "original_F": 8397540}, "weights_bytes": 8388608}
+CASE: {"candidate_C_contiguous": true, "candidate_median_request_seconds": 9.62600000011804e-05, "candidate_ravel_shares_memory": true, "fit_seconds": 0.4500092779999818, "local_median_speed_ratio": 475.34214042114075, "nnz_per_row": 32, "original_C_contiguous": false, "original_F_contiguous": true, "original_median_request_seconds": 0.045756434437500104, "original_ravel_shares_memory": false, "per_request_seconds_6_trials_16_requests": {"candidate_C": [9.138931250163296e-05, 8.922987499815349e-05, 9.216050000304676e-05, 0.00010035949999931404, 0.00010183043750089382, 0.00010444493750227934], "original_F": [0.04183638612500218, 0.0461912830624982, 0.04532158581250201, 0.03905448450000293, 0.047308214499999224, 0.05133092374999748]}, "score_and_top10_array_equal_all_checked_32_users": true, "shape": [128, 2048], "single_conversion_seconds": 0.025669058000005407, "single_multiply_tracemalloc_peak_bytes": {"candidate_C": 16756, "original_F": 33571556}, "weights_bytes": 33554432}
+REPORT: logs/ease_layout_probe_20261228T061337Z_64367fea.json
+FINISH_UTC: 2026-12-28T06:13:37.752865+00:00
+STATUS: PASS EXIT: 0
+END=2026-12-28T09:13:37+03:00 STATUS=PASS EXIT=0

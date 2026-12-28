@@ -1,0 +1,5 @@
+TASK=q10_handoff_manifest START=2026-12-28T05:16:11+03:00 LOG=logs/q10_handoff_manifest_20261228_051611_3XpJCN.log
+original.json 79
+extension.json 108
+SHA256SUMS 517
+END=2026-12-28T05:16:11+03:00 STATUS=PASS EXIT=0

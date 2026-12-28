@@ -1,0 +1,14 @@
+TASK=q10_handoff_release_verify START=2026-12-28T05:16:12+03:00 LOG=logs/q10_handoff_release_verify_20261228_051612_6oHmKe.log
+AST_OK scripts/check_q10_windows.py
+AST_OK scripts/check_q10_handoff_tests.py
+AST_OK scripts/build_git_handoff.py
+AST_OK scripts/check_git_handoff.py
+AST_OK scripts/build_manifest.py
+UNCHANGED MAG_REAL/scripts/original.json 1b0e725347f73189c9e2a855b7a832f3167bc6e3d9e594377510e5ec7ed792c7
+UNCHANGED MAG_REAL/scripts/extension.json b6519ce95951cb288a4880c7ef4120175bc9a3b42db3a642956bf2e3390b71e8
+UNCHANGED MAG_REAL/science/stage.json fab0ebafcb86b3708640f3d6f68aa7fd2d8bfe53e06551aaa7d8c1330571d85a
+RELEASE_FILES 517 TEMP_EOL_NORMALIZED 0
+FULL_RELEASE_COPY_PASS 517 source files unchanged
+CMD_SOURCE_CONTRACT_OK; actual Windows execution remains open
+RELEASE_CHECK_COMPLETE; no data check or scientific run
+END=2026-12-28T05:16:12+03:00 STATUS=PASS EXIT=0

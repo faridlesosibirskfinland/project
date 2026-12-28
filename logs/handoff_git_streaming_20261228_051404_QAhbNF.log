@@ -1,0 +1,9 @@
+TASK=handoff_git_streaming START=2026-12-28T05:14:04+03:00 LOG=logs/handoff_git_streaming_20261228_051404_QAhbNF.log
+PASS strict GitHub origin validation and local-only dry-run with a complete log
+PASS dirty working tree refused before fetch without changing the owner file
+PASS damaged embedded bundle refused before fetch
+PASS exact-target fast-forward publication and repeated NOOP
+PASS failed push preserved the local target; the same updater completed the retry
+PASS newer remote main refused without merging or overwriting it
+RESULT: all local Git handoff fixtures passed; no network or project ref changes
+END=2026-12-28T05:14:05+03:00 STATUS=PASS EXIT=0

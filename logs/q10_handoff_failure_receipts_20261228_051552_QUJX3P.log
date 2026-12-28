@@ -1,0 +1,15 @@
+TASK=q10_handoff_failure_receipts START=2026-12-28T05:15:52+03:00 LOG=logs/q10_handoff_failure_receipts_20261228_051552_QUJX3P.log
+test_changed_content_and_traversal_are_rejected (__main__.CopyTests.test_changed_content_and_traversal_are_rejected) ... ok
+test_crlf_normalization_is_confined_to_copy (__main__.CopyTests.test_crlf_normalization_is_confined_to_copy) ... ok
+test_existing_runtime_uses_canonical_manifest_signature (__main__.CopyTests.test_existing_runtime_uses_canonical_manifest_signature) ... ok
+test_missing_runtime_is_blocked_without_installation (__main__.CopyTests.test_missing_runtime_is_blocked_without_installation) ... ok
+test_symlink_is_rejected (__main__.CopyTests.test_symlink_is_rejected) ... ok
+test_non_windows_run_has_failure_receipt_and_does_not_overwrite_logs (__main__.ReceiptTests.test_non_windows_run_has_failure_receipt_and_does_not_overwrite_logs) ... ok
+test_packaging_failure_is_recorded_and_propagated (__main__.ReceiptTests.test_packaging_failure_is_recorded_and_propagated) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.008s
+
+OK
+RELEASE_FILES 1 TEMP_EOL_NORMALIZED 1
+END=2026-12-28T05:15:52+03:00 STATUS=PASS EXIT=0

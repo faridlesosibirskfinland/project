@@ -1,0 +1,4 @@
+TASK=handoff_bootstrap_review START=2026-12-28T05:14:55+03:00 LOG=logs/handoff_bootstrap_review_20261228_051455_cQ3e1K.log
+PASS: bootstrap creates a unique log before runtime checks, forwards optional dry-run, captures native output and preserves exit status
+LIMIT: Windows CMD/PowerShell execution requires the target machine; this is a source contract check
+END=2026-12-28T05:14:55+03:00 STATUS=PASS EXIT=0

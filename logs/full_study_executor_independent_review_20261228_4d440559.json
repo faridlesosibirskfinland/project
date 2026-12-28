@@ -1,0 +1,34 @@
+{
+  "schema": "MAG_FULL_STUDY_EXECUTOR_INDEPENDENT_REVIEW_1",
+  "scope": "COMPONENT_ONLY_ENGINEERING",
+  "status": "PASS_CODE_REVIEW_AND_INSPECTED_TARGETED_CONTROLS",
+  "reviewer": "ease_latency_review",
+  "source": "MAG_REAL/scripts/full_study_executor.py",
+  "source_sha256": "90698d39b6ae25304371e9474b6a808f0f2efd57ba39d30c2791f52459b7a84d",
+  "controls": "scripts/check_full_study_executor.py",
+  "controls_sha256": "70b80f1ee6a114dfd32cb77f35f57301e3ad614c4bf3d372c19b9868e444fe62",
+  "author_controls_log_inspected": "logs/full_study_executor_controls_20261228T063547Z_a4e37c63.log",
+  "author_controls_groups": 8,
+  "author_controls_status": "PASS",
+  "controls_repeated_by_reviewer": false,
+  "finding_closed": {
+    "problem": "Runtime blocks, evaluator, report and full-input objects could be replaced after construction without invalidating the structural binding.",
+    "repair": "Strong object and bound-callable references plus code identity and immutable full-input source/key/signature binding are now checked by _unchanged.",
+    "evidence": "Added targeted controls reject replacements of block, evaluator, report, inputs and a bound method."
+  },
+  "confirmed_by_code_inspection": [
+    "Public execution requires a reviewed complete 122/538/68/1214 package; Study's all-method admission gate remains authoritative.",
+    "Per-cell grids are independent across profiles; validation and freeze parameter hashes bind to their specific registered grids.",
+    "All 11 scientific evidence kinds require actual pinned artifact bytes; calibration-only scope does not qualify.",
+    "The freeze reader uses committed Study SQLite schema in read-only mode and reconstructs the freeze from all 538 preceding validation receipts.",
+    "Registered JSONL sources are consumed to their explicit complete count and verified before/after; no prefix fallback is introduced.",
+    "R01 factory requires all constructor settings explicitly and constructs the truth callback without opening or hashing labels.",
+    "Prediction barrier is not claimed to be operating-system isolation; the separate reviewed evaluator is still required."
+  ],
+  "unchanged_limits": [
+    "No final scientific parameter values were selected by this component.",
+    "No scientific admission flags were changed and no scientific series was run.",
+    "Other missing model blocks, source processing, model recovery and OS isolation remain independent release requirements.",
+    "This code review does not certify external proof content or native Windows execution."
+  ]
+}

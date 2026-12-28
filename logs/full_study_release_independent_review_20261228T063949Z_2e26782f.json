@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "purpose": "Independent engineering review of full scientific release loader and historical evidence display",
+  "started_utc": "2026-12-28T06:39:49.082839+00:00",
+  "status": "PASS",
+  "scope": "ENGINEERING_ONLY_NO_SCIENTIFIC_ADMISSION",
+  "files": {
+    "MAG_REAL/scripts/full_study_release.py": "6d90248e138d116ca777175e275854208dcc581a0a2a7c6e3a172353e5ceb36f",
+    "MAG_REAL/scripts/full_study_approval.py": "a76884e36a04f9ca0faaa2c589a5a3a84ef7e339313562aa819c9bf689a38a1b",
+    "MAG_REAL/scripts/thesis.py": "4c50cc5c46243e56a2d08f90934366a6328111897f29a5b0d475c06c384982ed",
+    "scripts/check_full_study_release.py": "2a6fdcb0e9154e6d2e43256844400d90debc0c9324429c2a3a7a5bac23843f20"
+  },
+  "findings": [
+    {
+      "code": "TRANSITIVE_CODE_PIN_CLOSURE",
+      "status": "FIXED",
+      "evidence": "Nine missing scientific dependencies are now mandatory; removal controls reject all nine"
+    },
+    {
+      "code": "FACTORY_RUNTIME_ERROR_UI_SURVIVAL",
+      "status": "FIXED",
+      "evidence": "RuntimeError and ImportError become typed ReleaseBlocked; actual Study binding preserves existing state"
+    }
+  ],
+  "controls": {
+    "groups": 6,
+    "result": "PASS",
+    "log": "logs/full_study_release_controls_20261228T063750Z_271c41e3.log"
+  },
+  "negative_control_log": {
+    "path": "logs/full_study_release_controls_20261228T063740Z_cee35492.log",
+    "cause": "Test fixture overwrote its protocol file with same-named evidence artifact; corrected by distinct filename; no production defect"
+  },
+  "historical_evidence": {
+    "original_files": [
+      "MAG_REAL/science/stage.json",
+      "MAG_REAL/science/methods.json",
+      "checked/scope.json"
+    ],
+    "unchanged_from_head": true,
+    "stage_drift": "Displayed explicitly as HISTORICAL_COMPONENT_ONLY; never qualification",
+    "current_delivery": "Remains protected by separately updated boot distribution manifest"
+  },
+  "limitations": [
+    "No reviewed scientific release exists; literal approval anchor remains None.",
+    "Synthetic test registry and evidence do not establish OS isolation or qualify methods.",
+    "No full data reads, model computations, or speed calibration were executed.",
+    "Full-source preparation, missing scientific blocks and independent evaluator remain explicit blockers."
+  ],
+  "finished_utc": "2026-12-28T06:39:49.083169+00:00"
+}

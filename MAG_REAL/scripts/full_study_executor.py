@@ -1,0 +1,456 @@
+"""Production study dispatch with cell-specific grids and reviewed evidence.
+
+This module supplies no scientific defaults and grants no method qualification.
+The existing Study gate still requires all 122 QUALIFIED method records. A
+candidate can describe missing integrations, but cannot execute before a reviewed
+complete package is supplied. CTR input materializers and model-only components
+do not satisfy the scientific block contract by themselves.
+"""
+from __future__ import annotations
+
+from collections import defaultdict
+from copy import deepcopy
+import hashlib
+import json
+import math
+from pathlib import Path, PurePosixPath
+import re
+import sqlite3
+
+from boot import need
+from executor_core import Execution, freeze
+from thesis import digest, encode
+
+
+EVIDENCE_KINDS = frozenset(("protocol", "source", "license", "split", "reference", "implementation",
+                           "leakage", "metrics", "budget", "isolation", "recovery"))
+R01_SPEC_FIELDS = frozenset(("profile", "validation_cut", "validation_end", "final_cut", "final_end", "k",
+                           "expected_truth_sha", "grids", "validation_seeds", "final_seeds", "analysis", "resources"))
+
+
+def sha256_string(value):
+    return type(value) is str and re.fullmatch(r"[0-9a-f]{64}", value) is not None
+
+
+def build_r01_block(root, spec, *, validation_events, final_training, signature, plan_sha,
+                    read_freeze, read_truth):
+    """Construct the real block from complete explicit settings and supplied rows.
+
+    No source file, positive threshold, window, seed, grid, budget or sampling
+    rule is inferred here. The data supplier and reviewed package own them.
+    """
+    from r01_block import R01Block
+    need(type(spec) is dict and set(spec) == R01_SPEC_FIELDS, "FULL_R01_EXPLICIT_SPEC_REQUIRED")
+    encode(spec)
+    return R01Block(root, **deepcopy(spec), validation_events=validation_events,
+                    final_training=final_training, signature=signature, plan_sha=plan_sha,
+                    read_freeze=read_freeze, read_truth=read_truth)
+
+
+def registered_event_rows(root, pin):
+    """Consume every JSONL event from one explicitly registered immutable file."""
+    need(type(pin) is dict and set(pin) == {"path", "sha256", "rows"}
+         and sha256_string(pin["sha256"]) and type(pin["rows"]) is int and pin["rows"] > 0,
+         "FULL_EVENT_PIN")
+    relative = pin["path"]
+    need(type(relative) is str and bool(relative) and "\\" not in relative, "FULL_EVENT_PATH")
+    parts = PurePosixPath(relative)
+    need(not parts.is_absolute() and all(part not in ("", ".", "..") for part in parts.parts), "FULL_EVENT_PATH")
+    root = Path(root).resolve()
+    path = root
+    for part in parts.parts:
+        path /= part
+        need(not path.is_symlink(), "FULL_EVENT_SYMLINK")
+    need(path.is_file() and path.resolve().is_relative_to(root), "FULL_EVENT_MISSING")
+
+    def identity():
+        stat = path.stat()
+        return (stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns)
+
+    initial = identity()
+
+    def verify():
+        need(identity() == initial, "FULL_EVENT_CHANGED")
+        with path.open("rb") as stream:
+            need(hashlib.file_digest(stream, "sha256").hexdigest() == pin["sha256"], "FULL_EVENT_SHA256")
+        need(identity() == initial, "FULL_EVENT_CHANGED")
+
+    verify()
+    count = 0
+    with path.open("r", encoding="utf-8", newline="") as stream:
+        for line in stream:
+            value = json.loads(line)
+            need(type(value) is list and len(value) == 4, "FULL_EVENT_ROW")
+            count += 1
+            need(count <= pin["rows"], "FULL_EVENT_COUNT")
+            yield value
+    need(count == pin["rows"], "FULL_EVENT_COUNT")
+    verify()
+
+
+def build_registered_r01(root, state, spec, *, plan, signature, history_path):
+    """Static release-registry factory; never imports a module named in JSON."""
+    need(type(spec) is dict and set(spec) == {"settings", "validation_events", "final_training", "truth"},
+         "FULL_REGISTERED_R01_SPEC")
+    settings = spec["settings"]
+    need(type(settings) is dict and set(settings) == R01_SPEC_FIELDS, "FULL_R01_EXPLICIT_SPEC_REQUIRED")
+    profile = settings["profile"]
+    need(type(profile) is str and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,80}", profile), "FULL_R01_PROFILE")
+    expected_methods = {job[3] for job in plan if job[0] == "validation" and job[1:3] == ["R01", profile]}
+    need(expected_methods and set(settings["grids"]) == expected_methods, "FULL_R01_PROFILE_GRID_SCOPE")
+    # This closure is constructed without opening, parsing, or hashing truth.
+    # The independent evaluation boundary must still be provided by the release.
+    truth_pin = deepcopy(spec["truth"])
+    return build_r01_block(Path(state) / "full_study" / "R01" / profile, settings,
+        validation_events=registered_event_rows(root, deepcopy(spec["validation_events"])),
+        final_training=registered_event_rows(root, deepcopy(spec["final_training"])),
+        signature=signature, plan_sha=digest(plan), read_freeze=StudyFreezeReader(history_path, plan, signature),
+        read_truth=lambda rid: registered_event_rows(root, truth_pin))
+
+
+class StudyFreezeReader:
+    """Read the actual global freeze from Study's existing committed SQLite rows.
+
+    This reader is suitable for R01Block.read_freeze. It reads no hidden labels.
+    The complete 68 splits and 538 validation receipts must precede the freeze.
+    A caller still needs the separately reviewed evaluation isolation service.
+    """
+    def __init__(self, path, plan, signature):
+        self.path, self.plan, self.signature = Path(path), deepcopy(plan), signature
+        self.position = self.plan.index(["freeze"])
+        need(self.position == 606 and len(self.plan) == 1214, "FULL_FREEZE_PLAN")
+
+    def __call__(self, rid):
+        need(self.path.is_file() and not self.path.is_symlink(), "FULL_STUDY_HISTORY_MISSING")
+        uri = self.path.resolve().as_uri() + "?mode=ro"
+        with sqlite3.connect(uri, uri=True) as db:
+            progress = db.execute("select completed from progress where id=?", (rid,)).fetchone()
+            need(progress is not None and type(progress[0]) is int and self.position < progress[0] <= len(self.plan),
+                 "FULL_FREEZE_NOT_COMMITTED")
+            rows = db.execute("select pos,payload,checksum from results where id=? and pos<=? order by pos",
+                              (rid, self.position)).fetchall()
+        need(len(rows) == self.position + 1, "FULL_FREEZE_HISTORY_INCOMPLETE")
+        history = []
+        for expected, (position, payload, checksum) in enumerate(rows):
+            job = self.plan[expected]
+            need(position == expected and digest([rid, position, job, payload]) == checksum,
+                 "FULL_FREEZE_RECEIPT_CORRUPT")
+            value = json.loads(payload)
+            need(type(value) is dict and set(value) == {"job", "run", "body", "sha"}
+                 and value["job"] == job and value["run"] == rid
+                 and type(value["body"]) is dict and digest(value["body"]) == value["sha"],
+                 "FULL_FREEZE_RESULT_CORRUPT")
+            history.append(value)
+        expected = freeze(self.plan, [item["body"] for item in history if item["job"][0] == "validation"],
+                          self.signature)
+        need(history[-1]["body"] == expected, "FULL_FREEZE_SELECTION_CHANGED")
+        return deepcopy(expected)
+
+
+class FullStudyExecutor(Execution):
+    """Study-compatible execution of one complete registered scientific package.
+
+    ``blocks[(task, profile)]`` implements prepare, validate_trial_set and analyze.
+    For the five FullInputs source profiles, prepare_full is also mandatory.
+    ``cell_grids[(task, profile, method)]`` is an ordered configuration dictionary.
+    ``isolated.evaluate(rid, key, config, freeze_sha, stop)`` is a separately
+    reviewed evaluator; this dispatcher does not create an OS isolation boundary.
+    ``report(analysis_bodies, stop)`` receives all 68 analyses in plan order.
+
+    Each evidence record uses artifact=<relative file path>, sha256=<file SHA>.
+    The protocol evidence additionally binds protocol_sha256 to the registered
+    protocol. reviewed is supplied only by the reviewed release loader, never by
+    an HTTP request. The Study 122/122 gate remains authoritative.
+    """
+    def __init__(self, plan, signature, blocks, cell_grids, evidence, isolated, report, *,
+                 root, code_pins, protocol_sha256, reviewed=False, full_inputs=None):
+        need(sha256_string(signature) and sha256_string(protocol_sha256), "FULL_RELEASE_SIGNATURE")
+        need(type(reviewed) is bool, "FULL_REVIEW_STATUS")
+        plan = deepcopy(plan)
+        self.keys = [tuple(job[1:]) for job in plan if job[0] == "test"]
+        self.block_keys = [tuple(job[1:]) for job in plan if job[0] == "split"]
+        methods = {key[2] for key in self.keys}
+        need(len(plan) == 1214 and len(self.keys) == len(set(self.keys)) == 538
+             and len(methods) == 122 and len(self.block_keys) == len(set(self.block_keys)) == 68,
+             "FULL_STUDY_SCOPE")
+        canonical_plan = ([["split", *key] for key in self.block_keys]
+            + [["validation", *key] for key in self.keys] + [["freeze"]]
+            + [["test", *key] for key in self.keys]
+            + [["analysis", *key] for key in self.block_keys] + [["report"]])
+        need(plan == canonical_plan and set(self.block_keys) == {key[:2] for key in self.keys}, "FULL_STUDY_ORDER")
+        need(type(blocks) is dict and set(blocks) <= set(self.block_keys), "FULL_BLOCK_SCOPE")
+        need(type(cell_grids) is dict and set(cell_grids) <= set(self.keys), "FULL_GRID_SCOPE")
+        need(type(evidence) is dict and set(evidence) <= set(self.keys), "FULL_EVIDENCE_SCOPE")
+        self.cell_grids = deepcopy(cell_grids)
+        for grid in self.cell_grids.values():
+            need(type(grid) is dict and grid and all(type(name) is str and bool(name) and type(params) is dict
+                 for name, params in grid.items()), "FULL_EXPLICIT_ORDERED_GRID")
+            encode(grid)
+        adapters = defaultdict(dict)
+        for key, grid in self.cell_grids.items():
+            adapters[key[2]][key[:2]] = deepcopy(grid)
+        self.root, self.code_pins = Path(root).resolve(), deepcopy(code_pins)
+        need(type(code_pins) is dict and code_pins and all(sha256_string(value) for value in code_pins.values()),
+             "FULL_CODE_PINS_REQUIRED")
+        self.protocol_sha256, self.reviewed = protocol_sha256, reviewed
+        self._file_cache = {}
+        super().__init__(plan, signature, dict(blocks), dict(adapters), deepcopy(evidence), isolated, report, full_inputs)
+        self._runtime_block_keys = tuple(sorted(self.blocks))
+        # Keep strong references as well as identity comparisons. Mutable model
+        # weights are legitimate; substituting the executable service is not.
+        self._runtime_refs = self._runtime_references()
+        self._full_input_binding = self._input_binding()
+        self._binding = digest([self.plan, self.signature, self.protocol_sha256, self.code_pins,
+                                [[list(key), list(grid.items())] for key, grid in sorted(self.cell_grids.items())],
+                                [[list(key), row] for key, row in sorted(self.evidence.items())]])
+        self._context_binding = self._context_digest()
+        self._grid_keys, self._evidence_keys = frozenset(self.cell_grids), frozenset(self.evidence)
+        self._cell_bindings = {key: self._cell_digest(key) for key in self._grid_keys | self._evidence_keys}
+
+    def _context_digest(self):
+        return digest([str(self.root), self.plan, self.plan_sha, self.keys, self.block_keys,
+                       self.signature, self.protocol_sha256, self.code_pins])
+
+    def _cell_digest(self, key):
+        grid = self.cell_grids.get(key)
+        return digest([None if grid is None else list(grid.items()), self.evidence.get(key)])
+
+    def _unchanged(self, cell=None):
+        current = self._runtime_references()
+        common = (tuple(sorted(self.blocks)) == self._runtime_block_keys
+            and len(current) == len(self._runtime_refs)
+            and all(left is right for left, right in zip(current, self._runtime_refs))
+            and self._input_binding() == self._full_input_binding
+            and self._context_digest() == self._context_binding
+            and frozenset(self.cell_grids) == self._grid_keys and frozenset(self.evidence) == self._evidence_keys)
+        if not common:
+            return False
+        if cell is not None:
+            return cell in self._cell_bindings and self._cell_digest(cell) == self._cell_bindings[cell]
+        return self._binding == digest([self.plan, self.signature, self.protocol_sha256, self.code_pins,
+            [[list(key), list(grid.items())] for key, grid in sorted(self.cell_grids.items())],
+            [[list(key), row] for key, row in sorted(self.evidence.items())]])
+
+    def _runtime_references(self):
+        objects = []
+
+        def bind(value):
+            function = getattr(value, "__func__", value)
+            objects.extend((getattr(value, "__self__", None), function, getattr(function, "__code__", None)))
+
+        for key in sorted(self.blocks):
+            block = self.blocks[key]
+            objects.append(block)
+            for name in ("prepare", "prepare_full", "validate_trial_set", "analyze"):
+                bind(getattr(block, name, None))
+        objects.extend((self.isolated, self.report, self.full_inputs))
+        bind(getattr(self.isolated, "evaluate", None))
+        bind(self.report)
+        for name in ("ready", "rows", "snapshot"):
+            bind(getattr(self.full_inputs, name, None))
+        return tuple(objects)
+
+    def _input_binding(self):
+        if self.full_inputs is None:
+            return None
+        return digest([getattr(self.full_inputs, "sources", None), getattr(self.full_inputs, "keys", None),
+                       getattr(self.full_inputs, "signature", None)])
+
+    def _artifact(self, relative, expected):
+        if type(relative) is not str or not relative or "\\" in relative or not sha256_string(expected):
+            return False
+        parts = PurePosixPath(relative)
+        if parts.is_absolute() or any(part in ("", ".", "..") for part in parts.parts):
+            return False
+        path = self.root
+        try:
+            for part in parts.parts:
+                path = path / part
+                if path.is_symlink():
+                    return False
+            if not path.is_file() or not path.resolve().is_relative_to(self.root):
+                return False
+            stat = path.stat()
+            identity = (stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns)
+            cached = self._file_cache.get(relative)
+            if cached is None or cached[0] != identity:
+                with path.open("rb") as stream:
+                    actual = hashlib.file_digest(stream, "sha256").hexdigest()
+                after = path.stat()
+                if identity != (after.st_dev, after.st_ino, after.st_size, after.st_mtime_ns, after.st_ctime_ns):
+                    return False
+                self._file_cache[relative] = identity, actual
+            return self._file_cache[relative][1] == expected
+        except (OSError, ValueError):
+            return False
+
+    def _code_valid(self, cell=None):
+        return self._unchanged(cell) and all(self._artifact(path, expected) for path, expected in self.code_pins.items())
+
+    def _block_valid(self, key):
+        block = self.blocks.get(key[:2])
+        if block is None or not all(callable(getattr(block, name, None))
+                                    for name in ("prepare", "validate_trial_set", "analyze")):
+            return False
+        if self.full_inputs is not None and key[1] in self.full_inputs.sources:
+            return callable(getattr(block, "prepare_full", None))
+        return True
+
+    def verify(self, key):
+        return self._verify_cell(key, common_checked=False)
+
+    def _verify_cell(self, key, *, common_checked):
+        try:
+            key = tuple(key)
+            row, grid = self.evidence.get(key), self.cell_grids.get(key)
+            if key not in self.keys or type(row) is not dict or not grid or not self._block_valid(key):
+                return False
+            if ((not common_checked and not self._code_valid(cell=key))
+                    or not callable(getattr(self.isolated, "evaluate", None)) or not callable(self.report)):
+                return False
+            if (row.get("key") != list(key) or row.get("plan") != self.plan_sha or row.get("code") != self.signature
+                    or row.get("grid") != digest(list(grid.items())) or row.get("protocol_sha256") != self.protocol_sha256):
+                return False
+            if self.full_inputs is not None and key[1] in self.full_inputs.sources:
+                if row.get("source_sha256") != self.full_inputs.sources[key[1]]["sha"]:
+                    return False
+            records = row.get("records")
+            if type(records) is not dict or set(records) != EVIDENCE_KINDS or row.get("review_sha") != digest(records):
+                return False
+            for kind, record in records.items():
+                if (type(record) is not dict or record.get("status") != "PASS" or record.get("key") != list(key)
+                        or record.get("kind") != kind or not self._artifact(record.get("artifact"), record.get("sha256"))):
+                    return False
+                # Calibration reports cannot qualify a scientific implementation.
+                if record.get("scope") != "SCIENTIFIC":
+                    return False
+            reference = records["reference"]
+            implementation = records["implementation"]
+            return (reference["artifact"] != implementation["artifact"]
+                    and reference["sha256"] != implementation["sha256"])
+        except (KeyError, TypeError, ValueError, OSError):
+            return False
+
+    @property
+    def approved(self):
+        return (self.reviewed is True and set(self.blocks) == set(self.block_keys)
+                and set(self.cell_grids) == set(self.evidence) == set(self.keys)
+                and set(self.adapters) == {key[2] for key in self.keys} and len(self.adapters) == 122
+                and self._code_valid()
+                and all(self._verify_cell(key, common_checked=True) for key in self.keys))
+
+    def status_snapshot(self):
+        code_valid = self._code_valid()
+        verified = sum(self._verify_cell(key, common_checked=True) for key in self.keys) if code_valid else 0
+        blockers = []
+        for code, count, text in (
+            ("BLOCKS_MISSING", len(self.block_keys) - len(self.blocks), "Не подключены научные блоки"),
+            ("GRIDS_MISSING", len(self.keys) - len(self.cell_grids), "Не зарегистрированы явные сетки сочетаний"),
+            ("EVIDENCE_INCOMPLETE", len(self.keys) - verified, "Не подтверждены научные свидетельства сочетаний")):
+            if count:
+                blockers.append(dict(code=code, owner="project", message=text + ": " + str(count)))
+        if not self.reviewed:
+            blockers.append(dict(code="RELEASE_NOT_REVIEWED", owner="project", message="Научный пакет не принят независимым ревью"))
+        if not code_valid:
+            blockers.append(dict(code="CODE_PINS_CHANGED", owner="project", message="Код или зарегистрированные привязки изменены"))
+        approved = (self.reviewed and code_valid and verified == 538
+                    and set(self.blocks) == set(self.block_keys)
+                    and set(self.cell_grids) == set(self.evidence) == set(self.keys)
+                    and set(self.adapters) == {key[2] for key in self.keys} and len(self.adapters) == 122)
+        return dict(protocol_status="REGISTERED" if approved else "DRAFT",
+                    adapters_registered=len(self.adapters), evidence_verified=verified, blockers=blockers)
+
+    def validate(self, job, result):
+        try:
+            if (type(result) is not dict or set(result) != {"job", "run", "body", "sha"}
+                    or result["job"] != job or tuple(job) not in self.indices
+                    or type(result["run"]) is not str or not result["run"]
+                    or type(result["body"]) is not dict or not result["body"]
+                    or result["sha"] != digest(result["body"])):
+                return False
+            body, phase, key = result["body"], job[0], tuple(job[1:])
+            if phase == "validation":
+                grid = self.cell_grids.get(key)
+                if not (grid and body.get("key") == list(key) and body.get("phase") == "validation"
+                        and body.get("code") == self.signature and body.get("configs") == list(grid)
+                        and type(body.get("trials")) is list and len(body["trials"]) == len(grid)):
+                    return False
+                for (config, params), trial in zip(grid.items(), body["trials"]):
+                    if (type(trial) is not dict or trial.get("config") != config
+                            or trial.get("params_sha") != digest(params)
+                            or trial.get("status") not in ("OK", "FAILED", "TIMEOUT")
+                            or type(trial.get("seconds")) not in (int, float)
+                            or not math.isfinite(trial["seconds"]) or trial["seconds"] < 0
+                            or (trial["status"] == "OK" and (type(trial.get("value")) not in (int, float)
+                                or not math.isfinite(trial["value"])) )):
+                        return False
+                return True
+            if phase == "freeze":
+                return (body.get("plan") == self.plan_sha and body.get("code") == self.signature
+                        and type(body.get("choices")) is list
+                        and [tuple(choice["key"]) for choice in body["choices"]] == self.keys
+                        and all(choice.get("config") in self.cell_grids.get(tuple(choice["key"]), {})
+                            and choice.get("params_sha") == digest(self.cell_grids[tuple(choice["key"])][choice["config"]])
+                            and sha256_string(choice.get("validation")) for choice in body["choices"]))
+            if phase == "test":
+                return (body.get("key") == list(key) and body.get("config") in self.cell_grids.get(key, {})
+                        and sha256_string(body.get("freeze")))
+            return True
+        except (KeyError, TypeError, ValueError):
+            return False
+
+    def execute_interruptible(self, rid, job, previous, stop):
+        need(self.approved, "FULL_STUDY_RELEASE_NOT_APPROVED")
+        if self.full_inputs is not None:
+            need(self.full_inputs.ready(), "FULL_INPUT_REQUIRED")
+        return self._dispatch(rid, job, previous, stop)
+
+    def _dispatch(self, rid, job, previous, stop):
+        """Internal dispatch; engineering controls may exercise it without admission."""
+        if stop():
+            raise InterruptedError()
+        need(self._code_valid(), "FULL_STUDY_CODE_CHANGED")
+        need(type(rid) is str and bool(rid) and len(previous) < len(self.plan)
+             and self.plan[len(previous)] == job, "ORDER")
+        phase, *key = job
+
+        def fetch(label, *parts):
+            index = self.indices[(label, *parts)]
+            need(index < len(previous), "DEPENDENCY_NOT_COMMITTED")
+            value = previous[index]
+            need(self.validate([label, *parts], value) and value["run"] == rid, "DEPENDENCY")
+            return deepcopy(value["body"])
+
+        def sealed():
+            return freeze(self.plan, [fetch(*step) for step in self.plan if step[0] == "validation"], self.signature)
+
+        if phase == "freeze":
+            body = sealed()
+        elif phase == "report":
+            body = self.report([fetch(*step) for step in self.plan if step[0] == "analysis"], stop)
+        else:
+            block = self.blocks.get(tuple(key[:2]))
+            need(block is not None, "FULL_SCIENTIFIC_BLOCK_MISSING")
+            if phase == "split":
+                body = (self.split_full(block, rid, key, stop)
+                        if self.full_inputs is not None and key[1] in self.full_inputs.sources
+                        else block.prepare(rid, stop))
+            elif phase == "validation":
+                grid = self.cell_grids.get(tuple(key))
+                need(grid is not None, "FULL_SCIENTIFIC_GRID_MISSING")
+                body = block.validate_trial_set(rid, key, deepcopy(grid), fetch("split", *key[:2]), stop)
+            elif phase == "test":
+                frozen = fetch("freeze")
+                need(frozen == sealed(), "CHANGED_SELECTION")
+                choice = next(choice for choice in frozen["choices"] if choice["key"] == key)
+                body = self.isolated.evaluate(rid, key, choice["config"], digest(frozen), stop)
+                need(type(body) is dict and body.get("key") == key and body.get("config") == choice["config"]
+                     and body.get("freeze") == digest(frozen), "TEST_BINDING")
+            elif phase == "analysis":
+                body = block.analyze([fetch(*step) for step in self.plan if step[0] == "test" and step[1:3] == key], stop)
+            else:
+                raise ValueError("FULL_STUDY_PHASE")
+        need(type(body) is dict and body, "EMPTY_RESULT")
+        result = dict(job=deepcopy(job), run=rid, body=deepcopy(body), sha=digest(body))
+        need(self.validate(job, result), "FULL_STUDY_OUTPUT")
+        return result

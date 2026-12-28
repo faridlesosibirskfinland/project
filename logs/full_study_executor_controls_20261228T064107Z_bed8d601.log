@@ -1,0 +1,11 @@
+PURPOSE: full-study coordinator engineering controls; no scientific runs or qualification
+START_UTC: 2026-12-28T06:41:07.831502+00:00
+LOG: logs/full_study_executor_controls_20261228T064107Z_bed8d601.log
+test_changed_grid_protocol_or_code_blocks_dispatch (__main__.FullStudyChecks.test_changed_grid_protocol_or_code_blocks_dispatch) ... ok
+test_scoped_verification_preserves_full_release_guard (__main__.FullStudyChecks.test_scoped_verification_preserves_full_release_guard) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.366s
+
+OK
+FINISH_UTC: 2026-12-28T06:41:09.198175+00:00 STATUS: PASS EXIT: 0

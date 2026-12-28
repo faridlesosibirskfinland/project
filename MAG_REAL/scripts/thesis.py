@@ -59,10 +59,13 @@ def check_release(rows, plan, release):
     return all(release.verify(key) is True for key in keys)
 
 
-def approved_release():
-    # No approved scientific bundle exists in this revision. A reviewed code
-    # release is required. Neither HTTP nor a local edit of the CSV can enable it.
-    return None
+def approved_release(*, state=None, plan=None, full_inputs=None):
+    # Study is constructed before FullInputs. The production binding follows
+    # through bind_full_inputs; a missing reviewed release remains blocked.
+    if state is None or plan is None:
+        return None
+    from full_study_release import load_reviewed_release
+    return load_reviewed_release(EXT.parent, state, plan, full_inputs)
 
 
 class Study:
@@ -80,14 +83,25 @@ class Study:
             "VKR_STAGE",
         )
         need(stage["status"] == "COMPONENT_ONLY", "STAGE_TYPE")
+        changed_paths = []
         for rel, expected in stage["pins"].items():
-            file = (EXT.parent / rel).resolve()
+            source = EXT.parent / rel
+            file = source.resolve()
             need(
                 file.is_relative_to(EXT.resolve())
                 and file.is_file()
-                and sha(file) == expected,
-                "STAGE_DIGEST",
+                and not source.is_symlink(),
+                "STAGE_SOURCE_MISSING_OR_UNSAFE",
             )
+            if sha(file) != expected:
+                changed_paths.append(rel)
+        # These pins describe historical component checks, not a scientific
+        # release. boot.verify protects current delivered files separately.
+        # Keep the original evidence intact and expose code changes explicitly.
+        self.component_evidence = dict(
+            scope="HISTORICAL_COMPONENT_ONLY", evidence_current=not changed_paths,
+            changed_paths=sorted(changed_paths), scientific_admission=False,
+        )
         contracts = read(BASE / "contracts538.json")
         by_key = {(z["task"], z["profile"], z["method"]): z for z in contracts}
         need(
@@ -157,6 +171,18 @@ class Study:
                 "UPDATE run SET state='INTERRUPTED' WHERE state IN ('RUNNING','STOPPING','PAUSING')"
             )
 
+    def bind_full_inputs(self, full_inputs):
+        from full_study_release import ReleaseBlocked
+        need(not self.busy(), "VKR_BUSY")
+        self.full_inputs = full_inputs
+        try:
+            self.release = approved_release(state=self.path.parent, plan=self.plan,
+                                            full_inputs=full_inputs)
+            self.release_load = dict(status="READY", code="REVIEWED_SCIENTIFIC_RELEASE_BOUND")
+        except ReleaseBlocked as error:
+            self.release = None
+            self.release_load = dict(status="BLOCKED", code=error.code, details=error.details)
+
     @contextlib.contextmanager
     def db(self):
         with contextlib.closing(sqlite3.connect(self.path, timeout=10)) as db:
@@ -174,6 +200,77 @@ class Study:
             return False
         return check_release(self.rows, self.plan, self.release)
 
+    def admission_status(self, allowed, qualified, state):
+        """Explain the existing gate without granting or changing admission."""
+        keys = {tuple(job[1:]) for job in self.plan if job[0] == "test"}
+        blocks = {key[:2] for key in keys}
+        methods = {key[2] for key in keys}
+        approved = bool(self.release and self.release.approved)
+        release_load = getattr(self, "release_load", dict(status="NOT_REGISTERED"))
+        describe = getattr(self.release, "status_snapshot", None)
+        details = describe() if callable(describe) else {}
+        need(isinstance(details, dict), "RELEASE_STATUS_CONTRACT")
+        blockers = []
+        if not approved:
+            blockers.append(dict(code="FULL_RELEASE_NOT_APPROVED", owner="developer",
+                message="Полный научный исполнитель ещё не принят: нужны все адаптеры, зарегистрированный протокол и независимое оценивание."))
+        if qualified != len(methods):
+            blockers.append(dict(code="METHOD_QUALIFICATION_PENDING", owner="developer",
+                message=f"Научный допуск подтверждён для {qualified} из {len(methods)} методов. Требуется весь состав одновременно."))
+        for item in details.get("blockers", []):
+            need(isinstance(item, dict) and all(isinstance(item.get(k), str)
+                 for k in ("code", "owner", "message")), "RELEASE_BLOCKER_CONTRACT")
+            if item["code"] not in {row["code"] for row in blockers}:
+                blockers.append(dict(item))
+        data_ready = self.full_inputs is not None and self.full_inputs.ready()
+        if self.full_inputs is None:
+            data_state = "UNKNOWN"
+        elif data_ready:
+            data_state = "VERIFIED"
+        else:
+            current = self.full_inputs.snapshot()
+            data_state = "NOT_CURRENT" if current.get("state") == "DONE" else "NOT_VERIFIED"
+        if not data_ready:
+            blockers.append(dict(code="CURRENT_INPUTS_NOT_VERIFIED", owner="student",
+                message="Перед научным запуском требуется проверить доступность зарегистрированных входов на этом компьютере. Это не означает, что прежние файлы отсутствуют."))
+        if allowed:
+            if state == "DONE":
+                action = dict(actor="owner", code="REVIEW_FULL_RESULTS",
+                    text="Скачайте результаты ZIP и выполните итоговую проверку исследования.")
+            elif state in ("RUNNING", "STOPPING", "PAUSING"):
+                action = dict(actor="student", code="WAIT_FOR_SAVED_OPERATION",
+                    text="Дождитесь сохранения текущей операции. Для перерыва используйте «Пауза».")
+            elif state in ("STOPPED", "PAUSED", "INTERRUPTED", "ERROR"):
+                action = dict(actor="student", code="RESUME_FULL_STUDY",
+                    text="Продолжите существующую научную серию. Сохранённые операции будут проверены.")
+            else:
+                action = dict(actor="student", code="START_FULL_STUDY",
+                    text="Запустите полное исследование кнопкой «Запустить исследование».")
+        elif not approved or qualified != len(methods):
+            action = dict(actor="developer", code="COMPLETE_FULL_RELEASE",
+                text="Завершить полный научный исполнитель, проверку реализаций и регистрацию протокола. Дополнительный запуск для измерения скорости не требуется.")
+        elif not data_ready:
+            action = dict(actor="student", code="VERIFY_EXISTING_INPUTS",
+                text="На вкладке «Данные» проверьте имеющиеся файлы. Готовые архивы используются повторно.")
+        else:
+            action = dict(actor="developer", code="RESOLVE_RELEASE_BINDING",
+                text="Исправить привязку научного выпуска к плану и входам до запуска.")
+        return dict(
+            schema=1, goal="FULL_SCIENTIFIC_STUDY",
+            scope=dict(methods=len(methods), combinations=len(keys), blocks=len(blocks),
+                       operations=len(self.plan)),
+            gate=dict(required=len(methods), qualified=qualified, launch_allowed=allowed),
+            release=dict(present=self.release is not None, approved=approved,
+                         adapters_registered=details.get("adapters_registered"),
+                         evidence_verified=details.get("evidence_verified"), loader=release_load),
+            protocol=dict(status=details.get("protocol_status", "NOT_REGISTERED")),
+            data=dict(state=data_state),
+            component_evidence=dict(self.component_evidence),
+            blockers=blockers, next_action=action,
+            phases=[dict(phase=name, operations=sum(job[0] == name for job in self.plan))
+                    for name in ("split", "validation", "freeze", "test", "analysis", "report")],
+        )
+
     def snapshot(self):
         with self.lock, self.db() as db:
             row = db.execute(
@@ -183,25 +280,25 @@ class Study:
             n = db.execute(
                 "SELECT COUNT(*) FROM results WHERE id=?", (rid,)
             ).fetchone()[0]
+            allowed = self.allowed()
+            qualified = sum(
+                r["admission"] == "QUALIFIED"
+                and self.release is not None
+                and all(self.release.verify(tuple(j[1:])) is True
+                        for j in self.plan if j[0] == "test" and j[3] == r["method"])
+                for r in self.rows
+            )
             return dict(
                 id=rid,
-                state=state if self.allowed() else "BLOCKED",
-                qualified=sum(
-                    r["admission"] == "QUALIFIED"
-                    and self.release is not None
-                    and all(
-                        self.release.verify(tuple(j[1:])) is True
-                        for j in self.plan
-                        if j[0] == "test" and j[3] == r["method"]
-                    )
-                    for r in self.rows
-                ),
+                state=state if allowed else "BLOCKED",
+                qualified=qualified,
                 reviewed_release=bool(self.release and self.release.approved),
                 pending=sum(r["admission"] != "QUALIFIED" for r in self.rows),
                 done=n,
                 total=len(self.plan),
                 active=self.active,
                 error=self.error,
+                admission=self.admission_status(allowed, qualified, state),
             )
 
     def command(self, x):

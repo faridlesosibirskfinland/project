@@ -1,0 +1,29 @@
+{
+  "schema": "MAG_FULL_STUDY_EXECUTOR_INDEPENDENT_REVIEW_2",
+  "created_utc": "2026-12-28T06:42:26.358394+00:00",
+  "reviewer": "ease_latency_review",
+  "status": "PASS_READ_ONLY_DELTA_REVIEW",
+  "scope": "COMPONENT_ONLY_ENGINEERING",
+  "supersedes_source_revision_in": "logs/full_study_executor_independent_review_20261228_4d440559.json",
+  "source_and_evidence_sha256": {
+    "MAG_REAL/scripts/full_study_executor.py": "c36dff01645e8214cc600727d776739deee535f029aadab618a296b2d0eefeb1",
+    "scripts/check_full_study_executor.py": "6e6c0333b6d4a08621b4ba8a33cc1613862af8e6d068d32cdd9cb159df8edbc8",
+    "logs/full_study_executor_controls_20261228T064107Z_bed8d601.log": "76dec7aece0b497eb2311f5e43ed0c4b5942608e8db48b778044b6c6bbcded75",
+    "logs/full_study_release_controls_20261228T064107Z_14ec87c8.log": "ddc742b6edb9e69f6dd5940eb1b5b27b1e5b357cfb8ef28826dc3d6adcaa9893"
+  },
+  "controls_repeated_by_reviewer": false,
+  "blocking_findings": [],
+  "observations": [
+    "approved and status_snapshot perform the complete immutable metadata/code/runtime guard before calling per-cell evidence verification with common_checked=True.",
+    "Standalone verify(key) checks current global scope, code pins, runtime objects and bound methods, full-input binding, and the selected cell's original grid/evidence digest.",
+    "A mutation in another cell may preserve standalone verification of the unaffected cell. Complete admission and public execution still reject that mutation.",
+    "Public execute_interruptible requires approved, and _dispatch independently retains the complete _code_valid guard before running an operation.",
+    "The inspected new control covers both an unrelated grid mutation and an unrelated evidence mutation; both block approved and public execution.",
+    "The two affected coordinator controls and two affected loader/Study-binding controls have PASS logs; no broad suite was repeated by the reviewer."
+  ],
+  "performance_claim_boundary": "The repeated full grid/evidence binding digest is removed. _context_digest still hashes complete plan/key metadata for standalone verify(key), so no linear complexity or student runtime improvement is claimed for the entire admission procedure.",
+  "unchanged_limits": [
+    "All scientific admission flags and parameter choices remain unchanged.",
+    "This is an engineering code review, not certification of proof content, operating-system isolation, native Windows behavior, or a full scientific run."
+  ]
+}

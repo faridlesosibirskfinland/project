@@ -1,0 +1,242 @@
+PURPOSE: synthetic reviewed-release loader controls; no scientific data/model execution
+LIMIT: test-only registries/evidence do not establish OS isolation or method qualification
+START_UTC: 2026-12-28T06:37:40.920437+00:00
+LOG: logs/full_study_release_controls_20261228T063740Z_cee35492.log
+test_actual_study_binding_preserves_existing_state_and_reports_blocked (__main__.FullReleaseChecks.test_actual_study_binding_preserves_existing_state_and_reports_blocked) ... ok
+test_all_transitive_scientific_dependencies_are_mandatory (__main__.FullReleaseChecks.test_all_transitive_scientific_dependencies_are_mandatory) ... 
+  test_all_transitive_scientific_dependencies_are_mandatory (__main__.FullReleaseChecks.test_all_transitive_scientific_dependencies_are_mandatory) (name='validation_core.py') ... FAIL
+  test_all_transitive_scientific_dependencies_are_mandatory (__main__.FullReleaseChecks.test_all_transitive_scientific_dependencies_are_mandatory) (name='outcome_core.py') ... FAIL
+  test_all_transitive_scientific_dependencies_are_mandatory (__main__.FullReleaseChecks.test_all_transitive_scientific_dependencies_are_mandatory) (name='study_metrics.py') ... FAIL
+  test_all_transitive_scientific_dependencies_are_mandatory (__main__.FullReleaseChecks.test_all_transitive_scientific_dependencies_are_mandatory) (name='r01_native_adapters.py') ... FAIL
+  test_all_transitive_scientific_dependencies_are_mandatory (__main__.FullReleaseChecks.test_all_transitive_scientific_dependencies_are_mandatory) (name='library_catalog.py') ... FAIL
+  test_all_transitive_scientific_dependencies_are_mandatory (__main__.FullReleaseChecks.test_all_transitive_scientific_dependencies_are_mandatory) (name='library_engine.py') ... FAIL
+  test_all_transitive_scientific_dependencies_are_mandatory (__main__.FullReleaseChecks.test_all_transitive_scientific_dependencies_are_mandatory) (name='full_core.py') ... FAIL
+  test_all_transitive_scientific_dependencies_are_mandatory (__main__.FullReleaseChecks.test_all_transitive_scientific_dependencies_are_mandatory) (name='preflight_core.py') ... FAIL
+  test_all_transitive_scientific_dependencies_are_mandatory (__main__.FullReleaseChecks.test_all_transitive_scientific_dependencies_are_mandatory) (name='boot.py') ... FAIL
+test_complete_static_control_registry_assembles_without_running_models (__main__.FullReleaseChecks.test_complete_static_control_registry_assembles_without_running_models) ... ERROR
+test_factory_runtime_errors_are_typed_loader_failures (__main__.FullReleaseChecks.test_factory_runtime_errors_are_typed_loader_failures) ... 
+  test_factory_runtime_errors_are_typed_loader_failures (__main__.FullReleaseChecks.test_factory_runtime_errors_are_typed_loader_failures) (error='RuntimeError') ... FAIL
+  test_factory_runtime_errors_are_typed_loader_failures (__main__.FullReleaseChecks.test_factory_runtime_errors_are_typed_loader_failures) (error='ImportError') ... FAIL
+test_local_manifest_cannot_replace_missing_reviewed_anchor (__main__.FullReleaseChecks.test_local_manifest_cannot_replace_missing_reviewed_anchor) ... ok
+test_missing_bindings_code_drift_and_evidence_do_not_become_a_release (__main__.FullReleaseChecks.test_missing_bindings_code_drift_and_evidence_do_not_become_a_release) ... 
+  test_missing_bindings_code_drift_and_evidence_do_not_become_a_release (__main__.FullReleaseChecks.test_missing_bindings_code_drift_and_evidence_do_not_become_a_release) (case='missing_block') ... FAIL
+  test_missing_bindings_code_drift_and_evidence_do_not_become_a_release (__main__.FullReleaseChecks.test_missing_bindings_code_drift_and_evidence_do_not_become_a_release) (case='unknown_block') ... FAIL
+  test_missing_bindings_code_drift_and_evidence_do_not_become_a_release (__main__.FullReleaseChecks.test_missing_bindings_code_drift_and_evidence_do_not_become_a_release) (case='missing_evaluator') ... FAIL
+  test_missing_bindings_code_drift_and_evidence_do_not_become_a_release (__main__.FullReleaseChecks.test_missing_bindings_code_drift_and_evidence_do_not_become_a_release) (case='evidence_changed') ... FAIL
+  test_missing_bindings_code_drift_and_evidence_do_not_become_a_release (__main__.FullReleaseChecks.test_missing_bindings_code_drift_and_evidence_do_not_become_a_release) (case='pilot_evidence') ... FAIL
+  test_missing_bindings_code_drift_and_evidence_do_not_become_a_release (__main__.FullReleaseChecks.test_missing_bindings_code_drift_and_evidence_do_not_become_a_release) (case='anchor_in_code_pins') ... FAIL
+
+======================================================================
+ERROR: test_complete_static_control_registry_assembles_without_running_models (__main__.FullReleaseChecks.test_complete_static_control_registry_assembles_without_running_models)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/506e1841ab37/project/scripts/check_full_study_release.py", line 139, in test_complete_static_control_registry_assembles_without_running_models
+    release = load(subject)
+              ^^^^^^^^^^^^^
+  File "/workspace/scratch/506e1841ab37/project/scripts/check_full_study_release.py", line 133, in load
+    return loader.load_reviewed_release(subject["root"], subject["state"], PLAN, subject["inputs"])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/506e1841ab37/project/MAG_REAL/scripts/full_study_release.py", line 192, in load_reviewed_release
+    return _load(root, state, plan, full_inputs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/506e1841ab37/project/MAG_REAL/scripts/full_study_release.py", line 118, in _load
+    protocol = json.loads(source(root, spec["protocol"]).decode("utf-8"))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/506e1841ab37/project/MAG_REAL/scripts/full_study_release.py", line 56, in source
+    require(hashlib.sha256(raw).hexdigest() == record["sha256"], "RELEASE_ARTIFACT_CHANGED", {"path": relative})
+  File "/workspace/scratch/506e1841ab37/project/MAG_REAL/scripts/full_study_release.py", line 31, in require
+    raise ReleaseBlocked(code, details)
+full_study_release.ReleaseBlocked: RELEASE_ARTIFACT_CHANGED
+
+======================================================================
+FAIL: test_all_transitive_scientific_dependencies_are_mandatory (__main__.FullReleaseChecks.test_all_transitive_scientific_dependencies_are_mandatory) (name='validation_core.py')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/506e1841ab37/project/scripts/check_full_study_release.py", line 173, in test_all_transitive_scientific_dependencies_are_mandatory
+    self.assertEqual(caught.exception.code, "RELEASE_CODE_PINS_INCOMPLETE")
+AssertionError: 'RELEASE_ARTIFACT_CHANGED' != 'RELEASE_CODE_PINS_INCOMPLETE'
+- RELEASE_ARTIFACT_CHANGED
++ RELEASE_CODE_PINS_INCOMPLETE
+
+
+======================================================================
+FAIL: test_all_transitive_scientific_dependencies_are_mandatory (__main__.FullReleaseChecks.test_all_transitive_scientific_dependencies_are_mandatory) (name='outcome_core.py')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/506e1841ab37/project/scripts/check_full_study_release.py", line 173, in test_all_transitive_scientific_dependencies_are_mandatory
+    self.assertEqual(caught.exception.code, "RELEASE_CODE_PINS_INCOMPLETE")
+AssertionError: 'RELEASE_ARTIFACT_CHANGED' != 'RELEASE_CODE_PINS_INCOMPLETE'
+- RELEASE_ARTIFACT_CHANGED
++ RELEASE_CODE_PINS_INCOMPLETE
+
+
+======================================================================
+FAIL: test_all_transitive_scientific_dependencies_are_mandatory (__main__.FullReleaseChecks.test_all_transitive_scientific_dependencies_are_mandatory) (name='study_metrics.py')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/506e1841ab37/project/scripts/check_full_study_release.py", line 173, in test_all_transitive_scientific_dependencies_are_mandatory
+    self.assertEqual(caught.exception.code, "RELEASE_CODE_PINS_INCOMPLETE")
+AssertionError: 'RELEASE_ARTIFACT_CHANGED' != 'RELEASE_CODE_PINS_INCOMPLETE'
+- RELEASE_ARTIFACT_CHANGED
++ RELEASE_CODE_PINS_INCOMPLETE
+
+
+======================================================================
+FAIL: test_all_transitive_scientific_dependencies_are_mandatory (__main__.FullReleaseChecks.test_all_transitive_scientific_dependencies_are_mandatory) (name='r01_native_adapters.py')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/506e1841ab37/project/scripts/check_full_study_release.py", line 173, in test_all_transitive_scientific_dependencies_are_mandatory
+    self.assertEqual(caught.exception.code, "RELEASE_CODE_PINS_INCOMPLETE")
+AssertionError: 'RELEASE_ARTIFACT_CHANGED' != 'RELEASE_CODE_PINS_INCOMPLETE'
+- RELEASE_ARTIFACT_CHANGED
++ RELEASE_CODE_PINS_INCOMPLETE
+
+
+======================================================================
+FAIL: test_all_transitive_scientific_dependencies_are_mandatory (__main__.FullReleaseChecks.test_all_transitive_scientific_dependencies_are_mandatory) (name='library_catalog.py')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/506e1841ab37/project/scripts/check_full_study_release.py", line 173, in test_all_transitive_scientific_dependencies_are_mandatory
+    self.assertEqual(caught.exception.code, "RELEASE_CODE_PINS_INCOMPLETE")
+AssertionError: 'RELEASE_ARTIFACT_CHANGED' != 'RELEASE_CODE_PINS_INCOMPLETE'
+- RELEASE_ARTIFACT_CHANGED
++ RELEASE_CODE_PINS_INCOMPLETE
+
+
+======================================================================
+FAIL: test_all_transitive_scientific_dependencies_are_mandatory (__main__.FullReleaseChecks.test_all_transitive_scientific_dependencies_are_mandatory) (name='library_engine.py')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/506e1841ab37/project/scripts/check_full_study_release.py", line 173, in test_all_transitive_scientific_dependencies_are_mandatory
+    self.assertEqual(caught.exception.code, "RELEASE_CODE_PINS_INCOMPLETE")
+AssertionError: 'RELEASE_ARTIFACT_CHANGED' != 'RELEASE_CODE_PINS_INCOMPLETE'
+- RELEASE_ARTIFACT_CHANGED
++ RELEASE_CODE_PINS_INCOMPLETE
+
+
+======================================================================
+FAIL: test_all_transitive_scientific_dependencies_are_mandatory (__main__.FullReleaseChecks.test_all_transitive_scientific_dependencies_are_mandatory) (name='full_core.py')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/506e1841ab37/project/scripts/check_full_study_release.py", line 173, in test_all_transitive_scientific_dependencies_are_mandatory
+    self.assertEqual(caught.exception.code, "RELEASE_CODE_PINS_INCOMPLETE")
+AssertionError: 'RELEASE_ARTIFACT_CHANGED' != 'RELEASE_CODE_PINS_INCOMPLETE'
+- RELEASE_ARTIFACT_CHANGED
++ RELEASE_CODE_PINS_INCOMPLETE
+
+
+======================================================================
+FAIL: test_all_transitive_scientific_dependencies_are_mandatory (__main__.FullReleaseChecks.test_all_transitive_scientific_dependencies_are_mandatory) (name='preflight_core.py')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/506e1841ab37/project/scripts/check_full_study_release.py", line 173, in test_all_transitive_scientific_dependencies_are_mandatory
+    self.assertEqual(caught.exception.code, "RELEASE_CODE_PINS_INCOMPLETE")
+AssertionError: 'RELEASE_ARTIFACT_CHANGED' != 'RELEASE_CODE_PINS_INCOMPLETE'
+- RELEASE_ARTIFACT_CHANGED
++ RELEASE_CODE_PINS_INCOMPLETE
+
+
+======================================================================
+FAIL: test_all_transitive_scientific_dependencies_are_mandatory (__main__.FullReleaseChecks.test_all_transitive_scientific_dependencies_are_mandatory) (name='boot.py')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/506e1841ab37/project/scripts/check_full_study_release.py", line 173, in test_all_transitive_scientific_dependencies_are_mandatory
+    self.assertEqual(caught.exception.code, "RELEASE_CODE_PINS_INCOMPLETE")
+AssertionError: 'RELEASE_ARTIFACT_CHANGED' != 'RELEASE_CODE_PINS_INCOMPLETE'
+- RELEASE_ARTIFACT_CHANGED
++ RELEASE_CODE_PINS_INCOMPLETE
+
+
+======================================================================
+FAIL: test_factory_runtime_errors_are_typed_loader_failures (__main__.FullReleaseChecks.test_factory_runtime_errors_are_typed_loader_failures) (error='RuntimeError')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/506e1841ab37/project/scripts/check_full_study_release.py", line 222, in test_factory_runtime_errors_are_typed_loader_failures
+    self.assertEqual(caught.exception.code, "SCIENTIFIC_RELEASE_INVALID")
+AssertionError: 'RELEASE_ARTIFACT_CHANGED' != 'SCIENTIFIC_RELEASE_INVALID'
+- RELEASE_ARTIFACT_CHANGED
++ SCIENTIFIC_RELEASE_INVALID
+
+
+======================================================================
+FAIL: test_factory_runtime_errors_are_typed_loader_failures (__main__.FullReleaseChecks.test_factory_runtime_errors_are_typed_loader_failures) (error='ImportError')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/506e1841ab37/project/scripts/check_full_study_release.py", line 222, in test_factory_runtime_errors_are_typed_loader_failures
+    self.assertEqual(caught.exception.code, "SCIENTIFIC_RELEASE_INVALID")
+AssertionError: 'RELEASE_ARTIFACT_CHANGED' != 'SCIENTIFIC_RELEASE_INVALID'
+- RELEASE_ARTIFACT_CHANGED
++ SCIENTIFIC_RELEASE_INVALID
+
+
+======================================================================
+FAIL: test_missing_bindings_code_drift_and_evidence_do_not_become_a_release (__main__.FullReleaseChecks.test_missing_bindings_code_drift_and_evidence_do_not_become_a_release) (case='missing_block')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/506e1841ab37/project/scripts/check_full_study_release.py", line 212, in test_missing_bindings_code_drift_and_evidence_do_not_become_a_release
+    self.assertEqual(caught.exception.code, expected)
+AssertionError: 'RELEASE_ARTIFACT_CHANGED' != 'RELEASE_SCOPE_INCOMPLETE'
+- RELEASE_ARTIFACT_CHANGED
++ RELEASE_SCOPE_INCOMPLETE
+
+
+======================================================================
+FAIL: test_missing_bindings_code_drift_and_evidence_do_not_become_a_release (__main__.FullReleaseChecks.test_missing_bindings_code_drift_and_evidence_do_not_become_a_release) (case='unknown_block')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/506e1841ab37/project/scripts/check_full_study_release.py", line 212, in test_missing_bindings_code_drift_and_evidence_do_not_become_a_release
+    self.assertEqual(caught.exception.code, expected)
+AssertionError: 'RELEASE_ARTIFACT_CHANGED' != 'SCIENTIFIC_BLOCK_ADAPTERS_MISSING'
+- RELEASE_ARTIFACT_CHANGED
++ SCIENTIFIC_BLOCK_ADAPTERS_MISSING
+
+
+======================================================================
+FAIL: test_missing_bindings_code_drift_and_evidence_do_not_become_a_release (__main__.FullReleaseChecks.test_missing_bindings_code_drift_and_evidence_do_not_become_a_release) (case='missing_evaluator')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/506e1841ab37/project/scripts/check_full_study_release.py", line 212, in test_missing_bindings_code_drift_and_evidence_do_not_become_a_release
+    self.assertEqual(caught.exception.code, expected)
+AssertionError: 'RELEASE_ARTIFACT_CHANGED' != 'INDEPENDENT_EVALUATOR_NOT_REGISTERED'
+- RELEASE_ARTIFACT_CHANGED
++ INDEPENDENT_EVALUATOR_NOT_REGISTERED
+
+
+======================================================================
+FAIL: test_missing_bindings_code_drift_and_evidence_do_not_become_a_release (__main__.FullReleaseChecks.test_missing_bindings_code_drift_and_evidence_do_not_become_a_release) (case='evidence_changed')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/506e1841ab37/project/scripts/check_full_study_release.py", line 212, in test_missing_bindings_code_drift_and_evidence_do_not_become_a_release
+    self.assertEqual(caught.exception.code, expected)
+AssertionError: 'RELEASE_ARTIFACT_CHANGED' != 'SCIENTIFIC_EVIDENCE_INCOMPLETE'
+- RELEASE_ARTIFACT_CHANGED
++ SCIENTIFIC_EVIDENCE_INCOMPLETE
+
+
+======================================================================
+FAIL: test_missing_bindings_code_drift_and_evidence_do_not_become_a_release (__main__.FullReleaseChecks.test_missing_bindings_code_drift_and_evidence_do_not_become_a_release) (case='pilot_evidence')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/506e1841ab37/project/scripts/check_full_study_release.py", line 212, in test_missing_bindings_code_drift_and_evidence_do_not_become_a_release
+    self.assertEqual(caught.exception.code, expected)
+AssertionError: 'RELEASE_ARTIFACT_CHANGED' != 'SCIENTIFIC_EVIDENCE_INCOMPLETE'
+- RELEASE_ARTIFACT_CHANGED
++ SCIENTIFIC_EVIDENCE_INCOMPLETE
+
+
+======================================================================
+FAIL: test_missing_bindings_code_drift_and_evidence_do_not_become_a_release (__main__.FullReleaseChecks.test_missing_bindings_code_drift_and_evidence_do_not_become_a_release) (case='anchor_in_code_pins')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/506e1841ab37/project/scripts/check_full_study_release.py", line 212, in test_missing_bindings_code_drift_and_evidence_do_not_become_a_release
+    self.assertEqual(caught.exception.code, expected)
+AssertionError: 'RELEASE_ARTIFACT_CHANGED' != 'APPROVAL_ANCHOR_IS_SEPARATE'
+- RELEASE_ARTIFACT_CHANGED
++ APPROVAL_ANCHOR_IS_SEPARATE
+
+
+----------------------------------------------------------------------
+Ran 6 tests in 5.352s
+
+FAILED (failures=17, errors=1)
+FINISH_UTC: 2026-12-28T06:37:46.273633+00:00 STATUS: FAIL EXIT: 1

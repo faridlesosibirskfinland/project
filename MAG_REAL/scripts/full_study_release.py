@@ -1,0 +1,196 @@
+"""Load a reviewed full scientific release through explicit, bundled factories.
+
+A local configuration or an HTTP command cannot approve a scientific release.
+The immutable manifest hash is set only by a separately reviewed code release.
+No diagnostic implementation or pilot result is substituted for missing work.
+"""
+from __future__ import annotations
+
+from copy import deepcopy
+import hashlib
+import json
+from pathlib import Path
+import re
+from full_study_approval import REVIEWED_RELEASE_SHA256
+
+
+RELEASE_RELATIVE_PATH = "MAG_REAL/science/full_study_release.json"
+SCOPE = dict(methods=122, cells=538, blocks=68, operations=1214)
+HEX64 = re.compile(r"[0-9a-f]{64}\Z")
+
+
+class ReleaseBlocked(RuntimeError):
+    def __init__(self, code, details=None):
+        super().__init__(code)
+        self.code = code
+        self.details = details or {}
+
+
+def require(value, code, details=None):
+    if not value:
+        raise ReleaseBlocked(code, details)
+
+
+def canonical(value):
+    return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"),
+                      allow_nan=False).encode("utf-8")
+
+
+def digest(value):
+    return hashlib.sha256(canonical(value)).hexdigest()
+
+
+def source(root, record, *, maximum=16 * 1024**2):
+    require(type(record) is dict and set(record) == {"path", "sha256"}, "RELEASE_ARTIFACT_RECORD")
+    relative = record["path"]
+    require(type(relative) is str and relative and not Path(relative).is_absolute()
+            and "\\" not in relative and ":" not in relative
+            and ".." not in Path(relative).parts, "RELEASE_ARTIFACT_PATH")
+    require(type(record["sha256"]) is str and HEX64.fullmatch(record["sha256"]), "RELEASE_ARTIFACT_SHA256")
+    path = root / relative
+    require(path.is_file() and not path.is_symlink() and path.resolve().is_relative_to(root)
+            and all(not parent.is_symlink() for parent in path.parents if parent != root.parent),
+            "RELEASE_ARTIFACT_UNAVAILABLE", {"path": relative})
+    require(path.stat().st_size <= maximum, "RELEASE_ARTIFACT_TOO_LARGE", {"path": relative})
+    raw = path.read_bytes()
+    require(hashlib.sha256(raw).hexdigest() == record["sha256"], "RELEASE_ARTIFACT_CHANGED", {"path": relative})
+    return raw
+
+
+def code_signature(plan, protocol_sha256, code_pins, blocks, cell_grids):
+    # Do not include the release file's own hash: evidence refers to this value.
+    return digest(dict(plan=digest(plan), protocol=protocol_sha256, code_pins=code_pins,
+                       blocks=blocks, cell_grids=cell_grids))
+
+
+def r01_factory(root, state, spec, *, plan, signature, history_path):
+    from full_study_executor import build_registered_r01
+    return build_registered_r01(root, state, spec, plan=plan, signature=signature,
+                                history_path=history_path)
+
+
+def block_report_factory(spec, *, plan):
+    require(type(spec) is dict and spec == {"grouping": "task_profile", "global_method_ranking": False},
+            "REPORT_SPECIFICATION")
+    block_keys = [job[1:] for job in plan if job[0] == "analysis"]
+
+    def report(values, stop):
+        require(type(values) is list and len(values) == len(block_keys) == 68, "REPORT_BLOCKS_INCOMPLETE")
+        records = []
+        for key, value in zip(block_keys, values):
+            if stop():
+                raise InterruptedError()
+            require(type(value) is dict and value, "REPORT_EMPTY_ANALYSIS", {"key": key})
+            records.append(dict(key=list(key), sha256=digest(value), analysis=deepcopy(value)))
+        return dict(schema=1, purpose="FULL_SCIENTIFIC_BLOCK_REPORT", scope=dict(SCOPE),
+                    plan_sha256=digest(plan), grouping="task_profile", global_method_ranking=False,
+                    blocks=records)
+    return report
+
+
+# These names resolve only to reviewed Python code bundled with the application.
+# An absent evaluator is a blocking fact; a same-process callback is not isolation.
+BLOCK_FACTORIES = {"r01-v1": r01_factory}
+ISOLATED_EVALUATOR_FACTORIES = {}
+REPORT_FACTORIES = {"per-block-v1": block_report_factory}
+
+
+def _load(root, state, plan, full_inputs):
+    root, state = Path(root).resolve(), Path(state).resolve()
+    require(state.is_relative_to(root) and state.is_dir(), "RELEASE_STATE_DIRECTORY")
+    require(REVIEWED_RELEASE_SHA256 is not None, "SCIENTIFIC_RELEASE_NOT_REVIEWED", {
+        "scope": SCOPE, "action": "COMPLETE_AND_REVIEW_FULL_SCIENTIFIC_RELEASE",
+        "pilot_required": False,
+    })
+    require(type(REVIEWED_RELEASE_SHA256) is str and HEX64.fullmatch(REVIEWED_RELEASE_SHA256),
+            "REVIEWED_RELEASE_ANCHOR_INVALID")
+    raw = source(root, dict(path=RELEASE_RELATIVE_PATH, sha256=REVIEWED_RELEASE_SHA256))
+    spec = json.loads(raw.decode("utf-8"))
+    fields = {"schema", "scope", "plan_sha256", "protocol", "code_pins", "blocks", "cell_grids",
+              "evidence", "evaluator", "report"}
+    require(type(spec) is dict and set(spec) == fields and type(spec["schema"]) is int
+            and spec["schema"] == 1 and canonical(spec["scope"]) == canonical(SCOPE), "RELEASE_SCHEMA")
+    keys = [tuple(job[1:]) for job in plan if job[0] == "test"]
+    blocks = [tuple(job[1:]) for job in plan if job[0] == "split"]
+    require(len(plan) == 1214 and len(set(keys)) == len(keys) == 538
+            and len({key[2] for key in keys}) == 122 and len(set(blocks)) == len(blocks) == 68
+            and spec["plan_sha256"] == digest(plan), "RELEASE_PLAN_CHANGED")
+    protocol = json.loads(source(root, spec["protocol"]).decode("utf-8"))
+    require(type(protocol) is dict and protocol.get("status") == "REGISTERED"
+            and protocol.get("plan_sha256") == digest(plan), "SCIENTIFIC_PROTOCOL_NOT_REGISTERED")
+    pins = spec["code_pins"]
+    required_code = {"MAG_REAL/scripts/full_study_release.py", "MAG_REAL/scripts/full_study_executor.py",
+                     "MAG_REAL/scripts/thesis.py", "MAG_REAL/scripts/r01_block.py",
+                     "MAG_REAL/scripts/executor_core.py", "MAG_REAL/scripts/ranking_core.py",
+                     "MAG_REAL/scripts/validation_core.py", "MAG_REAL/scripts/outcome_core.py",
+                     "MAG_REAL/scripts/study_metrics.py", "MAG_REAL/scripts/r01_native_adapters.py",
+                     "MAG_REAL/scripts/library_catalog.py", "MAG_REAL/scripts/library_engine.py",
+                     "MAG_REAL/scripts/full_core.py", "MAG_REAL/scripts/preflight_core.py",
+                     "MAG_REAL/scripts/boot.py"}
+    require(type(pins) is dict and required_code <= set(pins), "RELEASE_CODE_PINS_INCOMPLETE")
+    require("MAG_REAL/scripts/full_study_approval.py" not in pins, "APPROVAL_ANCHOR_IS_SEPARATE")
+    for path, sha256 in pins.items():
+        source(root, dict(path=path, sha256=sha256))
+
+    def unique(rows, length, kind):
+        require(type(rows) is list, kind)
+        result = {}
+        for row in rows:
+            require(type(row) is dict and type(row.get("key")) is list
+                    and len(row["key"]) == length and all(type(x) is str for x in row["key"]), kind)
+            key = tuple(row["key"])
+            require(key not in result, kind + "_DUPLICATE")
+            result[key] = row
+        return result
+
+    block_rows = unique(spec["blocks"], 2, "RELEASE_BLOCKS")
+    grid_rows = unique(spec["cell_grids"], 3, "RELEASE_GRIDS")
+    evidence = unique(spec["evidence"], 3, "RELEASE_EVIDENCE")
+    require(set(block_rows) == set(blocks) and set(grid_rows) == set(evidence) == set(keys),
+            "RELEASE_SCOPE_INCOMPLETE")
+    missing = []
+    for key, row in block_rows.items():
+        require(set(row) == {"key", "factory", "spec"} and type(row["factory"]) is str, "RELEASE_BLOCK_SCHEMA")
+        if row["factory"] not in BLOCK_FACTORIES:
+            missing.append(dict(key=list(key), factory=row["factory"]))
+    require(not missing, "SCIENTIFIC_BLOCK_ADAPTERS_MISSING", {"blocks": missing})
+    evaluator = spec["evaluator"]
+    require(type(evaluator) is dict and set(evaluator) == {"factory", "spec"}, "EVALUATOR_SCHEMA")
+    require(evaluator["factory"] in ISOLATED_EVALUATOR_FACTORIES,
+            "INDEPENDENT_EVALUATOR_NOT_REGISTERED", {"factory": evaluator["factory"]})
+    report = spec["report"]
+    require(type(report) is dict and set(report) == {"factory", "spec"}
+            and report["factory"] in REPORT_FACTORIES, "REPORT_FACTORY_NOT_REGISTERED")
+    cell_grids = {}
+    for key, row in grid_rows.items():
+        require(set(row) == {"key", "configs"} and type(row["configs"]) is list and row["configs"], "RELEASE_GRID_SCHEMA")
+        grid = {}
+        for item in row["configs"]:
+            require(type(item) is dict and set(item) == {"id", "params"} and type(item["id"]) is str
+                    and item["id"] and item["id"] not in grid and type(item["params"]) is dict,
+                    "RELEASE_CONFIGURATION_SCHEMA")
+            grid[item["id"]] = deepcopy(item["params"])
+        cell_grids[key] = grid
+    signature = code_signature(plan, spec["protocol"]["sha256"], pins, spec["blocks"], spec["cell_grids"])
+    bound = {key: BLOCK_FACTORIES[row["factory"]](root, state, deepcopy(row["spec"]),
+             plan=plan, signature=signature, history_path=state / "thesis.sqlite3")
+             for key, row in block_rows.items()}
+    isolated = ISOLATED_EVALUATOR_FACTORIES[evaluator["factory"]](root, state, deepcopy(evaluator["spec"]),
+                blocks=bound, plan=plan, signature=signature)
+    reporter = REPORT_FACTORIES[report["factory"]](deepcopy(report["spec"]), plan=plan)
+    from full_study_executor import FullStudyExecutor
+    release = FullStudyExecutor(plan, signature, bound, cell_grids, evidence, isolated, reporter,
+        root=root, code_pins=pins, protocol_sha256=spec["protocol"]["sha256"], reviewed=True,
+        full_inputs=full_inputs)
+    require(release.approved is True and all(release.verify(key) is True for key in keys),
+            "SCIENTIFIC_EVIDENCE_INCOMPLETE")
+    return release
+
+
+def load_reviewed_release(root, state, plan, full_inputs):
+    try:
+        return _load(root, state, plan, full_inputs)
+    except ReleaseBlocked:
+        raise
+    except (OSError, ValueError, TypeError, KeyError, RuntimeError, ImportError) as error:
+        raise ReleaseBlocked("SCIENTIFIC_RELEASE_INVALID", {"error_type": type(error).__name__}) from error

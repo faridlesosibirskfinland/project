@@ -1,0 +1,232 @@
+{
+  "schema": "MAG_SECOND_NATIVE_PILOT_REVIEW_1",
+  "review_started_utc": "2026-12-28T04:24:59.719360+00:00",
+  "review_finished_utc": "2026-12-28T04:24:59.742356+00:00",
+  "status": "PASS_EVIDENCE_REVIEW_PRE_FIX_QUEUE_EXECUTION_CONFIRMED_BY_TRACE",
+  "current_archive": {
+    "sha256": "e3ba0de5322137df2abbf7de4e4b8ce01c8f65038157d62bbdd812e2835153f0",
+    "bytes": 59239,
+    "members": 66
+  },
+  "previous_archive_sha256": "4b2371cbc7872b260b432ba4e47c1d7973890ada2f4480bc0a4fa8eddf88fe44",
+  "scope": "Delta evidence review only; ZIP CRC/manifest checked by parent; no repeated numerical model tests",
+  "checks_passed": 44,
+  "checks": [
+    "previous_archive_identity",
+    "current_archive_identity",
+    "new_sqlite_quick_check",
+    "17_current_receipts",
+    "all_current_receipt_digests",
+    "all_10_original_receipt_rows_preserved_byte_for_byte",
+    "plan_file_byte_identical",
+    "unchanged_plan_canonical_hash",
+    "original_plan_binding_unchanged",
+    "all_40_recipe_files_byte_identical",
+    "source_checksum_receipt_unchanged",
+    "two_previously_confirmed_complete_results",
+    "original_complete_artifacts_unchanged:ML1_10000_MostPopular",
+    "no_retraining_of_original_complete:ML1_10000_MostPopular",
+    "original_complete_artifacts_unchanged:ML1_10000_ItemKNN",
+    "no_retraining_of_original_complete:ML1_10000_ItemKNN",
+    "original_unfinished_ials_recovered_without_invented_result_or_time",
+    "five_attempts_three_complete",
+    "exactly_one_new_complete_result",
+    "new_complete_external_and_sqlite_receipt_match",
+    "new_ials_complete_success",
+    "new_result_and_log_hashes",
+    "new_ials_plan_and_recipe_binding",
+    "new_ials_frozen_code_binding",
+    "new_result_calibration_only",
+    "new_ials_all_requested_scores_complete",
+    "new_ials_finite_timings",
+    "new_ials_event_order",
+    "new_ials_utc_and_monotonic_duration_agree",
+    "new_ials_same_training_matrix_and_prefix",
+    "new_ials_original_directory_binding",
+    "only_ease_attempt_unfinished",
+    "ease_has_log_but_no_result_or_receipt",
+    "ease_fit_complete_scoring_progress_but_no_worker_error_recorded",
+    "no_code_compatibility_migration_receipt",
+    "eight_queue_traceback_frames",
+    "all_traceback_lines_match_published_pre_fix_source",
+    "no_traceback_line_matches_fixed_source_at_same_location",
+    "repeated_pre_fix_permission_and_cp1252_failure",
+    "new_final_summary_and_part_finish_absent",
+    "ui_three_complete_but_part_failed",
+    "ui_stale_active_marker_matches_pre_fix_controller",
+    "36_jobs_never_started_37_incomplete_total",
+    "same_authorized_budget_and_limits"
+  ],
+  "plan_sha256": "e86cb86f27ab3994618e33d48f1ebcff3ec25300488403e5149b940a2fbc25fb",
+  "original_receipts_preserved": 10,
+  "current_receipts": 17,
+  "prior_complete_artifacts_preserved": [
+    {
+      "job_id": "ML1_10000_MostPopular",
+      "attempt_id": "a78017a1222d40d3a51b8c5bd784f155",
+      "result_sha256": "b9f0149ed5d8df0d12dcbb1fe65bb03c550dcf4fd1ca2761cfbb535dd87cd6ec",
+      "worker_log_sha256": "aaf45f4eb9b705d74510d62a1173e3e258471ae5f2a01559259b3971923decb3"
+    },
+    {
+      "job_id": "ML1_10000_ItemKNN",
+      "attempt_id": "dcb9bfea90ea4f4383845c64d548b66f",
+      "result_sha256": "bf59cea9d6ca0cacc82fd111e563afc07e336d8ccdd94c99f309fbd15209de9f",
+      "worker_log_sha256": "6a6b967984b2922b00efc96464496a3afff670b21737e1a364a1268a003a2f95"
+    }
+  ],
+  "new_complete": {
+    "job_id": "ML1_10000_iALS",
+    "status": "COMPLETE",
+    "started_utc": "2026-12-28T04:19:25.941723+00:00",
+    "finished_utc": "2026-12-28T04:19:28.870766+00:00",
+    "timings": {
+      "fit_seconds": 0.7160321999999724,
+      "load_seconds": 0.09774349999952392,
+      "prepare_seconds": 0.02530879999994795,
+      "request_median_seconds": 0.0003778000000238535,
+      "request_min_seconds": 0.0003223000003345078,
+      "request_p95_seconds": 0.0004039149996060587,
+      "runtime_seconds": 1.6007473999998183,
+      "score_requests_seconds": 0.3807463000057396,
+      "score_wall_seconds": 0.465123300000414,
+      "verify_seconds": 0.0029022999997323495,
+      "wall_seconds": 2.929061100000581,
+      "warmup_seconds": 0.0064993000005415524
+    },
+    "rss": {
+      "configured_limit_bytes": 8589934592,
+      "current_bytes": 68882432,
+      "kernel_peak_bytes": 69701632,
+      "method": "Windows WorkingSet",
+      "os_hard_limit": false,
+      "poll_seconds": 0.1,
+      "reserve_bytes": 536870912,
+      "sampled_peak_bytes": 69685248,
+      "samples": 29
+    },
+    "runtime": {
+      "device": "cpu",
+      "numpy": "2.2.6",
+      "platform": "Windows-11-10.0.26100-SP0",
+      "python": "3.13.17",
+      "scipy": "1.15.3",
+      "thread_control": "environment_before_numpy_import",
+      "threads_requested": 4
+    },
+    "counts": {
+      "accepted_events": 10000,
+      "after_cutoff": 120,
+      "excluded_by_caps": 0,
+      "positive_events": 5809,
+      "prefix_requested": 10000,
+      "prefix_satisfied": true,
+      "selected_item_cap_entries": 2153,
+      "selected_user_cap_entries": 73,
+      "source_reader_exhausted": false,
+      "source_rows_read": 10120,
+      "train_prefix_events": 10000
+    },
+    "matrix": {
+      "history_nnz": 10000,
+      "history_sha256": "e3333cc871f258a743796e56664181cfec60eb94a0956f6c6e129eaac5d0f9c2",
+      "items": 2153,
+      "nnz": 5809,
+      "sha256": "74e11df691a897b115c7dccfabe7864aaa3ad56af898180e437083a3246b8307",
+      "users": 73
+    },
+    "train_prefix_sha256": "e3b858f6840ff1f4c0b00eeb375831cf4de461d46b8a95f36a59ca7b0a2c20b0",
+    "result_sha256": "b23740a8e92cb301be953f926081e6ce0966b792413c8b37021f05395f61251b",
+    "worker_log_sha256": "57a5a18ab6054f45077ded5bc86de1257088b13a8a802a038519e860b5303f20",
+    "queue_elapsed_seconds": 3.273642299999665,
+    "requested_scores": 1000,
+    "completed_scores": 1000
+  },
+  "recovered_previous_attempt": {
+    "job_id": "ML1_10000_iALS",
+    "status": "INTERRUPTED",
+    "reason": "RECOVERED_UNFINISHED_ATTEMPT",
+    "elapsed_seconds": null
+  },
+  "unfinished_attempt": {
+    "job_id": "ML1_10000_EASE",
+    "fit_seconds": 0.4364992999999231,
+    "last_score_wall_seconds": 30.170609599999807,
+    "largest_reported_worker_working_set_bytes": 221351936,
+    "result_present": false,
+    "worker_error_recorded": false
+  },
+  "counts": {
+    "total_jobs": 40,
+    "complete_jobs": 3,
+    "incomplete_jobs": 37,
+    "unfinished_attempts": 1,
+    "never_started_jobs": 36,
+    "total_attempts": 5
+  },
+  "queue_version_evidence": {
+    "pre_fix_commit": "c0e39699264a595f565df1b95a8f10e7a3872de1",
+    "published_fix_commit": "e210e3635c06828ebcb5e693ca56a4fba5307dc2",
+    "original_plan_queue_sha256": "ec1af5a16c5b0a100565d598c97e99af7d36f2266e0e983b5e8692a3531e7e58",
+    "pre_fix_queue_sha256": "ec1af5a16c5b0a100565d598c97e99af7d36f2266e0e983b5e8692a3531e7e58",
+    "fixed_queue_sha256": "02767ec90c4bda24385d7faffd1ef0055e497188e83fb91d63e499e67b9935cb",
+    "compatibility_receipts": 0,
+    "trace_frames": [
+      {
+        "line": 699,
+        "function": "run_queue",
+        "statement": "finish = run_attempt(store, job, part_id, directory, deadline, grace_seconds, requested_stop,"
+      },
+      {
+        "line": 560,
+        "function": "run_attempt",
+        "statement": "progress(job[\"id\"], \"STOPPING\" if reason else \"RUNNING\")"
+      },
+      {
+        "line": 686,
+        "function": "progress",
+        "statement": "atomic_json(progress_path, summary)"
+      },
+      {
+        "line": 83,
+        "function": "atomic_json",
+        "statement": "os.replace(temporary, path)"
+      },
+      {
+        "line": 764,
+        "function": "<module>",
+        "statement": "raise SystemExit(main())"
+      },
+      {
+        "line": 757,
+        "function": "main",
+        "statement": "return run_queue(args.plan, args.state, budget_seconds=args.budget_seconds,"
+      },
+      {
+        "line": 722,
+        "function": "run_queue",
+        "statement": "print(\"ERROR:\", summary[\"error\"], flush=True)"
+      },
+      {
+        "line": 622,
+        "function": "write",
+        "statement": "self.stream.write(text)"
+      }
+    ],
+    "all_8_frames_match_pre_fix_source": true,
+    "same_positions_in_fixed_source_match": 0,
+    "secondary_cp1252_error": true,
+    "stale_ui_active_after_error": true,
+    "conclusion": "This captured execution ran the pre-fix queue; it is not native evidence that the e210e36 correction failed.",
+    "unresolved": "No student git HEAD/pull/working-file receipt in this ZIP. Why the old copy ran is not established."
+  },
+  "next_action": "Update and verify the actual Windows clone before starting MAG, then resume the same plan at 1.5 hours / 1 part. Preserve all three COMPLETE results; repeat only unfinished EASE.",
+  "limits": [
+    "No completed 1.5-hour part",
+    "No native acceptance of fixed queue yet",
+    "No EASE completed ranking result",
+    "No ML20 or larger-prefix results",
+    "No full-study runtime estimate",
+    "No full-122-method scientific admission"
+  ],
+  "privacy": "No raw ZIP/SQLite, Windows root paths, PIDs or source filesystem identity values copied to public evidence."
+}

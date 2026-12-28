@@ -1,0 +1,12 @@
+TASK=pilot_second_archive_review START=2026-12-28T07:24:49+03:00 LOG=logs/pilot_second_archive_review_20261228_072449_PAjpKy.log
+PURPOSE: independent delta review of native Windows continuation and code-version evidence
+START_UTC: 2026-12-28T04:24:49.127451+00:00
+Traceback (most recent call last):
+  File "/workspace/scratch/506e1841ab37/project/logs/review_second_pilot_archive_20261228_b6f4a91d.py", line 328, in <module>
+    main()
+  File "/workspace/scratch/506e1841ab37/project/logs/review_second_pilot_archive_20261228_b6f4a91d.py", line 131, in main
+    check(start["job_sha256"] == digest(job) and result["recipe"] == recipe
+  File "/workspace/scratch/506e1841ab37/project/logs/review_second_pilot_archive_20261228_b6f4a91d.py", line 39, in check
+    raise AssertionError(label)
+AssertionError: new_ials_plan_and_recipe_binding
+END=2026-12-28T07:24:49+03:00 STATUS=FAILED EXIT=1

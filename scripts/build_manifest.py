@@ -26,6 +26,6 @@ names.update(['README.md','MAG_REAL/resume_compat.json','CHECK_Q10.cmd','PREPARE
               'scripts/pilot_queue_compat.json'])
 names.update('project/'+name for name in ('FIRST_RUN.md','TODO.md','CURRENT_STATE.md',
                                         'PROJECT_CONTEXT.md','README_PROJECT_HISTORY.md',
-                                        'PILOT_WINDOWS_IO_FIX.md'))
+                                        'PILOT_WINDOWS_IO_FIX.md','SECOND_PILOT_REVIEW.md'))
 manifest.write_bytes(''.join(signature(root/n)+'  '+n+'\n' for n in sorted(names)).encode())
 print('SHA256SUMS',len(names))

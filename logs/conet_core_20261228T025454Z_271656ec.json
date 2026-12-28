@@ -1,0 +1,53 @@
+{
+  "purpose": "Independent numerical validation of new CoNet component",
+  "scope": "COMPONENT_ONLY",
+  "scientific_admission": "UNCHANGED_PENDING",
+  "start_utc": "2026-12-28T02:54:54.490878+00:00",
+  "checks": {
+    "forward_and_gradients": {
+      "scalar_forward_max_tolerance": 3e-13,
+      "finite_difference_parameters": 92,
+      "finite_difference_max_abs": 1.0544066099838628e-09,
+      "minimum_relu_distance": 0.34942081667727837
+    },
+    "masks_and_inference": {
+      "padding_ignored": true,
+      "shared_user_namespace": true,
+      "single_domain_inference": true,
+      "both_cross_directions_exercised": true
+    },
+    "optimization": {
+      "sgd_equation": true,
+      "tf1_adam_two_steps": true,
+      "separate_optimizer_slots": true,
+      "dense_gradient_clip_bound": 0.0001000000000000026
+    },
+    "objective_edges": {
+      "joint_weights_only": true,
+      "zero_joint_weight_preserves_single_update": true,
+      "large_common_logit_offsets": [
+        0.0,
+        1e+16,
+        -1e+16
+      ],
+      "known_loss": 8.317766166719343
+    },
+    "persistence": {
+      "same_process_exact": true,
+      "fresh_process_exact": true,
+      "checkpoint_includes": [
+        "parameters",
+        "three_optimizer_histories",
+        "PCG64",
+        "permutation",
+        "cursor",
+        "training_data_hash",
+        "implementation_hash"
+      ],
+      "invalid_input_is_atomic": true
+    }
+  },
+  "status": "PASS",
+  "finish_utc": "2026-12-28T02:54:54.940253+00:00",
+  "exit_code": 0
+}

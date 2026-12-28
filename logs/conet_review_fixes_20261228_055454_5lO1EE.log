@@ -1,0 +1,15 @@
+TASK=conet_review_fixes START=2026-12-28T05:54:54+03:00 LOG=logs/conet_review_fixes_20261228_055454_5lO1EE.log
+PURPOSE: Independent numerical validation of new CoNet component
+START_UTC: 2026-12-28T02:54:54.490878+00:00
+LOG: logs/conet_core_20261228T025454Z_271656ec.log
+forward_and_gradients: PASS {"finite_difference_max_abs": 1.0544066099838628e-09, "finite_difference_parameters": 92, "minimum_relu_distance": 0.34942081667727837, "scalar_forward_max_tolerance": 3e-13}
+masks_and_inference: PASS {"both_cross_directions_exercised": true, "padding_ignored": true, "shared_user_namespace": true, "single_domain_inference": true}
+optimization: PASS {"dense_gradient_clip_bound": 0.0001000000000000026, "separate_optimizer_slots": true, "sgd_equation": true, "tf1_adam_two_steps": true}
+objective_edges: PASS {"joint_weights_only": true, "known_loss": 8.317766166719343, "large_common_logit_offsets": [0.0, 1e+16, -1e+16], "zero_joint_weight_preserves_single_update": true}
+persistence: PASS {"checkpoint_includes": ["parameters", "three_optimizer_histories", "PCG64", "permutation", "cursor", "training_data_hash", "implementation_hash"], "fresh_process_exact": true, "invalid_input_is_atomic": true, "same_process_exact": true}
+FINISH_UTC: 2026-12-28T02:54:54.940253+00:00
+STATUS: PASS EXIT: 0
+EVIDENCE: COMPONENT_ONLY; scientific admission unchanged
+SEND_LOG: logs/conet_core_20261228T025454Z_271656ec.log
+REPORT: logs/conet_core_20261228T025454Z_271656ec.json
+END=2026-12-28T05:54:55+03:00 STATUS=PASS EXIT=0

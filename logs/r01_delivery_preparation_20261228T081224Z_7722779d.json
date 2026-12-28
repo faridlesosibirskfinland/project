@@ -1,0 +1,18 @@
+{
+  "purpose": "Exact R01 engineering delivery preparation; no GitHub publication",
+  "delivery_directory": "/workspace/scratch/506e1841ab37/delivery_R01_COMPONENTS_20261228",
+  "student_helper_sha256": "f8eae63ec10ae779b7b36d10db773aba8f8ef2f79bc5e3ca8ecd1973c9608281",
+  "student_helper_previous_sha256": "5f02c6511a711d2ed439dc4e1cf18e880c9cd9b17bf8f6b27182bc845e87269b",
+  "pin_count": 22,
+  "changed_pins": [
+    "MAG_REAL/scripts/full_study_executor.py",
+    "MAG_REAL/scripts/full_study_release.py",
+    "MAG_REAL/scripts/executor_core.py",
+    "MAG_REAL/scripts/r01_block.py",
+    "MAG_REAL/scripts/extension.json"
+  ],
+  "extension_sha256": "0970b953b0f3aebe52eafa55db063cdad76e566503c4a3c37656f1e873196a76",
+  "manifest_sha256": "3d5d9bfe99d5d8c40ef4eb7b43e41b519b3c69b5c9a3892336841c4d8e6c796e",
+  "scientific_launch": "NOT_PERFORMED",
+  "windows_acceptance": "PENDING"
+}

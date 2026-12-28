@@ -1,0 +1,12 @@
+TASK=r01_student_handoff_controls START=2026-12-28T11:12:34+03:00 LOG=logs/r01_student_handoff_controls_20261228_111234_NliGig.log
+PASS: 22 actual installed file pins; all 37 native results retained; site update does not request training
+test_fast_forward_preserves_state_and_starts_only_after_checks (research_git_controls.StudentUpdateChecks.test_fast_forward_preserves_state_and_starts_only_after_checks) ... ok
+test_modified_published_pin_refuses_launch_after_safe_fast_forward (research_git_controls.StudentUpdateChecks.test_modified_published_pin_refuses_launch_after_safe_fast_forward) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.749s
+
+OK
+DELIVERY_SHA256: f8eae63ec10ae779b7b36d10db773aba8f8ef2f79bc5e3ca8ecd1973c9608281
+SCOPE: local fixture Git only; no external push, Windows launch or scientific run
+END=2026-12-28T11:12:36+03:00 STATUS=PASS EXIT=0

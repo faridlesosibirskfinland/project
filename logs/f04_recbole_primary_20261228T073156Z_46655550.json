@@ -1,0 +1,42 @@
+{
+  "purpose": "primary_source_read_only",
+  "metadata_url": "https://pypi.org/pypi/recbole/1.2.1/json",
+  "distribution": "recbole",
+  "version": "1.2.1",
+  "wheel_url": "https://files.pythonhosted.org/packages/ab/fe/7d606cb7cd2b166a36b100cb9435d21014ceee16c192d972deb0976967a8/recbole-1.2.1-py3-none-any.whl",
+  "wheel_name": "recbole-1.2.1-py3-none-any.whl",
+  "wheel_sha256": "9c9948202011f37eb0a7c6768129313f00d6403ad221ec940d5e2d5d5f33a407",
+  "wheel_bytes": 2130151,
+  "files": [
+    {
+      "archive_name": "recbole/data/dataset/dataset.py",
+      "local_path": "/workspace/scratch/506e1841ab37/f04_recbole_primary_20261228T073156Z_46655550/dataset.py",
+      "sha256": "0e8c17f6e33d3a8dc775121d7523af18264f385357f5c3fd571e70f0b560a6dd",
+      "bytes": 88419
+    },
+    {
+      "archive_name": "recbole/model/general_recommender/neumf.py",
+      "local_path": "/workspace/scratch/506e1841ab37/f04_recbole_primary_20261228T073156Z_46655550/neumf.py",
+      "sha256": "f247040256ec9824cf4df052f1dc2c002fb9e918dc5fae8d4b4b0292cd1eb7a4",
+      "bytes": 6451
+    },
+    {
+      "archive_name": "recbole/model/general_recommender/recvae.py",
+      "local_path": "/workspace/scratch/506e1841ab37/f04_recbole_primary_20261228T073156Z_46655550/recvae.py",
+      "sha256": "270a7ff2ef63a8d90b3c2e441d2ddb0c8fb065907e4a90342981fb80b93615f0",
+      "bytes": 6577
+    },
+    {
+      "archive_name": "recbole/model/general_recommender/diffrec.py",
+      "local_path": "/workspace/scratch/506e1841ab37/f04_recbole_primary_20261228T073156Z_46655550/diffrec.py",
+      "sha256": "effcf2e8cb54d96734be7ab021d04bb467c69ac44827e4407bd2dd89000c5ffa",
+      "bytes": 23514
+    },
+    {
+      "archive_name": "recbole/model/general_recommender/ngcf.py",
+      "local_path": "/workspace/scratch/506e1841ab37/f04_recbole_primary_20261228T073156Z_46655550/ngcf.py",
+      "sha256": "c121385d4d6cf46cd8115e23a3276daea129c18f15427bc451e7e6cee723a13d",
+      "bytes": 8096
+    }
+  ]
+}

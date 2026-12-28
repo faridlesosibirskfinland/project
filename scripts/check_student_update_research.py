@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import importlib.util
+import argparse
 from pathlib import Path
 import unittest
 
@@ -18,16 +19,21 @@ def load(name, relative):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--delivery", type=Path,
+                        default=ROOT.parent / "delivery_FULL_STUDY/STUDENT_UPDATE_RESEARCH.py")
+    options = parser.parse_args()
     helper = load("student_research_under_test", "scripts/student_update_research.py")
     old = load("student_prior_delivery", "scripts/student_update_pilot.py")
     helper.verify_installed(ROOT)
     assert len(helper.PINS) == 22
     assert helper.COMPLETED == old.COMPLETED and len(helper.COMPLETED) == 37
     assert helper.PLAN_SHA == old.PLAN_SHA and helper.MINIMUM_BASE == old.MINIMUM_BASE
-    delivery = ROOT.parent / "delivery_FULL_STUDY/STUDENT_UPDATE_RESEARCH.py"
+    delivery = options.delivery.resolve()
     raw = (ROOT / "scripts/student_update_research.py").read_bytes()
     assert delivery.read_bytes() == raw
     assert b"select 3 hours" not in raw
+    assert b"after the part stops" not in raw
     assert b'scientific_launch="NOT_REQUESTED"' in raw
     assert b'PASS_SITE_UPDATED' in raw
     print("PASS: 22 actual installed file pins; all 37 native results retained; site update does not request training")

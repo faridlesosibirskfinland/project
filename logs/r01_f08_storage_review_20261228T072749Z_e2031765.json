@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "review_kind": "SOURCE_ARCHITECTURE_ONLY",
+  "status": "F08_OPEN",
+  "benchmark_performed": false,
+  "ram_bytes_measured": null,
+  "target_ram_reported_by_user": "16 GB",
+  "full_data_capacity_proven": false,
+  "hidden_source_slice_proposed": false,
+  "scientific_admission_changed": false,
+  "files": {
+    "MAG_REAL/scripts/r01_block.py": "530e663e34e775d4e6dc5745f00474b588cb5e83cbff7d4c264b10cf77de7728",
+    "MAG_REAL/scripts/validation_core.py": "ba6e637ce2d45b8bc37c7b87c2ca5f41f9ad1b22c1f9cb1b8c76e829480214a2",
+    "MAG_REAL/scripts/executor_core.py": "0cb6a884c8c15ae66b5077c3a13f87015ff07bbbd5b62d0ce44ec720cb92a883",
+    "MAG_REAL/scripts/ranking_core.py": "fb38d8fa00483d1017fd47ac5667db468c78feb07c5bf89ed0e9aae87a8f597e",
+    "MAG_REAL/scripts/outcome_core.py": "8be814065e8c8658e63bd8eb5c5a7feb7ab8c0f312bad91af04b9828c5674275",
+    "MAG_REAL/scripts/thesis.py": "4c50cc5c46243e56a2d08f90934366a6328111897f29a5b0d475c06c384982ed",
+    "MAG_REAL/scripts/full_study_executor.py": "c36dff01645e8214cc600727d776739deee535f029aadab618a296b2d0eefeb1",
+    "MAG_REAL/scripts/full_study_release.py": "75098a8e6833ed5e2612abfb8c0ab9d1df7601608ef0ea794196ce227724be18"
+  },
+  "risks": [
+    {
+      "code": "EAGER_ALL_BLOCKS",
+      "source": "full_study_release._load / bound comprehension"
+    },
+    {
+      "code": "RETAINED_EVENT_OBJECTS",
+      "source": "R01Block.__init__, _rows, _truth_memory"
+    },
+    {
+      "code": "TRANSIENT_COUNTERS_JSON",
+      "source": "R01Block.__init__, thesis.encode/digest"
+    },
+    {
+      "code": "PAIR_SET_AND_COORDINATE_EXPANSION",
+      "source": "ranking_core.prepare, executor_core.predict_catalog"
+    },
+    {
+      "code": "EVALUATOR_RETENTION",
+      "source": "validation_core.evaluate, outcome_core.R01Outcome.evaluate"
+    }
+  ],
+  "recommendation": "Pinned disk EventStore + streamed digest/equality/CSR construction + lazy fixed-bound block services"
+}

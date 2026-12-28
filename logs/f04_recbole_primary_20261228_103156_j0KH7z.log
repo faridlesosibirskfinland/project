@@ -1,0 +1,10 @@
+TASK=f04_recbole_primary START=2026-12-28T10:31:56+03:00 LOG=logs/f04_recbole_primary_20261228_103156_j0KH7z.log
+PURPOSE: inspect published RecBole 1.2.1 item remapping and full-sort source without installation
+SOURCE: {"archive_name": "recbole/data/dataset/dataset.py", "bytes": 88419, "local_path": "/workspace/scratch/506e1841ab37/f04_recbole_primary_20261228T073156Z_46655550/dataset.py", "sha256": "0e8c17f6e33d3a8dc775121d7523af18264f385357f5c3fd571e70f0b560a6dd"}
+SOURCE: {"archive_name": "recbole/model/general_recommender/neumf.py", "bytes": 6451, "local_path": "/workspace/scratch/506e1841ab37/f04_recbole_primary_20261228T073156Z_46655550/neumf.py", "sha256": "f247040256ec9824cf4df052f1dc2c002fb9e918dc5fae8d4b4b0292cd1eb7a4"}
+SOURCE: {"archive_name": "recbole/model/general_recommender/recvae.py", "bytes": 6577, "local_path": "/workspace/scratch/506e1841ab37/f04_recbole_primary_20261228T073156Z_46655550/recvae.py", "sha256": "270a7ff2ef63a8d90b3c2e441d2ddb0c8fb065907e4a90342981fb80b93615f0"}
+SOURCE: {"archive_name": "recbole/model/general_recommender/diffrec.py", "bytes": 23514, "local_path": "/workspace/scratch/506e1841ab37/f04_recbole_primary_20261228T073156Z_46655550/diffrec.py", "sha256": "effcf2e8cb54d96734be7ab021d04bb467c69ac44827e4407bd2dd89000c5ffa"}
+SOURCE: {"archive_name": "recbole/model/general_recommender/ngcf.py", "bytes": 8096, "local_path": "/workspace/scratch/506e1841ab37/f04_recbole_primary_20261228T073156Z_46655550/ngcf.py", "sha256": "c121385d4d6cf46cd8115e23a3276daea129c18f15427bc451e7e6cee723a13d"}
+RECEIPT: logs/f04_recbole_primary_20261228T073156Z_46655550.json
+STATUS: PASS; no package installation, training or scientific admission
+END=2026-12-28T10:32:08+03:00 STATUS=PASS EXIT=0

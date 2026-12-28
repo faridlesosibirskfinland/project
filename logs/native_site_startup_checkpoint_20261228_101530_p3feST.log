@@ -1,0 +1,17 @@
+TASK=native_site_startup_checkpoint START=2026-12-28T10:15:30+03:00 LOG=logs/native_site_startup_checkpoint_20261228_101530_p3feST.log
+original.json 79
+extension.json 118
+SHA256SUMS 568
+[work/q10-windows-handoff e89db72] docs: record native Windows server startup without claiming research execution
+ 12 files changed, 243 insertions(+), 5 deletions(-)
+ create mode 100644 logs/boot_20261228_140726_aeeeb0bd.log
+ create mode 100644 logs/commit_native_site_startup_20261228_d5d5b9ef.py
+ create mode 100644 logs/native_site_startup_receipt_20261228T071458Z_2f515a6f.json
+ create mode 100644 logs/native_site_startup_record_20261228_101458_hQ1B3s.log
+ create mode 100644 logs/record_native_site_startup_20261228_d5d5b9ef.py
+ create mode 100644 logs/research_publication_checkpoint_20261228_100228_E9XifG.log
+ create mode 100644 logs/site_real_20261228_140732_60fe8bba.log
+LOCAL_EVIDENCE_COMMIT: e89db720368bbd9a6cc28b4d49725c120cce9800
+NATIVE_SERVER_STARTUP: CONFIRMED_BY_LOGS
+SHIPPED_CODE: unchanged; REMOTE_WRITES: none; SCIENTIFIC_LAUNCH: NOT_READY
+END=2026-12-28T10:15:31+03:00 STATUS=PASS EXIT=0

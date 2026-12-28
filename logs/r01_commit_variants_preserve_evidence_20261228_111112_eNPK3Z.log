@@ -1,0 +1,68 @@
+TASK=r01_commit_variants_preserve_evidence START=2026-12-28T11:11:12+03:00 LOG=logs/r01_commit_variants_preserve_evidence_20261228_111112_eNPK3Z.log
+
+[work/q10-windows-handoff d8c6d83] Implement the approved Two-Tower, SGL-ED and pointwise IRGAN variants
+ 60 files changed, 4691 insertions(+)
+ create mode 100644 MAG_REAL/scripts/r01_irgan.py
+ create mode 100644 MAG_REAL/scripts/r01_sgl.py
+ create mode 100644 MAG_REAL/scripts/r01_two_tower.py
+ create mode 100644 logs/fetch_sgl_primary_20261228_c9b46da1.py
+ create mode 100644 logs/irgan_batch_primary_20261228T080627Z_4d6e1834.json
+ create mode 100644 logs/irgan_batch_primary_review_20261228_110622_Z7WwT2.log
+ create mode 100644 logs/irgan_independent_review_final_20261228_110756_15wSns.log
+ create mode 100644 logs/irgan_input_boundary_review_20261228_110558_jCJZ0h.log
+ create mode 100644 logs/irgan_input_boundary_review_fixed_20261228_110714_kpaFYV.log
+ create mode 100644 logs/irgan_pretrain_source_20261228_105656_YeAaxU.log
+ create mode 100644 logs/irgan_primary_sources_20261228_105626_aWwrFp.log
+ create mode 100644 logs/r01_git_approved_variants_20261228T081050Z_1bf7ee49.json
+ create mode 100644 logs/r01_irgan_contract_20261228T080257Z_7a8700ac.json
+ create mode 100644 logs/r01_irgan_contract_20261228T080301Z_51acb773.json
+ create mode 100644 logs/r01_irgan_contract_20261228T080301Z_51acb773.md
+ create mode 100644 logs/r01_irgan_contract_20261228_110257_QyEdYq.log
+ create mode 100644 logs/r01_irgan_contract_format_fix_20261228_110301_mNTDjY.log
+ create mode 100644 logs/r01_irgan_controls_20261228_110118_kZFpmN.log
+ create mode 100644 logs/r01_irgan_csr_reviewfix_20261228_110633_1Iu7Bw.log
+ create mode 100644 logs/r01_irgan_independent_review_20261228T080757Z_d1bd64b0.json
+ create mode 100644 logs/r01_irgan_independent_review_20261228T080757Z_d1bd64b0.md
+ create mode 100644 logs/r01_sgl_adapters_20261228_110012_m38bH1.log
+ create mode 100644 logs/r01_sgl_component_20261228T080359Z_cdf9f567.json
+ create mode 100644 logs/r01_sgl_component_20261228T080359Z_cdf9f567.md
+ create mode 100644 logs/r01_sgl_csr_guard_20261228_110052_4clMPx.log
+ create mode 100644 logs/r01_sgl_float32_20261228_110217_06V0tX.log
+ create mode 100644 logs/r01_sgl_independent_review_20261228T080518Z_771c90e1.json
+ create mode 100644 logs/r01_sgl_independent_review_20261228T080518Z_771c90e1.md
+ create mode 100644 logs/r01_two_tower_20261228_105813_WGjneq.log
+ create mode 100644 logs/r01_two_tower_component_20261228T080518Z_5270a90e.json
+ create mode 100644 logs/r01_two_tower_component_20261228T080518Z_5270a90e.md
+ create mode 100644 logs/r01_two_tower_component_20261228T080711Z_3af0ea9f.json
+ create mode 100644 logs/r01_two_tower_component_20261228T080711Z_3af0ea9f.md
+ create mode 100644 logs/r01_two_tower_contract_fields_20261228_110700_dbZFyW.log
+ create mode 100644 logs/r01_two_tower_contract_fields_final_20261228_110711_BC2O6S.log
+ create mode 100644 logs/r01_two_tower_independent_review_20261228T080359Z_0c4159c4.json
+ create mode 100644 logs/r01_two_tower_independent_review_20261228T080359Z_0c4159c4.md
+ create mode 100644 logs/r01_two_tower_sgl_receipts_20261228_110517_5AsBGS.log
+ create mode 100644 logs/r01_variants_approval_pathfix_20261228_105508_QGVVOS.log
+ create mode 100644 logs/r01_variants_owner_approval_20261228T075456Z_5d74e282.json
+ create mode 100644 logs/r01_variants_owner_approval_20261228T075508Z_239d94f2.json
+ create mode 100644 logs/r01_variants_owner_approval_20261228_105456_kMaLo0.log
+ create mode 100644 logs/read_irgan_batch_primary_20261228_c9b46da1.py
+ create mode 100644 logs/record_r01_irgan_contract_20261228_741c206a.py
+ create mode 100644 logs/record_r01_variants_approval_20261228_c804ae2b.py
+ create mode 100644 logs/review_irgan_input_boundary_20261228_c9b46da1.py
+ create mode 100644 logs/review_sgl_exact_gradient_20261228_c9b46da1.py
+ create mode 100644 logs/review_two_tower_boundary_20261228_c9b46da1.py
+ create mode 100644 logs/sgl_component_and_tower_review_20261228_110358_1eWdHF.log
+ create mode 100644 logs/sgl_exact_gradient_review_20261228_110020_Bh9OnO.log
+ create mode 100644 logs/sgl_primary_20261228T075506Z_d5f555cf.json
+ create mode 100644 logs/sgl_primary_fetch_20261228_105506_H1UdAY.log
+ create mode 100644 logs/two_tower_boundary_review_20261228_110217_c0kqC3.log
+ create mode 100644 logs/write_irgan_independent_review_20261228_c9b46da1.py
+ create mode 100644 logs/write_sgl_and_two_tower_reviews_20261228_c9b46da1.py
+ create mode 100644 logs/write_two_tower_and_sgl_review_20261228_c9b46da1.py
+ create mode 100644 project/R01_METHOD_CHOICES_DRAFT.md
+ create mode 100644 scripts/check_r01_irgan.py
+ create mode 100644 scripts/check_r01_sgl.py
+ create mode 100644 scripts/check_r01_two_tower.py
+LOCAL_COMMIT: d8c6d83775a40a0e4dbedf3804e8ca256f4bca34
+RECOVERED_INVENTORY: logs/r01_git_approved_variants_20261228T081050Z_1bf7ee49.json
+REMOTE_PUBLICATION: NOT_REQUESTED
+END=2026-12-28T11:11:13+03:00 STATUS=PASS EXIT=0

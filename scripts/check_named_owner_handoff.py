@@ -57,7 +57,7 @@ def check(entry):
         assert old.read_bytes() == old_bytes
         assert all((owner / name).read_bytes() == content for name, content in legacy.items())
         print(result)
-        print("PASS: unique entry accepted beside exact Q10/STUDY c0/e210 legacy files and ZIPs; all files and HEAD preserved")
+        print("PASS: unique entry accepted beside exact previously delivered owner artifacts; all files and HEAD preserved")
         note = owner / "UNRELATED_LOCAL_WORK.txt"
         note.write_text("Preserve unrelated work", encoding="utf-8")
         refused = run(owner, command, expected=2)

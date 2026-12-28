@@ -38,17 +38,17 @@ PINS = {
     'MAG_REAL/science/windows.json': 'ea67f6b2de0eecbe78395cb973e56533d1826b36f30cced243d6add1acc1959b',
     'checked/inputs.json': '41a09fa5a83f3debf197d8bdeb55da3c73e67a8ed987d113a0885f010af3dbd2',
     'START_MAG.cmd': '99eeeb6030b9301daf2c57c0c19640782d97ba638047895a4d88fbfd662e995c',
-    'MAG_REAL/scripts/full_study_executor.py': 'c36dff01645e8214cc600727d776739deee535f029aadab618a296b2d0eefeb1',
-    'MAG_REAL/scripts/full_study_release.py': '6d90248e138d116ca777175e275854208dcc581a0a2a7c6e3a172353e5ceb36f',
+    'MAG_REAL/scripts/full_study_executor.py': 'a92c12db74e7befe977160d3797dd2d0a409bd178ae9f91ef246349f54229789',
+    'MAG_REAL/scripts/full_study_release.py': '6da864575b03134d45221f1fa8aa612d583c781e91a46b39f0cd520f2e42c2ce',
     'MAG_REAL/scripts/full_study_approval.py': 'a76884e36a04f9ca0faaa2c589a5a3a84ef7e339313562aa819c9bf689a38a1b',
-    'MAG_REAL/scripts/executor_core.py': '564bd27920fba617f10156ec0755f836ed9e0f01e59b5b22087184a7d96613ea',
+    'MAG_REAL/scripts/executor_core.py': '2865e49affb3a5e29678898ab0fcf0dbc94e8b34728ba1cec82fe84ec8faf86f',
     'MAG_REAL/scripts/r01_native_adapters.py': 'dc33a19eab6bc6e640292ecb610eec47bb77ef1b9534618f4af046fa4c312b23',
-    'MAG_REAL/scripts/r01_block.py': '954ebad07419833dc0ffbb9c4111ce81fc53146dc509d4edc60f9d1227ffef0f',
+    'MAG_REAL/scripts/r01_block.py': '511a64d18041c25b1cdfd6302f4429757b0408f0c2fc4f7c8ff4b0983e78ade5',
     'MAG_REAL/scripts/thesis.py': '4c50cc5c46243e56a2d08f90934366a6328111897f29a5b0d475c06c384982ed',
     'MAG_REAL/scripts/webapp.py': 'b2bc9b2ed27b59f84f02ad6726017507bca36fae89130646d8a0860a9416fb56',
     'MAG_REAL/web/thesis.html': '32a75adb422c6d081ecb99146a1c7bd8da0d860f75377abcad5e158c9bede19e',
     'MAG_REAL/web/thesis.js': '2880793371a95f8c29f96f140510df8e108a8c23c0f2e4cad321b4ae13279486',
-    'MAG_REAL/scripts/extension.json': '4b73485bd6fe9d2f926a9c20af9b9900f46ffc5d0b521907c0172d72ca9f8f48',
+    'MAG_REAL/scripts/extension.json': '0970b953b0f3aebe52eafa55db063cdad76e566503c4a3c37656f1e873196a76',
     'MAG_REAL/science/stage.json': 'fab0ebafcb86b3708640f3d6f68aa7fd2d8bfe53e06551aaa7d8c1330571d85a',
 }
 COMPLETED = {
@@ -326,7 +326,7 @@ def update_and_open(root, emit, receipt):
     launch_mag(root)
     receipt["start_mag_launch_requested"] = True
     emit("START_MAG_LAUNCH_REQUESTED: open Research and read the full-study status; no pilot or training was started")
-    emit("NEXT_ACTION: after the part stops, use Download logs ZIP and send the archive to the owner")
+    emit("NEXT_ACTION: open Research and follow its Next action; use Download state ZIP when an audit is requested")
 
 
 def main():

@@ -1,0 +1,5 @@
+TASK=r01_f08_storage_review START=2026-12-28T10:27:49+03:00 LOG=logs/r01_f08_storage_review_20261228_102749_5uKKLS.log
+F08_JSON: logs/r01_f08_storage_review_20261228T072749Z_e2031765.json
+F08_MD: logs/r01_f08_storage_review_20261228T072749Z_e2031765.md
+STATUS: F08_OPEN; no benchmark; no RAM measurement; no source truncation
+END=2026-12-28T10:27:49+03:00 STATUS=PASS EXIT=0

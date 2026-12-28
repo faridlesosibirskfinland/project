@@ -8,12 +8,14 @@ not bypass release checks to run the complete application.
 import ast
 import contextlib
 import copy
+import ctypes
 import hashlib
 import http.client
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import importlib.util
 import io
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -22,7 +24,7 @@ import threading
 import time
 from types import SimpleNamespace
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 from urllib.parse import parse_qs, urlsplit
 import zipfile
 
@@ -51,7 +53,8 @@ counter=state/'fixture_done.txt'
 previous=int(counter.read_text()) if counter.exists() else 0
 with (root/'calls.jsonl').open('a') as f:
     f.write(json.dumps({'budget':float(a.budget_seconds),'watch_stdin':a.watch_stdin,
-                        'pid':os.getpid(),'state':a.state,'mode':behavior})+chr(10))
+                        'pid':os.getpid(),'state':a.state,'mode':behavior,
+                        'utf8_mode':sys.flags.utf8_mode,'stdout_encoding':sys.stdout.encoding})+chr(10))
 eof=threading.Event()
 if a.watch_stdin:
     def watch():
@@ -76,6 +79,7 @@ progress=body(previous,'RUNNING',0);progress['active']=keys[min(previous,len(key
 write(a.progress,progress)
 print('FAKE_QUEUE_STDOUT',flush=True)
 print('FAKE_QUEUE_STDERR',file=sys.stderr,flush=True)
+print('Очередь: проверка кодировки журнала',flush=True)
 code=0;status='PART_COMPLETE';done=min(previous+1,len(keys))
 if behavior in ('stop','hang'):
     end=time.monotonic()+10
@@ -176,6 +180,73 @@ class PilotControllerChecks(unittest.TestCase):
         self.assertEqual(self.pilot.snapshot()["parts_completed"], 3)
         time.sleep(0.05)
         self.assertEqual(len(self.calls()), 5, "controller started an unrequested part")
+
+    def test_explicit_utf8_mode_and_non_ascii_child_output(self):
+        # A real isolated subprocess must receive -X utf8; PYTHONUTF8 alone
+        # is ignored by -I. This does not depend on the host locale.
+        self.command("start")
+        self.wait(lambda: not self.pilot.busy())
+        self.assertEqual(self.pilot.snapshot()["state"], "PART_COMPLETE")
+        call = self.calls()[0]
+        self.assertEqual(call["utf8_mode"], 1)
+        self.assertEqual(call["stdout_encoding"].lower().replace("-", ""), "utf8")
+        area = self.pilot.directory / self.pilot.record["id"]
+        part = next(area.glob("*_part01.log"))
+        self.assertIn("Очередь: проверка кодировки журнала", part.read_text(encoding="utf-8"))
+
+    def test_failed_queue_does_not_display_stale_active_job(self):
+        self.mode("missing")
+        self.command("start")
+        self.wait(lambda: not self.pilot.busy())
+        snapshot = self.pilot.snapshot()
+        self.assertEqual(snapshot["state"], "ERROR")
+        self.assertTrue(snapshot["can_resume"])
+        self.assertEqual(snapshot["active"], "")
+        self.assertEqual(snapshot["remaining_seconds"], 0)
+        self.assertNotIn("RUNNING", {row["status"] for row in snapshot["jobs"]})
+
+    def test_windows_snapshot_handle_shares_delete_and_closes(self):
+        # Exercise the Win32 call/ownership contract with real local file
+        # descriptors. Native Windows sharing semantics require student replay.
+        path = self.root / "snapshot.json"
+        path.write_text('{"message":"Готово"}\n', encoding="utf-8")
+        descriptor = os.open(path, os.O_RDONLY)
+        kernel = SimpleNamespace(CreateFileW=Mock(return_value=descriptor),
+                                 CloseHandle=Mock(side_effect=os.close))
+        adapter = Mock(side_effect=lambda handle, flags: handle)
+        try:
+            with patch.object(ctypes, "WinDLL", return_value=kernel, create=True), \
+                    patch.dict(sys.modules, {"msvcrt": SimpleNamespace(open_osfhandle=adapter)}), \
+                    patch.object(os, "O_BINARY", 0x8000, create=True), \
+                    patch.object(os, "O_NOINHERIT", 0x80, create=True):
+                result = control._read_windows_snapshot(path)
+            self.assertEqual(json.loads(result), {"message": "Готово"})
+            kernel.CreateFileW.assert_called_once_with(str(path), 0x80000000, 7, None, 3, 0x80, None)
+            adapter.assert_called_once_with(descriptor, os.O_RDONLY | 0x8000 | 0x80)
+            kernel.CloseHandle.assert_not_called()
+            with self.assertRaises(OSError):
+                os.fstat(descriptor)
+        finally:
+            try:
+                os.close(descriptor)
+            except OSError:
+                pass
+
+        # If conversion to a CRT descriptor fails, the raw handle still
+        # belongs to this function and must be released exactly once.
+        descriptor = os.open(path, os.O_RDONLY)
+        kernel = SimpleNamespace(CreateFileW=Mock(return_value=descriptor),
+                                 CloseHandle=Mock(side_effect=os.close))
+        with patch.object(ctypes, "WinDLL", return_value=kernel, create=True), \
+                patch.dict(sys.modules, {"msvcrt": SimpleNamespace(
+                    open_osfhandle=Mock(side_effect=OSError("descriptor failure")))}), \
+                patch.object(os, "O_BINARY", 0x8000, create=True), \
+                patch.object(os, "O_NOINHERIT", 0x80, create=True), \
+                self.assertRaisesRegex(OSError, "descriptor failure"):
+            control._read_windows_snapshot(path)
+        kernel.CloseHandle.assert_called_once_with(descriptor)
+        with self.assertRaises(OSError):
+            os.fstat(descriptor)
 
     def test_stop_busy_and_close(self):
         self.mode("stop")

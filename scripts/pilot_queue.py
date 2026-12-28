@@ -43,6 +43,12 @@ import uuid
 ROOT = Path(__file__).resolve().parents[1]
 MAX_SECONDS = 12 * 60 * 60
 RETRYABLE = {"PENDING", "TIMEOUT", "RESOURCE_LIMIT", "INTERRUPTED"}
+# Windows readers and virus scanners may briefly open a snapshot without
+# FILE_SHARE_DELETE. Keep the existing snapshot intact while retrying the
+# atomic replace. A persistent ACL/lock error must still fail closed.
+WINDOWS_REPLACE_RETRY_DELAYS = (0.01, 0.02, 0.04, 0.08, 0.16, 0.25, 0.25)
+# The sole released queue covered by this I/O-only compatibility repair.
+WINDOWS_IO_COMPAT_FROM_SHA256 = "ec1af5a16c5b0a100565d598c97e99af7d36f2266e0e983b5e8692a3531e7e58"
 
 
 class Blocked(RuntimeError):
@@ -80,7 +86,15 @@ def atomic_json(path, body):
             stream.write(encode(body) + "\n")
             stream.flush()
             os.fsync(stream.fileno())
-        os.replace(temporary, path)
+        for attempt in range(len(WINDOWS_REPLACE_RETRY_DELAYS) + 1):
+            try:
+                os.replace(temporary, path)
+                break
+            except OSError as exc:
+                if (getattr(exc, "winerror", None) not in (5, 32, 33)
+                        or attempt == len(WINDOWS_REPLACE_RETRY_DELAYS)):
+                    raise
+                time.sleep(WINDOWS_REPLACE_RETRY_DELAYS[attempt])
     finally:
         temporary.unlink(missing_ok=True)
 
@@ -172,13 +186,46 @@ class Store:
             # Verify every persisted receipt, including previous failed attempts.
             for _, payload, sha in self.db.execute("select name,payload,sha256 from receipts"):
                 require(digest(json.loads(payload)) == sha, "CHECKPOINT_CORRUPT")
-            self.put("plan", dict(plan=plan, root=str(ROOT.resolve()), queue_sha256=file_sha(__file__)))
+            binding = dict(plan=plan, root=str(ROOT.resolve()), queue_sha256=file_sha(__file__))
+            previous = self.get("plan")
+            if previous is None or previous == binding:
+                self.put("plan", binding)
+            else:
+                self.accept_windows_io_fix(previous, binding)
         except BaseException:
             self.db.close()
             raise
 
     def close(self):
         self.db.close()
+
+    def accept_windows_io_fix(self, previous, binding):
+        """Append one reviewed code transition; never rewrite the original plan.
+
+        The manifest is emitted after the queue code is final and is pinned by
+        the release SHA256SUMS. Both code versions, the unchanged plan/root,
+        inputs, previous receipts and completed result bytes must still agree.
+        """
+        require(type(previous) is dict and set(previous) == set(binding)
+                and digest(previous["plan"]) == digest(binding["plan"])
+                and previous["root"] == binding["root"],
+                "CHANGED_PLAN_OR_RECEIPT:plan")
+        compatibility = Path(__file__).with_name("pilot_queue_compat.json")
+        require(compatibility.is_file() and not compatibility.is_symlink(), "QUEUE_CODE_COMPATIBILITY_MISSING")
+        data = json.loads(compatibility.read_text(encoding="utf-8"))
+        require(type(data) is dict and set(data) == {"schema", "from", "to"}
+                and type(data["schema"]) is int and data["schema"] == 1
+                and data["from"] == WINDOWS_IO_COMPAT_FROM_SHA256
+                and data["from"] == previous["queue_sha256"]
+                and data["to"] == binding["queue_sha256"], "QUEUE_CODE_COMPATIBILITY_NOT_APPROVED")
+        for job in binding["plan"]["jobs"]:
+            check_inputs(job)
+        states_from_store(self, binding["plan"])
+        self.put("queue_io_compat/" + data["from"] + "/" + data["to"], dict(
+            schema=1, purpose="WINDOWS_PILOT_ATOMIC_IO_FIX", from_queue_sha256=data["from"],
+            to_queue_sha256=data["to"], plan_sha256=digest(binding["plan"]),
+            original_plan_receipt_sha256=digest(previous), compatibility_file_sha256=file_sha(compatibility),
+        ))
 
     def get(self, name):
         row = self.db.execute("select payload,sha256 from receipts where name=?", (name,)).fetchone()
@@ -619,10 +666,17 @@ class Tee:
         self.stream, self.log = stream, log
 
     def write(self, text):
-        self.stream.write(text)
-        self.stream.flush()
+        # Preserve the original diagnostic in UTF-8 before touching an inherited
+        # Windows console/pipe encoding. A Russian WinError must not turn into a
+        # second exception that prevents the durable part summary being saved.
         self.log.write(text)
         self.log.flush()
+        try:
+            self.stream.write(text)
+        except UnicodeEncodeError:
+            encoding = getattr(self.stream, "encoding", None) or "ascii"
+            self.stream.write(text.encode(encoding, errors="backslashreplace").decode(encoding))
+        self.stream.flush()
         return len(text)
 
     def flush(self):
@@ -729,10 +783,17 @@ def run_queue(plan_path, state_directory, *, budget_seconds=5400, grace_seconds=
             summary["part_elapsed_seconds"] = summary["elapsed_seconds"]
             summary["part_remaining_seconds"] = summary["remaining_seconds"]
             try:
+                # The progress snapshot is telemetry. A permanently locked
+                # snapshot must not prevent the durable summary or change the
+                # process exit after that summary has recorded its exit code.
+                try:
+                    atomic_json(progress_path, summary)
+                except OSError as exc:
+                    summary["progress_snapshot_error"] = type(exc).__name__ + ": " + str(exc)
+                    print("WARNING: final progress snapshot:", summary["progress_snapshot_error"], flush=True)
                 if store is not None:
                     store.put("part_finish:" + part_id, summary)
                 atomic_json(summary_path, summary)
-                atomic_json(progress_path, summary)
                 print("FINISH_UTC:", summary["finished_utc"], "STATUS:", summary["status"], "EXIT:", exit_code, flush=True)
                 print("SUMMARY:", summary_path, "LOG:", part_log, flush=True)
             finally:

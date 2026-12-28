@@ -1,0 +1,13 @@
+TASK=pilot_windows_io_fix START=2026-12-28T06:57:19+03:00 LOG=logs/pilot_windows_io_fix_20261228_065719_syoGyA.log
+test_error_text_is_preserved_in_utf8_log_and_cp1252_console (__main__.WindowsIOChecks.test_error_text_is_preserved_in_utf8_log_and_cp1252_console) ... ok
+test_persistent_or_unrelated_io_errors_fail_closed (__main__.WindowsIOChecks.test_persistent_or_unrelated_io_errors_fail_closed) ... ok
+test_persistent_third_job_lock_saves_error_and_resumes_two_completed_jobs (__main__.WindowsIOChecks.test_persistent_third_job_lock_saves_error_and_resumes_two_completed_jobs) ... ok
+test_real_queue_survives_third_job_progress_lock (__main__.WindowsIOChecks.test_real_queue_survives_third_job_progress_lock) ... ok
+test_scoped_code_transition_rejects_changed_evidence (__main__.WindowsIOChecks.test_scoped_code_transition_rejects_changed_evidence) ... ok
+test_transient_windows_replace_retains_complete_snapshot (__main__.WindowsIOChecks.test_transient_windows_replace_retains_complete_snapshot) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 5.116s
+
+OK
+END=2026-12-28T06:57:24+03:00 STATUS=PASS EXIT=0

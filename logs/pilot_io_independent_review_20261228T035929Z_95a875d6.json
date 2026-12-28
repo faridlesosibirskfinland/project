@@ -1,0 +1,51 @@
+{
+  "schema": "MAG_PILOT_IO_INDEPENDENT_REVIEW_1",
+  "started_utc": "2026-12-28T03:59:29.336547+00:00",
+  "finished_utc": "2026-12-28T03:59:29.336855+00:00",
+  "verdict": "PASS_CODE_REVIEW_NATIVE_WINDOWS_ACCEPTANCE_PENDING",
+  "file_sha256": {
+    "scripts/pilot_queue.py": "02767ec90c4bda24385d7faffd1ef0055e497188e83fb91d63e499e67b9935cb",
+    "scripts/pilot_queue_compat.json": "9aae03985cbcc3338fd358180475fcb67aeab9ef39803adeff272363c8bd4303",
+    "MAG_REAL/scripts/pilot_control.py": "ed481ba51e6579744f0697aa5635861fda9820103c1b82d80841b2c1e79a5aba",
+    "scripts/check_pilot_windows_io.py": "62a644eac4cf0c6db3f9bc991c181acfbf68075cd3407b6855887b74f57eaa6a",
+    "scripts/check_pilot_control.py": "ff72cee11b384affac1aa12106f941635a7dcb60aa82b7a0c06dc46a5fe0fe28"
+  },
+  "exact_compatibility": {
+    "schema": 1,
+    "from": "ec1af5a16c5b0a100565d598c97e99af7d36f2266e0e983b5e8692a3531e7e58",
+    "to": "02767ec90c4bda24385d7faffd1ef0055e497188e83fb91d63e499e67b9935cb"
+  },
+  "preserved_plan_sha256": "e86cb86f27ab3994618e33d48f1ebcff3ec25300488403e5149b940a2fbc25fb",
+  "review_findings": [
+    "Resolved: Python dictionary equality allowed numeric-type changes that alter canonical plan SHA; migration now requires canonical digest equality.",
+    "Original plan receipt remains immutable. One deterministic append-only transition binds old/new queue SHA, original plan receipt SHA, shared plan SHA and policy-file SHA.",
+    "All persisted receipt hashes, pinned inputs and COMPLETE result hashes are checked before the transition record is inserted. Repeated admission is idempotent.",
+    "Windows atomic replacement retries only WinError 5/32/33, at most eight calls and 0.81 seconds of configured sleeps. Unrelated or persistent errors remain errors.",
+    "The UTF-8 log receives original diagnostics before console output. A cp1252 encoding failure uses escaped console text without losing the UTF-8 diagnostic.",
+    "A final telemetry-snapshot error is recorded in the durable part summary without changing the saved process-exit contract.",
+    "Win32 snapshot reading grants only read access and shares read/write/delete. Handle ownership passes to CRT and then the Python stream; conversion failures close the owner once.",
+    "Controller starts queue with explicit -X utf8 under -I; existing boot already starts webapp with -X utf8. Inactive UI snapshots clear stale active-job/remaining-time display.",
+    "No changes to pilot worker, ranking core, source registry, 40 recipes or scientific admission are needed for this repair."
+  ],
+  "evidence_inspected": [
+    "logs/pilot_native_archive_review_20261228T035632Z_33416b48.json",
+    "logs/pilot_queue_io_reviewfix_20261228_065831_mSVV5O.log",
+    "diff of pilot_queue.py and pilot_control.py against the current pre-fix parent",
+    "focused fixture tests for code-transition rejection, numeric-type tampering, two-result preservation and idempotent resume"
+  ],
+  "release_requirements": [
+    "Include scripts/pilot_queue_compat.json explicitly in SHA256SUMS; the prior build_manifest.py discovers only scripts/*.py and *.sh automatically.",
+    "Refresh release manifests only after the reviewed code is final; compatibility.to must equal the final queue file SHA.",
+    "Student resumes the same saved plan on Windows; acceptance requires the next native archive and unchanged hashes of the two prior COMPLETE results."
+  ],
+  "limitations": [
+    "This is independent static/API-contract review plus inspection of existing focused test results, not a second model-test run.",
+    "Native FILE_SHARE_DELETE behavior and transient external locks still require Windows replay.",
+    "No whole-study duration or 12-hour part size inferred from the first two small jobs."
+  ],
+  "primary_references": [
+    "https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilew",
+    "https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/open-osfhandle?view=msvc-170",
+    "https://docs.python.org/3.13/library/msvcrt.html"
+  ]
+}

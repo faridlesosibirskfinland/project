@@ -1,0 +1,9 @@
+TASK=pilot_queue_io_reviewfix START=2026-12-28T06:58:31+03:00 LOG=logs/pilot_queue_io_reviewfix_20261228_065831_mSVV5O.log
+test_scoped_code_transition_rejects_changed_evidence (__main__.WindowsIOChecks.test_scoped_code_transition_rejects_changed_evidence) ... ok
+test_persistent_third_job_lock_saves_error_and_resumes_two_completed_jobs (__main__.WindowsIOChecks.test_persistent_third_job_lock_saves_error_and_resumes_two_completed_jobs) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 3.856s
+
+OK
+END=2026-12-28T06:58:35+03:00 STATUS=PASS EXIT=0

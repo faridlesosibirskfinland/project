@@ -63,6 +63,46 @@ def atomic(path, value):
         temporary.unlink(missing_ok=True)
 
 
+def _read_windows_snapshot(path):
+    """Allow the queue to replace a snapshot while this reader holds it open."""
+    import ctypes
+    from ctypes import wintypes
+    import msvcrt
+
+    kernel = ctypes.WinDLL("kernel32", use_last_error=True)
+    kernel.CreateFileW.argtypes = [wintypes.LPCWSTR, wintypes.DWORD, wintypes.DWORD,
+                                  ctypes.c_void_p, wintypes.DWORD, wintypes.DWORD,
+                                  wintypes.HANDLE]
+    kernel.CreateFileW.restype = wintypes.HANDLE
+    kernel.CloseHandle.argtypes = [wintypes.HANDLE]
+    kernel.CloseHandle.restype = wintypes.BOOL
+    # GENERIC_READ; FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE;
+    # OPEN_EXISTING; FILE_ATTRIBUTE_NORMAL. This grants no write permission.
+    handle = kernel.CreateFileW(str(path), 0x80000000, 0x1 | 0x2 | 0x4,
+                                None, 3, 0x80, None)
+    if handle == ctypes.c_void_p(-1).value:
+        raise ctypes.WinError(ctypes.get_last_error())
+    try:
+        descriptor = msvcrt.open_osfhandle(handle, os.O_RDONLY | os.O_BINARY | os.O_NOINHERIT)
+    except BaseException:
+        kernel.CloseHandle(handle)
+        raise
+    # The descriptor owns the handle after open_osfhandle succeeds.
+    try:
+        stream = os.fdopen(descriptor, "r", encoding="utf-8")
+    except BaseException:
+        os.close(descriptor)
+        raise
+    with stream:
+        return stream.read()
+
+
+def read_snapshot(path):
+    if os.name == "nt":
+        return _read_windows_snapshot(path)
+    return path.read_text(encoding="utf-8")
+
+
 def require(condition, message):
     if not condition:
         raise Rejected(message)
@@ -136,7 +176,7 @@ class Pilot:
             attempts = dict(result.get("job_details", {}))
             if self.progress_file and self.progress_file.is_file():
                 try:
-                    progress = json.loads(self.progress_file.read_text(encoding="utf-8"))
+                    progress = json.loads(read_snapshot(self.progress_file))
                     states = progress.get("jobs")
                     require(progress.get("schema") == "MAG_PILOT_QUEUE_PART_1" and
                             progress.get("plan_sha256") == self.record.get("plan_sha256") and
@@ -153,6 +193,8 @@ class Pilot:
                         attempts[attempt["job_id"]] = attempt
                 except (OSError, ValueError, Rejected, TypeError, AttributeError):
                     pass
+            if not self.busy():
+                result.update(active="", remaining_seconds=0)
             if isinstance(result.get("jobs"), dict):
                 rows = []
                 for job_id in self.record.get("job_ids", list(result["jobs"])):
@@ -288,7 +330,7 @@ class Pilot:
                 self.stop_file, self.progress_file = stop, progress
                 with self.guard:
                     self.record["active_part"] = index + 1
-                argv = [self.executable, "-I", "-B", "-u", "scripts/pilot_queue.py",
+                argv = [self.executable, "-I", "-X", "utf8", "-B", "-u", "scripts/pilot_queue.py",
                         "--plan", str((area / "plan.json").relative_to(self.root)),
                         "--state", str((area / "queue").relative_to(self.root)),
                         "--budget-seconds", str(int(hours * 3600)), "--grace-seconds", "15",

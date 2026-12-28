@@ -1,0 +1,81 @@
+TASK=pilot_controller_windows_io START=2026-12-28T06:57:37+03:00 LOG=logs/pilot_controller_windows_io_20261228_065737_VRZafv.log
+PURPOSE: real pilot-controller subprocess and HTTP-route fixtures; no scientific series
+test_explicit_utf8_mode_and_non_ascii_child_output (__main__.PilotControllerChecks.test_explicit_utf8_mode_and_non_ascii_child_output) ... PURPOSE: bounded performance calibration; no scientific metrics
+START_UTC: 2026-12-28T03:57:37+00:00
+FAKE_QUEUE_STDOUT
+FAKE_QUEUE_STDERR
+Очередь: проверка кодировки журнала
+QUEUE_FINISH_UTC: 2026-12-28T03:57:37+00:00
+QUEUE_EXIT: 0
+PURPOSE: controller acceptance of calibration receipts
+START_UTC: 2026-12-28T03:57:37+00:00
+FINISH_UTC: 2026-12-28T03:57:37+00:00
+ERROR: 
+STATUS: PART_COMPLETE EXIT: 0
+ok
+test_failed_queue_does_not_display_stale_active_job (__main__.PilotControllerChecks.test_failed_queue_does_not_display_stale_active_job) ... PURPOSE: bounded performance calibration; no scientific metrics
+START_UTC: 2026-12-28T03:57:37+00:00
+FAKE_QUEUE_STDOUT
+FAKE_QUEUE_STDERR
+Очередь: проверка кодировки журнала
+QUEUE_FINISH_UTC: 2026-12-28T03:57:38+00:00
+QUEUE_EXIT: 0
+PURPOSE: controller acceptance of calibration receipts
+START_UTC: 2026-12-28T03:57:37+00:00
+FINISH_UTC: 2026-12-28T03:57:38+00:00
+ERROR: Очередь не сохранила итог части. Скачайте журнал.
+STATUS: ERROR EXIT: 1
+ok
+test_windows_snapshot_handle_shares_delete_and_closes (__main__.PilotControllerChecks.test_windows_snapshot_handle_shares_delete_and_closes) ... ok
+test_budget_parts_resume_and_api_shape (__main__.PilotControllerChecks.test_budget_parts_resume_and_api_shape) ... PURPOSE: bounded performance calibration; no scientific metrics
+START_UTC: 2026-12-28T03:57:38+00:00
+FAKE_QUEUE_STDOUT
+FAKE_QUEUE_STDERR
+Очередь: проверка кодировки журнала
+QUEUE_FINISH_UTC: 2026-12-28T03:57:38+00:00
+QUEUE_EXIT: 0
+PURPOSE: bounded performance calibration; no scientific metrics
+START_UTC: 2026-12-28T03:57:38+00:00
+FAKE_QUEUE_STDOUT
+FAKE_QUEUE_STDERR
+Очередь: проверка кодировки журнала
+QUEUE_FINISH_UTC: 2026-12-28T03:57:38+00:00
+QUEUE_EXIT: 0
+PURPOSE: controller acceptance of calibration receipts
+START_UTC: 2026-12-28T03:57:38+00:00
+FINISH_UTC: 2026-12-28T03:57:38+00:00
+ERROR: 
+STATUS: PART_COMPLETE EXIT: 0
+PURPOSE: bounded performance calibration; no scientific metrics
+START_UTC: 2026-12-28T03:57:38+00:00
+FAKE_QUEUE_STDOUT
+FAKE_QUEUE_STDERR
+Очередь: проверка кодировки журнала
+QUEUE_FINISH_UTC: 2026-12-28T03:57:38+00:00
+QUEUE_EXIT: 0
+PURPOSE: bounded performance calibration; no scientific metrics
+START_UTC: 2026-12-28T03:57:38+00:00
+FAKE_QUEUE_STDOUT
+FAKE_QUEUE_STDERR
+Очередь: проверка кодировки журнала
+QUEUE_FINISH_UTC: 2026-12-28T03:57:38+00:00
+QUEUE_EXIT: 0
+PURPOSE: bounded performance calibration; no scientific metrics
+START_UTC: 2026-12-28T03:57:38+00:00
+FAKE_QUEUE_STDOUT
+FAKE_QUEUE_STDERR
+Очередь: проверка кодировки журнала
+QUEUE_FINISH_UTC: 2026-12-28T03:57:38+00:00
+QUEUE_EXIT: 0
+PURPOSE: controller acceptance of calibration receipts
+START_UTC: 2026-12-28T03:57:38+00:00
+FINISH_UTC: 2026-12-28T03:57:38+00:00
+ERROR: 
+STATUS: PART_COMPLETE EXIT: 0
+ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.899s
+
+OK
+END=2026-12-28T06:57:38+03:00 STATUS=PASS EXIT=0

@@ -1,0 +1,5 @@
+TASK=pilot_fix_remote_base START=2026-12-28T07:01:46+03:00 LOG=logs/pilot_fix_remote_base_20261228_070146_MHJO4H.log
+PURPOSE: read-only verification of the currently published GitHub main
+VERIFIED_REMOTE_MAIN: c0e39699264a595f565df1b95a8f10e7a3872de1
+NETWORK_WRITES: none; NEXT_PUBLICATION: owner action
+END=2026-12-28T07:01:52+03:00 STATUS=PASS EXIT=0

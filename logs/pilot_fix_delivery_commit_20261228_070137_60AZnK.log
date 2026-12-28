@@ -1,0 +1,14 @@
+TASK=pilot_fix_delivery_commit START=2026-12-28T07:01:37+03:00 LOG=logs/pilot_fix_delivery_commit_20261228_070137_60AZnK.log
+[work/q10-windows-handoff e210e36] Record the first Windows results and package the pilot resume correction
+ 19 files changed, 1157 insertions(+), 44 deletions(-)
+ create mode 100644 logs/owner_handoff_compat_commit_20261228_070042_Po0NyH.log
+ create mode 100644 logs/pilot_fix_manifest_20261228_070102_E81EAb.log
+ create mode 100644 logs/pilot_fix_release_gate_20261228_070121_xDl79B.log
+ create mode 100644 logs/pilot_native_archive_review_20261228T035632Z_33416b48.json
+ create mode 100644 logs/pilot_native_archive_review_20261228T035632Z_33416b48.md
+ create mode 100644 logs/pilot_native_archive_review_20261228_065632_n3A7ej.log
+ create mode 100644 logs/pilot_windows_io_commit_20261228_070048_IaXgmV.log
+ create mode 100644 logs/review_pilot_native_archive_20261228_381d79c4.py
+ create mode 100644 logs/verify_pilot_fix_release_20261228_6a37bc12.py
+ create mode 100644 project/PILOT_WINDOWS_IO_FIX.md
+END=2026-12-28T07:01:37+03:00 STATUS=PASS EXIT=0

@@ -1,0 +1,271 @@
+{
+  "before_teardown": true,
+  "connections": [
+    {
+      "explicit_close_calls": 1,
+      "explicitly_closed": true,
+      "function": "predict_catalog",
+      "line": 322,
+      "owner": "production",
+      "still_usable": false
+    },
+    {
+      "explicit_close_calls": 1,
+      "explicitly_closed": true,
+      "function": "stop_after_row",
+      "line": 172,
+      "owner": "test",
+      "still_usable": false
+    },
+    {
+      "explicit_close_calls": 1,
+      "explicitly_closed": true,
+      "function": "stop_after_row",
+      "line": 172,
+      "owner": "test",
+      "still_usable": false
+    },
+    {
+      "explicit_close_calls": 1,
+      "explicitly_closed": true,
+      "function": "stop_after_row",
+      "line": 172,
+      "owner": "test",
+      "still_usable": false
+    },
+    {
+      "explicit_close_calls": 1,
+      "explicitly_closed": true,
+      "function": "stop_after_row",
+      "line": 172,
+      "owner": "test",
+      "still_usable": false
+    },
+    {
+      "explicit_close_calls": 1,
+      "explicitly_closed": true,
+      "function": "stop_after_row",
+      "line": 172,
+      "owner": "test",
+      "still_usable": false
+    },
+    {
+      "explicit_close_calls": 1,
+      "explicitly_closed": true,
+      "function": "stop_after_row",
+      "line": 172,
+      "owner": "test",
+      "still_usable": false
+    },
+    {
+      "explicit_close_calls": 1,
+      "explicitly_closed": true,
+      "function": "stop_after_row",
+      "line": 172,
+      "owner": "test",
+      "still_usable": false
+    },
+    {
+      "explicit_close_calls": 1,
+      "explicitly_closed": true,
+      "function": "stop_after_row",
+      "line": 172,
+      "owner": "test",
+      "still_usable": false
+    },
+    {
+      "explicit_close_calls": 1,
+      "explicitly_closed": true,
+      "function": "stop_after_row",
+      "line": 172,
+      "owner": "test",
+      "still_usable": false
+    },
+    {
+      "explicit_close_calls": 1,
+      "explicitly_closed": true,
+      "function": "stop_after_row",
+      "line": 172,
+      "owner": "test",
+      "still_usable": false
+    },
+    {
+      "explicit_close_calls": 1,
+      "explicitly_closed": true,
+      "function": "stop_after_row",
+      "line": 172,
+      "owner": "test",
+      "still_usable": false
+    },
+    {
+      "explicit_close_calls": 1,
+      "explicitly_closed": true,
+      "function": "stop_after_row",
+      "line": 172,
+      "owner": "test",
+      "still_usable": false
+    },
+    {
+      "explicit_close_calls": 1,
+      "explicitly_closed": true,
+      "function": "stop_after_row",
+      "line": 172,
+      "owner": "test",
+      "still_usable": false
+    },
+    {
+      "explicit_close_calls": 1,
+      "explicitly_closed": true,
+      "function": "stop_after_row",
+      "line": 172,
+      "owner": "test",
+      "still_usable": false
+    },
+    {
+      "explicit_close_calls": 1,
+      "explicitly_closed": true,
+      "function": "stop_after_row",
+      "line": 172,
+      "owner": "test",
+      "still_usable": false
+    },
+    {
+      "explicit_close_calls": 1,
+      "explicitly_closed": true,
+      "function": "stop_after_row",
+      "line": 172,
+      "owner": "test",
+      "still_usable": false
+    },
+    {
+      "explicit_close_calls": 1,
+      "explicitly_closed": true,
+      "function": "stop_after_row",
+      "line": 172,
+      "owner": "test",
+      "still_usable": false
+    },
+    {
+      "explicit_close_calls": 1,
+      "explicitly_closed": true,
+      "function": "stop_after_row",
+      "line": 172,
+      "owner": "test",
+      "still_usable": false
+    },
+    {
+      "explicit_close_calls": 1,
+      "explicitly_closed": true,
+      "function": "stop_after_row",
+      "line": 172,
+      "owner": "test",
+      "still_usable": false
+    },
+    {
+      "explicit_close_calls": 1,
+      "explicitly_closed": true,
+      "function": "stop_after_row",
+      "line": 172,
+      "owner": "test",
+      "still_usable": false
+    },
+    {
+      "explicit_close_calls": 1,
+      "explicitly_closed": true,
+      "function": "stop_after_row",
+      "line": 172,
+      "owner": "test",
+      "still_usable": false
+    },
+    {
+      "explicit_close_calls": 1,
+      "explicitly_closed": true,
+      "function": "stop_after_row",
+      "line": 172,
+      "owner": "test",
+      "still_usable": false
+    },
+    {
+      "explicit_close_calls": 1,
+      "explicitly_closed": true,
+      "function": "stop_after_row",
+      "line": 172,
+      "owner": "test",
+      "still_usable": false
+    },
+    {
+      "explicit_close_calls": 1,
+      "explicitly_closed": true,
+      "function": "stop_after_row",
+      "line": 172,
+      "owner": "test",
+      "still_usable": false
+    },
+    {
+      "explicit_close_calls": 1,
+      "explicitly_closed": true,
+      "function": "stop_after_row",
+      "line": 172,
+      "owner": "test",
+      "still_usable": false
+    },
+    {
+      "explicit_close_calls": 1,
+      "explicitly_closed": true,
+      "function": "test_source_pins_and_interrupted_predictions_preserve_earlier_rows",
+      "line": 176,
+      "owner": "test",
+      "still_usable": false
+    },
+    {
+      "explicit_close_calls": 1,
+      "explicitly_closed": true,
+      "function": "predict_catalog",
+      "line": 322,
+      "owner": "production",
+      "still_usable": false
+    },
+    {
+      "explicit_close_calls": 1,
+      "explicitly_closed": true,
+      "function": "test_source_pins_and_interrupted_predictions_preserve_earlier_rows",
+      "line": 181,
+      "owner": "test",
+      "still_usable": false
+    },
+    {
+      "explicit_close_calls": 1,
+      "explicitly_closed": true,
+      "function": "predict_catalog",
+      "line": 322,
+      "owner": "production",
+      "still_usable": false
+    }
+  ],
+  "executor_sha256": "2865e49affb3a5e29678898ab0fcf0dbc94e8b34728ba1cec82fe84ec8faf86f",
+  "garbage_collection_used": false,
+  "groups": {
+    "production": {
+      "created": 3,
+      "explicitly_closed": 3,
+      "still_usable": 0
+    },
+    "test": {
+      "created": 27,
+      "explicitly_closed": 27,
+      "still_usable": 0
+    }
+  },
+  "lifecycle": "PASS",
+  "native_windows": false,
+  "neural_tests_run": false,
+  "original_body_assertions": "PASS",
+  "production_unchanged_from_native": true,
+  "published_commit": "49488999e4f2cbd3fe15e0903db3078f323fb960",
+  "purpose": "SQLite lifecycle review of one native-failed catalog test",
+  "schema": 1,
+  "scientific_qualification": false,
+  "source": "current",
+  "strong_references": true,
+  "test_sha256": "ee1110b9145f4c3fbbc72ca15bfac0d6b0dfa9c8065bcc170d5ae96249f35f5c"
+}

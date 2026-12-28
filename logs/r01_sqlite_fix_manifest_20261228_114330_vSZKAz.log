@@ -1,0 +1,5 @@
+TASK=r01_sqlite_fix_manifest START=2026-12-28T11:43:30+03:00 LOG=logs/r01_sqlite_fix_manifest_20261228_114330_vSZKAz.log
+original.json 79
+extension.json 129
+SHA256SUMS 597
+END=2026-12-28T11:43:31+03:00 STATUS=PASS EXIT=0

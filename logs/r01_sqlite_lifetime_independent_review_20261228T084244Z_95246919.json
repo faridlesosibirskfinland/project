@@ -1,0 +1,107 @@
+{
+  "classification": "TEST_CONNECTION_LIFETIME",
+  "evidence": {
+    "fixed_probe": {
+      "path": "logs/r01_sqlite_lifetime_fixed_20261228_114147_1akSgC.log",
+      "sha256": "5d99ce328c324f25dca5015117e3e0b8398ac20f215b2d3b452795af41be87d2"
+    },
+    "fixed_receipt": {
+      "path": "logs/r01_sqlite_lifetime_current_20261228T084150Z_9d479df5.json",
+      "sha256": "e6e381cbddab874b549bff187017347e4b8c86b21bbc9fc7aa718ca46f28bcfd"
+    },
+    "fixed_test": {
+      "path": "scripts/check_r01_catalog_integration.py",
+      "sha256": "ee1110b9145f4c3fbbc72ca15bfac0d6b0dfa9c8065bcc170d5ae96249f35f5c"
+    },
+    "native_log": {
+      "path": "/workspace/scratch/506e1841ab37/upload/r01_windows_20261228T083429Z_ca92e44a.log",
+      "sha256": "d54541a0458b47f1bb5b143b575ead6b49fd531246598324ba0de231f3a8db14"
+    },
+    "production": {
+      "path": "MAG_REAL/scripts/executor_core.py",
+      "sha256": "2865e49affb3a5e29678898ab0fcf0dbc94e8b34728ba1cec82fe84ec8faf86f"
+    },
+    "published_probe": {
+      "path": "logs/r01_sqlite_lifetime_published_20261228_114141_e6DAI5.log",
+      "sha256": "de7a1d5a04a3079d2fde23f6211dddae3324472703c323ff4124da7d9d9f2cdc"
+    },
+    "published_receipt": {
+      "path": "logs/r01_sqlite_lifetime_published_20261228T084144Z_25b77025.json",
+      "sha256": "38907acd7cfd4acae40c2faf4d99e27e52ac4bd3384d26ae63822387ef830ed1"
+    },
+    "tracker": {
+      "path": "logs/review_catalog_connection_lifetime_20261228_c9b46da1.py",
+      "sha256": "1d1d98db5370ff8b452cf5fe640d1e4702ed85f505eeae0142dae849a93e7dc4"
+    }
+  },
+  "exact_fix": "One closing import and exactly three with closing(sqlite3.connect(path)) scopes; original assertions unchanged byte-for-byte",
+  "local_probe": {
+    "body_assertions": "PASS in both",
+    "explicit_close_and_closed_use_both_checked": true,
+    "fixed": {
+      "production": {
+        "created": 3,
+        "explicitly_closed": 3,
+        "still_usable": 0
+      },
+      "test": {
+        "created": 27,
+        "explicitly_closed": 27,
+        "still_usable": 0
+      }
+    },
+    "gc_collect_or_sleep_or_delete_retry": false,
+    "neural_tests_run": false,
+    "numpy": "2.2.6",
+    "platform": "Linux",
+    "published": {
+      "production": {
+        "created": 3,
+        "explicitly_closed": 3,
+        "still_usable": 0
+      },
+      "test": {
+        "created": 27,
+        "explicitly_closed": 0,
+        "still_usable": 27
+      }
+    },
+    "python": "3.12.16",
+    "scipy": "1.15.3",
+    "strong_references_until_before_teardown": true,
+    "test_case": "SQLite lifecycle review of one native-failed catalog test"
+  },
+  "observed_native": {
+    "error": "PermissionError WinError 32 partial.sqlite",
+    "error_phase": "tearDown TemporaryDirectory.cleanup",
+    "groups": 7,
+    "numpy": "2.2.6",
+    "passed": 6,
+    "python": "3.13.17",
+    "scipy": "1.15.3",
+    "source_unchanged": true,
+    "torch": "2.8.0+cpu"
+  },
+  "production": {
+    "explicit_closing_present": true,
+    "findings": [],
+    "observed_calls": [
+      "InterruptedError",
+      "resumed_success",
+      "CHANGED_REQUEST"
+    ],
+    "unchanged_since_native": true
+  },
+  "production_edits_by_reviewer": false,
+  "published_commit": "49488999e4f2cbd3fe15e0903db3078f323fb960",
+  "python_reference": "https://docs.python.org/3.13/library/sqlite3.html#how-to-use-the-connection-context-manager",
+  "regression": "Hold every created Connection strongly; instrument successful close(); after the existing body and before cleanup assert each is explicitly closed and rejects SELECT 1; release remaining handles in finally after recording failure.",
+  "remaining": [
+    "Corrected native Windows cleanup not yet executed by student; no full scientific acceptance"
+  ],
+  "schema": 1,
+  "scientific_qualification": false,
+  "scientific_settings_changed": false,
+  "scope_limit": "The 27 retained test handles are a deterministic review measurement, not a measured native leak count. The native log proves cleanup was blocked, not the number of open handles.",
+  "status": "PASS_FIX_REVIEW_COMPONENT_ONLY"
+}

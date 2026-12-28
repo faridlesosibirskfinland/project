@@ -1,0 +1,5 @@
+TASK=r01_sqlite_fix_manifest_final START=2026-12-28T11:46:26+03:00 LOG=logs/r01_sqlite_fix_manifest_final_20261228_114626_WXTOAl.log
+original.json 79
+extension.json 129
+SHA256SUMS 597
+END=2026-12-28T11:46:26+03:00 STATUS=PASS EXIT=0

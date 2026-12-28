@@ -1,0 +1,50 @@
+TASK=R01_COMPONENT_ACCEPTANCE START=2026-12-28T08:34:29+00:00 LOG=logs/r01_windows_20261228T083429Z_ca92e44a.log
+PURPOSE: copied tiny production-adapter/catalogue/disk controls; no pilot or scientific run
+MODE NATIVE_WINDOWS
+COMMIT 49488999e4f2cbd3fe15e0903db3078f323fb960
+RELEASE_FILES 596 TEMP_EOL_NORMALIZED 0
+RUNTIME_SIGNATURE 5cccfe8e0ab942774f1635cbc74468ffe8b4409c03d527688723c799bfd13c2d
+COMMAND_ROLE RUNTIME_VERSION_PROBE; installed environment only in native mode
+CONTROL R01_RUNTIME_JSON={"python": "3.13.17", "numpy": "2.2.6", "scipy": "1.15.3", "torch": "2.8.0+cpu", "platform": "Windows", "training_device": "cpu"}
+COMMAND_ROLE scripts/check_r01_catalog_integration.py --include-neural -v
+ISOLATED_CONTROL_STILL_RUNNING
+CONTROL test_approved_three_methods_validation_freeze_predictions_truth_and_analysis (__main__.CatalogIntegration.test_approved_three_methods_validation_freeze_predictions_truth_and_analysis) ... ok
+CONTROL test_approved_three_routes_full_catalog_mask_and_cache (__main__.CatalogIntegration.test_approved_three_routes_full_catalog_mask_and_cache) ... ok
+CONTROL test_neural_routes_real_fit_catalog_mask_and_cached_replay (__main__.CatalogIntegration.test_neural_routes_real_fit_catalog_mask_and_cached_replay) ... ok
+CONTROL test_real_block_validation_freeze_predictions_truth_and_analysis (__main__.CatalogIntegration.test_real_block_validation_freeze_predictions_truth_and_analysis) ... ok
+CONTROL test_seven_new_classical_routes_match_independent_catalog_oracles (__main__.CatalogIntegration.test_seven_new_classical_routes_match_independent_catalog_oracles) ... ok
+CONTROL test_source_pins_and_interrupted_predictions_preserve_earlier_rows (__main__.CatalogIntegration.test_source_pins_and_interrupted_predictions_preserve_earlier_rows) ... ERROR
+CONTROL test_static_scope_lazy_optional_import_and_explicit_parameters (__main__.CatalogIntegration.test_static_scope_lazy_optional_import_and_explicit_parameters) ... PASS: full registry metadata without importing Torch
+CONTROL ok
+CONTROL 
+CONTROL ======================================================================
+CONTROL ERROR: test_source_pins_and_interrupted_predictions_preserve_earlier_rows (__main__.CatalogIntegration.test_source_pins_and_interrupted_predictions_preserve_earlier_rows)
+CONTROL ----------------------------------------------------------------------
+CONTROL Traceback (most recent call last):
+CONTROL   File "shutil.py", line 625, in _rmtree_unsafe
+CONTROL PermissionError: [WinError 32] Процесс не может получить доступ к файлу, так как этот файл занят другим процессом: 'C:\\Users\\Admin\\AppData\\Local\\Temp\\mag-r01-control-41h9op6k\\logs\\r01_catalog_controls_r5xzper2\\partial.sqlite'
+CONTROL 
+CONTROL During handling of the above exception, another exception occurred:
+CONTROL 
+CONTROL Traceback (most recent call last):
+CONTROL   File "<isolated-copy>\scripts\check_r01_catalog_integration.py", line 75, in tearDown
+CONTROL     self.tmp.cleanup()
+CONTROL     ~~~~~~~~~~~~~~~~^^
+CONTROL   File "tempfile.py", line 956, in cleanup
+CONTROL   File "tempfile.py", line 936, in _rmtree
+CONTROL   File "shutil.py", line 790, in rmtree
+CONTROL   File "shutil.py", line 629, in _rmtree_unsafe
+CONTROL   File "tempfile.py", line 911, in onexc
+CONTROL PermissionError: [WinError 32] Процесс не может получить доступ к файлу, так как этот файл занят другим процессом: 'C:\\Users\\Admin\\AppData\\Local\\Temp\\mag-r01-control-41h9op6k\\logs\\r01_catalog_controls_r5xzper2\\partial.sqlite'
+CONTROL 
+CONTROL ----------------------------------------------------------------------
+CONTROL Ran 7 tests in 29.047s
+CONTROL 
+CONTROL FAILED (errors=1)
+ERROR ChildFailure: CONTROL_EXIT 1
+PASS verified source bytes and Git HEAD unchanged
+END=2026-12-28T08:35:23+00:00 STATUS=FAIL EXIT=1
+SEND_ARCHIVE=logs/r01_windows_20261228T083429Z_ca92e44a.zip
+RECEIPT=logs/r01_windows_20261228T083429Z_ca92e44a.json
+SEND_LOG=logs/r01_windows_20261228T083429Z_ca92e44a.log
+No scientific admission, full-data runtime estimate or researcher acceptance is granted.

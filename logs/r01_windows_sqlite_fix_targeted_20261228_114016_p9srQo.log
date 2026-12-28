@@ -1,0 +1,8 @@
+TASK=r01_windows_sqlite_fix_targeted START=2026-12-28T11:40:16+03:00 LOG=logs/r01_windows_sqlite_fix_targeted_20261228_114016_p9srQo.log
+test_source_pins_and_interrupted_predictions_preserve_earlier_rows (__main__.CatalogIntegration.test_source_pins_and_interrupted_predictions_preserve_earlier_rows) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.076s
+
+OK
+END=2026-12-28T11:40:20+03:00 STATUS=PASS EXIT=0

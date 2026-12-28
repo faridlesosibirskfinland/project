@@ -29,6 +29,7 @@ names.update('project/'+name for name in ('FIRST_RUN.md','TODO.md','CURRENT_STAT
                                         'PILOT_WINDOWS_IO_FIX.md','SECOND_PILOT_REVIEW.md',
                                         'THIRD_PILOT_REVIEW.md','PILOT_ROUTE_RU.md',
                                         'RUN_FULL_STUDY_RU.md','FULL_STUDY_DELIVERY_STATUS.md',
-                                        'R01_EXECUTION_UPDATE.md','R01_METHOD_CHOICES_DRAFT.md'))
+                                        'R01_EXECUTION_UPDATE.md','R01_METHOD_CHOICES_DRAFT.md',
+                                        'R01_WINDOWS_SQLITE_FIX.md'))
 manifest.write_bytes(''.join(signature(root/n)+'  '+n+'\n' for n in sorted(names)).encode())
 print('SHA256SUMS',len(names))

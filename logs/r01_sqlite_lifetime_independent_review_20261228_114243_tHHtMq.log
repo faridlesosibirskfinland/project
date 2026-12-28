@@ -1,0 +1,6 @@
+TASK=r01_sqlite_lifetime_independent_review START=2026-12-28T11:42:43+03:00 LOG=logs/r01_sqlite_lifetime_independent_review_20261228_114243_tHHtMq.log
+PASS exact three-scope fix; original assertions unchanged; production unchanged
+RECEIPT logs/r01_sqlite_lifetime_independent_review_20261228T084244Z_95246919.json
+REPORT logs/r01_sqlite_lifetime_independent_review_20261228T084244Z_95246919.md
+FIXED_TEST_SHA256 ee1110b9145f4c3fbbc72ca15bfac0d6b0dfa9c8065bcc170d5ae96249f35f5c
+END=2026-12-28T11:42:44+03:00 STATUS=PASS EXIT=0

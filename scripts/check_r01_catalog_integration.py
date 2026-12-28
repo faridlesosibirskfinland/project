@@ -5,6 +5,7 @@ method qualification, data download or scientific release are registered.
 """
 import argparse
 import builtins
+from contextlib import closing
 import copy
 import importlib
 from pathlib import Path
@@ -168,16 +169,16 @@ print('PASS: full registry metadata without importing Torch')
         def stop_after_row():
             if not path.exists():
                 return False
-            with sqlite3.connect(path) as db:
+            with closing(sqlite3.connect(path)) as db:
                 return db.execute("select count(*) from predictions").fetchone()[0] >= 1
         with self.assertRaises(InterruptedError):
             executor_core.predict_catalog(path, TRAIN, 3, method, params, 3, stop_after_row)
-        with sqlite3.connect(path) as db:
+        with closing(sqlite3.connect(path)) as db:
             before = db.execute("select * from predictions order by pos").fetchall()
         self.assertEqual(len(before), 1)
         got = executor_core.predict_catalog(path, TRAIN, 3, method, params, 3, GO)
         self.assertEqual(got, reference(TRAIN, method, PARAMS[method], 3, 3))
-        with sqlite3.connect(path) as db:
+        with closing(sqlite3.connect(path)) as db:
             self.assertEqual(db.execute("select * from predictions where pos=0").fetchall(), before)
         read_bytes = Path.read_bytes
         def changed(file):

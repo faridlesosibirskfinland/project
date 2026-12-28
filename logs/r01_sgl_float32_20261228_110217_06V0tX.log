@@ -1,0 +1,9 @@
+TASK=r01_sgl_float32 START=2026-12-28T11:02:17+03:00 LOG=logs/r01_sgl_float32_20261228_110217_06V0tX.log
+ENVIRONMENT numpy=2.2.6 scipy=1.15.3 torch=2.8.0+cpu
+test_float32_declared_dtype_dense_gradient_and_real_score (__main__.SGLControls.test_float32_declared_dtype_dense_gradient_and_real_score) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.993s
+
+OK
+END=2026-12-28T11:02:22+03:00 STATUS=PASS EXIT=0

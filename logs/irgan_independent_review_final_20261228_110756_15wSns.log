@@ -1,0 +1,8 @@
+TASK=irgan_independent_review_final START=2026-12-28T11:07:56+03:00 LOG=logs/irgan_independent_review_final_20261228_110756_15wSns.log
+PURPOSE: finalize independent IRGAN equations/source/input-boundary review
+PASS: exact old source SHA recovered by removing only the CSR validation fix
+PASS: six frozen author source bytes match the source receipt
+CREATED: logs/r01_irgan_independent_review_20261228T080757Z_d1bd64b0.json
+CREATED: logs/r01_irgan_independent_review_20261228T080757Z_d1bd64b0.md
+STATUS: PASS_COMPONENT_ONLY; final source and evidence bound
+END=2026-12-28T11:07:57+03:00 STATUS=PASS EXIT=0

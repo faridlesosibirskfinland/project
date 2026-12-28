@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "created_utc": "20261228T080257Z_7a8700ac",
+  "status": "COMPONENT_CONTROLS_PASS",
+  "subject": "R01 IRGAN pointwise MF; separate alternating G/D; generator ranking",
+  "files": {
+    "MAG_REAL/scripts/r01_irgan.py": "69ab76adfa396699ab07d88803fd8cf07b9110aabb6684e6a97c78d2b03fbb32",
+    "scripts/check_r01_irgan.py": "f00211c424e4fdb70b77971c5df5c691ad512649302c598fba5db6254162f125"
+  },
+  "paper": "https://arxiv.org/pdf/1705.10513v2",
+  "primary_sources": [
+    {
+      "url": "https://raw.githubusercontent.com/geek-ai/irgan/master/item_recommendation/cf_gan.py",
+      "name": "cf_gan.py",
+      "bytes": 7786,
+      "sha256": "b217de03e1683c47bf44b49557b695fbf4f798ed2430f023510c335a10034478",
+      "executed": false,
+      "copied_to_repository": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/geek-ai/irgan/master/item_recommendation/gen_model.py",
+      "name": "gen_model.py",
+      "bytes": 2636,
+      "sha256": "b7d4faf7e5e6a02168a4875057f3e99352ad2c94630f55c90444d26cd9628cee",
+      "executed": false,
+      "copied_to_repository": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/geek-ai/irgan/master/item_recommendation/dis_model.py",
+      "name": "dis_model.py",
+      "bytes": 3257,
+      "sha256": "7e94adf170acbb6a0f82039035b616d03c0709cad44360427a404f7ff9753f21",
+      "executed": false,
+      "copied_to_repository": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/geek-ai/irgan/master/item_recommendation/cf_dns.py",
+      "name": "cf_dns.py",
+      "bytes": 5828,
+      "sha256": "a31a8b9901c8833eae68e8061b6e2dc9769076065cd0b8379c1ba564a8eb260d",
+      "executed": false,
+      "copied_to_repository": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/geek-ai/irgan/master/item_recommendation/dis_model_dns.py",
+      "name": "dis_model_dns.py",
+      "bytes": 3139,
+      "sha256": "f63dd32bc9ce4ccfddd5c80ffcfb43e8be0931a3884f14601ff1ef1f8d04ad3f",
+      "executed": false,
+      "copied_to_repository": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/geek-ai/irgan/master/item_recommendation/readme.md",
+      "name": "readme.md",
+      "bytes": 175,
+      "sha256": "9a9ec297120d1f4dc5ae079aaf661e21b7002b11b500603eb6c61dca2352228e",
+      "executed": false,
+      "copied_to_repository": false
+    }
+  ],
+  "sources_read_only": true,
+  "tests": {
+    "log": "logs/r01_irgan_controls_20261228_110118_kZFpmN.log",
+    "groups": 9,
+    "status": "PASS",
+    "torch": "2.8.0+cpu",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3"
+  },
+  "source_fetch_logs": [
+    "logs/irgan_primary_sources_20261228_105626_aWwrFp.log",
+    "logs/irgan_pretrain_source_20261228_105656_YeAaxU.log"
+  ],
+  "variant": {
+    "score": "item_bias + user_embedding dot item_embedding",
+    "generator_probability": "softmax(generator_score)",
+    "discriminator_sampling": "all_catalogue_with_replacement_softmax_G_over_explicit_temperature",
+    "generator_proposal": "(1-alpha)*p + alpha*uniform_positive",
+    "generator_reward": "(2*sigmoid(discriminator_score)-1)*detach(p/q)",
+    "policy_gradient": "reward_and_importance_detached; mean_sample_log_probability",
+    "discriminator_reduction": "sum_BCE + batch_example_count*l2*sampled_half_squared_norm",
+    "generator_regularization": "sampled_half_squared_norm; user_once; duplicate_draws_count",
+    "pretraining": "generator_BPR_DNS; frozen_negative_draws_per_epoch; mandatory_last_epoch_selection",
+    "pretrain_checkpoint_difference": "author_example_selects_best_test_P5; this_recipe_never_reads_test_and_uses_explicit_fixed_epochs",
+    "discriminator_initialization": "independent_uniform_embeddings_zero_item_bias",
+    "iteration_order": "canonical_user_then_positive_item; first_sampled_candidate_wins_DNS_tie",
+    "returned_model": "generator"
+  },
+  "safety": {
+    "no_external_pickle": true,
+    "no_dense_user_item_table": true,
+    "full_input_catalogue": true,
+    "numerical_study_defaults": false,
+    "scientific_admission_changed": false,
+    "memory": "adapter_array_preflight_not_OS_RSS_hard_cap",
+    "stopping": "cooperative_between_Torch_CPU_kernels",
+    "recovery": "DETERMINISTIC_FULL_FIT_RESTART",
+    "optimizer_checkpoint": false,
+    "windows_natural_acceptance": false,
+    "F08_complete": false
+  }
+}

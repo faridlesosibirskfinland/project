@@ -1,0 +1,17 @@
+TASK=r01_two_tower START=2026-12-28T10:58:13+03:00 LOG=logs/r01_two_tower_20261228_105813_WGjneq.log
+PURPOSE: independent Two-Tower ID-MLP cosine/BPR component controls
+VERSIONS: {'numpy': '2.2.6', 'scipy': '1.15.3', 'torch': '2.8.0+cpu'}
+BOUNDARY: synthetic fixtures only; no scientific admission, full dataset, pilot or Windows acceptance
+test_independent_onehot_mlp_cosine_bpr_l2_and_gradients (__main__.TwoTowerControls.test_independent_onehot_mlp_cosine_bpr_l2_and_gradients) ... ok
+test_memory_and_input_refusal_before_model_allocation (__main__.TwoTowerControls.test_memory_and_input_refusal_before_model_allocation) ... ok
+test_metadata_is_lazy_and_all_settings_explicit (__main__.TwoTowerControls.test_metadata_is_lazy_and_all_settings_explicit) ... PASS: Two-Tower metadata without Torch
+ok
+test_optimizer_updates_and_stop_restart_restore_global_state (__main__.TwoTowerControls.test_optimizer_updates_and_stop_restart_restore_global_state) ... ok
+test_real_fit_full_catalog_no_dense_onehot_and_reproducibility (__main__.TwoTowerControls.test_real_fit_full_catalog_no_dense_onehot_and_reproducibility) ... ok
+test_sampler_exact_ids_and_full_negative_pool (__main__.TwoTowerControls.test_sampler_exact_ids_and_full_negative_pool) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 2.714s
+
+OK
+END=2026-12-28T10:58:23+03:00 STATUS=PASS EXIT=0

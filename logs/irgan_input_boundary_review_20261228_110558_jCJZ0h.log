@@ -1,0 +1,6 @@
+TASK=irgan_input_boundary_review START=2026-12-28T11:05:58+03:00 LOG=logs/irgan_input_boundary_review_20261228_110558_jCJZ0h.log
+PURPOSE: independent negative-column CSR validation probe; no training
+SCIPY_REJECTS: indices must be >= 0
+FINDING: adapter accepts invalid negative column [-1]
+IMPACT: downstream Torch interprets -1 as the final item; malformed input can silently change meaning
+END=2026-12-28T11:05:59+03:00 STATUS=FAILED EXIT=2

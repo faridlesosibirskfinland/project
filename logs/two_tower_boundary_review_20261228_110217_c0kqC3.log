@@ -1,0 +1,7 @@
+TASK=two_tower_boundary_review START=2026-12-28T11:02:17+03:00 LOG=logs/two_tower_boundary_review_20261228_110217_c0kqC3.log
+PURPOSE: independent Two-Tower normalization boundary and unsampled L2 review
+VERSIONS 2.2.6 1.15.3 2.8.0+cpu
+PASS independent normalization Jacobians, cases= 6
+PASS all-parameter L2 gradients on unsampled user and cold item rows
+STATUS: PASS_COMPONENT_ONLY; no training rerun, qualification or Windows acceptance
+END=2026-12-28T11:02:21+03:00 STATUS=PASS EXIT=0

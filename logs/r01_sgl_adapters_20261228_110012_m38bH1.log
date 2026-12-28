@@ -1,0 +1,17 @@
+TASK=r01_sgl_adapters START=2026-12-28T11:00:12+03:00 LOG=logs/r01_sgl_adapters_20261228_110012_m38bH1.log
+ENVIRONMENT numpy=2.2.6 scipy=1.15.3 torch=2.8.0+cpu
+test_actual_stop_restart_and_restored_runtime_rng (__main__.SGLControls.test_actual_stop_restart_and_restored_runtime_rng) ... ok
+test_author_forward_summed_loss_and_independent_finite_difference (__main__.SGLControls.test_author_forward_summed_loss_and_independent_finite_difference) ... ok
+test_contrastive_saved_tensors_and_both_passes_are_chunk_bounded (__main__.SGLControls.test_contrastive_saved_tensors_and_both_passes_are_chunk_bounded) ... ok
+test_edge_subsets_normalization_isolates_and_independent_streams (__main__.SGLControls.test_edge_subsets_normalization_isolates_and_independent_streams) ... ok
+test_exact_chunked_forward_backward_matches_dense_autograd (__main__.SGLControls.test_exact_chunked_forward_backward_matches_dense_autograd) ... ok
+test_mechanism_ablations_differ_from_wrong_groups_and_reductions (__main__.SGLControls.test_mechanism_ablations_differ_from_wrong_groups_and_reductions) ... ok
+test_memory_preflight_and_strict_untrimmed_inputs (__main__.SGLControls.test_memory_preflight_and_strict_untrimmed_inputs) ... ok
+test_metadata_and_exact_mandatory_schema (__main__.SGLControls.test_metadata_and_exact_mandatory_schema) ... ok
+test_real_fit_full_catalog_sparse_views_and_epoch_contract (__main__.SGLControls.test_real_fit_full_catalog_sparse_views_and_epoch_contract) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 2.371s
+
+OK
+END=2026-12-28T11:00:19+03:00 STATUS=PASS EXIT=0

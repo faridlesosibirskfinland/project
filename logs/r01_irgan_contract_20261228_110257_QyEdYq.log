@@ -1,0 +1,7 @@
+TASK=r01_irgan_contract START=2026-12-28T11:02:57+03:00 LOG=logs/r01_irgan_contract_20261228_110257_QyEdYq.log
+Traceback (most recent call last):
+  File "/workspace/scratch/506e1841ab37/project/logs/record_r01_irgan_contract_20261228_741c206a.py", line 159, in <module>
+    """.format(test_log=test_log, bindings="\n".join("- `" + k + "`: `" + v + "`" for k, v in files.items()), json_name=json_path.name)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: "'IRGAN'"
+END=2026-12-28T11:02:57+03:00 STATUS=FAILED EXIT=1

@@ -1,0 +1,17 @@
+TASK=r01_irgan_controls START=2026-12-28T11:01:18+03:00 LOG=logs/r01_irgan_controls_20261228_110118_kZFpmN.log
+ENV torch=2.8.0+cpu numpy=2.2.6 scipy=1.15.3
+test_alternation_updates_only_its_model_and_returns_generator (__main__.IRGANControls.test_alternation_updates_only_its_model_and_returns_generator) ... ok
+test_complete_micro_round_against_independent_numerical_sgd (__main__.IRGANControls.test_complete_micro_round_against_independent_numerical_sgd) ... ok
+test_interruption_restores_rng_and_full_fit_restart (__main__.IRGANControls.test_interruption_restores_rng_and_full_fit_restart) ... ok
+test_memory_invalid_data_and_early_stop_before_model_creation (__main__.IRGANControls.test_memory_invalid_data_and_early_stop_before_model_creation) ... ok
+test_metadata_and_exact_explicit_parameters (__main__.IRGANControls.test_metadata_and_exact_explicit_parameters) ... ok
+test_mf_discriminator_and_dns_loss_finite_gradients (__main__.IRGANControls.test_mf_discriminator_and_dns_loss_finite_gradients) ... ok
+test_policy_reward_importance_and_detached_finite_gradient (__main__.IRGANControls.test_policy_reward_importance_and_detached_finite_gradient) ... ok
+test_sampling_full_catalogue_dns_ties_and_pair_order (__main__.IRGANControls.test_sampling_full_catalogue_dns_ties_and_pair_order) ... ok
+test_seed_restart_float32_cold_column_and_runtime_restore (__main__.IRGANControls.test_seed_restart_float32_cold_column_and_runtime_restore) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 1.328s
+
+OK
+END=2026-12-28T11:01:23+03:00 STATUS=PASS EXIT=0

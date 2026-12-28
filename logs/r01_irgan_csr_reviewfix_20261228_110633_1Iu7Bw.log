@@ -1,0 +1,9 @@
+TASK=r01_irgan_csr_reviewfix START=2026-12-28T11:06:33+03:00 LOG=logs/r01_irgan_csr_reviewfix_20261228_110633_1Iu7Bw.log
+ENV torch=2.8.0+cpu numpy=2.2.6 scipy=1.15.3
+test_corrupt_csr_indices_refused_before_model_creation (__main__.IRGANControls.test_corrupt_csr_indices_refused_before_model_creation) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+OK
+END=2026-12-28T11:06:37+03:00 STATUS=PASS EXIT=0

@@ -1,0 +1,7 @@
+TASK=irgan_primary_sources START=2026-12-28T10:56:26+03:00 LOG=logs/irgan_primary_sources_20261228_105626_aWwrFp.log
+{"url": "https://raw.githubusercontent.com/geek-ai/irgan/master/item_recommendation/cf_gan.py", "file": "cf_gan.py", "size": 7786, "sha256": "b217de03e1683c47bf44b49557b695fbf4f798ed2430f023510c335a10034478"}
+{"url": "https://raw.githubusercontent.com/geek-ai/irgan/master/item_recommendation/gen_model.py", "file": "gen_model.py", "size": 2636, "sha256": "b7d4faf7e5e6a02168a4875057f3e99352ad2c94630f55c90444d26cd9628cee"}
+{"url": "https://raw.githubusercontent.com/geek-ai/irgan/master/item_recommendation/dis_model.py", "file": "dis_model.py", "size": 3257, "sha256": "7e94adf170acbb6a0f82039035b616d03c0709cad44360427a404f7ff9753f21"}
+{"url": "https://raw.githubusercontent.com/geek-ai/irgan/master/item_recommendation/cf_dns.py", "file": "cf_dns.py", "size": 5828, "sha256": "a31a8b9901c8833eae68e8061b6e2dc9769076065cd0b8379c1ba564a8eb260d"}
+{"url": "https://raw.githubusercontent.com/geek-ai/irgan/master/item_recommendation/readme.md", "file": "readme.md", "size": 175, "sha256": "9a9ec297120d1f4dc5ae079aaf661e21b7002b11b500603eb6c61dca2352228e"}
+END=2026-12-28T10:56:31+03:00 STATUS=PASS EXIT=0

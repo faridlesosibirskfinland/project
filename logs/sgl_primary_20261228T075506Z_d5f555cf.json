@@ -1,0 +1,106 @@
+{
+  "purpose": "Read-only primary source freeze for approved SGL-ED",
+  "commit": "c56328817daa6ebd7669cb9c0429a1f0f3dad5b9",
+  "snapshot": "/workspace/scratch/506e1841ab37/sgl_primary_20261228T075506Z_d5f555cf",
+  "files": [
+    {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/wujcan/SGL-Torch/c56328817daa6ebd7669cb9c0429a1f0f3dad5b9/README.md",
+      "sha256": "295ec7aa6d7152aa0dd0680bf731afd0b51b2eb84dbda985eaf8ec253d307ad5",
+      "bytes": 2310
+    },
+    {
+      "path": "conf/SGL.ini",
+      "url": "https://raw.githubusercontent.com/wujcan/SGL-Torch/c56328817daa6ebd7669cb9c0429a1f0f3dad5b9/conf/SGL.ini",
+      "sha256": "00d637c322a78bc85a4d1ed374135930842031abf90016643ec5587538fbaa37",
+      "bytes": 473
+    },
+    {
+      "path": "data/__init__.py",
+      "url": "https://raw.githubusercontent.com/wujcan/SGL-Torch/c56328817daa6ebd7669cb9c0429a1f0f3dad5b9/data/__init__.py",
+      "sha256": "9db759a97732dc74ffdc83d22ebc6e8d396bbbb5db53279f2081748253cc18aa",
+      "bytes": 46
+    },
+    {
+      "path": "data/sampler.py",
+      "url": "https://raw.githubusercontent.com/wujcan/SGL-Torch/c56328817daa6ebd7669cb9c0429a1f0f3dad5b9/data/sampler.py",
+      "sha256": "164446782d3376216e40a74132aab10dd75744b1440618e6fa23422ff53475d1",
+      "bytes": 26516
+    },
+    {
+      "path": "model/base/__init__.py",
+      "url": "https://raw.githubusercontent.com/wujcan/SGL-Torch/c56328817daa6ebd7669cb9c0429a1f0f3dad5b9/model/base/__init__.py",
+      "sha256": "f469c6bc11b257d1ff9c6b1d3a60398e5a04ed4a55f69c4436602aa7d185052d",
+      "bytes": 36
+    },
+    {
+      "path": "model/general_recommender/SGL.py",
+      "url": "https://raw.githubusercontent.com/wujcan/SGL-Torch/c56328817daa6ebd7669cb9c0429a1f0f3dad5b9/model/general_recommender/SGL.py",
+      "sha256": "91f9a3a71145d02f3267d07d4c23796e9f1182ccd2c545b12b272cc8177a5641",
+      "bytes": 16435
+    },
+    {
+      "path": "reckit/__init__.py",
+      "url": "https://raw.githubusercontent.com/wujcan/SGL-Torch/c56328817daa6ebd7669cb9c0429a1f0f3dad5b9/reckit/__init__.py",
+      "sha256": "6ed36f744d5648bf62cad0d43c091eb00476621000484ba32d1abc5fd32877e9",
+      "bytes": 216
+    },
+    {
+      "path": "reckit/cython/__init__.py",
+      "url": "https://raw.githubusercontent.com/wujcan/SGL-Torch/c56328817daa6ebd7669cb9c0429a1f0f3dad5b9/reckit/cython/__init__.py",
+      "sha256": "a0636e684b0c7a90825b38af9a731c07121545c4c46d01be6cab71dd1903cbb6",
+      "bytes": 241
+    },
+    {
+      "path": "reckit/plot/__init__.py",
+      "url": "https://raw.githubusercontent.com/wujcan/SGL-Torch/c56328817daa6ebd7669cb9c0429a1f0f3dad5b9/reckit/plot/__init__.py",
+      "sha256": "e17373bb5bc0434db3832e4230827900bbabf69df07c4d2a7136f86d675ba98a",
+      "bytes": 189
+    },
+    {
+      "path": "reckit/util/__init__.py",
+      "url": "https://raw.githubusercontent.com/wujcan/SGL-Torch/c56328817daa6ebd7669cb9c0429a1f0f3dad5b9/reckit/util/__init__.py",
+      "sha256": "43b29f113955308d263d01a9748aa171ed77fd4b27fcdb181b97c3cc3f99e00c",
+      "bytes": 47
+    },
+    {
+      "path": "util/common/__init__.py",
+      "url": "https://raw.githubusercontent.com/wujcan/SGL-Torch/c56328817daa6ebd7669cb9c0429a1f0f3dad5b9/util/common/__init__.py",
+      "sha256": "95ab65e925c809253299873d173f1284f050cb80c7a71947873689778327a2a0",
+      "bytes": 20
+    },
+    {
+      "path": "util/pytorch/__init__.py",
+      "url": "https://raw.githubusercontent.com/wujcan/SGL-Torch/c56328817daa6ebd7669cb9c0429a1f0f3dad5b9/util/pytorch/__init__.py",
+      "sha256": "ff2b3b0b7f3ff7cd7c6bff9f39f9f90181b4a0d172709a62057e9508019d85c0",
+      "bytes": 40
+    },
+    {
+      "path": "util/pytorch/func.py",
+      "url": "https://raw.githubusercontent.com/wujcan/SGL-Torch/c56328817daa6ebd7669cb9c0429a1f0f3dad5b9/util/pytorch/func.py",
+      "sha256": "2b0cccdbadf5fb55f1344d952d1435b5af37d32ef21ec93f902a538bba405059",
+      "bytes": 2916
+    },
+    {
+      "path": "util/pytorch/loss.py",
+      "url": "https://raw.githubusercontent.com/wujcan/SGL-Torch/c56328817daa6ebd7669cb9c0429a1f0f3dad5b9/util/pytorch/loss.py",
+      "sha256": "8d0b30af7289fd89914bd91cc586d2c1121ebc859255be36c88afade4783cec2",
+      "bytes": 2888
+    },
+    {
+      "path": "util/tensorflow/__init__.py",
+      "url": "https://raw.githubusercontent.com/wujcan/SGL-Torch/c56328817daa6ebd7669cb9c0429a1f0f3dad5b9/util/tensorflow/__init__.py",
+      "sha256": "ff2b3b0b7f3ff7cd7c6bff9f39f9f90181b4a0d172709a62057e9508019d85c0",
+      "bytes": 40
+    },
+    {
+      "path": "util/tensorflow/loss.py",
+      "url": "https://raw.githubusercontent.com/wujcan/SGL-Torch/c56328817daa6ebd7669cb9c0429a1f0f3dad5b9/util/tensorflow/loss.py",
+      "sha256": "1554ca4070d20f0306160b9e8b111f72a27dcf99d57cd505647ba81a5fcb895b",
+      "bytes": 2631
+    }
+  ],
+  "paper": "https://arxiv.org/html/2010.10783v4",
+  "code_executed": false,
+  "scientific_numeric_settings_approved": false
+}

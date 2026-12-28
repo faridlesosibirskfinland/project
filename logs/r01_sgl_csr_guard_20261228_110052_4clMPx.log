@@ -1,0 +1,9 @@
+TASK=r01_sgl_csr_guard START=2026-12-28T11:00:52+03:00 LOG=logs/r01_sgl_csr_guard_20261228_110052_4clMPx.log
+ENVIRONMENT numpy=2.2.6 scipy=1.15.3 torch=2.8.0+cpu
+test_memory_preflight_and_strict_untrimmed_inputs (__main__.SGLControls.test_memory_preflight_and_strict_untrimmed_inputs) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.004s
+
+OK
+END=2026-12-28T11:00:56+03:00 STATUS=PASS EXIT=0

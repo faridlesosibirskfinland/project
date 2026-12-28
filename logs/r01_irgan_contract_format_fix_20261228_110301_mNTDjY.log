@@ -1,0 +1,6 @@
+TASK=r01_irgan_contract_format_fix START=2026-12-28T11:03:01+03:00 LOG=logs/r01_irgan_contract_format_fix_20261228_110301_mNTDjY.log
+RECEIPT logs/r01_irgan_contract_20261228T080301Z_51acb773.json
+REPORT logs/r01_irgan_contract_20261228T080301Z_51acb773.md
+FILES {"MAG_REAL/scripts/r01_irgan.py": "69ab76adfa396699ab07d88803fd8cf07b9110aabb6684e6a97c78d2b03fbb32", "scripts/check_r01_irgan.py": "f00211c424e4fdb70b77971c5df5c691ad512649302c598fba5db6254162f125"}
+STATUS COMPONENT_CONTROLS_PASS; scientific recipe registration and F08 remain open
+END=2026-12-28T11:03:01+03:00 STATUS=PASS EXIT=0

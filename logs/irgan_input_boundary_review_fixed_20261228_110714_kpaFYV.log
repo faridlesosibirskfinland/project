@@ -1,0 +1,6 @@
+TASK=irgan_input_boundary_review_fixed START=2026-12-28T11:07:14+03:00 LOG=logs/irgan_input_boundary_review_fixed_20261228_110714_kpaFYV.log
+PURPOSE: independent negative-column CSR validation probe; no training
+SCIPY_REJECTS: indices must be >= 0
+PASS: adapter refuses malformed CSR: RuntimeError IRGAN_MATRIX
+STATUS: PASS_INPUT_BOUNDARY
+END=2026-12-28T11:07:16+03:00 STATUS=PASS EXIT=0

@@ -1,0 +1,10 @@
+TASK=sgl_exact_gradient_review START=2026-12-28T11:00:20+03:00 LOG=logs/sgl_exact_gradient_review_20261228_110020_Bh9OnO.log
+PURPOSE: independent scalar full-denominator InfoNCE gradients, duplicates, aliasing and bounded saved tensors
+PASS: scalar loss and both gradients, repeated IDs, negative upstream multiplier, four chunk layouts
+MAX_ABS_GRADIENT_ERROR: 8.881784197001252e-16
+PASS: exactly four saved tensors; no retained logits matrix
+PASS: shared-leaf repeated anchors and full candidates combine correct gradients
+PASS: unanchored full-denominator candidate receives nonzero gradient
+PASS: custom backward cooperatively cancels
+STATUS: PASS_COMPONENT_PROBE; no study training, admission or speed measurement
+END=2026-12-28T11:00:23+03:00 STATUS=PASS EXIT=0

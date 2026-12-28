@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-12-28T07:55:08.134603+00:00",
+  "source": "Explicit user reply to the current session's R01 variant question",
+  "user_answer": "Принять три предложенных варианта",
+  "variants": {
+    "Two-Tower": "Two ID MLPs, normalized cosine score, pairwise BPR; no extra features",
+    "SGL": "Author SGL-ED; LightGCN, independent edge-dropped graph views, separate user/item contrastive losses",
+    "IRGAN": "Pointwise item recommendation; separate MF generator/discriminator, alternating training, generator ranking"
+  },
+  "approved_scope": "Three implementation variants only",
+  "numerical_settings_approved": false,
+  "scientific_admission_granted": false,
+  "complete_scope": {
+    "methods": 122,
+    "cells": 538,
+    "blocks": 68,
+    "operations": 1214
+  },
+  "pilot_required": false
+}

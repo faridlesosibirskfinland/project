@@ -1,0 +1,79 @@
+{
+  "status": "IMPLEMENTED_COMPONENT_TESTS_PASS",
+  "method": "SGL",
+  "variant": "SGL-ED",
+  "source_sha256": {
+    "MAG_REAL/scripts/r01_sgl.py": "4cfb1ed626b5e502d1caa4f97716fb9898a0a00134a9fcfac731ea144e2225c5",
+    "MAG_REAL/scripts/r01_neural_adapters.py": "fc71a5307beed35620a5a66d27e5aaef1581e84335e2339fcd8e2962ce9f96b0",
+    "scripts/check_r01_sgl.py": "b6b23914b19c1eb8b249930175cd3d75504bbd840dc4da89b91625a0f417e103"
+  },
+  "test_log_sha256": {
+    "logs/r01_sgl_adapters_20261228_110012_m38bH1.log": "c3a0c9ee473e9aebc65dbe13c9ffe128fc009a94a26f3211e57c76fb7fe95f9d",
+    "logs/r01_sgl_csr_guard_20261228_110052_4clMPx.log": "3ba9b542c5e36b92391a7ca4ed0bde127396ef6835eae5d638f1d837de1ea802",
+    "logs/r01_sgl_float32_20261228_110217_06V0tX.log": "00680a693d387b23ed572e0e7fa28228572d0e7a97af576346603b0afa5edff4",
+    "logs/sgl_exact_gradient_review_20261228_110020_Bh9OnO.log": "7920d3bf8f8a728fc5783fff2ab77d4893a124019ae0b8b15cd781b6724755d7"
+  },
+  "test_groups": 10,
+  "previous_passing_groups_not_repeated": true,
+  "environment": {
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "torch": "2.8.0+cpu"
+  },
+  "source_commit": "c56328817daa6ebd7669cb9c0429a1f0f3dad5b9",
+  "primary_receipt": "logs/sgl_primary_20261228T075506Z_d5f555cf.json",
+  "parameters": [
+    "adam_beta1",
+    "adam_beta2",
+    "adam_epsilon",
+    "batch_size",
+    "catalog_policy",
+    "contrastive_anchor_chunk",
+    "contrastive_candidate_chunk",
+    "device",
+    "dtype",
+    "edge_sampling",
+    "epochs",
+    "graph_augmentation",
+    "init_gain",
+    "l2",
+    "layer_weights",
+    "layers",
+    "learning_rate",
+    "loss",
+    "loss_reduction",
+    "max_bytes",
+    "negative_sampling",
+    "optimizer",
+    "rank",
+    "samples_per_epoch",
+    "sampling",
+    "ssl_anchors",
+    "ssl_direction",
+    "ssl_groups",
+    "ssl_normalization_epsilon",
+    "ssl_ratio",
+    "ssl_temperature",
+    "ssl_weight",
+    "threads",
+    "view_resampling",
+    "weight_init"
+  ],
+  "dependencies": [
+    "numpy",
+    "scipy",
+    "torch"
+  ],
+  "source_files": [
+    "r01_sgl.py",
+    "r01_neural_adapters.py"
+  ],
+  "independent_probe_max_absolute_gradient_error": 8.881784197001252e-16,
+  "recovery": "DETERMINISTIC_FULL_FIT_RESTART",
+  "optimizer_checkpoint": false,
+  "ram_boundary": "explicit allocation estimate; not whole-process RSS enforcement",
+  "scientific_numeric_settings_approved": false,
+  "scientific_qualification": false,
+  "windows_acceptance": false,
+  "full_study_run": false
+}

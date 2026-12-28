@@ -1,0 +1,13 @@
+TASK=r01_variants_owner_approval START=2026-12-28T10:54:56+03:00 LOG=logs/r01_variants_owner_approval_20261228_105456_kMaLo0.log
+Traceback (most recent call last):
+  File "/workspace/scratch/506e1841ab37/project/logs/record_r01_variants_approval_20261228_c804ae2b.py", line 27, in <module>
+    text = draft.read_text(encoding="utf-8")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/506e1841ab37/project/project/R01_METHOD_CHOICES_DRAFT.md'
+END=2026-12-28T10:54:56+03:00 STATUS=FAILED EXIT=1

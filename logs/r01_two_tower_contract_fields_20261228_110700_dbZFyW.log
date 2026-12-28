@@ -1,0 +1,8 @@
+TASK=r01_two_tower_contract_fields START=2026-12-28T11:07:00+03:00 LOG=logs/r01_two_tower_contract_fields_20261228_110700_dbZFyW.log
+PURPOSE: record completed Two-Tower contract and independent SGL review
+Traceback (most recent call last):
+  File "/workspace/scratch/506e1841ab37/project/logs/write_two_tower_and_sgl_review_20261228_c9b46da1.py", line 111, in <module>
+    assert len(two["parameters"]) == 31 and "user_hidden_dims" in two["parameters"]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+END=2026-12-28T11:07:01+03:00 STATUS=FAILED EXIT=1

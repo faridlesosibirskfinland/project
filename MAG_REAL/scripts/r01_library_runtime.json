@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "purpose": "Explicit RecBole 1.2.1 runtime for four R01 routes",
+  "models": [
+    "NeuMF",
+    "RecVAE",
+    "DiffRec",
+    "NGCF"
+  ],
+  "target": "Windows amd64, existing embedded CPython 3.13",
+  "unchanged_base_wheels_sha256": "c6b1b5e7279d11cc6fa41cddc40901838600a680d0aebe95ae4d8dade30c8ac0",
+  "base_wheels_preserved": 14,
+  "added_wheels": 22,
+  "added_download_bytes": 41705605,
+  "added_uncompressed_bytes": 115256438,
+  "full_recbole_declared_installation": false,
+  "omitted_optional_requirements": [
+    {
+      "requirement": "thop>=0.1.1.post2207130030",
+      "reason": "get_flops is not called by the four-route adapter"
+    },
+    {
+      "requirement": "tabulate>=0.8.10",
+      "reason": "tabular/LaTeX output is not called by the four-route adapter"
+    },
+    {
+      "requirement": "plotly>=4.0.0",
+      "reason": "visualization entry points are not called by the four-route adapter"
+    },
+    {
+      "requirement": "psutil>=5.9.0",
+      "reason": "get_environment is not called by the four-route adapter"
+    },
+    {
+      "requirement": "ray<=2.6.3,>=1.13.0",
+      "reason": "quick_start and distributed launch are not used; declared version range has no target wheel"
+    }
+  ],
+  "disabled_or_unsupported_entrypoints": [
+    "recbole.quick_start",
+    "recbole.trainer.HyperTuning.run",
+    "Ray/distributed runners",
+    "get_flops",
+    "get_environment",
+    "Plotly/LaTeX reporting",
+    "WandB logging"
+  ],
+  "windows_artifact_audit": "logs/recbole_windows_route_20261228T092304Z_87427481.json",
+  "new_native_windows_acceptance": "PENDING",
+  "scientific_qualification": "UNCHANGED"
+}

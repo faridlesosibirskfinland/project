@@ -290,14 +290,18 @@ def predict_catalog(path, events, cut, method, params, k, stop, *, max_bytes=Non
     extra = b""
     if optional:
         from importlib.metadata import version
+        from r01_library_contract import request_binding
 
         extra = b"".join(
             Path(__file__).with_name(n).read_bytes()
-            for n in ("library_engine.py", "library_catalog.py")
+            for n in ("library_engine.py", "library_catalog.py", "r01_library_contract.py")
         )
         extra += encode(
             [version(n) for n in ("recbole", "torch", "scipy", "numpy", "pandas")]
         ).encode()
+        # Verify the exact library sources/configuration before accepting a
+        # completed prediction cache, whose fast path never constructs Worker.
+        extra += encode(request_binding(method, **params)).encode()
     if native:
         from importlib.metadata import version
 

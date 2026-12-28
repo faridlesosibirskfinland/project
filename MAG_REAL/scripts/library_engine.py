@@ -20,20 +20,38 @@ ALIASES = {"SR-GNN": "SRGNN", "DCN-V2": "DCNV2"}
 
 
 class Worker:
-    def __init__(self, root, method, seed, batch, params, gpu=False):
+    def __init__(self, root, method, seed, batch, params, gpu=False, *, r01_catalog=None, epochs=None):
+        self._r01_compatibility = None
+        self.r01_catalog = r01_catalog
+        if r01_catalog is not None:
+            from r01_library_contract import request_binding, numpy_compatibility
+            need(type(r01_catalog) in (tuple, list) and len(r01_catalog) == 2
+                 and all(type(n) is int and n > 0 for n in r01_catalog), "R01_CATALOG_SHAPE")
+            self.r01_request = request_binding(method, seed=seed, epochs=epochs, batch=batch,
+                                               params=params, gpu=gpu)
+            self._r01_compatibility = numpy_compatibility(np)
+            self._r01_compatibility.__enter__()
+        try:
+            self._initialize(root, method, seed, batch, params, gpu, epochs)
+        except BaseException:
+            self.close()
+            raise
+
+    def _initialize(self, root, method, seed, batch, params, gpu, epochs):
         need(version("recbole") == "1.2.1" and method in AVAILABLE, "ENGINE_VERSION")
         need(not gpu or torch.cuda.is_available(), "NO_CUDA")
         root = Path(root).resolve()
-        need(
+        need(self.r01_catalog is not None or (
             not set(params)
             - set(
                 "embedding_size learning_rate hidden_size n_layers n_heads inner_size hidden_dimension latent_dimension MAX_ITEM_LIST_LENGTH steps dims_dnn dropout_prob mf_embedding_size mlp_embedding_size mlp_hidden_size layer_size n_hop n_memory cross_layer_num structure mixed".split()
-            ),
+            )),
             "UNREGISTERED_PARAMETER",
         )
         need(
             {x.name for x in (root / "train").iterdir()}
             == (
+                {"train.inter", "train.user", "train.item"} if self.r01_catalog is not None else
                 {"train.inter", "train.kg", "train.link"}
                 if method in KNOWLEDGE
                 else {"train.inter"}
@@ -89,30 +107,68 @@ class Worker:
                 "link": ["item_id", "entity_id"],
             }
         args.update(params)
-        c = Config(model=self.n, dataset="train", config_dict=args)
+        config_class = Config
+        if self.r01_catalog is not None:
+            class R01Config(Config):
+                def compatibility_settings(self):
+                    # The Worker's scoped aliases support NumPy 2 and are restored on close.
+                    pass
+
+                def _load_cmd_line(self):
+                    return {}
+
+            config_class = R01Config
+            args.update(epochs=epochs, USER_ID_FIELD="user_id", ITEM_ID_FIELD="item_id",
+                load_col={"inter": ["user_id", "item_id"], "user": ["user_id"], "item": ["item_id"]},
+                user_inter_num_interval=None, item_inter_num_interval=None,
+                filter_inter_by_user_or_item=True, rm_dup_inter=None,
+                log_wandb=False, save_dataset=False, save_dataloaders=False)
+        c = config_class(model=self.n, dataset="train", config_dict=args)
         ds = create_dataset(c)
         self.c = c
         split = ds.build()
         train = split[0]
         need(len(train) > 0 and not any(map(len, split[1:])), "TRAIN_SPLIT")
+        if self.r01_catalog is not None:
+            need((train.user_num - 1, train.item_num - 1) == tuple(self.r01_catalog),
+                 "R01_COMPLETE_CATALOG")
+            _check_negative_support(c, train)
         sampler = create_samplers(c, ds, split)[0]
         extras = []
         if method in KNOWLEDGE:
             neg = c["train_neg_sample_args"]
             extras = [KGSampler(ds, neg["distribution"], neg["alpha"])]
         self.loader = get_dataloader(c, "train")(
-            c, train, sampler, *extras, shuffle=True
+            c, train, sampler, *extras,
+            shuffle=params["shuffle"] if self.r01_catalog is not None else True
         )
         self.data = train
         self.model = (
+            make_ngcf(c, train) if self.r01_catalog is not None and method == "NGCF" else
             make_kgat(c, train) if method == "KGAT" else c.model_class(c, train)
         ).to(c["device"])
         self.trainer = get_trainer(c["MODEL_TYPE"], self.n)(c, self.model)
+        if self.r01_catalog is not None and c["train_neg_sample_args"].get("dynamic", False):
+            self.loader.get_model(self.model)
         self.epochs = 0
         self.source = sha(Path(inspect.getfile(c.model_class)))
         import json
 
         self.dirty = False
+        r01_binding = []
+        if self.r01_catalog is not None:
+            from r01_library_contract import effective_configuration
+            self.effective_configuration = effective_configuration(c, args, params, root)
+            self.effective_training = dict(
+                requested_batch=batch, loader_step=int(self.loader.step),
+                loader_batch_size=int(self.loader._batch_size), shuffle=bool(self.loader.shuffle),
+                native_padding_user_in_listwise_loader=method in {"RecVAE", "DiffRec"})
+            if method == "DiffRec":
+                self.effective_training["model_resolved"] = dict(reweight=bool(self.model.reweight))
+            if method == "RecVAE":
+                self.effective_training["model_resolved"] = dict(
+                    kl_weight="gamma * positive-history length" if self.model.gamma else "beta")
+            r01_binding = [self.r01_request, self.effective_configuration, self.effective_training]
         self.identity = hashlib.sha256(
             json.dumps(
                 [
@@ -128,6 +184,7 @@ class Worker:
                         for n in ("recbole", "torch", "numpy", "scipy", "pandas")
                     ],
                     [(p.name, sha(p)) for p in sorted((root / "train").iterdir())],
+                    *r01_binding,
                 ],
                 sort_keys=True,
             ).encode()
@@ -229,6 +286,10 @@ class Worker:
                 torch=torch.get_rng_state(),
                 cuda=torch.cuda.get_rng_state_all() if self.c["use_gpu"] else [],
                 iterator=[l.generator.get_state() for l in self.loaders()],
+                **(dict(r01_request=self.r01_request,
+                         r01_effective_config=self.effective_configuration,
+                         r01_effective_training=self.effective_training)
+                   if self.r01_catalog is not None else {}),
             ),
         )
 
@@ -266,7 +327,54 @@ class Worker:
             self.save(path)
 
     def close(self):
-        self.trainer.tensorboard.close()
+        try:
+            if hasattr(self, "trainer"):
+                self.trainer.tensorboard.close()
+        finally:
+            if self._r01_compatibility is not None:
+                context, self._r01_compatibility = self._r01_compatibility, None
+                context.__exit__(None, None, None)
+
+
+def _check_negative_support(config, train):
+    """Reject an empty sampler support before RecBole's rejection loop can hang."""
+    negative = config["train_neg_sample_args"]
+    if negative.get("distribution") not in {"uniform", "popularity"}:
+        return
+    users = train.inter_feat[config["USER_ID_FIELD"]].cpu().numpy()
+    items = train.inter_feat[config["ITEM_ID_FIELD"]].cpu().numpy()
+    support = (set(range(1, train.item_num)) if negative["distribution"] == "uniform"
+               else set(map(int, items)))
+    seen = {}
+    for user, item in zip(users, items, strict=True):
+        seen.setdefault(int(user), set()).add(int(item))
+    need(all(support - previous for previous in seen.values()), "R01_NEGATIVE_SUPPORT")
+
+
+def make_ngcf(config, data):
+    """Keep the published NGCF operator; replace only removed SciPy DOK._update."""
+    from scipy import sparse
+    from recbole.model.general_recommender.ngcf import NGCF
+
+    class CompatibleNGCF(NGCF):
+        def get_norm_adj_mat(self):
+            interactions = self.interaction_matrix
+            row = np.concatenate((interactions.row, interactions.col + self.n_users))
+            col = np.concatenate((interactions.col + self.n_users, interactions.row))
+            shape = (self.n_users + self.n_items,) * 2
+            adjacency = sparse.coo_matrix((np.ones(len(row), dtype=np.float32), (row, col)),
+                                          shape=shape).tocsr()
+            adjacency.sum_duplicates()
+            adjacency.data.fill(1)
+            degrees = np.asarray((adjacency > 0).sum(axis=1)).ravel()
+            scale = np.power(degrees + 1e-7, -0.5)
+            diagonal = sparse.diags(scale)
+            normalized = (diagonal @ adjacency @ diagonal).tocoo()
+            indices = torch.tensor(np.asarray((normalized.row, normalized.col)), dtype=torch.long)
+            values = torch.tensor(normalized.data, dtype=torch.float32)
+            return torch.sparse_coo_tensor(indices, values, normalized.shape).coalesce()
+
+    return CompatibleNGCF(config, data)
 
 
 def make_kgat(c, data):

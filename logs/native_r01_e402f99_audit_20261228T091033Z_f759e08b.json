@@ -1,0 +1,171 @@
+{
+  "schema": 1,
+  "purpose": "Compact native R01 evidence audit; no training/test rerun",
+  "created_utc": "2026-12-28T09:10:33+00:00",
+  "audit_status": "PASS",
+  "audit_script": "logs/audit_native_r01_e402f99_20261228_50a6b0bd.py",
+  "audit_script_sha256": "ff6b687ce6dc9c0ddcbeb678035ab058afc8157f0feeadb03531ef0e9b7ee40a",
+  "test_reruns": 0,
+  "production_edits": false,
+  "git_mutations": false,
+  "originals": [
+    {
+      "path": "logs/native_r01_e402f99_20261228/r01_windows_20261228T090601Z_ed61ce66.json",
+      "bytes": 1684,
+      "sha256": "e37f3696ac787c30df1c97f6ccfaaacc292dbafc9b8360097d431ed03ad760ad",
+      "preservation": "EXCLUSIVE_COPY_CREATED"
+    },
+    {
+      "path": "logs/native_r01_e402f99_20261228/r01_windows_20261228T090601Z_ed61ce66.log",
+      "bytes": 2528,
+      "sha256": "089f8161fffbcb163fb5b9a80f3bdef7baed5f46f6e399fbe14f01194c35cd42",
+      "preservation": "EXCLUSIVE_COPY_CREATED"
+    },
+    {
+      "path": "logs/native_r01_e402f99_20261228/r01_windows_20261228T090601Z_ed61ce66.zip",
+      "bytes": 2067,
+      "sha256": "74ae26b2a9d7d57272379cb9da31ea2c08559b0384f5cf28837088fc6c1e387a",
+      "preservation": "EXCLUSIVE_COPY_CREATED"
+    },
+    {
+      "path": "logs/native_r01_e402f99_20261228/r01_boot_20261228_160601_ef5422d5d3d8441f95054b23130e9315.log",
+      "bytes": 2888,
+      "sha256": "55ed5c7ce63ea2549ef8892a27c673b62eec7838bc5b86f4f68d242cfa5418ba",
+      "preservation": "EXCLUSIVE_COPY_CREATED"
+    }
+  ],
+  "archive_binding": {
+    "status": "PASS",
+    "member_count": 2,
+    "members": [
+      {
+        "name": "result.json",
+        "bytes": 1684,
+        "crc32": "c0f89214",
+        "sha256": "e37f3696ac787c30df1c97f6ccfaaacc292dbafc9b8360097d431ed03ad760ad"
+      },
+      {
+        "name": "check.log",
+        "bytes": 2263,
+        "crc32": "cb97030a",
+        "sha256": "9501fdf176fbf2df8fe9d0bc53df25f22fc4f8e1d13c908c922703e15d34c03a"
+      }
+    ],
+    "crc_verified": true,
+    "safe_member_names": true,
+    "extracted": false,
+    "separate_json_byte_exact": true,
+    "zip_log_exact_prefix_bytes": 2263,
+    "expected_separate_log_footer_bytes": 265,
+    "boot_contains_exact_complete_log": true,
+    "wrapper_status": "PASS_NATIVE_COMPONENTS",
+    "wrapper_exit": 0
+  },
+  "release": {
+    "commit": "e402f9980d769de43ab349445be123d9be3ebcd4",
+    "manifest_sha256": "899fabf19119c5cc408be62249be898fc2921eaedfae4ce161611cdc9f6ee094",
+    "verified_files": 597,
+    "verified_bytes": 35358602,
+    "mismatches": [],
+    "all_files_regular_git_blobs": true,
+    "selected_source_sha256": {
+      "CHECK_R01.cmd": "13355280631d9b7177424229c55e5c9e2bbeff4fd2066b08ca60cbc181067078",
+      "MAG_REAL/science/methods.json": "11e8e9c4eb4aee9367cdf7583829d9626db3f68204eea01f093d45d340e770f3",
+      "MAG_REAL/scripts/full_study_approval.py": "a76884e36a04f9ca0faaa2c589a5a3a84ef7e339313562aa819c9bf689a38a1b",
+      "MAG_REAL/scripts/original.json": "1b0e725347f73189c9e2a855b7a832f3167bc6e3d9e594377510e5ec7ed792c7",
+      "MAG_REAL/scripts/wheels.json": "c6b1b5e7279d11cc6fa41cddc40901838600a680d0aebe95ae4d8dade30c8ac0",
+      "checked/scope.json": "370725f8f1aff533059bd266c85c6953fb65583f3a76e9edcb67755e8a765868",
+      "scripts/check_r01_catalog_integration.py": "ee1110b9145f4c3fbbc72ca15bfac0d6b0dfa9c8065bcc170d5ae96249f35f5c",
+      "scripts/check_r01_graph_adapters.py": "3564d7e5529b59f9c25fd9c5eb64da405e311860cfd382c71048dcb7d4edfaef",
+      "scripts/check_r01_windows.py": "8ab0b8a9faae98506217cecd9636c992d6c23c437232561ddffa1281a7a68be9"
+    },
+    "runtime_signature": "5cccfe8e0ab942774f1635cbc74468ffe8b4409c03d527688723c799bfd13c2d",
+    "installed_environment": "env313_5cccfe8e0ab94277",
+    "wheel_package_base_versions": {
+      "numpy": "2.2.6",
+      "scipy": "1.15.3",
+      "torch": "2.8.0"
+    },
+    "test_names": [
+      "test_approved_three_methods_validation_freeze_predictions_truth_and_analysis",
+      "test_approved_three_routes_full_catalog_mask_and_cache",
+      "test_neural_routes_real_fit_catalog_mask_and_cached_replay",
+      "test_real_block_validation_freeze_predictions_truth_and_analysis",
+      "test_seven_new_classical_routes_match_independent_catalog_oracles",
+      "test_source_pins_and_interrupted_predictions_preserve_earlier_rows",
+      "test_static_scope_lazy_optional_import_and_explicit_parameters"
+    ],
+    "fixed_sqlite_scopes": 3,
+    "scope": {
+      "r01_registry_methods": 26,
+      "total_registry_methods": 122,
+      "total_cells": 538,
+      "admission_counts": {
+        "PENDING": 122
+      },
+      "approved_release_pin": null,
+      "tiny_fixture_adapters": [
+        "AsymKNN",
+        "IRGAN",
+        "ItemKNN-BM25",
+        "KMeans-Pop",
+        "KMeans-UserKNN",
+        "LightGCN",
+        "MultiDAE",
+        "MultiVAE",
+        "P3α",
+        "RP3β",
+        "RecentPop",
+        "SGL",
+        "Two-Tower"
+      ],
+      "baseline": "MostPopular",
+      "all_26_numerically_validated": false,
+      "scientific_122_admitted": false
+    }
+  },
+  "native": {
+    "status": "PASS_NATIVE_COMPONENTS",
+    "exit": 0,
+    "child_exit": 0,
+    "native_mode": "NATIVE_WINDOWS",
+    "runtime": {
+      "python": "3.13.17",
+      "numpy": "2.2.6",
+      "scipy": "1.15.3",
+      "torch": "2.8.0+cpu",
+      "platform": "Windows",
+      "training_device": "cpu"
+    },
+    "groups": {
+      "test_approved_three_methods_validation_freeze_predictions_truth_and_analysis": "OK",
+      "test_approved_three_routes_full_catalog_mask_and_cache": "OK",
+      "test_neural_routes_real_fit_catalog_mask_and_cached_replay": "OK",
+      "test_real_block_validation_freeze_predictions_truth_and_analysis": "OK",
+      "test_seven_new_classical_routes_match_independent_catalog_oracles": "OK",
+      "test_source_pins_and_interrupted_predictions_preserve_earlier_rows": "OK",
+      "test_static_scope_lazy_optional_import_and_explicit_parameters": "OK"
+    },
+    "groups_passed": 7,
+    "groups_failed": 0,
+    "isolated_copy_cleanup": "COMPLETE",
+    "source_unchanged": true,
+    "previous_error_group_now_ok": "test_source_pins_and_interrupted_predictions_preserve_earlier_rows",
+    "native_owner_acceptance": "NOT_RECORDED",
+    "scientific_run": "NOT_PERFORMED",
+    "speed_measurement": "NOT_PERFORMED",
+    "method_qualification": "UNCHANGED",
+    "start_utc": "2026-12-28T09:06:01+00:00",
+    "end_utc": "2026-12-28T09:06:38+00:00",
+    "start_moscow": "2026-12-28T12:06:01+03:00",
+    "end_moscow": "2026-12-28T12:06:38+03:00",
+    "limitations": [
+      "tiny synthetic controls; not all 26 numerical models or 122 scientific methods",
+      "runtime versions originate from the bound native subprocess probe, not auditor-side execution",
+      "ordinary cleanup completed; forced timeout/crash and optimizer checkpoint acceptance not established",
+      "no full-data memory/time estimate or OS-isolated final-label acceptance",
+      "owner acceptance remains NOT_RECORDED"
+    ]
+  },
+  "finish_utc": "2026-12-28T09:10:34+00:00"
+}

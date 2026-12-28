@@ -1,0 +1,164 @@
+{
+  "base_commit": "7252cfff356c5c611bc6890498326e62783224a0",
+  "closed_findings": [
+    {
+      "evidence": [
+        "test_full_catalog_actual_native_scores_and_effective_configuration",
+        "test_complete_block_truth_barrier_cached_results_and_changed_library_refusal"
+      ],
+      "id": "COLD_CATALOG",
+      "resolution": "Explicit ID-only train.user/train.item; native model scores, full canonical mapping, no fake interactions."
+    },
+    {
+      "evidence": [
+        "source preflight and policy review"
+      ],
+      "id": "USER_DOMAIN",
+      "resolution": "Scorer explicitly requires each user row to have positive training entries; historical zero-positive items remain. RecBole padding behavior is declared; no new cold-user study is claimed."
+    },
+    {
+      "evidence": [
+        "test_strict_schemas_and_registered_request_binding",
+        "test_full_catalog_actual_native_scores_and_effective_configuration",
+        "test_registered_factory_parameter_validation_uses_no_ml_import_or_package_discovery"
+      ],
+      "id": "CONFIG_CLI_AND_PARAMETERS",
+      "resolution": "Exact method schemas, local Config CLI override, merged configuration provenance and conditional/inactive parameter declarations."
+    },
+    {
+      "evidence": [
+        "test_complete_block_truth_barrier_cached_results_and_changed_library_refusal",
+        "test_all_transitive_scientific_dependencies_are_mandatory"
+      ],
+      "id": "REQUEST_SOURCE_AND_CACHE_BINDING",
+      "resolution": "Actual RecBole Python/YAML tree, package versions and helper/heldout source bind request before prediction cache return; R01Block._session checks before saved validation/outcome/analysis; release loader requires both new pins."
+    },
+    {
+      "evidence": [
+        "test_full_catalog_actual_native_scores_and_effective_configuration",
+        "test_empty_popularity_support_rejected_before_sampling"
+      ],
+      "id": "NUMPY_SCIPY_COMPATIBILITY",
+      "resolution": "Scoped scalar aliases restored after success/failure; local NGCF sparse constructor retains binary A and native epsilon normalization; no model/dependency replacement."
+    },
+    {
+      "evidence": [
+        "test_diffrec_native_stochastic_scoring_resume_and_repeat"
+      ],
+      "id": "DIFFREC_STOCHASTIC_RESUME",
+      "resolution": "Retain native stochastic inference, reset to final-training RNG and replay skipped canonical users; no reseeding policy or sampling-number substitution."
+    },
+    {
+      "evidence": [
+        "test_empty_popularity_support_rejected_before_sampling"
+      ],
+      "id": "POPULARITY_NEGATIVE_SUPPORT",
+      "resolution": "Empty configured negative support rejected before sampler creation, so a cold item cannot conceal a nonterminating popularity rejection loop."
+    },
+    {
+      "evidence": [
+        "test_dynamic_negative_sampling_binds_model_and_replays_checkpoint",
+        "test_strict_schemas_and_registered_request_binding"
+      ],
+      "id": "DYNAMIC_SAMPLER_AND_BATCH",
+      "resolution": "Dynamic sampler explicitly bound to real model; actual loader step/batch/shuffle recorded; unsupported SparseAdam/listwise shuffle rejected."
+    },
+    {
+      "evidence": [
+        "test_native_invalid_diffrec_settings_refused_without_substitution"
+      ],
+      "id": "NATIVE_DIFFREC_SCHEMA_EDGES",
+      "resolution": "Three native-invalid combinations rejected without changing values: positive-noise steps1, embedding_size1, zero-noise forward sampling."
+    }
+  ],
+  "completed_component_groups": 7,
+  "completed_integration_groups": 3,
+  "completed_non_native_profile_groups": 2,
+  "completed_release_pin_groups": 1,
+  "evidence_sha256": {
+    "logs/r01_library_component_result_20261228T092210Z_2068e271.json": "1f690e396a102761fd6d3fb0a3dfa0ace5fc15f67f9b48b7c8368ff6fe9cc9c5",
+    "logs/r01_library_contract_control_20261228_121646_B2NYl3.log": "8f17d06fa89243a04183f2464c61a5c8705730746fe6a8f64f966b0fb1a12ee7",
+    "logs/r01_library_diffrec_schema_delta_20261228_122042_zLaygd.log": "5bbf85cddae2e66db09b40df743366874feeb32ceaa21a63d84e7801561764b2",
+    "logs/r01_library_dynamic_delta_20261228_121811_t7Fa5c.log": "7f7c4d15dca06cef79f02035d06da5a95767579cd883f56153e39e32e234ff77",
+    "logs/r01_library_integration_20261228_121907_ETqOET.log": "e1dd3c45fde5a6ce72e3ad189e3ec2e687255b5762fb40a2b40a720864d069bb",
+    "logs/r01_library_integration_complete_runtime_20261228_122004_nHg91c.log": "f5cfb8c5982f436aa6e75f8c70e5abc8503e4e7c4843ae6c8050bc3686bca619",
+    "logs/r01_library_integration_runtime_20261228_121919_wilmmZ.log": "e9310506af5867a0f81b9fa9646108c09b0c9831ea04d2d155ba177a68dd7eaf",
+    "logs/r01_library_preflight_delta_20261228_122106_kO44he.log": "b58e03b20a1e86904f6cf740597355c331e10a0f659fade43384aa7731cca6d4",
+    "logs/r01_library_release_pins_delta_20261228_122112_aqZkpH.log": "612e1c29e360a2a9d11d7a866de26d10a9fce62db2a85853c7dc20bbf3d82ea0",
+    "logs/r01_library_windows_profile_20261228_122322_z1wjct.log": "086a22b454034305d5470b0d3c09fcdd09029b83f5d45a26733359a847dda6ee",
+    "logs/recbole121_contract_prereview_20261228T091408Z_07d5d9ed.json": "419481be6b867cac65cc70f10702c38110a3a9df9564eaab99b463f86478db54",
+    "logs/recbole121_parameter_prereview_20261228T091615Z_0b80944c.json": "a0987b02f4f130a0a6f2689e03a3c26d955e7162c8ddbca36716dd99fd331f3f",
+    "logs/recbole121_primary_full_20261228T091107Z_e677b40b.json": "0b51a85ba2871879f55609efe82bff77bf7e99c137a46180e251c578943d81de"
+  },
+  "legacy": {
+    "checkpoint_identity": "Engine source hash changes invalidate old saved Worker identity normally; no old-checkpoint compatibility is claimed.",
+    "initializer": "New scientific/configuration behavior guarded by r01_catalog; non-R01 model settings retained.",
+    "unchanged_implementation_ast": [
+      "epoch",
+      "scores",
+      "loaders",
+      "optimizers",
+      "restore",
+      "fit_until",
+      "make_kgat"
+    ]
+  },
+  "limits": [
+    "Corrected four-library native Windows acceptance is still pending.",
+    "Only finite tiny component/integration controls; no full-data RAM/time claim.",
+    "Epoch-boundary training recovery; no mid-epoch optimizer checkpoint.",
+    "No new scientific parameter values, qualifications or full-study approval.",
+    "RecBole route-only dependencies; no full quick_start/hyper_tuning/Ray claim.",
+    "Windows profile evidence is mocked/non-native orchestration; preserves old default profile."
+  ],
+  "negative_evidence": {
+    "integration_fixture": "Deepcopy of a bound test reader caused TextIOWrapper serialization failure; fixed only in test; focused preflight then passed.",
+    "integration_harness": "Initial attempts omitted isolated dependency paths (torch, then colorlog); corrected harness paths; no project dependency/model substitution."
+  },
+  "primary_wheel_sha256": "9c9948202011f37eb0a7c6768129313f00d6403ad221ec940d5e2d5d5f33a407",
+  "production_sha256": {
+    "MAG_REAL/scripts/executor_core.py": "1f89c0cea253f02e21dacd2ad3c351e7d3fdc7c73a78b30ce065b6909d8ff3cc",
+    "MAG_REAL/scripts/full_study_release.py": "c5d7e21662f8867b346dcde876d06cbc4b8d3ff250c0bcea34f1c0558a360fa2",
+    "MAG_REAL/scripts/library_catalog.py": "7bf1da220efa85e30d47b53b39433a71994a669278e4dc3e706cf16faac4981c",
+    "MAG_REAL/scripts/library_engine.py": "b236de80632559a2aa6d2de8132c6243cbd8b04890a8077e6eb0281da5213c98",
+    "MAG_REAL/scripts/r01_block.py": "bf6de957c0d57dffc658a4f7b787cfe7ee96747e2a6bd4f0aa6e9f57bb8c82bf",
+    "MAG_REAL/scripts/r01_library_contract.py": "4384e4b8cdbc4a553cc0d8c5fb9d8fc73529d5d47b2ec7a08840a20dc789ebbc",
+    "MAG_REAL/scripts/r01_registered_block.py": "12e16837c6a473daf469c91fc33afb711d42f9a2e141dd0e6c81bfb99dce69b6"
+  },
+  "remaining_blocking_findings": [],
+  "reviewer_model_runs": 0,
+  "reviewer_repeated_old_native_groups": 0,
+  "runtime": {
+    "PyYAML": "6.0.3",
+    "colorama": "0.4.4",
+    "colorlog": "4.7.2",
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "recbole": "1.2.1",
+    "scikit-learn": "1.8.0",
+    "scipy": "1.15.3",
+    "tensorboard": "2.20.0",
+    "texttable": "1.7.0",
+    "torch": "2.8.0+cpu",
+    "tqdm": "4.67.1"
+  },
+  "schema": 1,
+  "scope": [
+    "NeuMF",
+    "RecVAE",
+    "DiffRec",
+    "NGCF"
+  ],
+  "source_review": "read-only",
+  "status": "PASS_COMPONENT_AND_INTEGRATION_REVIEW_ONLY",
+  "test_sha256": {
+    "scripts/check_full_study_release.py": "d7ef75a6facb5971649de6a8f287e23cade2b2be3b8977fe920d696835df34aa",
+    "scripts/check_r01_library_contract.py": "890c163b0ba46a9299513e13342dec571cf506371bbbe8a054e4b33e99d35e0f",
+    "scripts/check_r01_library_integration.py": "811e2ba4a8b3d3696b93a3a3b599cde16dd34b3d8275c615c01f841c0755b8a9"
+  },
+  "windows_profile_delta_sha256": {
+    "CHECK_R01_LIBRARY.cmd": "f2a4d3c34e6abb2189c5f40e615637ba5e03fb89d73a9e2b7f9af4eddc78cbf0",
+    "scripts/check_r01_windows.py": "284e871c52140e065477a090d1a5a312977aae626ee89aa12a3feca0bf57992a",
+    "scripts/check_r01_windows_controls.py": "0d35336bdebddb6e14bc7c7f455d5f0cce4842f0ca5fdf3b13e6edafdf447707"
+  }
+}

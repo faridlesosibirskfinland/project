@@ -1,0 +1,32 @@
+﻿TASK=R01_BOOT START=2026-12-28T16:06:01.2647192+07:00 LOG=logs\r01_boot_20261228_160601_ef5422d5d3d8441f95054b23130e9315.log
+PURPOSE: isolated R01 component acceptance; no speed pilot or scientific run
+TASK=R01_COMPONENT_ACCEPTANCE START=2026-12-28T09:06:01+00:00 LOG=logs/r01_windows_20261228T090601Z_ed61ce66.log
+PURPOSE: copied tiny production-adapter/catalogue/disk controls; no pilot or scientific run
+MODE NATIVE_WINDOWS
+COMMIT e402f9980d769de43ab349445be123d9be3ebcd4
+RELEASE_FILES 597 TEMP_EOL_NORMALIZED 0
+RUNTIME_SIGNATURE 5cccfe8e0ab942774f1635cbc74468ffe8b4409c03d527688723c799bfd13c2d
+COMMAND_ROLE RUNTIME_VERSION_PROBE; installed environment only in native mode
+CONTROL R01_RUNTIME_JSON={"python": "3.13.17", "numpy": "2.2.6", "scipy": "1.15.3", "torch": "2.8.0+cpu", "platform": "Windows", "training_device": "cpu"}
+COMMAND_ROLE scripts/check_r01_catalog_integration.py --include-neural -v
+CONTROL test_approved_three_methods_validation_freeze_predictions_truth_and_analysis (__main__.CatalogIntegration.test_approved_three_methods_validation_freeze_predictions_truth_and_analysis) ... ok
+CONTROL test_approved_three_routes_full_catalog_mask_and_cache (__main__.CatalogIntegration.test_approved_three_routes_full_catalog_mask_and_cache) ... ok
+CONTROL test_neural_routes_real_fit_catalog_mask_and_cached_replay (__main__.CatalogIntegration.test_neural_routes_real_fit_catalog_mask_and_cached_replay) ... ok
+CONTROL test_real_block_validation_freeze_predictions_truth_and_analysis (__main__.CatalogIntegration.test_real_block_validation_freeze_predictions_truth_and_analysis) ... ok
+CONTROL test_seven_new_classical_routes_match_independent_catalog_oracles (__main__.CatalogIntegration.test_seven_new_classical_routes_match_independent_catalog_oracles) ... ok
+CONTROL test_source_pins_and_interrupted_predictions_preserve_earlier_rows (__main__.CatalogIntegration.test_source_pins_and_interrupted_predictions_preserve_earlier_rows) ... ok
+CONTROL test_static_scope_lazy_optional_import_and_explicit_parameters (__main__.CatalogIntegration.test_static_scope_lazy_optional_import_and_explicit_parameters) ... PASS: full registry metadata without importing Torch
+CONTROL ok
+CONTROL 
+CONTROL ----------------------------------------------------------------------
+CONTROL Ran 7 tests in 18.389s
+CONTROL 
+CONTROL OK
+PASS verified source bytes and Git HEAD unchanged
+END=2026-12-28T09:06:38+00:00 STATUS=PASS_NATIVE_COMPONENTS EXIT=0
+SEND_ARCHIVE=logs/r01_windows_20261228T090601Z_ed61ce66.zip
+RECEIPT=logs/r01_windows_20261228T090601Z_ed61ce66.json
+SEND_LOG=logs/r01_windows_20261228T090601Z_ed61ce66.log
+No scientific admission, full-data runtime estimate or researcher acceptance is granted.
+END=2026-12-28T16:06:38.4202694+07:00 STATUS=PASS_NATIVE_COMPONENTS EXIT=0
+BOOT_LOG=logs\r01_boot_20261228_160601_ef5422d5d3d8441f95054b23130e9315.log

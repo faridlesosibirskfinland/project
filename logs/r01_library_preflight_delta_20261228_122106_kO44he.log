@@ -1,0 +1,9 @@
+TASK=r01_library_preflight_delta START=2026-12-28T12:21:06+03:00 LOG=logs/r01_library_preflight_delta_20261228_122106_kO44he.log
+PURPOSE: real R01 library integration, prediction/truth barrier and changed-library cache refusal; synthetic controls
+test_invalid_library_parameters_refused_before_any_event_read (__main__.LibraryIntegration.test_invalid_library_parameters_refused_before_any_event_read) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+OK
+END=2026-12-28T12:21:13+03:00 STATUS=PASS EXIT=0

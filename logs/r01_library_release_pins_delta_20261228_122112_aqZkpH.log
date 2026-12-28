@@ -1,0 +1,13 @@
+TASK=r01_library_release_pins_delta START=2026-12-28T12:21:12+03:00 LOG=logs/r01_library_release_pins_delta_20261228_122112_aqZkpH.log
+PURPOSE: synthetic reviewed-release loader controls; no scientific data/model execution
+LIMIT: test-only registries/evidence do not establish OS isolation or method qualification
+START_UTC: 2026-12-28T09:21:13.509096+00:00
+LOG: logs/full_study_release_controls_20261228T092113Z_3dcc7e8f.log
+test_all_transitive_scientific_dependencies_are_mandatory (__main__.FullReleaseChecks.test_all_transitive_scientific_dependencies_are_mandatory) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 1.548s
+
+OK
+FINISH_UTC: 2026-12-28T09:21:15.057717+00:00 STATUS: PASS EXIT: 0
+END=2026-12-28T12:21:15+03:00 STATUS=PASS EXIT=0

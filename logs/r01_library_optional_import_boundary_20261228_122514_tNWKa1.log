@@ -1,0 +1,208 @@
+TASK=r01_library_optional_import_boundary START=2026-12-28T12:25:14+03:00 LOG=logs/r01_library_optional_import_boundary_20261228_122514_tNWKa1.log
+PURPOSE: four-route delivery with all five omitted optional packages blocked
+PURPOSE: four R01 RecBole routes, cold catalog, explicit config and exact recovery; tiny controls only
+test_full_catalog_actual_native_scores_and_effective_configuration (__main__.LibraryContract.test_full_catalog_actual_native_scores_and_effective_configuration) ... /workspace/scratch/506e1841ab37/f04_recbole121_probe/recbole/data/dataset/dataset.py:648: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  feat[field].fillna(value=0, inplace=True)
+Max value of user's history interaction records has reached 33.33333333333333% of the total.
+
+  test_full_catalog_actual_native_scores_and_effective_configuration (__main__.LibraryContract.test_full_catalog_actual_native_scores_and_effective_configuration) (method='DiffRec') ... ERROR
+/workspace/scratch/506e1841ab37/f04_recbole121_probe/recbole/data/dataset/dataset.py:648: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  feat[field].fillna(value=0, inplace=True)
+/workspace/scratch/506e1841ab37/f04_recbole121_probe/recbole/model/general_recommender/ngcf.py:137: UserWarning: torch.sparse.SparseTensor(indices, values, *, device=) is deprecated.  Please use torch.sparse_coo_tensor(indices, values, dtype=, device=). (Triggered internally at /pytorch/torch/csrc/utils/tensor_new.cpp:641.)
+  return torch.sparse.FloatTensor(i, val)
+  test_full_catalog_actual_native_scores_and_effective_configuration (__main__.LibraryContract.test_full_catalog_actual_native_scores_and_effective_configuration) (method='NGCF') ... ERROR
+/workspace/scratch/506e1841ab37/f04_recbole121_probe/recbole/data/dataset/dataset.py:648: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  feat[field].fillna(value=0, inplace=True)
+  test_full_catalog_actual_native_scores_and_effective_configuration (__main__.LibraryContract.test_full_catalog_actual_native_scores_and_effective_configuration) (method='NeuMF') ... ERROR
+/workspace/scratch/506e1841ab37/f04_recbole121_probe/recbole/data/dataset/dataset.py:648: FutureWarning: A value is trying to be set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+The behavior will change in pandas 3.0. This inplace method will never work because the intermediate object on which we are setting values always behaves as a copy.
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' or df[col] = df[col].method(value) instead, to perform the operation inplace on the original object.
+
+
+  feat[field].fillna(value=0, inplace=True)
+Max value of user's history interaction records has reached 33.33333333333333% of the total.
+  test_full_catalog_actual_native_scores_and_effective_configuration (__main__.LibraryContract.test_full_catalog_actual_native_scores_and_effective_configuration) (method='RecVAE') ... ERROR
+
+======================================================================
+ERROR: test_full_catalog_actual_native_scores_and_effective_configuration (__main__.LibraryContract.test_full_catalog_actual_native_scores_and_effective_configuration) (method='DiffRec')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/506e1841ab37/project/scripts/check_r01_library_contract.py", line 136, in test_full_catalog_actual_native_scores_and_effective_configuration
+    worker = Worker(root, method, 3, 4, control_parameters(method), False,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/506e1841ab37/project/MAG_REAL/scripts/library_engine.py", line 35, in __init__
+    self._initialize(root, method, seed, batch, params, gpu, epochs)
+  File "/workspace/scratch/506e1841ab37/project/MAG_REAL/scripts/library_engine.py", line 150, in _initialize
+    self.trainer = get_trainer(c["MODEL_TYPE"], self.n)(c, self.model)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/506e1841ab37/f04_recbole121_probe/recbole/trainer/trainer.py", line 141, in __init__
+    self.optimizer = self._build_optimizer()
+                     ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/506e1841ab37/f04_recbole121_probe/recbole/trainer/trainer.py", line 177, in _build_optimizer
+    optimizer = optim.Adam(params, lr=learning_rate, weight_decay=weight_decay)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/506e1841ab37/f04_neural_torch28_cpu/torch/optim/adam.py", line 101, in __init__
+    super().__init__(params, defaults)
+  File "/workspace/scratch/506e1841ab37/f04_neural_torch28_cpu/torch/optim/optimizer.py", line 400, in __init__
+    self.add_param_group(cast(dict, param_group))
+  File "/workspace/scratch/506e1841ab37/f04_neural_torch28_cpu/torch/_compile.py", line 46, in inner
+    import torch._dynamo
+  File "/workspace/scratch/506e1841ab37/f04_neural_torch28_cpu/torch/_dynamo/__init__.py", line 13, in <module>
+    from . import config, convert_frame, eval_frame, resume_execution
+  File "/workspace/scratch/506e1841ab37/f04_neural_torch28_cpu/torch/_dynamo/convert_frame.py", line 53, in <module>
+    from torch._dynamo.symbolic_convert import TensorifyState
+  File "/workspace/scratch/506e1841ab37/f04_neural_torch28_cpu/torch/_dynamo/symbolic_convert.py", line 58, in <module>
+    from . import (
+  File "/workspace/scratch/506e1841ab37/f04_neural_torch28_cpu/torch/_dynamo/trace_rules.py", line 3802, in <module>
+    add(_name)
+  File "/workspace/scratch/506e1841ab37/f04_neural_torch28_cpu/torch/_dynamo/trace_rules.py", line 3630, in add
+    module_spec = find_spec(import_name)
+                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib.util>", line 100, in find_spec
+  File "/workspace/scratch/506e1841ab37/project/logs/check_r01_library_optional_imports_20261228.py", line 21, in find_spec
+    raise ModuleNotFoundError("Optional package intentionally absent: " + fullname,
+ModuleNotFoundError: Optional package intentionally absent: tabulate
+
+======================================================================
+ERROR: test_full_catalog_actual_native_scores_and_effective_configuration (__main__.LibraryContract.test_full_catalog_actual_native_scores_and_effective_configuration) (method='NGCF')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/506e1841ab37/project/scripts/check_r01_library_contract.py", line 136, in test_full_catalog_actual_native_scores_and_effective_configuration
+    worker = Worker(root, method, 3, 4, control_parameters(method), False,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/506e1841ab37/project/MAG_REAL/scripts/library_engine.py", line 35, in __init__
+    self._initialize(root, method, seed, batch, params, gpu, epochs)
+  File "/workspace/scratch/506e1841ab37/project/MAG_REAL/scripts/library_engine.py", line 150, in _initialize
+    self.trainer = get_trainer(c["MODEL_TYPE"], self.n)(c, self.model)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/506e1841ab37/f04_recbole121_probe/recbole/trainer/trainer.py", line 141, in __init__
+    self.optimizer = self._build_optimizer()
+                     ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/506e1841ab37/f04_recbole121_probe/recbole/trainer/trainer.py", line 177, in _build_optimizer
+    optimizer = optim.Adam(params, lr=learning_rate, weight_decay=weight_decay)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/506e1841ab37/f04_neural_torch28_cpu/torch/optim/adam.py", line 101, in __init__
+    super().__init__(params, defaults)
+  File "/workspace/scratch/506e1841ab37/f04_neural_torch28_cpu/torch/optim/optimizer.py", line 400, in __init__
+    self.add_param_group(cast(dict, param_group))
+  File "/workspace/scratch/506e1841ab37/f04_neural_torch28_cpu/torch/_compile.py", line 46, in inner
+    import torch._dynamo
+  File "/workspace/scratch/506e1841ab37/f04_neural_torch28_cpu/torch/_dynamo/__init__.py", line 13, in <module>
+    from . import config, convert_frame, eval_frame, resume_execution
+  File "/workspace/scratch/506e1841ab37/f04_neural_torch28_cpu/torch/_dynamo/convert_frame.py", line 53, in <module>
+    from torch._dynamo.symbolic_convert import TensorifyState
+  File "/workspace/scratch/506e1841ab37/f04_neural_torch28_cpu/torch/_dynamo/symbolic_convert.py", line 58, in <module>
+    from . import (
+  File "/workspace/scratch/506e1841ab37/f04_neural_torch28_cpu/torch/_dynamo/trace_rules.py", line 3802, in <module>
+    add(_name)
+  File "/workspace/scratch/506e1841ab37/f04_neural_torch28_cpu/torch/_dynamo/trace_rules.py", line 3630, in add
+    module_spec = find_spec(import_name)
+                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib.util>", line 100, in find_spec
+  File "/workspace/scratch/506e1841ab37/project/logs/check_r01_library_optional_imports_20261228.py", line 21, in find_spec
+    raise ModuleNotFoundError("Optional package intentionally absent: " + fullname,
+ModuleNotFoundError: Optional package intentionally absent: tabulate
+
+======================================================================
+ERROR: test_full_catalog_actual_native_scores_and_effective_configuration (__main__.LibraryContract.test_full_catalog_actual_native_scores_and_effective_configuration) (method='NeuMF')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/506e1841ab37/project/scripts/check_r01_library_contract.py", line 136, in test_full_catalog_actual_native_scores_and_effective_configuration
+    worker = Worker(root, method, 3, 4, control_parameters(method), False,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/506e1841ab37/project/MAG_REAL/scripts/library_engine.py", line 35, in __init__
+    self._initialize(root, method, seed, batch, params, gpu, epochs)
+  File "/workspace/scratch/506e1841ab37/project/MAG_REAL/scripts/library_engine.py", line 150, in _initialize
+    self.trainer = get_trainer(c["MODEL_TYPE"], self.n)(c, self.model)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/506e1841ab37/f04_recbole121_probe/recbole/trainer/trainer.py", line 141, in __init__
+    self.optimizer = self._build_optimizer()
+                     ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/506e1841ab37/f04_recbole121_probe/recbole/trainer/trainer.py", line 177, in _build_optimizer
+    optimizer = optim.Adam(params, lr=learning_rate, weight_decay=weight_decay)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/506e1841ab37/f04_neural_torch28_cpu/torch/optim/adam.py", line 101, in __init__
+    super().__init__(params, defaults)
+  File "/workspace/scratch/506e1841ab37/f04_neural_torch28_cpu/torch/optim/optimizer.py", line 400, in __init__
+    self.add_param_group(cast(dict, param_group))
+  File "/workspace/scratch/506e1841ab37/f04_neural_torch28_cpu/torch/_compile.py", line 46, in inner
+    import torch._dynamo
+  File "/workspace/scratch/506e1841ab37/f04_neural_torch28_cpu/torch/_dynamo/__init__.py", line 13, in <module>
+    from . import config, convert_frame, eval_frame, resume_execution
+  File "/workspace/scratch/506e1841ab37/f04_neural_torch28_cpu/torch/_dynamo/convert_frame.py", line 53, in <module>
+    from torch._dynamo.symbolic_convert import TensorifyState
+  File "/workspace/scratch/506e1841ab37/f04_neural_torch28_cpu/torch/_dynamo/symbolic_convert.py", line 58, in <module>
+    from . import (
+  File "/workspace/scratch/506e1841ab37/f04_neural_torch28_cpu/torch/_dynamo/trace_rules.py", line 3802, in <module>
+    add(_name)
+  File "/workspace/scratch/506e1841ab37/f04_neural_torch28_cpu/torch/_dynamo/trace_rules.py", line 3630, in add
+    module_spec = find_spec(import_name)
+                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib.util>", line 100, in find_spec
+  File "/workspace/scratch/506e1841ab37/project/logs/check_r01_library_optional_imports_20261228.py", line 21, in find_spec
+    raise ModuleNotFoundError("Optional package intentionally absent: " + fullname,
+ModuleNotFoundError: Optional package intentionally absent: tabulate
+
+======================================================================
+ERROR: test_full_catalog_actual_native_scores_and_effective_configuration (__main__.LibraryContract.test_full_catalog_actual_native_scores_and_effective_configuration) (method='RecVAE')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/506e1841ab37/project/scripts/check_r01_library_contract.py", line 136, in test_full_catalog_actual_native_scores_and_effective_configuration
+    worker = Worker(root, method, 3, 4, control_parameters(method), False,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/506e1841ab37/project/MAG_REAL/scripts/library_engine.py", line 35, in __init__
+    self._initialize(root, method, seed, batch, params, gpu, epochs)
+  File "/workspace/scratch/506e1841ab37/project/MAG_REAL/scripts/library_engine.py", line 150, in _initialize
+    self.trainer = get_trainer(c["MODEL_TYPE"], self.n)(c, self.model)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/506e1841ab37/f04_recbole121_probe/recbole/trainer/trainer.py", line 1247, in __init__
+    super(RecVAETrainer, self).__init__(config, model)
+  File "/workspace/scratch/506e1841ab37/f04_recbole121_probe/recbole/trainer/trainer.py", line 141, in __init__
+    self.optimizer = self._build_optimizer()
+                     ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/506e1841ab37/f04_recbole121_probe/recbole/trainer/trainer.py", line 177, in _build_optimizer
+    optimizer = optim.Adam(params, lr=learning_rate, weight_decay=weight_decay)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/506e1841ab37/f04_neural_torch28_cpu/torch/optim/adam.py", line 101, in __init__
+    super().__init__(params, defaults)
+  File "/workspace/scratch/506e1841ab37/f04_neural_torch28_cpu/torch/optim/optimizer.py", line 400, in __init__
+    self.add_param_group(cast(dict, param_group))
+  File "/workspace/scratch/506e1841ab37/f04_neural_torch28_cpu/torch/_compile.py", line 46, in inner
+    import torch._dynamo
+  File "/workspace/scratch/506e1841ab37/f04_neural_torch28_cpu/torch/_dynamo/__init__.py", line 13, in <module>
+    from . import config, convert_frame, eval_frame, resume_execution
+  File "/workspace/scratch/506e1841ab37/f04_neural_torch28_cpu/torch/_dynamo/convert_frame.py", line 53, in <module>
+    from torch._dynamo.symbolic_convert import TensorifyState
+  File "/workspace/scratch/506e1841ab37/f04_neural_torch28_cpu/torch/_dynamo/symbolic_convert.py", line 58, in <module>
+    from . import (
+  File "/workspace/scratch/506e1841ab37/f04_neural_torch28_cpu/torch/_dynamo/trace_rules.py", line 3802, in <module>
+    add(_name)
+  File "/workspace/scratch/506e1841ab37/f04_neural_torch28_cpu/torch/_dynamo/trace_rules.py", line 3630, in add
+    module_spec = find_spec(import_name)
+                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib.util>", line 100, in find_spec
+  File "/workspace/scratch/506e1841ab37/project/logs/check_r01_library_optional_imports_20261228.py", line 21, in find_spec
+    raise ModuleNotFoundError("Optional package intentionally absent: " + fullname,
+ModuleNotFoundError: Optional package intentionally absent: tabulate
+
+----------------------------------------------------------------------
+Ran 1 test in 2.195s
+
+FAILED (errors=4)
+END=2026-12-28T12:25:25+03:00 STATUS=FAILED EXIT=1

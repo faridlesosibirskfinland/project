@@ -1,0 +1,4 @@
+TASK=r01_library_component_record START=2026-12-28T12:19:50+03:00 LOG=logs/r01_library_component_record_20261228_121950_PGPndh.log
+RECEIPT: logs/r01_library_component_result_20261228T091951Z_4d294e99.json
+STATUS: PASS_COMPONENT_CONTROLS; corrected library Windows acceptance and scientific study remain pending
+END=2026-12-28T12:19:51+03:00 STATUS=PASS EXIT=0

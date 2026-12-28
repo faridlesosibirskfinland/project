@@ -109,6 +109,39 @@ class WindowsCheckControls(unittest.TestCase):
         self.assertEqual(code2, 0)
         self.assertNotEqual(path, path2)
 
+    def test_library_profile_runs_only_new_routes_and_records_separate_scope(self):
+        fixture = """from pathlib import Path
+import sys
+assert '--include-neural' not in sys.argv and '-v' in sys.argv
+root=Path(__file__).resolve().parents[1]
+assert not (root/'MAG_Handoff/state/private.marker').exists()
+print('LIBRARY_ORCHESTRATOR_FIXTURE:'+Path(__file__).name,flush=True)
+"""
+        for name in client.LIBRARY_CHECKS:
+            path = self.root / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(fixture, encoding="utf-8")
+        names = [client.CHECK_PATH, *client.LIBRARY_CHECKS,
+                 "MAG_REAL/scripts/original.json", "MAG_REAL/scripts/wheels.json"]
+        (self.root / "SHA256SUMS").write_text("".join(
+            sha((self.root / name).read_bytes()) + "  " + name + "\n" for name in names))
+        probe = "print('R01_RUNTIME_JSON='+__import__('json').dumps(dict(recbole='1.2.1',platform='NON_NATIVE_ORCHESTRATOR_FIXTURE',training_device='none')),flush=True)"
+        code, receipt, output, path = self.run_main(["--local-control", "--library"], [
+            patch.object(client, "LIBRARY_PROBE_CODE", probe),
+            patch.object(client, "installed_python", side_effect=AssertionError("NO_NATIVE_ENV_IN_FIXTURE"))])
+        self.assertEqual(code, 0)
+        self.assertEqual(receipt["status"], "PASS_NON_NATIVE")
+        self.assertEqual(receipt["component_profile"], "R01_LIBRARY_FOUR")
+        self.assertEqual(set(receipt["component_methods"]), {"NeuMF", "RecVAE", "DiffRec", "NGCF"})
+        self.assertEqual(receipt["completed_controls"], [dict(path=name, exit=0) for name in client.LIBRARY_CHECKS])
+        self.assertEqual(receipt["scientific_run"], "NOT_PERFORMED")
+        self.assertEqual(receipt["isolated_copy_cleanup"], "COMPLETE")
+        self.assertNotIn("ORCHESTRATOR_FIXTURE_STDOUT", output)
+        self.assertEqual(output.count("CONTROL LIBRARY_ORCHESTRATOR_FIXTURE:"), 2)
+        self.assertEqual((self.root / "MAG_Handoff/state/private.marker").read_bytes(), self.before)
+        with zipfile.ZipFile(path.with_suffix(".zip")) as archive:
+            self.assertEqual(json.loads(archive.read("result.json")), receipt)
+
     def test_native_uses_installed_env_for_probe_and_integration(self):
         executable = self.root / "MAG_REAL/env313_fixture/python.exe"
         commands = []

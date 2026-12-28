@@ -23,6 +23,9 @@ from validation_core import R01Validation
 from r01_event_store import EventRows, streaming_digest
 from r01_adapters import (METHODS as NATIVE_METHODS, all_source_files,
                           dependencies, validate_parameters as validate_native_parameters)
+from r01_library_contract import (DEPENDENCIES as LIBRARY_DEPENDENCIES,
+                                  request_binding as library_request_binding,
+                                  validate_parameters as validate_library_parameters)
 
 
 CORE_METHODS = frozenset(
@@ -228,7 +231,7 @@ class R01Block:
         need(self._id_types(self.events) == self._id_types(self.past), "R01_ID_TYPE")
         packages = ["numpy", "scipy"]
         if set(grids) & LIBRARY_METHODS:
-            packages += ["recbole", "torch", "pandas"]
+            packages += list(LIBRARY_DEPENDENCIES)
         for method in set(grids) & NATIVE_METHODS:
             packages.extend(dependencies(method))
         packages = sorted(set(packages))
@@ -239,6 +242,7 @@ class R01Block:
         source_names = set((
             "r01_block.py", "validation_core.py", "outcome_core.py", "executor_core.py",
             "ranking_core.py", "study_metrics.py", "library_catalog.py", "library_engine.py",
+            "r01_library_contract.py",
             "r01_native_adapters.py", "r01_event_store.py", "r01_sql_metrics.py",
         )) | set(all_source_files())
         sources = {
@@ -254,7 +258,7 @@ class R01Block:
             grids=[[m, [[c, p] for c, p in g.items()]] for m, g in self.grids.items()],
             validation_seeds=self.validation_seeds, final_seeds=self.final_seeds,
             analysis=self.analysis_settings, resources=self.resources,
-            sources=sources, packages=versions,
+            sources=sources, packages=versions, library_requests=self._library_requests(),
         )
         self.design_sha = digest(self.design)
         self.validation = R01Validation(
@@ -287,6 +291,7 @@ class R01Block:
                 and type(params["gpu"]) is bool,
                 "R01_PARAMETERS",
             )
+            validate_library_parameters(method, params["params"])
         _json_copy(params)
 
     def _rows(self, source, start, end, stop=None):
@@ -367,6 +372,14 @@ class R01Block:
         worker = self.validation
         return digest([worker.k, worker.cut, worker.signature, worker.max_bytes, worker.info])
 
+    def _library_requests(self):
+        return {
+            method: [[name, library_request_binding(method,
+                seed=self.validation_seeds[method], **params)]
+                for name, params in grid.items()]
+            for method, grid in self.grids.items() if method in LIBRARY_METHODS
+        }
+
     def _check_truth_memory(self):
         need(set(self._truth_memory) == set(self._truth_bindings), "R01_CHANGED_TRUTH_CACHE")
         for key, rows in self._truth_memory.items():
@@ -378,6 +391,8 @@ class R01Block:
         need(type(rid) is str and bool(rid), "R01_RUN")
         need(digest(self.design) == self.design_sha
              and self._settings_digest() == self._settings_sha, "R01_CHANGED_DESIGN")
+        need(self._library_requests() == self.design["library_requests"],
+             "R01_LIBRARY_RELEASE_CHANGED")
         need(all(actual is original for actual, original in zip(self._inputs(), self._input_refs))
              and self._disk_bindings() == self._input_bindings
              and self._validation_settings_digest() == self._validation_settings_sha,

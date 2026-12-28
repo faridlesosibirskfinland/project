@@ -1,0 +1,7 @@
+TASK=recbole121_primary_full START=2026-12-28T12:11:01+03:00 LOG=logs/recbole121_primary_full_20261228_121101_0UfO47.log
+PURPOSE: pinned primary-source retrieval only; no RecBole imports/training
+WHEEL_SHA256 9c9948202011f37eb0a7c6768129313f00d6403ad221ec940d5e2d5d5f33a407
+EXTRACTED_FILES 261
+DESTINATION /workspace/scratch/506e1841ab37/f04_recbole121_probe
+RECEIPT logs/recbole121_primary_full_20261228T091107Z_e677b40b.json
+END=2026-12-28T12:11:07+03:00 STATUS=PASS EXIT=0

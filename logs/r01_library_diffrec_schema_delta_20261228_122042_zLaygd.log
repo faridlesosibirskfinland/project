@@ -1,0 +1,9 @@
+TASK=r01_library_diffrec_schema_delta START=2026-12-28T12:20:42+03:00 LOG=logs/r01_library_diffrec_schema_delta_20261228_122042_zLaygd.log
+PURPOSE: four R01 RecBole routes, cold catalog, explicit config and exact recovery; tiny controls only
+test_native_invalid_diffrec_settings_refused_without_substitution (__main__.LibraryContract.test_native_invalid_diffrec_settings_refused_without_substitution) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
+END=2026-12-28T12:20:48+03:00 STATUS=PASS EXIT=0

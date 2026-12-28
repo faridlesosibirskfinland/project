@@ -33,10 +33,20 @@ from check_q10_windows import (Blocked, Tee, copy_release, file_sha, git,
 # research duration, throughput estimate, training limit, or dataset slice.
 CONTROL_TIMEOUT_SECONDS = 900
 CHECK_PATH = "scripts/check_r01_catalog_integration.py"
+LIBRARY_CHECKS = ("scripts/check_r01_library_contract.py",
+                  "scripts/check_r01_library_integration.py")
 PROBE_CODE = """import json,platform,numpy,scipy,torch
 print('R01_RUNTIME_JSON='+json.dumps(dict(python=platform.python_version(),
 numpy=numpy.__version__,scipy=scipy.__version__,torch=torch.__version__,
 platform=platform.system(),training_device='cpu')),flush=True)
+"""
+LIBRARY_PROBE_CODE = """import json,platform,numpy,scipy,torch,pandas
+from importlib.metadata import version
+print('R01_RUNTIME_JSON='+json.dumps(dict(python=platform.python_version(),
+numpy=numpy.__version__,scipy=scipy.__version__,torch=torch.__version__,
+pandas=pandas.__version__,recbole=version('recbole'),
+platform=platform.system(),training_device='cpu',
+library_profile='R01 four routes; quick_start/hyper_tuning/Ray not included')),flush=True)
 """
 WINDOWS_BOOTSTRAP = """import sys,subprocess
 if sys.stdin.readline() != 'MAG_R01_RUN\\n':
@@ -233,6 +243,8 @@ def run_command(command, temporary, *, environment, timeout, on_line=None):
 def _arguments(argv):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--local-control", action="store_true")
+    parser.add_argument("--library", action="store_true",
+                        help="Only the four newly integrated library routes; no earlier native groups")
     parser.add_argument("--dependency-path", action="append", default=[])
     return parser.parse_args(argv)
 
@@ -289,10 +301,21 @@ def main(root=ROOT, argv=None):
             print("PURPOSE: copied tiny production-adapter/catalogue/disk controls; no pilot or scientific run")
             try:
                 args = _arguments(argv)
+                entry_name = "CHECK_R01_LIBRARY.cmd" if args.library else "CHECK_R01.cmd"
+                checks = ([(name, ["-v"]) for name in LIBRARY_CHECKS] if args.library
+                          else [(CHECK_PATH, ["--include-neural", "-v"])])
+                receipt["component_profile"] = "R01_LIBRARY_FOUR" if args.library else "R01_NATIVE_THIRTEEN"
+                if args.library:
+                    receipt["component_methods"] = ["NeuMF", "RecVAE", "DiffRec", "NGCF"]
+                    receipt["purpose"] = "R01 isolated four-library-route acceptance"
+                    receipt["library_dependency_scope"] = "R01 routes only; full RecBole Requires-Dist is not claimed"
+                    receipt["limitations"].remove("no optimizer checkpoint acceptance")
+                    receipt["limitations"].append("no mid-epoch or full-study optimizer checkpoint acceptance")
+                print("COMPONENT_PROFILE", receipt["component_profile"])
                 receipt["mode"] = "NON_NATIVE_LOCAL_CONTROL" if args.local_control else "NATIVE_WINDOWS"
                 print("MODE", receipt["mode"])
                 if not args.local_control and not is_windows():
-                    raise Blocked("Run CHECK_R01.cmd on the student's Windows machine; native acceptance is not available on this OS.")
+                    raise Blocked("Run " + entry_name + " on the student's Windows machine; native acceptance is not available on this OS.")
                 if args.dependency_path and not args.local_control:
                     raise Blocked("Dependency overrides are allowed only with --local-control (NON_NATIVE).")
                 dependencies = [str(Path(value).resolve(strict=True)) for value in args.dependency_path]
@@ -305,7 +328,8 @@ def main(root=ROOT, argv=None):
                 with tempfile.TemporaryDirectory(prefix="mag-r01-control-") as temporary_name:
                     temporary = Path(temporary_name)
                     original = copy_release(root, temporary)
-                    require(CHECK_PATH in original, "R01 integration checker is absent from the verified release manifest")
+                    require(all(name in original for name, _ in checks),
+                            "Selected R01 checker is absent from the verified release manifest")
                     receipt["manifest_sha256"] = original["SHA256SUMS"]
                     receipt["checked_source_files"] = len(original) - 1
                     if args.local_control:
@@ -315,7 +339,7 @@ def main(root=ROOT, argv=None):
                         try:
                             executable, signature = installed_python(root, temporary)
                         except Blocked as error:
-                            raise Blocked(str(error).replace("CHECK_Q10.cmd", "CHECK_R01.cmd")) from error
+                            raise Blocked(str(error).replace("CHECK_Q10.cmd", entry_name)) from error
                         receipt["runtime_signature"] = signature
                         receipt["installed_environment"] = executable.parent.name
                     print("RUNTIME_SIGNATURE", receipt["runtime_signature"])
@@ -330,16 +354,22 @@ def main(root=ROOT, argv=None):
                         if line.startswith("R01_RUNTIME_JSON="):
                             require("runtime" not in receipt, "Duplicate runtime probe receipt")
                             receipt["runtime"] = json.loads(line.split("=", 1)[1])
-                    probe = "import sys;sys.path[:0]=" + repr(dependencies) + ";\n" + PROBE_CODE
+                    probe = "import sys;sys.path[:0]=" + repr(dependencies) + ";\n" + (
+                        LIBRARY_PROBE_CODE if args.library else PROBE_CODE)
                     print("COMMAND_ROLE RUNTIME_VERSION_PROBE; installed environment only in native mode")
                     run_command(prefix + ["-c", probe], temporary, environment=environment,
                                 timeout=CONTROL_TIMEOUT_SECONDS, on_line=runtime_line)
                     require("runtime" in receipt, "Runtime probe produced no version receipt")
-                    command = prefix + [str(temporary / CHECK_PATH), "--include-neural", "-v"]
-                    for dependency in dependencies:
-                        command.extend(["--dependency-path", dependency])
-                    print("COMMAND_ROLE", CHECK_PATH, "--include-neural -v")
-                    run_command(command, temporary, environment=environment, timeout=CONTROL_TIMEOUT_SECONDS)
+                    if args.library:
+                        require(receipt["runtime"].get("recbole") == "1.2.1", "Wrong RecBole version")
+                    receipt["completed_controls"] = []
+                    for check_path, flags in checks:
+                        command = prefix + [str(temporary / check_path), *flags]
+                        for dependency in dependencies:
+                            command.extend(["--dependency-path", dependency])
+                        print("COMMAND_ROLE", check_path, " ".join(flags))
+                        run_command(command, temporary, environment=environment, timeout=CONTROL_TIMEOUT_SECONDS)
+                        receipt["completed_controls"].append(dict(path=check_path, exit=0))
                     receipt["child_exit"] = 0
                 receipt["isolated_copy_cleanup"] = "COMPLETE"
                 code = 0

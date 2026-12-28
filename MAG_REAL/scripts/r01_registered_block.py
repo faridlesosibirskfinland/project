@@ -21,6 +21,7 @@ from thesis import digest, encode
 from r01_block import (R01Block, ANALYSIS_PARAMS, RESOURCE_PARAMS, SUPPORTED_METHODS,
                        LIBRARY_METHODS, NATIVE_METHODS)
 from r01_adapters import dependencies
+from r01_library_contract import DEPENDENCIES as LIBRARY_DEPENDENCIES
 from r01_event_store import EventRows
 from full_study_executor import (R01_SPEC_FIELDS, sha256_string, registered_event_rows,
     validate_registered_event_pin, registered_event_path, registered_event_identity,
@@ -88,7 +89,7 @@ def package_versions(grids):
     """Preserve the previous eager dependency preflight without model imports."""
     packages = {"numpy", "scipy"}
     if set(grids) & LIBRARY_METHODS:
-        packages.update(("recbole", "torch", "pandas"))
+        packages.update(LIBRARY_DEPENDENCIES)
     for method in set(grids) & NATIVE_METHODS:
         packages.update(dependencies(method))
     try:

@@ -1,0 +1,5 @@
+TASK=r01_library_manifest START=2026-12-28T12:28:56+03:00 LOG=logs/r01_library_manifest_20261228_122856_2wliDD.log
+original.json 79
+extension.json 131
+SHA256SUMS 604
+END=2026-12-28T12:28:56+03:00 STATUS=PASS EXIT=0

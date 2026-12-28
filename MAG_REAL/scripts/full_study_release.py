@@ -132,6 +132,7 @@ def _load(root, state, plan, full_inputs):
                      "MAG_REAL/scripts/r01_event_store.py", "MAG_REAL/scripts/r01_sql_metrics.py",
                      "MAG_REAL/scripts/r01_registered_block.py",
                      "MAG_REAL/scripts/library_catalog.py", "MAG_REAL/scripts/library_engine.py",
+                     "MAG_REAL/scripts/r01_library_contract.py", "MAG_REAL/scripts/heldout.py",
                      "MAG_REAL/scripts/full_core.py", "MAG_REAL/scripts/preflight_core.py",
                      "MAG_REAL/scripts/boot.py"}
     require(type(pins) is dict and required_code <= set(pins), "RELEASE_CODE_PINS_INCOMPLETE")

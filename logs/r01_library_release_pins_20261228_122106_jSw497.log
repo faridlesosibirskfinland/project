@@ -1,0 +1,32 @@
+TASK=r01_library_release_pins START=2026-12-28T12:21:06+03:00 LOG=logs/r01_library_release_pins_20261228_122106_jSw497.log
+PURPOSE: synthetic reviewed-release loader controls; no scientific data/model execution
+LIMIT: test-only registries/evidence do not establish OS isolation or method qualification
+START_UTC: 2026-12-28T09:21:07.361796+00:00
+LOG: logs/full_study_release_controls_20261228T092107Z_9f9d7675.log
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/case.py", line 403, in __init__
+    testMethod = getattr(self, methodName)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'FullReleaseChecks' object has no attribute 'FullReleaseChecks.test_all_transitive_scientific_dependencies_are_mandatory'. Did you mean: 'test_all_transitive_scientific_dependencies_are_mandatory'?
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/506e1841ab37/project/scripts/check_full_study_release.py", line 287, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/scratch/506e1841ab37/project/scripts/check_full_study_release.py", line 278, in main
+    suite = (unittest.TestSuite(FullReleaseChecks(name) for name in sys.argv[1:]) if len(sys.argv) > 1
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/suite.py", line 24, in __init__
+    self.addTests(tests)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/suite.py", line 57, in addTests
+    for test in tests:
+                ^^^^^
+  File "/workspace/scratch/506e1841ab37/project/scripts/check_full_study_release.py", line 278, in <genexpr>
+    suite = (unittest.TestSuite(FullReleaseChecks(name) for name in sys.argv[1:]) if len(sys.argv) > 1
+                                ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/case.py", line 408, in __init__
+    raise ValueError("no such test method in %s: %s" %
+ValueError: no such test method in <class '__main__.FullReleaseChecks'>: FullReleaseChecks.test_all_transitive_scientific_dependencies_are_mandatory
+END=2026-12-28T12:21:07+03:00 STATUS=FAILED EXIT=1

@@ -1,0 +1,5 @@
+TASK=recbole121_parameter_prereview START=2026-12-28T12:16:14+03:00 LOG=logs/recbole121_parameter_prereview_20261228_121614_IcgW2J.log
+PASS four native model parameter-read maps; conditionals retained
+PASS exact official wheel uses np.long=np.int_; leakyrelu activation spelling
+RECEIPT logs/recbole121_parameter_prereview_20261228T091615Z_0b80944c.json
+END=2026-12-28T12:16:15+03:00 STATUS=PASS EXIT=0

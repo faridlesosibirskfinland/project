@@ -1,0 +1,77 @@
+{
+  "purpose": "Four R01 library routes, component implementation and finite controls",
+  "created_utc": "2026-12-28T09:19:51.040020+00:00",
+  "status": "PASS_COMPONENT_CONTROLS",
+  "platform": "Linux",
+  "python": "3.12.16",
+  "runtime": {
+    "recbole": "1.2.1",
+    "torch": "2.8.0+cpu",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "pandas": "2.2.3",
+    "PyYAML": "6.0.3",
+    "scikit-learn": "1.8.0",
+    "tensorboard": "2.20.0",
+    "tqdm": "4.67.1",
+    "colorlog": "4.7.2",
+    "colorama": "0.4.4",
+    "texttable": "1.7.0"
+  },
+  "sources": {
+    "MAG_REAL/scripts/library_engine.py": "b236de80632559a2aa6d2de8132c6243cbd8b04890a8077e6eb0281da5213c98",
+    "MAG_REAL/scripts/library_catalog.py": "7bf1da220efa85e30d47b53b39433a71994a669278e4dc3e706cf16faac4981c",
+    "MAG_REAL/scripts/r01_library_contract.py": "61834592569feaa3750f901f9b780e6f2d6867b71e7c74b03799b091f0af0427",
+    "scripts/check_r01_library_contract.py": "07dbc72d71dd00a759dbec5a7ce1498d1b8f86055f64798486ea73f6ab732c63"
+  },
+  "models": [
+    "NeuMF",
+    "RecVAE",
+    "DiffRec",
+    "NGCF"
+  ],
+  "distinct_control_groups": 6,
+  "evidence_logs": [
+    "logs/r01_library_contract_control_20261228_121646_B2NYl3.log",
+    "logs/r01_library_dynamic_delta_20261228_121811_t7Fa5c.log"
+  ],
+  "scope": [
+    "real tiny fits and parameter updates for four models",
+    "full historical item ID catalog including zero-positive columns",
+    "cold scores exactly equal corresponding native model outputs",
+    "train files unchanged; no synthetic interaction records",
+    "CLI overrides disabled; explicit scientific parameters and resolved Config binding",
+    "source/config/trainer/data/sampler/loss pins before completed-cache reuse",
+    "native NGCF normalized graph matched independent dense oracle",
+    "epoch checkpoint replays parameters, optimizers and loader for all four models",
+    "native stochastic DiffRec scoring replays skipped canonical rows without refit",
+    "dynamic negative sampling checkpoint replay for NeuMF and NGCF",
+    "empty popularity support rejected before rejection sampling loop",
+    "NumPy compatibility aliases restored on successful close and constructor failure"
+  ],
+  "protocol": {
+    "schema": 1,
+    "catalog": "all supplied item IDs; native model scores",
+    "train": "binary positive interactions only; no synthetic interactions",
+    "user_rows": "positive-trained users only; RecBole retains its native padding ID",
+    "source": "RecBole 1.2.1 entire Python/YAML tree",
+    "command_line": "disabled for the isolated R01 Config",
+    "scipy_ngcf": "same binary symmetric A; D=(degree+1e-7)^-0.5; D*A*D",
+    "numpy_compat": "temporary NumPy scalar aliases, restored when Worker closes",
+    "stochastic_scores": "canonical user order from final-training RNG; skipped rows replayed",
+    "model_defaults": "non-overridden library constants pinned by source tree and effective Config",
+    "evaluation": "not called by this worker; external registered R01 evaluator"
+  },
+  "scientific_parameters": "NOT_REGISTERED",
+  "scientific_run": "NOT_PERFORMED",
+  "method_qualification": "UNCHANGED",
+  "corrected_library_native_windows": "PENDING",
+  "full_package_dependency_claim": "NOT_GRANTED: route-only, Ray quick_start not used",
+  "limitations": [
+    "tiny fixtures; no full-data performance or RAM claim",
+    "epoch boundary recovery; no mid-epoch optimizer checkpoint",
+    "no OS-level final-label isolation",
+    "no scientific admission or owner acceptance",
+    "external pretraining and timestamp-weighted T-DiffRec are explicitly refused"
+  ]
+}

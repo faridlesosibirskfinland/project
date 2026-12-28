@@ -1,0 +1,6 @@
+TASK=r01_library_integration START=2026-12-28T12:19:07+03:00 LOG=logs/r01_library_integration_20261228_121907_ETqOET.log
+Traceback (most recent call last):
+  File "/workspace/scratch/506e1841ab37/project/scripts/check_r01_library_integration.py", line 26, in <module>
+    import torch
+ModuleNotFoundError: No module named 'torch'
+END=2026-12-28T12:19:08+03:00 STATUS=FAILED EXIT=1

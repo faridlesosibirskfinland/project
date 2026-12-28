@@ -1,0 +1,20 @@
+TASK=r01_library_integration_runtime START=2026-12-28T12:19:19+03:00 LOG=logs/r01_library_integration_runtime_20261228_121919_wilmmZ.log
+Traceback (most recent call last):
+  File "/workspace/scratch/506e1841ab37/project/scripts/check_r01_library_integration.py", line 28, in <module>
+    import library_engine
+  File "/workspace/scratch/506e1841ab37/project/MAG_REAL/scripts/library_engine.py", line 7, in <module>
+    from recbole.config import Config
+  File "/workspace/scratch/506e1841ab37/f04_recbole121_probe/recbole/config/__init__.py", line 1, in <module>
+    from recbole.config.configurator import Config
+  File "/workspace/scratch/506e1841ab37/f04_recbole121_probe/recbole/config/configurator.py", line 22, in <module>
+    from recbole.evaluator import metric_types, smaller_metrics
+  File "/workspace/scratch/506e1841ab37/f04_recbole121_probe/recbole/evaluator/__init__.py", line 1, in <module>
+    from recbole.evaluator.base_metric import *
+  File "/workspace/scratch/506e1841ab37/f04_recbole121_probe/recbole/evaluator/base_metric.py", line 16, in <module>
+    from recbole.utils import EvaluatorType
+  File "/workspace/scratch/506e1841ab37/f04_recbole121_probe/recbole/utils/__init__.py", line 1, in <module>
+    from recbole.utils.logger import init_logger, set_color
+  File "/workspace/scratch/506e1841ab37/f04_recbole121_probe/recbole/utils/logger.py", line 23, in <module>
+    import colorlog
+ModuleNotFoundError: No module named 'colorlog'
+END=2026-12-28T12:19:22+03:00 STATUS=FAILED EXIT=1

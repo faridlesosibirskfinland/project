@@ -1,0 +1,67 @@
+{
+  "limitations": "Static observations and scalar support counterexample only. No fixed-code acceptance or native execution.",
+  "no_model_execution": true,
+  "no_recbole_import": true,
+  "numpy": "2.2.6",
+  "observations": {
+    "ae_train_users_include_padding_and_feature_only": true,
+    "cli_overrides_config_dict": true,
+    "diffrec_forward_noise_when_sampling_steps_positive": true,
+    "diffrec_reverse_noise_when_sampling_noise_true": true,
+    "dynamic_sampler_requires_loader_model_binding": true,
+    "ngcf_uses_missing_dok_update": true,
+    "numpy_removed_aliases": [
+      "float_",
+      "complex_",
+      "unicode_"
+    ],
+    "popularity_empty_negative_support_counterexample": {
+      "catalog": [
+        0,
+        1,
+        2
+      ],
+      "past": {
+        "0": [
+          0,
+          1
+        ],
+        "1": [
+          0
+        ]
+      },
+      "warm_support": [
+        0,
+        1
+      ]
+    },
+    "recvae_two_optimizers_and_encoder_old_state": true
+  },
+  "official_wheel_sha256": "9c9948202011f37eb0a7c6768129313f00d6403ad221ec940d5e2d5d5f33a407",
+  "python": "3.12.16",
+  "scipy": "1.15.3",
+  "source_package": "/workspace/scratch/506e1841ab37/f04_recbole121_probe/recbole",
+  "sources": {
+    "config/configurator.py": "fa9bc256b8bed0c364ab5a9939465f905695d194cdf1c195beb195b47f392618",
+    "data/dataloader/abstract_dataloader.py": "4d91db0e3555b47afa2ddba4938fa1f9203d14e58b04937259447203376a1a70",
+    "data/dataloader/general_dataloader.py": "961853fb35415f54d5f5f015773260dab7225ee6339454de89c9b52d2ec82321",
+    "data/dataloader/user_dataloader.py": "8b87def9d8c33b12e667e25926dca8c297a0f726bc568444254200fbaf0f7e8d",
+    "data/dataset/dataset.py": "0e8c17f6e33d3a8dc775121d7523af18264f385357f5c3fd571e70f0b560a6dd",
+    "data/interaction.py": "4a72fbdb14b7be157336ee0c93f1b9596feb2f4065736cde2b15cf10e35ef801",
+    "data/utils.py": "df3d4c9bd47be8490303df5e228cdfa4ccc3a08dac6efd6804a017fd677ba7de",
+    "model/abstract_recommender.py": "f7d0b66b4b2952a321aafd67f713da4ea81bbaa4c148eccbc824784ad30999d2",
+    "model/general_recommender/diffrec.py": "effcf2e8cb54d96734be7ab021d04bb467c69ac44827e4407bd2dd89000c5ffa",
+    "model/general_recommender/neumf.py": "f247040256ec9824cf4df052f1dc2c002fb9e918dc5fae8d4b4b0292cd1eb7a4",
+    "model/general_recommender/ngcf.py": "c121385d4d6cf46cd8115e23a3276daea129c18f15427bc451e7e6cee723a13d",
+    "model/general_recommender/recvae.py": "270a7ff2ef63a8d90b3c2e441d2ddb0c8fb065907e4a90342981fb80b93615f0",
+    "model/layers.py": "4d1e03f7a78f4e9df7ff35cc09a64797bb75645048e9e6380cb21944e7f02f39",
+    "properties/model/DiffRec.yaml": "c4c70c548004c9eec17944128426b505bfbac1a884ede70c8ebcce2490f6ca08",
+    "properties/model/NGCF.yaml": "eebd89ff481c9a18d1035d15ba909686de3b53b509e352c549991ef65cc5cfba",
+    "properties/model/NeuMF.yaml": "0a05b9964d96ee008c05a3c974286b671c915a67a27d279c13335a1277252ec0",
+    "properties/model/RecVAE.yaml": "2e216f3b86e2b96fd3bffd16592d4959713cc00667862978f86a9765f520f5a1",
+    "properties/overall.yaml": "d82f7ace4ee4a2548d801b268f339d6e355ff63fa3fe9fb6fd25f41b380e87bc",
+    "sampler/sampler.py": "8b165ae70393e8cc75aa81de7b2863b96822828206ebd7b468fdb1a741f197a0",
+    "trainer/trainer.py": "8bdd0aec6a7cccd2c3237e114cd47ae3e557db8d695ff735dc2e2fbf4fe9a7bd"
+  },
+  "status": "SOURCE_REQUIREMENTS_REVIEW_ONLY"
+}

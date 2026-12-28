@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "created_utc": "2026-12-28T09:23:24.333752+00:00",
+  "artifact_audit": {
+    "path": "logs/recbole_windows_route_20261228T092304Z_87427481.json",
+    "sha256": "6d71460c3f393e6153aade338c77de0a0100fe1bb957c8a2a6123eb5a2daa5b5"
+  },
+  "local_controls_read_without_rerun": [
+    {
+      "path": "logs/r01_library_contract_control_20261228_121646_B2NYl3.log",
+      "sha256": "8f17d06fa89243a04183f2464c61a5c8705730746fe6a8f64f966b0fb1a12ee7",
+      "ran_groups": 5,
+      "test_names": [
+        "test_diffrec_native_stochastic_scoring_resume_and_repeat",
+        "test_empty_popularity_support_rejected_before_sampling",
+        "test_epoch_checkpoint_replays_model_optimizers_and_loader",
+        "test_full_catalog_actual_native_scores_and_effective_configuration",
+        "test_strict_schemas_and_registered_request_binding"
+      ],
+      "scope": "Previously completed Linux Python 3.12 controls; read only by this audit"
+    },
+    {
+      "path": "logs/r01_library_dynamic_delta_20261228_121811_t7Fa5c.log",
+      "sha256": "7f7c4d15dca06cef79f02035d06da5a95767579cd883f56153e39e32e234ff77",
+      "ran_groups": 2,
+      "test_names": [
+        "test_dynamic_negative_sampling_binds_model_and_replays_checkpoint",
+        "test_empty_popularity_support_rejected_before_sampling"
+      ],
+      "scope": "Previously completed Linux Python 3.12 controls; read only by this audit"
+    }
+  ],
+  "models_exercised_by_existing_controls": [
+    "NeuMF",
+    "RecVAE",
+    "DiffRec",
+    "NGCF"
+  ],
+  "features_exercised": [
+    "Config",
+    "create_dataset",
+    "create_samplers",
+    "get_dataloader",
+    "Trainer/RecVAETrainer",
+    "epoch training",
+    "native model predict/full_sort_predict",
+    "cold full catalog",
+    "model/optimizer/RNG/loader checkpoint recovery",
+    "NeuMF/NGCF dynamic negative sampling"
+  ],
+  "versions_reported_by_component_agent_and_matched_to_official_wheel_metadata": {
+    "absl-py": "2.3.1",
+    "colorama": "0.4.4",
+    "colorlog": "4.7.2",
+    "grpcio": "1.76.0",
+    "joblib": "1.5.3",
+    "markdown": "3.9",
+    "packaging": "26.4",
+    "pandas": "2.2.3",
+    "pillow": "13.0.0",
+    "protobuf": "6.33.0",
+    "python-dateutil": "4.0.0",
+    "pytz": "2026.6",
+    "pyyaml": "6.0.3",
+    "recbole": "1.2.1",
+    "scikit-learn": "1.8.0",
+    "tensorboard": "2.20.0",
+    "tensorboard-data-server": "0.7.2",
+    "texttable": "1.7.0",
+    "threadpoolctl": "3.6.0",
+    "tqdm": "4.67.1",
+    "tzdata": "2026.6",
+    "werkzeug": "3.1.3"
+  },
+  "blocked_universal_install": "RecBole 1.2.1 requires Ray >=1.13.0,<=2.6.3; no CPython3.13 Windows wheel in that range",
+  "route_profile": "Explicit limited four-model profile; not a universal RecBole installation",
+  "native_windows_four_model_acceptance": "PENDING",
+  "scientific_qualification": "UNCHANGED",
+  "auditor_executed_imports_or_training": false,
+  "auditor_changed_existing_production_files": false,
+  "auditor_created_only_project_logs_and_external_download_workspace": true
+}

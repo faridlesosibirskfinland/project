@@ -1,0 +1,10 @@
+TASK=r01_library_windows_profile START=2026-12-28T12:23:22+03:00 LOG=logs/r01_library_windows_profile_20261228_122322_z1wjct.log
+NON_NATIVE_ORCHESTRATOR_CONTROLS; no Windows/ML acceptance claimed
+test_library_profile_runs_only_new_routes_and_records_separate_scope (__main__.WindowsCheckControls.test_library_profile_runs_only_new_routes_and_records_separate_scope) ... ok
+test_real_local_copy_child_log_receipt_and_private_state (__main__.WindowsCheckControls.test_real_local_copy_child_log_receipt_and_private_state) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.313s
+
+OK
+END=2026-12-28T12:23:23+03:00 STATUS=PASS EXIT=0

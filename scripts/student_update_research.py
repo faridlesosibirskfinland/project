@@ -39,16 +39,16 @@ PINS = {
     'checked/inputs.json': '41a09fa5a83f3debf197d8bdeb55da3c73e67a8ed987d113a0885f010af3dbd2',
     'START_MAG.cmd': '99eeeb6030b9301daf2c57c0c19640782d97ba638047895a4d88fbfd662e995c',
     'MAG_REAL/scripts/full_study_executor.py': 'a92c12db74e7befe977160d3797dd2d0a409bd178ae9f91ef246349f54229789',
-    'MAG_REAL/scripts/full_study_release.py': '6da864575b03134d45221f1fa8aa612d583c781e91a46b39f0cd520f2e42c2ce',
+    'MAG_REAL/scripts/full_study_release.py': 'c5d7e21662f8867b346dcde876d06cbc4b8d3ff250c0bcea34f1c0558a360fa2',
     'MAG_REAL/scripts/full_study_approval.py': 'a76884e36a04f9ca0faaa2c589a5a3a84ef7e339313562aa819c9bf689a38a1b',
-    'MAG_REAL/scripts/executor_core.py': '2865e49affb3a5e29678898ab0fcf0dbc94e8b34728ba1cec82fe84ec8faf86f',
+    'MAG_REAL/scripts/executor_core.py': '1f89c0cea253f02e21dacd2ad3c351e7d3fdc7c73a78b30ce065b6909d8ff3cc',
     'MAG_REAL/scripts/r01_native_adapters.py': 'dc33a19eab6bc6e640292ecb610eec47bb77ef1b9534618f4af046fa4c312b23',
-    'MAG_REAL/scripts/r01_block.py': '511a64d18041c25b1cdfd6302f4429757b0408f0c2fc4f7c8ff4b0983e78ade5',
+    'MAG_REAL/scripts/r01_block.py': 'bf6de957c0d57dffc658a4f7b787cfe7ee96747e2a6bd4f0aa6e9f57bb8c82bf',
     'MAG_REAL/scripts/thesis.py': '4c50cc5c46243e56a2d08f90934366a6328111897f29a5b0d475c06c384982ed',
     'MAG_REAL/scripts/webapp.py': 'b2bc9b2ed27b59f84f02ad6726017507bca36fae89130646d8a0860a9416fb56',
     'MAG_REAL/web/thesis.html': '32a75adb422c6d081ecb99146a1c7bd8da0d860f75377abcad5e158c9bede19e',
     'MAG_REAL/web/thesis.js': '2880793371a95f8c29f96f140510df8e108a8c23c0f2e4cad321b4ae13279486',
-    'MAG_REAL/scripts/extension.json': '0970b953b0f3aebe52eafa55db063cdad76e566503c4a3c37656f1e873196a76',
+    'MAG_REAL/scripts/extension.json': 'c203829b668c8afae26a765c18464a1e0a51ad08868d669ae8dd2c6aef19c296',
     'MAG_REAL/science/stage.json': 'fab0ebafcb86b3708640f3d6f68aa7fd2d8bfe53e06551aaa7d8c1330571d85a',
 }
 COMPLETED = {
@@ -326,7 +326,7 @@ def update_and_open(root, emit, receipt):
     launch_mag(root)
     receipt["start_mag_launch_requested"] = True
     emit("START_MAG_LAUNCH_REQUESTED: open Research and read the full-study status; no pilot or training was started")
-    emit("NEXT_ACTION: open Research and follow its Next action; use Download state ZIP when an audit is requested")
+    emit("NEXT_ACTION: after the site opens, run CHECK_R01_LIBRARY.cmd and send the ZIP printed as SEND_ARCHIVE")
 
 
 def main():

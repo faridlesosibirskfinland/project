@@ -1,0 +1,6 @@
+TASK=recbole121_contract_prereview START=2026-12-28T12:14:06+03:00 LOG=logs/recbole121_contract_prereview_20261228_121406_zRzimA.log
+PASS static NGCF/SciPy incompatibility and NumPy2 removed-alias observations
+PASS static CLI precedence, full user loader domain and popularity-support counterexample
+PASS static DiffRec stochastic scoring and RecVAE optimizer/prior contracts
+RECEIPT logs/recbole121_contract_prereview_20261228T091408Z_07d5d9ed.json
+END=2026-12-28T12:14:08+03:00 STATUS=PASS EXIT=0

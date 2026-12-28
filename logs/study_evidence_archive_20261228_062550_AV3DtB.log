@@ -1,0 +1,6 @@
+TASK=study_evidence_archive START=2026-12-28T06:25:50+03:00 LOG=logs/study_evidence_archive_20261228_062550_AV3DtB.log
+ARCHIVE: logs/study_session_evidence_20261228T032550Z_fea292ae.zip
+FILES: 165
+SHA256: 50fe409851358e2fe57b991eda64c2a0d7534d53873a4ee15d4055e678e08e32
+SOURCE_LOGS: preserved; no raw data or nested directories archived
+END=2026-12-28T06:25:50+03:00 STATUS=PASS EXIT=0

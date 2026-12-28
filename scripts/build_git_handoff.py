@@ -28,9 +28,10 @@ DEFAULT_BASE = "0a373054308b1dda025dac0d2f8bbe406ca27180"
 UPDATER = r'''#!/usr/bin/env python3
 """Owner-run update for faridlesosibirskfinland/project.
 
-Extract UPDATE_MAG_Q10.py and UPDATE_MAG_Q10.cmd into the existing repository
-root. Keep the downloaded ZIP outside the repository. Run UPDATE_MAG_Q10.cmd
-or: runtime/python.exe -I -X utf8 -B -u UPDATE_MAG_Q10.py
+Owner on Ubuntu: extract UPDATE_MAG_Q10.py into the existing repository root.
+Keep the downloaded ZIP outside the repository. Run: python3 UPDATE_MAG_Q10.py
+UPDATE_MAG_Q10.cmd is an optional launcher for a Windows owner. The student
+receives committed project changes through git pull --ff-only.
 
 --dry-run performs local validation only. It writes one diagnostic log but does
 not fetch, merge, or push. No mode resets, stashes, force-pushes, or creates a
@@ -291,7 +292,7 @@ def update(git, dry_run=False):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="Publish the prepared MAG Q10 update")
+    parser = argparse.ArgumentParser(description="Publish the prepared MAG project update")
     parser.add_argument("--dry-run", action="store_true",
                         help="local checks only; write a log; no fetch/merge/push")
     args = parser.parse_args(argv)
@@ -313,7 +314,7 @@ def main(argv=None):
             safe = redact(text, root)
             print(safe, flush=True)
             log.write(safe + "\n")
-        emit("PURPOSE: Owner publication of the prepared Q10 update to GitHub")
+        emit("PURPOSE: Owner publication of the prepared MAG project update to GitHub")
         emit("START_UTC: " + now())
         emit("LOG: logs/" + label)
         try:
@@ -383,9 +384,11 @@ def render_updater(base, target, bundle):
     return result.encode("utf-8")
 
 
-def build(base, output_directory):
+def build(base, output_directory, label="Q10"):
     if not re.fullmatch(r"[0-9a-f]{40}", base):
         raise ValueError("The base must be a full lowercase Git SHA-1 commit ID")
+    if not re.fullmatch(r"[A-Z0-9]{2,20}", label):
+        raise ValueError("The archive label must contain 2 to 20 uppercase letters or digits")
     if Path(git(["rev-parse", "--show-toplevel"])).resolve() != ROOT:
         raise RuntimeError("Run the builder in its Git repository")
     if git(["status", "--porcelain=v1", "--untracked-files=all"]):
@@ -399,7 +402,7 @@ def build(base, output_directory):
         raise ValueError("The output directory must be within logs/")
     destination.mkdir(parents=True, exist_ok=True)
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ_") + uuid.uuid4().hex[:8]
-    archive = destination / ("MAG_Q10_UPDATE_" + stamp + ".zip")
+    archive = destination / ("MAG_" + label + "_UPDATE_" + stamp + ".zip")
     with tempfile.TemporaryDirectory(prefix="q10_bundle_", dir=destination) as folder:
         bundle_path = Path(folder) / "update.bundle"
         relative = bundle_path.relative_to(ROOT).as_posix()
@@ -423,7 +426,7 @@ def build(base, output_directory):
     print("BUNDLE_SHA256:", hashlib.sha256(bundle).hexdigest())
     print("ARCHIVE:", archive.relative_to(ROOT).as_posix())
     print("ARCHIVE_SHA256:", hashlib.sha256(archive.read_bytes()).hexdigest())
-    print("NEXT: Owner extracts both files into the existing clone root and runs UPDATE_MAG_Q10.cmd")
+    print("NEXT: Ubuntu owner extracts UPDATE_MAG_Q10.py into the existing clone root and runs python3 UPDATE_MAG_Q10.py")
     print("NETWORK_ACTIONS: none; repository refs and commits were not changed")
     return archive
 
@@ -432,9 +435,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base", default=DEFAULT_BASE)
     parser.add_argument("--output-directory", default="logs")
+    parser.add_argument("--label", default="Q10", help="Archive label; does not change the updater contract")
     args = parser.parse_args()
     try:
-        build(args.base, args.output_directory)
+        build(args.base, args.output_directory, args.label)
     except Exception as error:
         print("ERROR:", type(error).__name__ + ":", str(error), file=sys.stderr)
         return 1

@@ -1,0 +1,5 @@
+TASK=study_delivery_manifest_final START=2026-12-28T06:27:36+03:00 LOG=logs/study_delivery_manifest_final_20261228_062736_A39xtz.log
+original.json 79
+extension.json 114
+SHA256SUMS 542
+END=2026-12-28T06:27:36+03:00 STATUS=PASS EXIT=0

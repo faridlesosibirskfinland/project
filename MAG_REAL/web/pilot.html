@@ -82,16 +82,16 @@
 </style>
 
 <div class="phead">
-  <div><span class="peyebrow">Компьютер студента · реальные вычисления</span><h1 id="pHeading">Части расчёта</h1><p class="pintro">Выберите время одной части и число частей. Проверенные алгоритмы обучаются и строят ранжирование на имеющихся данных MovieLens. Остановленный план можно продолжить.</p></div>
+  <div><span class="peyebrow">Компьютер студента · подготовка научного эксперимента</span><h1 id="pHeading">Части расчёта</h1><p class="pintro">Сейчас измеряем скорость пяти методов на MovieLens, чтобы определить объём дальнейших вычислений. Счётчик заданий относится к этому плану. Готовность основной серии из 122 методов показана отдельно во вкладке «ВКР · наука».</p></div>
   <span id="pConnection" class="pconnection" role="status" aria-live="polite">Подключение к серверу</span>
 </div>
-<div class="pnotice"><div><b>Первая часть · измерение скорости</b><p>MostPopular, ItemKNN, iALS, EASE, BPR-MF · доступные в кэше MovieLens 1M (ML1) и MovieLens 20M (ML20). Измеряются обучение, ранжирование, время и память. Метрики качества на отложенных целях пока не рассчитываются.</p></div></div>
+<div class="pnotice"><div><b>Текущий этап · измерение скорости пяти методов</b><p>MostPopular, ItemKNN, iALS, EASE, BPR-MF · доступные в кэше MovieLens 1M (ML1) и MovieLens 20M (ML20). Модели обучаются и строят рекомендации. Измеряем время и память; оценка качества на отложенных целях относится к следующему научному этапу.</p></div></div>
 <div id="pError" class="perror" role="alert" hidden></div>
 
 <div class="pgrid">
   <article class="pcard" aria-labelledby="pSettingsTitle">
     <h2 id="pSettingsTitle">Настройки запуска</h2>
-    <p class="psub">Ограничение времени применяется к каждой части.</p>
+    <p class="psub">Время задаёт максимум для одной части. Она может закончиться раньше. «Продолжить» выполняет оставшиеся задания; готовые результаты сохраняются. После части скачайте ZIP для проверки.</p>
     <form id="pForm" novalidate>
       <fieldset id="pSettings" class="pfields" disabled>
         <label for="pHours">Часов на одну часть<input id="pHours" name="hours" type="number" min="1" max="12" step="any" value="1.5" required inputmode="decimal" aria-describedby="pHoursHelp pFirstLimit"><small id="pHoursHelp">От 1 до 12 часов</small></label>
@@ -113,7 +113,7 @@
     <div class="pstatushead"><div><h2 id="pStatusTitle" aria-live="polite">Получение состояния</h2><span id="pState" class="pbadge">Ожидание</span></div><button id="pRefresh" class="pbutton pquiet" type="button">Обновить статус</button></div>
     <div class="pprogresshead"><label for="pPartsMeter">Завершено частей</label><strong id="pPartsCount">0 / 1</strong></div>
     <progress id="pPartsMeter" value="0" max="1" aria-label="Завершённые части"></progress>
-    <div class="pprogresshead"><label for="pJobsMeter">Задания плана</label><strong id="pJobsCount">Ожидают запуска</strong></div>
+    <div class="pprogresshead"><label for="pJobsMeter">Задания калибровочного плана</label><strong id="pJobsCount">Ожидают запуска</strong></div>
     <progress id="pJobsMeter" value="0" max="1" aria-label="Выполненные задания плана"></progress>
     <dl class="ptimes"><div><dt>Время текущей части</dt><dd id="pElapsed">00:00:00</dd></div><div><dt>Осталось в текущей части</dt><dd id="pRemaining">—</dd></div></dl>
     <p id="pActive" class="pactive" aria-live="polite">Настройки и состояние появятся после подключения к локальному серверу.</p>

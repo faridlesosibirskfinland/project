@@ -1,0 +1,10 @@
+TASK=ease_release_gate START=2026-12-28T09:22:03+03:00 LOG=logs/ease_release_gate_20261228_092203_J7RUzz.log
+PASS: one EASE layout operation; worker, plan builder, data registry, parameters, old IO policy and science registry unchanged
+PASS: exact published queue/core to reviewed queue/core policy
+PASS: student helper 10 installed pins; 37 confirmed results; published base ancestor
+PASS: interface explanation only; all IDs and JavaScript behavior preserved
+PASS: all release and runtime manifest hashes; shipped files 555
+PASS: route and analysis evidence links resolve
+PASS: remote main still matches owner handoff base e210e3635c06828ebcb5e693ca56a4fba5307dc2
+RECEIPT: logs/ease_release_bindings_20261228T062210Z_f1008d97.json
+END=2026-12-28T09:22:10+03:00 STATUS=PASS EXIT=0

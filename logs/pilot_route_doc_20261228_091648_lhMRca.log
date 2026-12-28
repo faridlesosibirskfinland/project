@@ -1,0 +1,9 @@
+TASK=pilot_route_doc START=2026-12-28T09:16:48+03:00 LOG=logs/pilot_route_doc_20261228_091648_lhMRca.log
+PURPOSE: source-based Russian navigation and pilot route documentation
+DOCUMENT: project/PILOT_ROUTE_RU.md
+DOCUMENT_SHA256: 83bc6755d4209962c5c3837f6d97c1f4cdaa9d6b8ff9cd15854652a08ce5a6bc
+REFERENCES: 14 MISSING: 0
+SCIENTIFIC_METHODS: 122 ADMISSION: {'PENDING': 122}
+SCOPE: documentation only; no production changes; no model runs; no Git mutation
+STATUS: PASS
+END=2026-12-28T09:16:48+03:00 STATUS=PASS EXIT=0

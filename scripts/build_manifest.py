@@ -23,9 +23,10 @@ names={r[66:] for r in manifest.read_text(encoding='utf8').splitlines() if not r
 names.update("MAG_REAL/"+n for n in files)
 names.update(p.relative_to(root).as_posix() for p in (root/'scripts').iterdir() if p.suffix in ('.py','.sh'))
 names.update(['README.md','MAG_REAL/resume_compat.json','CHECK_Q10.cmd','PREPARE_STUDY.cmd',
-              'scripts/pilot_queue_compat.json'])
+              'scripts/pilot_queue_compat.json','scripts/pilot_code_compat.json'])
 names.update('project/'+name for name in ('FIRST_RUN.md','TODO.md','CURRENT_STATE.md',
                                         'PROJECT_CONTEXT.md','README_PROJECT_HISTORY.md',
-                                        'PILOT_WINDOWS_IO_FIX.md','SECOND_PILOT_REVIEW.md'))
+                                        'PILOT_WINDOWS_IO_FIX.md','SECOND_PILOT_REVIEW.md',
+                                        'THIRD_PILOT_REVIEW.md','PILOT_ROUTE_RU.md'))
 manifest.write_bytes(''.join(signature(root/n)+'  '+n+'\n' for n in sorted(names)).encode())
 print('SHA256SUMS',len(names))

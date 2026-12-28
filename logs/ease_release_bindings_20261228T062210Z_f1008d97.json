@@ -1,0 +1,15 @@
+{
+  "purpose": "Verify EASE release bindings before owner handoff",
+  "start_utc": "2026-12-28T06:22:03.926207+00:00",
+  "finish_utc": "2026-12-28T06:22:10.846695+00:00",
+  "status": "PASS",
+  "exit": 0,
+  "base": "e210e3635c06828ebcb5e693ca56a4fba5307dc2",
+  "ranking_core_sha256": "fb38d8fa00483d1017fd47ac5667db468c78feb07c5bf89ed0e9aae87a8f597e",
+  "queue_sha256": "416510a766d95ed6d02edd81e0907d68418556815a233ffb81a684645bd84ca5",
+  "compatibility_policy_sha256": "aef8d21d079af004722250aeff42ef45a202b902ce55fd6661ef7d901cfd7f3d",
+  "verified_manifest_files": 555,
+  "student_installed_pins": 10,
+  "native_ease_acceptance": "PENDING",
+  "remote_publication_performed": false
+}

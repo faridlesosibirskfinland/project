@@ -1,0 +1,27 @@
+{
+  "purpose": "Record owner publication and the limits of the student terminal excerpt",
+  "recorded_utc": "2026-12-28T07:01:27+00:00",
+  "owner_log": "logs/github_update_20261228T065335Z_d7ded617.log",
+  "owner_log_sha256": "45e7280fd79cef822c15e713cc124cecef2e43cac5a3087048f92916b1b9fd29",
+  "owner_fields": {
+    "START_UTC": "2026-12-28T06:53:35+00:00",
+    "PREPARED_BASE": "e210e3635c06828ebcb5e693ca56a4fba5307dc2",
+    "PREPARED_TARGET": "45fc198d633c69e2ea4646a2262fa453025da747",
+    "PAYLOAD_SHA256": "47ec3c254a6ba2594faa75b77d170d35e818df5c80405eb3c822eb12b85700f0",
+    "VERIFIED_REMOTE_MAIN": "45fc198d633c69e2ea4646a2262fa453025da747",
+    "FINISH_UTC": "2026-12-28T06:53:46+00:00",
+    "STATUS": "PASS EXIT: 0"
+  },
+  "independent_remote_main": "45fc198d633c69e2ea4646a2262fa453025da747",
+  "network_writes": "none",
+  "owner_republication_required": false,
+  "student_evidence": "User supplied create-mode tail ending Admin@Dmitry UCRT64 /c/MAG (main)",
+  "student_final_head": "NOT_SHOWN",
+  "student_update_exit_code": "NOT_SHOWN",
+  "native_site_startup": "PENDING",
+  "scientific_launch": "BLOCKED",
+  "pilot_resume_requested": false,
+  "next_student_command_git_bash": "cd /c/MAG && ./runtime/python.exe -I -X utf8 -B -u MAG_REAL/scripts/boot.py",
+  "next_student_evidence": "fresh C:\\MAG\\logs\\boot_*.log; site audit ZIP if available",
+  "known_ui_text_issue": "Published student_update_research.py retains an obsolete part-stops NEXT_ACTION; direct site boot does not execute this helper"
+}

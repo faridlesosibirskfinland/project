@@ -1,0 +1,5 @@
+TASK=research_publication_manifest START=2026-12-28T10:02:04+03:00 LOG=logs/research_publication_manifest_20261228_100204_ckybge.log
+original.json 79
+extension.json 118
+SHA256SUMS 568
+END=2026-12-28T10:02:05+03:00 STATUS=PASS EXIT=0

@@ -56,7 +56,7 @@ def main():
             study = Study(path,real.scope,real.version)
             audit = Preflight(ROOT,path,study.plan)
             full=FullInputs(ROOT,path,study.plan)
-            study.full_inputs=full
+            study.bind_full_inputs(full)
             pilot = Pilot(ROOT, path)
 
         def close(self):
@@ -177,37 +177,8 @@ def main():
                     + "; charset=utf-8",
                 )
             if p == "/":
-                h = (base / "index.html").read_text(encoding="utf-8")
-                h = h.replace("__TOKEN__", server.TOKEN).replace(
-                    "MAG • Управление серией", "MAG • Реальные данные"
-                )
-                h = h.replace(
-                    "</head>",
-                    '<link rel="stylesheet" href="/real.css"><script defer src="/real.js"></script><script defer src="/thesis.js"></script><script defer src="/pilot.js"></script></head>',
-                )
-                h = h.replace(
-                    "<nav>",
-                    '<nav><button data-go="pilot" class="on">Части расчёта</button><button data-go="real">Реальная серия</button><button data-go="thesis">ВКР · наука</button>',
-                ).replace('class="on" data-go="datasets"', 'data-go="datasets"')
-                h = (
-                    h.replace(">Эксперимент</button>", ">Демо</button>")
-                    .replace(">История</button>", ">История демо</button>")
-                    .replace(">Протокол</button>", ">Протокол демо</button>")
-                )
-                h = h.replace(
-                    '<section id="datasets">',
-                    (web / "pilot.html").read_text(encoding="utf-8")
-                    + (web / "panel.html").read_text(encoding="utf-8").replace('<section id="real">', '<section id="real" hidden>')
-                    + (web / "thesis.html").read_text(encoding="utf-8")
-                    + '<section id="datasets" hidden>',
-                )
-                h = h.replace(
-                    "Вкладка «Эксперимент» управляет шестью методами демонстратора на синтетических данных. Для научной серии потребуется отдельная интеграция.",
-                    "Вкладка «Реальная серия» управляет техническими прогонами на реальных данных. Синтетика доступна отдельно во вкладке «Демо».",
-                )
-                h = h.replace(
-                    "MAG · Проверка данных и демонстратор", "MAG · Инженерная проверка"
-                )
+                h = (web / "thesis.html").read_text(encoding="utf-8")
+                h = h.replace("__TOKEN__", server.TOKEN)
                 return self.send(h.encode(), 200, "text/html; charset=utf-8")
             if p == "/app.js":
                 s = (

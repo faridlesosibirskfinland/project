@@ -1,0 +1,11 @@
+TASK=full_study_site_development START=2026-12-28T09:35:02+03:00 LOG=logs/full_study_site_development_20261228_093502_5j3k04.log
+PURPOSE: assembled full-study HTTP, real controller startup, historical evidence and strict admission
+MANIFEST: EXPLICIT_DEVELOPMENT_BYPASS
+STARTUP_SUBSTITUTIONS: torch metadata/thread setter; native booster metadata
+LIBS {'numpy': '2.3.5', 'scipy': '1.17.0', 'torch': 'startup-only-stub', 'startup_booster': 'startup-only-stub', 'pyarrow': '25.0.1'}
+PASS: actual Study startup accepts current code while marking historical component evidence
+PASS: one scientific interface; no pilot/demo/technical navigation or scripts
+PASS: admission/export/full scope and legacy read endpoints preserved; no model starts
+BOUNDARY: actual main/route/controller constructors; startup metadata stubs; no browser, Windows runtime, data download or training
+STATUS: PASS_FULL_STUDY_SITE
+END=2026-12-28T09:35:03+03:00 STATUS=PASS EXIT=0

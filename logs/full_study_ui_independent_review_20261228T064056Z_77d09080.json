@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "purpose": "Independent read-only review of single-study UI and admission status",
+  "created_utc": "2026-12-28T06:40:56.385724+00:00",
+  "reviewer": "ease_latency_review",
+  "status": "PASS_READ_ONLY_CODE_REVIEW_WITH_STATED_BOUNDARIES",
+  "scope": {
+    "thesis.py": "historical stage pins, component_evidence, admission_status and snapshot only",
+    "webapp.py": "single page composition, served JavaScript, existing API command guards",
+    "frontend": "three tabs, scientific lifecycle, server-owned admission, offline/concurrency",
+    "excluded": "approved_release/bind loader implementation owned and reviewed separately"
+  },
+  "source_sha256": {
+    "MAG_REAL/scripts/thesis.py": "4c50cc5c46243e56a2d08f90934366a6328111897f29a5b0d475c06c384982ed",
+    "MAG_REAL/scripts/webapp.py": "b2bc9b2ed27b59f84f02ad6726017507bca36fae89130646d8a0860a9416fb56",
+    "MAG_REAL/web/thesis.html": "306b5bbefccc446726140248c3248dacd5df059f7822f6a4e3c6d84c1fb7bb78",
+    "MAG_REAL/web/thesis.js": "5c604b7a8d7cb390429e1e3a0b567053a474830dfd0f154c262733f122343f2b",
+    "scripts/check_full_study_site.py": "7ac53608e5a70aadf527476d3bdb82d0381d60b68490d4d9d0ceb4a407f042f0",
+    "scripts/check_full_study_ui.cjs": "99059d712e7b90c6c1822a9caae5705679ce47ac1c05e1283506f9d1cc29230d"
+  },
+  "inspected_evidence_sha256": {
+    "logs/full_study_site_development_20261228_093502_5j3k04.log": "9044367825e1e53d1f9f9a132ff671e2ed7d02e5a4dc1b111cd1e41ed4129c3e",
+    "logs/full_study_ui_dom_20261228_093806_PVB6IM.log": "a9772ef53467391d0e3192b338b0785509d8415bc49dc03644385c9a2704735d",
+    "logs/full_study_site_browser_review_20261228_093642_7XArVv.log": "7ec97f6d4ab5255f826b1adfdab7448583371920fd22a6c65ac76c473def9b73"
+  },
+  "controls_repeated_by_reviewer": false,
+  "production_files_modified_by_reviewer": false,
+  "observations": [
+    "Root page contains exactly research/data/instruction tabs and loads thesis.js only; legacy APIs remain available but the page does not call them.",
+    "Study.allowed and check_release retain all-method, all-cell scientific admission. New status explains the gate without changing method admission.",
+    "Historical stage source hash changes are reported in component_evidence with scientific_admission=false; missing or unsafe historical source paths still reject startup. Current release manifest verification remains separate.",
+    "Scope is derived from the compiled plan: 122 methods, 538 combinations, 68 blocks, 1214 operations; next developer action explicitly excludes another speed pilot.",
+    "Start/resume require gate.launch_allowed === true, the appropriate state, a working connection and no input activity. Qualification count alone is insufficient.",
+    "Scientific commands carry the current scientific run id; input commands retain their distinct existing run ids. No automatic POST occurs while opening or changing tabs.",
+    "UI disables conflicting input/scientific actions and commands while a request is pending. Server retains independent serialization and busy checks.",
+    "Network failures and unknown API schema disable all actions. Recovery updates the view and clears the error.",
+    "Dynamic text is assigned with textContent, not HTML interpolation.",
+    "HTTP control log uses actual page/controller construction, explicitly substituted startup dependency metadata, and an explicit development manifest bypass.",
+    "Delivered-JavaScript DOM log uses explicit fixture responses and a minimal DOM; it is not visual browser acceptance."
+  ],
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    {
+      "code": "HTTP_REJECTION_LABELLED_OFFLINE",
+      "file": "MAG_REAL/web/thesis.js",
+      "detail": "The common refresh catch labels non-2xx command rejection as no Python connection until the next successful poll. The detailed server error remains visible; commands fail closed. No gate bypass or data change results."
+    }
+  ],
+  "limits": [
+    "Final delivery manifest verification remains the parent release gate.",
+    "Native Chromium rendering was not accepted: observed wrapper error says /usr/lib/chromium/chromium not found; unsuccessful log retained.",
+    "No Windows execution, scientific qualification, model training, provider download or full-study completion is claimed."
+  ]
+}

@@ -1,112 +1,122 @@
 'use strict';
-(()=>{
- const el=k=>document.getElementById('v'+k);
- let rows=[],state=null,busy=false;
- const cell=(tr,s)=>{let c=tr.insertCell();c.textContent=s;return c};
- function matrix(){
-  const controls=rows.map(x=>x.engine_control).filter(Boolean);
-  const n=k=>controls.filter(x=>x.status===k).length;
-  el('TrainSummary').textContent='Всего '+controls.length+'. Восстановление после эпохи — '+n('TRAINING_REPLAY')+', внутри расчёта — '+n('BATCH_REPLAY')+', в симуляторе — '+n('RESPONSE_CONTROL')+'. Отдельные расчёты — '+(n('LIBRARY_SCORE_AND_REPEAT')+n('INDEPENDENT_BINARY_COVERAGE'))+'. Генерация кодов — '+n('GENERATION_CONTROL')+'. Только входы — '+n('PREFIX_ONLY')+'.';
-  el('EngineRows').replaceChildren();
-  const states={GENERATION_CONTROL:'Генерация кодов AB',TRAINING_REPLAY:'После эпохи',BATCH_REPLAY:'Внутри расчёта',RESPONSE_CONTROL:'Симулятор отклика',LIBRARY_SCORE_AND_REPEAT:'Сверка с LightFM',INDEPENDENT_BINARY_COVERAGE:'Сверка переранжирования',PREFIX_ONLY:'Только история'};
-  for(const x of controls){
-   const tr=el('EngineRows').insertRow();
-   for(const v of [x.method,states[x.status],x.profiles.join(', ')||'—',x.remaining])cell(tr,v);
-   tr.lastChild.style.whiteSpace='normal';
+(() => {
+  const el = key => document.getElementById('v' + key);
+  const sections = ['thesis', 'datasets', 'instructions'];
+  let state = null, busy = false, connected = false;
+  const runningStates = ['RUNNING', 'STOPPING', 'PAUSING'];
+  const labels = {READY:'Готово к запуску', BLOCKED:'Требуется научный выпуск', RUNNING:'Исследование выполняется',
+    PAUSING:'Сохранение перед паузой', PAUSED:'Исследование на паузе', STOPPING:'Сохранение перед остановкой',
+    STOPPED:'Исследование остановлено', INTERRUPTED:'Требуется продолжение', ERROR:'Ошибка исследования', DONE:'Исследование завершено'};
+  function navigate(to) {
+    if (!sections.includes(to)) return;
+    sections.forEach(id => { document.getElementById(id).hidden = id !== to; });
+    document.querySelectorAll('[data-go]').forEach(button => {
+      const current = button.dataset.go === to;
+      button.classList.toggle('on', current);
+      if (current) button.setAttribute('aria-current', 'page'); else button.removeAttribute('aria-current');
+    });
   }
-  const data=rows.flatMap(m=>m.coverage.map(c=>({...c,method:m.method})));
-  el('Contracts').textContent=data.length+' / 538';
-  el('Methods').textContent=rows.filter(m=>m.components.length).length+' / 122';
-  el('Covered').textContent=data.filter(c=>c.file).length+' / 538';
-  el('Missing').textContent=data.filter(c=>!c.file).length;
-  for(const [id,key] of [['Task','task'],['Profile','profile']]){
-    if(el(id).options.length===1)for(const v of [...new Set(data.map(c=>c[key]))].sort())el(id).add(new Option(v,v));
-  }
-  const visible=data.filter(c=>(!el('Task').value||el('Task').value===c.task)&&(!el('Profile').value||el('Profile').value===c.profile)&&(!el('Gaps').checked||!c.file));
-  el('Total').textContent=visible.length+' / '+data.length;
-  el('Matrix').replaceChildren();
-  for(const c of visible){
-   const tr=el('Matrix').insertRow();
-   for(const v of [c.task,c.profile,c.method,c.file==='ks_windows.json'?'Сверено в Windows · 32 × 64':c.file||'Открыто',c.ties??'—'])cell(tr,v);
-  }
- }
- for(const id of ['Task','Profile','Gaps'])el(id).onchange=matrix;
- function show(){
-  const q=el('Find').value.toLowerCase(),f=el('Filter').value;
-  const list=rows.filter(x=>[x.method,x.tasks,x.family,x.group].join(' ').toLowerCase().includes(q)&&
-   (!f||x.tier===f||(f==='diff'&&(x.different_output||x.same_input<x.cells))||(f==='labels'&&x.changed_labels)));
-  el('Shown').textContent=list.length+' / '+rows.length;
-  el('Rows').replaceChildren();
-  for(const x of list){
-    let tr=el('Rows').insertRow();
-    cell(tr,x.method+' · '+x.tier);cell(tr,x.tasks);cell(tr,x.metric_cells+' / '+x.cells);
-    let c=cell(tr,x.check),d=document.createElement('details'),s=document.createElement('summary');
-    s.textContent='Свидетельства · '+x.group;d.append(s);
-    for(const text of [x.family,x.code,"Новые проверки компонентов — "+(x.components.join(", ")||"нет"),'Повторяемость '+x.repeat+'/'+x.cells+' · разные входы '+(x.cells-x.same_input)+' · разные выходы при том же входе '+x.different_output,
-       'Проверка формулы: '+(x.formula_error===null?'нет отдельного теста':'макс. ошибка '+x.formula_error),'Изменение оценок при инверсии меток в R20/X05: '+x.changed_labels]){
-        const p=document.createElement('p');p.textContent=text;d.append(p)
-    }c.append(d)
-  }
- }
- async function refresh(action){
-  if(busy)return;busy=true;
-  try{
-    if(action && action.startsWith('full:')) await api('thesis',{full:action.slice(5),id:state.full.id});
-    else if(action && action.startsWith('input:')) await api('thesis',{audit:action.slice(6),id:state.audit.id});
-    else if(action)await api('thesis',{action,id:state.id});
-    if(!rows.length){rows=await api('thesis-methods');matrix();show()}
-    const s=state=await api('thesis'),blocked=s.state==='BLOCKED';
-    const a=s.audit,running=['RUNNING','STOPPING'].includes(a.state);
-    const labels={IDLE:'Проверка не запускалась',RUNNING:'Идёт проверка',STOPPING:'Остановка',STOPPED:'Остановлено',INTERRUPTED:'Прервано',DONE:'Все файлы сверены',PARTIAL:'Есть недоступные или повреждённые файлы',INVALID:'Сводка повреждена',ERROR:'Ошибка '+a.error};
-    const f=s.full,loading=['RUNNING','STOPPING'].includes(f.state);
-    const step={OPEN:'Поиск файла',DOWNLOAD:'Загрузка',SHA256:'Проверка SHA-256',LOGS:'Чтение журналов'}[f.phase]||'';
-    const status={IDLE:'Архивы ещё не проверены',RUNNING:'Подготовка',STOPPING:'Остановка',STOPPED:'Загрузка остановлена',INTERRUPTED:'Загрузка прервана',ERROR:'Ошибка '+f.error,INVALID:'Сводка повреждена',PARTIAL:'Не все файлы готовы',DONE:'Архивы проверены'};
-    el('FullText').textContent=status[f.state]+(loading?' · '+f.profile+' · '+step+' · '+Math.floor(f.current/1048576)+' / '+Math.ceil(f.size/1048576)+' МиБ':' · входы для '+f.ok+' / 35 сочетаний');
-    el('FullMeter').max=loading?(f.size||1):35;el('FullMeter').value=loading?f.current:f.ok;
-    el('FullStart').disabled=running||loading||s.state==='RUNNING';
-    el('FullStop').disabled=f.state!=='RUNNING';
-    el('FullResume').disabled=running||s.state==='RUNNING'||!['STOPPED','PARTIAL','INTERRUPTED','ERROR'].includes(f.state);
-    el('FullSave').hidden=loading||!f.id;
-    el('FullProfiles').replaceChildren();
-    for(const [code,label] of Object.entries({IC:'Instacart',AV:'Avazu',CR:'Criteo',MP:'Spotify MPD',KS:'KuaiRand-Pure'})){
-      const box=document.createElement('div'),b=document.createElement('b');
-      b.textContent=label;box.append(b,document.createTextNode(f.profile===code?step:f.files[code]==='OK'?'Проверено':f.files[code]||'Ожидает проверки'));el('FullProfiles').append(box)
+  document.querySelectorAll('[data-go]').forEach(button => button.addEventListener('click', () => navigate(button.dataset.go)));
+  async function api(body) {
+    const options = body ? {method:'POST', headers:{'Content-Type':'application/json',
+      'X-Mag':document.querySelector('[name=mag]').content}, body:JSON.stringify(body)} : {cache:'no-store'};
+    const response = await fetch('/api/thesis', options);
+    const result = await response.json();
+    if (!response.ok) {
+      const failure = Error(result.error || 'Ошибка сервера');
+      failure.responseReceived = true;
+      throw failure;
     }
-    el('InputText').textContent=labels[a.state]+' · файлов '+a.done+' / '+a.total+(['PARTIAL','DONE'].includes(a.state)?' · сочетаний с проверенными файлами '+a.ok+' / 538':'');
-    el('InputMeter').max=a.total||1;el('InputMeter').value=a.done;
-    el('InputStart').disabled=loading||running||s.state==='RUNNING';
-    el('InputStop').disabled=a.state!=='RUNNING';
-    el('InputResume').disabled=loading||!['STOPPED','ERROR','INTERRUPTED'].includes(a.state);
-    el('InputSave').hidden=running||!a.id;
-    el('Title').textContent=blocked?'Запуск заблокирован':s.state+' · '+s.id;
-    el('Why').textContent=blocked?('Ожидают допуска: '+s.pending+'. '+(s.reviewed_release?'':'Нет утверждённой версии исполнителя. ')+'Счётчик компонентов не даёт допуска. Подготовьте полные данные ниже. Проверка не открывает запуск автоматически.'):s.active||s.error||'Сохранение после каждого шага';
-    el('Progress').max=blocked?122:s.total;el('Progress').value=blocked?s.qualified:s.done;
-    el('Count').textContent=blocked?s.qualified+' / 122 допущено':s.done+' / '+s.total;
-    el('Start').disabled=loading||running||s.state!=='READY';
-    for(let k of ['Pause','Stop'])el(k).disabled=s.state!=='RUNNING';
-    el('Resume').disabled=loading||running||!['STOPPED','PAUSED','INTERRUPTED','ERROR'].includes(s.state)
-  }catch(e){el('Why').textContent=e.message;for(let k of ['Start','Resume','Pause','Stop'])el(k).disabled=true}finally{busy=false}
- }
- for(let k of ['Start','Resume','Pause','Stop'])el(k).onclick=()=>refresh(k.toLowerCase());
- for(const op of ['Start','Stop','Resume']) el('Input'+op).onclick=()=>refresh('input:'+op.toLowerCase());
- for(const op of ['Start','Stop','Resume']) el('Full'+op).onclick=()=>refresh('full:'+op.toLowerCase());
- el('KS').onclick=async()=>{
-  const b=el('KS'),a=el('SaveKS'),r=el('KSResult');
-  b.disabled=true;a.hidden=true;r.textContent='Проверяю локальные данные…';
-  try{
-   const z=await api('thesis',{action:'check_ks'});
-   if(a.href)URL.revokeObjectURL(a.href);
-   a.href=URL.createObjectURL(new Blob([JSON.stringify(z,null,2)],{type:'application/json'}));a.download=z.log;a.hidden=false;
-   r.textContent=z.status==='COMPONENT_ONLY'?'Проверены обе формулы на переходах KuaiSim. Научный допуск не изменился.':('Проверка не завершена. '+z.reason+' · Проверьте KS.gz и data/verified52/KS. Скачайте JSON для разбора.');
-  }catch(e){r.textContent=e.message}finally{b.disabled=false}
- };
- el('OpenMethods').onclick=()=>{
-  el('Engines').querySelector('details').open=true;
-  el('Engines').scrollIntoView({block:'start'});
-  el('Engines').querySelector('summary').focus({preventScroll:true});
- };
- el('OpenData').onclick=()=>el('FullPanel').scrollIntoView({block:'start'});
- el('Find').oninput=el('Filter').onchange=show;
- document.querySelector('[data-go="thesis"]').addEventListener('click',()=>refresh());
- setInterval(()=>{if(!document.getElementById('thesis').hidden)refresh()},3500)
+    return result;
+  }
+  function error(message) { el('Error').textContent = message; el('Error').hidden = !message; }
+  function disableActions() {
+    ['Start','Resume','Pause','Stop','FullStart','FullResume','FullStop','InputStart','InputResume','InputStop'].forEach(id => {el(id).disabled = true;});
+  }
+  function render() {
+    const s = state, admission = s.admission;
+    if (!admission || admission.schema !== 1 || admission.goal !== 'FULL_SCIENTIFIC_STUDY') {
+      disableActions(); throw Error('Требуется согласованное обновление сайта и сервера исследования.');
+    }
+    const scope = admission.scope, permitted = admission.gate.launch_allowed === true;
+    [['Methods','methods'],['Combinations','combinations'],['Blocks','blocks'],['Operations','operations']].forEach(([id,key]) => {el(id).textContent = String(scope[key]);});
+    el('Title').textContent = labels[s.state] || s.state;
+    el('State').textContent = s.state === 'BLOCKED' ? 'Подготовка выпуска' : labels[s.state] || s.state;
+    el('State').dataset.ready = String(permitted); el('StatusCard').dataset.ready = String(permitted);
+    el('Why').textContent = permitted ? (s.state === 'DONE' ? 'Все операции полной научной очереди завершены. Результаты требуют итоговой проверки.' :
+      'Научный допуск подтверждён для всего состава. Параметры и порядок научных операций зафиксированы.') :
+      'Полное исследование ещё не допущено к запуску. Текущее необходимое действие указано ниже.';
+    const who = {developer:'Следующее действие · разработчик', student:'Следующее действие · студент', owner:'Следующее действие · владелец'};
+    el('NextActor').textContent = who[admission.next_action.actor] || 'Следующее действие';
+    el('NextAction').textContent = admission.next_action.text; el('InstructionNow').textContent = admission.next_action.text;
+    el('Progress').max = scope.operations; el('Progress').value = s.done;
+    el('ProgressText').textContent = s.done + ' / ' + scope.operations;
+    el('Qualification').textContent = 'Научный допуск: ' + admission.gate.qualified + ' / ' + admission.gate.required + '. Для запуска нужен весь состав одновременно.';
+    el('Active').textContent = s.error || s.active || (s.id ? 'Серия: ' + s.id : 'Научная серия ещё не запущена.');
+    el('Blockers').replaceChildren();
+    for (const blocker of admission.blockers || []) {const item = document.createElement('li'); item.textContent = blocker.message; el('Blockers').append(item);}
+    el('Requirements').hidden = !(admission.blockers || []).length;
+    const a = s.audit, f = s.full;
+    const auditBusy = ['RUNNING','STOPPING'].includes(a.state), fullBusy = ['RUNNING','STOPPING'].includes(f.state);
+    const operationBusy = runningStates.includes(s.state);
+    el('Start').hidden = !!s.id;
+    el('Start').disabled = busy || !connected || !permitted || s.state !== 'READY' || auditBusy || fullBusy;
+    el('Resume').hidden = !['STOPPED','PAUSED','INTERRUPTED','ERROR'].includes(s.state);
+    el('Resume').disabled = busy || !connected || !permitted || auditBusy || fullBusy;
+    ['Pause','Stop'].forEach(id => {el(id).hidden = s.state !== 'RUNNING'; el(id).disabled = busy || !connected || s.state !== 'RUNNING';});
+    const fullLabels = {IDLE:'Архивы в этом запуске ещё не проверены', RUNNING:'Подготовка входов', STOPPING:'Сохранение перед остановкой',
+      STOPPED:'Подготовка остановлена', INTERRUPTED:'Подготовка была прервана', ERROR:'Ошибка подготовки', INVALID:'Сводка требует проверки', PARTIAL:'Есть входы, требующие проверки', DONE:'Архивы проверены'};
+    const phaseLabels = {OPEN:'Поиск файла', DOWNLOAD:'Получение архива', SHA256:'Проверка контрольной суммы', LOGS:'Чтение входов'};
+    el('FullText').textContent = (fullLabels[f.state] || f.state) + (fullBusy ? ' · ' + (f.profile || '') + ' · ' + (phaseLabels[f.phase] || '') : ' · обеспечено ' + f.ok + ' из 35 сочетаний') + (f.error ? ' · ' + f.error : '');
+    el('FullMeter').max = fullBusy ? f.size || 1 : 35; el('FullMeter').value = fullBusy ? f.current : f.ok;
+    el('FullProfiles').replaceChildren();
+    for (const [code,name] of Object.entries({IC:'Instacart', AV:'Avazu', CR:'Criteo', MP:'Spotify MPD', KS:'KuaiRand-Pure'})) {
+      const box = document.createElement('div'), title = document.createElement('strong'), detail = document.createElement('span');
+      title.textContent = name; detail.textContent = f.files[code] === 'OK' ? 'Архив проверен' : f.files[code] || 'Нет текущей отметки проверки';
+      box.append(title, detail); el('FullProfiles').append(box);
+    }
+    el('FullStart').disabled = busy || !connected || fullBusy || auditBusy || operationBusy;
+    el('FullResume').hidden = !['STOPPED','PARTIAL','INTERRUPTED','ERROR'].includes(f.state);
+    el('FullResume').disabled = busy || !connected || fullBusy || auditBusy || operationBusy;
+    el('FullStop').hidden = f.state !== 'RUNNING'; el('FullStop').disabled = busy || !connected || f.state !== 'RUNNING';
+    el('FullSave').hidden = fullBusy || !f.id;
+    const inputLabels = {IDLE:'Проверка ещё не запускалась', RUNNING:'Идёт проверка', STOPPING:'Сохранение перед остановкой', STOPPED:'Проверка остановлена',
+      INTERRUPTED:'Проверка была прервана', DONE:'Файлы сверены', PARTIAL:'Некоторые файлы требуют проверки', INVALID:'Сводка требует проверки', ERROR:'Ошибка проверки'};
+    el('InputText').textContent = (inputLabels[a.state] || a.state) + ' · файлов ' + a.done + ' из ' + a.total + (a.error ? ' · ' + a.error : '');
+    el('InputMeter').max = a.total || 1; el('InputMeter').value = a.done;
+    el('InputStart').disabled = busy || !connected || auditBusy || fullBusy || operationBusy;
+    el('InputResume').hidden = !['STOPPED','ERROR','INTERRUPTED'].includes(a.state);
+    el('InputResume').disabled = busy || !connected || auditBusy || fullBusy || operationBusy;
+    el('InputStop').hidden = a.state !== 'RUNNING'; el('InputStop').disabled = busy || !connected || a.state !== 'RUNNING';
+    el('InputSave').hidden = auditBusy || !a.id;
+  }
+  async function refresh(command) {
+    if (busy) return;
+    let fresh = false;
+    busy = true; disableActions();
+    try {
+      if (command) { await api(command); error(''); }
+      state = await api(); connected = true; fresh = true; error('');
+      el('Connection').textContent = 'Python подключён'; el('Connection').dataset.online = 'true';
+    } catch (failure) {
+      connected = failure.responseReceived === true;
+      error(failure.message || 'Нет связи с локальным сервером.');
+      el('Connection').textContent = connected ? 'Python подключён' : 'Нет связи с Python';
+      el('Connection').dataset.online = String(connected);
+    } finally {
+      busy = false;
+      if (state) {try {render();} catch (failure) {disableActions(); error(failure.message);}}
+      if (!connected || !fresh) disableActions();
+    }
+  }
+  ['Start','Resume','Pause','Stop'].forEach(id => el(id).addEventListener('click', () => {
+    if (state && !el(id).disabled) void refresh({action:id.toLowerCase(), id:state.id});
+  }));
+  for (const [prefix,key] of [['Full','full'],['Input','audit']]) {
+    ['Start','Resume','Stop'].forEach(id => el(prefix + id).addEventListener('click', () => {
+      if (state && !el(prefix + id).disabled) void refresh({[key]:id.toLowerCase(), id:state[key].id});
+    }));
+  }
+  el('Refresh').addEventListener('click', () => {void refresh();});
+  navigate('thesis'); void refresh(); setInterval(() => {void refresh();}, 2500);
 })();

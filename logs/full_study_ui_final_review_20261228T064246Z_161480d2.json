@@ -1,0 +1,65 @@
+{
+  "schema": 2,
+  "purpose": "Independent read-only review of single-study UI and admission status",
+  "created_utc": "2026-12-28T06:42:46.488478+00:00",
+  "reviewer": "ease_latency_review",
+  "status": "PASS_FINAL_READ_ONLY_CODE_REVIEW_WITH_STATED_BOUNDARIES",
+  "scope": {
+    "thesis.py": "historical stage pins, component_evidence, admission_status and snapshot only",
+    "webapp.py": "single page composition, served JavaScript, existing API command guards",
+    "frontend": "three tabs, scientific lifecycle, server-owned admission, offline/concurrency",
+    "excluded": "approved_release/bind loader implementation owned and reviewed separately"
+  },
+  "source_sha256": {
+    "MAG_REAL/scripts/thesis.py": "4c50cc5c46243e56a2d08f90934366a6328111897f29a5b0d475c06c384982ed",
+    "MAG_REAL/scripts/webapp.py": "b2bc9b2ed27b59f84f02ad6726017507bca36fae89130646d8a0860a9416fb56",
+    "MAG_REAL/web/thesis.html": "32a75adb422c6d081ecb99146a1c7bd8da0d860f75377abcad5e158c9bede19e",
+    "MAG_REAL/web/thesis.js": "2880793371a95f8c29f96f140510df8e108a8c23c0f2e4cad321b4ae13279486",
+    "scripts/check_full_study_site.py": "7ac53608e5a70aadf527476d3bdb82d0381d60b68490d4d9d0ceb4a407f042f0",
+    "scripts/check_full_study_ui.cjs": "bfd5d62188e7800ce49a309d22372610ba85013d01e38422d3a7e3ded4495770"
+  },
+  "inspected_evidence_sha256": {
+    "logs/full_study_site_development_20261228_093502_5j3k04.log": "9044367825e1e53d1f9f9a132ff671e2ed7d02e5a4dc1b111cd1e41ed4129c3e",
+    "logs/full_study_ui_dom_20261228_093806_PVB6IM.log": "a9772ef53467391d0e3192b338b0785509d8415bc49dc03644385c9a2704735d",
+    "logs/full_study_site_browser_review_20261228_093642_7XArVv.log": "7ec97f6d4ab5255f826b1adfdab7448583371920fd22a6c65ac76c473def9b73",
+    "logs/full_study_ui_reviewfix_20261228_094116_Ja4Xm3.log": "c02472b56bde704ffa44f8d6cc6331e3d2b9626e57a1dce014beffdfdb9f853f",
+    "logs/full_study_ui_freshness_guard_20261228_094215_08yvE6.log": "322fd9e67ad06e699ef1fcb7f2620eb7607a2ed6ac2fd26104bd140e6bd368cf"
+  },
+  "controls_repeated_by_reviewer": false,
+  "production_files_modified_by_reviewer": false,
+  "observations": [
+    "Root page contains exactly research/data/instruction tabs and loads thesis.js only; legacy APIs remain available but the page does not call them.",
+    "Study.allowed and check_release retain all-method, all-cell scientific admission. New status explains the gate without changing method admission.",
+    "Historical stage source hash changes are reported in component_evidence with scientific_admission=false; missing or unsafe historical source paths still reject startup. Current release manifest verification remains separate.",
+    "Scope is derived from the compiled plan: 122 methods, 538 combinations, 68 blocks, 1214 operations; next developer action explicitly excludes another speed pilot.",
+    "Start/resume require gate.launch_allowed === true, the appropriate state, a working connection and no input activity. Qualification count alone is insufficient.",
+    "Scientific commands carry the current scientific run id; input commands retain their distinct existing run ids. No automatic POST occurs while opening or changing tabs.",
+    "UI disables conflicting input/scientific actions and commands while a request is pending. Server retains independent serialization and busy checks.",
+    "Network failures and unknown API schema disable all actions. Recovery updates the view and clears the error.",
+    "Dynamic text is assigned with textContent, not HTML interpolation.",
+    "HTTP control log uses actual page/controller construction, explicitly substituted startup dependency metadata, and an explicit development manifest bypass.",
+    "Delivered-JavaScript DOM log uses explicit fixture responses and a minimal DOM; it is not visual browser acceptance.",
+    "READY text no longer says the study is executing; the instruction heading is state-neutral.",
+    "Final JavaScript and focused failure/recovery test were inspected after both concrete fixes; no new model or data operation was introduced."
+  ],
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "limits": [
+    "Final delivery manifest verification remains the parent release gate.",
+    "Native Chromium rendering was not accepted: observed wrapper error says /usr/lib/chromium/chromium not found; unsuccessful log retained.",
+    "No Windows execution, scientific qualification, model training, provider download or full-study completion is claimed."
+  ],
+  "supersedes": "logs/full_study_ui_independent_review_20261228T064056Z_77d09080.json",
+  "findings_closed": [
+    {
+      "code": "HTTP_REJECTION_LABELLED_OFFLINE",
+      "repair": "HTTP refusal carries responseReceived and keeps the connected indicator. A true transport failure still reports offline."
+    },
+    {
+      "code": "STALE_SNAPSHOT_ACTIONS_AFTER_HTTP_REJECTION",
+      "origin": "Independent review of the first fix found a temporary regression before publication.",
+      "repair": "refresh starts with fresh=false; only a successful state GET sets fresh=true. After render, all ten action buttons are disabled if no fresh snapshot arrived, independently of the connection indicator.",
+      "evidence": "Inspected focused DOM control: cached launch_allowed=true, then HTTP refusal disables every action, then successful GET restores the appropriate button."
+    }
+  ]
+}

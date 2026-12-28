@@ -1,0 +1,11 @@
+TASK=r01_read_stop_legacy_controls START=2026-12-28T10:47:52+03:00 LOG=logs/r01_read_stop_legacy_controls_20261228_104752_zZcFKP.log
+PURPOSE: synthetic R01Block numerical, barrier, binding and recovery controls
+test_interruption_and_prediction_recovery (__main__.R01BlockChecks.test_interruption_and_prediction_recovery) ... ok
+test_numeric_full_block_and_barrier (__main__.R01BlockChecks.test_numeric_full_block_and_barrier) ... ok
+test_validation_checkpoint_corruption_stops_block (__main__.R01BlockChecks.test_validation_checkpoint_corruption_stops_block) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.863s
+
+OK
+END=2026-12-28T10:47:55+03:00 STATUS=PASS EXIT=0

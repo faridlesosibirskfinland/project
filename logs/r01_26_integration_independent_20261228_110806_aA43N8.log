@@ -1,0 +1,15 @@
+TASK=r01_26_integration_independent START=2026-12-28T11:08:06+03:00 LOG=logs/r01_26_integration_independent_20261228_110806_aA43N8.log
+Traceback (most recent call last):
+  File "<stdin>", line 13, in <module>
+  File "<stdin>", line 10, in guarded
+  File "/workspace/scratch/506e1841ab37/project/MAG_REAL/scripts/r01_block.py", line 20, in <module>
+    from executor_core import digest, encode, need, predict_catalog
+  File "<stdin>", line 10, in guarded
+  File "/workspace/scratch/506e1841ab37/project/MAG_REAL/scripts/executor_core.py", line 6, in <module>
+    from thesis import digest, encode
+  File "<stdin>", line 10, in guarded
+  File "/workspace/scratch/506e1841ab37/project/MAG_REAL/scripts/thesis.py", line 6, in <module>
+    from store import Rejected
+  File "<stdin>", line 10, in guarded
+ModuleNotFoundError: No module named 'store'
+END=2026-12-28T11:08:07+03:00 STATUS=FAILED EXIT=1

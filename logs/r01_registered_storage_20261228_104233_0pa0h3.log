@@ -1,0 +1,163 @@
+TASK=r01_registered_storage START=2026-12-28T10:42:33+03:00 LOG=logs/r01_registered_storage_20261228_104233_0pa0h3.log
+PURPOSE: lazy registered R01 factory, immutable EventRows cache and completed-result recovery
+BOUNDARY: synthetic fixtures; no scientific admission, full dataset, pilot or OS isolation
+test_build_68_objects_and_factory_do_not_read_any_input (__main__.RegisteredStorage.test_build_68_objects_and_factory_do_not_read_any_input) ... ok
+test_changed_source_and_receipt_are_not_rebuilt (__main__.RegisteredStorage.test_changed_source_and_receipt_are_not_rebuilt) ... ERROR
+test_changed_source_cache_receipt_and_source_counts_fail_closed (__main__.RegisteredStorage.test_changed_source_cache_receipt_and_source_counts_fail_closed) ... ERROR
+test_full_executor_runtime_references_stay_stable_and_budget_is_explicit (__main__.RegisteredStorage.test_full_executor_runtime_references_stay_stable_and_budget_is_explicit) ... ERROR
+test_full_structural_settings_and_pins_fail_before_io (__main__.RegisteredStorage.test_full_structural_settings_and_pins_fail_before_io) ... ok
+test_real_lifecycle_barrier_disk_rows_and_completed_reopen (__main__.RegisteredStorage.test_real_lifecycle_barrier_disk_rows_and_completed_reopen) ... ERROR
+test_registered_source_reader_retains_sha_count_and_stop_guards (__main__.RegisteredStorage.test_registered_source_reader_retains_sha_count_and_stop_guards) ... ERROR
+test_stop_and_commit_gap_restart_never_overwrite_cache (__main__.RegisteredStorage.test_stop_and_commit_gap_restart_never_overwrite_cache) ... ERROR
+
+======================================================================
+ERROR: test_changed_source_and_receipt_are_not_rebuilt (__main__.RegisteredStorage.test_changed_source_and_receipt_are_not_rebuilt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/506e1841ab37/project/scripts/check_r01_registered_storage.py", line 187, in test_changed_source_and_receipt_are_not_rebuilt
+    block.prepare("control", GO)
+  File "/workspace/scratch/506e1841ab37/project/MAG_REAL/scripts/r01_registered_block.py", line 281, in prepare
+    return self._call("prepare", (rid,), stop)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/506e1841ab37/project/MAG_REAL/scripts/r01_registered_block.py", line 274, in _call
+    result = getattr(self._materialize(guarded), name)(*args, guarded)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/506e1841ab37/project/MAG_REAL/scripts/r01_registered_block.py", line 250, in _materialize
+    events = self._event_rows("validation_events", stop)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/506e1841ab37/project/MAG_REAL/scripts/r01_registered_block.py", line 230, in _event_rows
+    store = EventRows.create(directory / (key + "." + uuid.uuid4().hex + ".sqlite"),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/506e1841ab37/project/MAG_REAL/scripts/r01_event_store.py", line 342, in create
+    row = next(source)
+          ^^^^^^^^^^^^
+  File "/workspace/scratch/506e1841ab37/project/MAG_REAL/scripts/full_study_executor.py", line 112, in registered_event_rows
+    initial = identity()
+              ^^^^^^^^
+NameError: name 'identity' is not defined
+
+======================================================================
+ERROR: test_changed_source_cache_receipt_and_source_counts_fail_closed (__main__.RegisteredStorage.test_changed_source_cache_receipt_and_source_counts_fail_closed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/506e1841ab37/project/scripts/check_r01_registered_storage.py", line 174, in test_changed_source_cache_receipt_and_source_counts_fail_closed
+    block.prepare("control", GO)
+  File "/workspace/scratch/506e1841ab37/project/MAG_REAL/scripts/r01_registered_block.py", line 281, in prepare
+    return self._call("prepare", (rid,), stop)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/506e1841ab37/project/MAG_REAL/scripts/r01_registered_block.py", line 274, in _call
+    result = getattr(self._materialize(guarded), name)(*args, guarded)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/506e1841ab37/project/MAG_REAL/scripts/r01_registered_block.py", line 250, in _materialize
+    events = self._event_rows("validation_events", stop)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/506e1841ab37/project/MAG_REAL/scripts/r01_registered_block.py", line 230, in _event_rows
+    store = EventRows.create(directory / (key + "." + uuid.uuid4().hex + ".sqlite"),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/506e1841ab37/project/MAG_REAL/scripts/r01_event_store.py", line 342, in create
+    row = next(source)
+          ^^^^^^^^^^^^
+  File "/workspace/scratch/506e1841ab37/project/MAG_REAL/scripts/full_study_executor.py", line 112, in registered_event_rows
+    initial = identity()
+              ^^^^^^^^
+NameError: name 'identity' is not defined
+
+======================================================================
+ERROR: test_full_executor_runtime_references_stay_stable_and_budget_is_explicit (__main__.RegisteredStorage.test_full_executor_runtime_references_stay_stable_and_budget_is_explicit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/506e1841ab37/project/scripts/check_r01_registered_storage.py", line 220, in test_full_executor_runtime_references_stay_stable_and_budget_is_explicit
+    block.prepare("control", GO)
+  File "/workspace/scratch/506e1841ab37/project/MAG_REAL/scripts/r01_registered_block.py", line 281, in prepare
+    return self._call("prepare", (rid,), stop)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/506e1841ab37/project/MAG_REAL/scripts/r01_registered_block.py", line 274, in _call
+    result = getattr(self._materialize(guarded), name)(*args, guarded)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/506e1841ab37/project/MAG_REAL/scripts/r01_registered_block.py", line 250, in _materialize
+    events = self._event_rows("validation_events", stop)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/506e1841ab37/project/MAG_REAL/scripts/r01_registered_block.py", line 230, in _event_rows
+    store = EventRows.create(directory / (key + "." + uuid.uuid4().hex + ".sqlite"),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/506e1841ab37/project/MAG_REAL/scripts/r01_event_store.py", line 342, in create
+    row = next(source)
+          ^^^^^^^^^^^^
+  File "/workspace/scratch/506e1841ab37/project/MAG_REAL/scripts/full_study_executor.py", line 112, in registered_event_rows
+    initial = identity()
+              ^^^^^^^^
+NameError: name 'identity' is not defined
+
+======================================================================
+ERROR: test_real_lifecycle_barrier_disk_rows_and_completed_reopen (__main__.RegisteredStorage.test_real_lifecycle_barrier_disk_rows_and_completed_reopen)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/506e1841ab37/project/scripts/check_r01_registered_storage.py", line 126, in test_real_lifecycle_barrier_disk_rows_and_completed_reopen
+    records = validate(block, self.holder)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/506e1841ab37/project/scripts/check_r01_block.py", line 115, in validate
+    split = block.prepare(rid, GO)
+            ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/506e1841ab37/project/MAG_REAL/scripts/r01_registered_block.py", line 281, in prepare
+    return self._call("prepare", (rid,), stop)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/506e1841ab37/project/MAG_REAL/scripts/r01_registered_block.py", line 274, in _call
+    result = getattr(self._materialize(guarded), name)(*args, guarded)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/506e1841ab37/project/MAG_REAL/scripts/r01_registered_block.py", line 250, in _materialize
+    events = self._event_rows("validation_events", stop)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/506e1841ab37/project/MAG_REAL/scripts/r01_registered_block.py", line 230, in _event_rows
+    store = EventRows.create(directory / (key + "." + uuid.uuid4().hex + ".sqlite"),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/506e1841ab37/project/MAG_REAL/scripts/r01_event_store.py", line 342, in create
+    row = next(source)
+          ^^^^^^^^^^^^
+  File "/workspace/scratch/506e1841ab37/project/MAG_REAL/scripts/full_study_executor.py", line 112, in registered_event_rows
+    initial = identity()
+              ^^^^^^^^
+NameError: name 'identity' is not defined
+
+======================================================================
+ERROR: test_registered_source_reader_retains_sha_count_and_stop_guards (__main__.RegisteredStorage.test_registered_source_reader_retains_sha_count_and_stop_guards)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/506e1841ab37/project/scripts/check_r01_registered_storage.py", line 235, in test_registered_source_reader_retains_sha_count_and_stop_guards
+    self.assertEqual(list(registered_event_rows(self.root, pin, stop=GO, max_bytes=1024)),
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/506e1841ab37/project/MAG_REAL/scripts/full_study_executor.py", line 112, in registered_event_rows
+    initial = identity()
+              ^^^^^^^^
+NameError: name 'identity' is not defined
+
+======================================================================
+ERROR: test_stop_and_commit_gap_restart_never_overwrite_cache (__main__.RegisteredStorage.test_stop_and_commit_gap_restart_never_overwrite_cache)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/506e1841ab37/project/scripts/check_r01_registered_storage.py", line 160, in test_stop_and_commit_gap_restart_never_overwrite_cache
+    block.prepare("control", GO)
+  File "/workspace/scratch/506e1841ab37/project/MAG_REAL/scripts/r01_registered_block.py", line 281, in prepare
+    return self._call("prepare", (rid,), stop)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/506e1841ab37/project/MAG_REAL/scripts/r01_registered_block.py", line 274, in _call
+    result = getattr(self._materialize(guarded), name)(*args, guarded)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/506e1841ab37/project/MAG_REAL/scripts/r01_registered_block.py", line 250, in _materialize
+    events = self._event_rows("validation_events", stop)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/506e1841ab37/project/MAG_REAL/scripts/r01_registered_block.py", line 230, in _event_rows
+    store = EventRows.create(directory / (key + "." + uuid.uuid4().hex + ".sqlite"),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/506e1841ab37/project/MAG_REAL/scripts/r01_event_store.py", line 342, in create
+    row = next(source)
+          ^^^^^^^^^^^^
+  File "/workspace/scratch/506e1841ab37/project/MAG_REAL/scripts/full_study_executor.py", line 112, in registered_event_rows
+    initial = identity()
+              ^^^^^^^^
+NameError: name 'identity' is not defined
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.309s
+
+FAILED (errors=6)
+END=2026-12-28T10:42:35+03:00 STATUS=FAILED EXIT=1

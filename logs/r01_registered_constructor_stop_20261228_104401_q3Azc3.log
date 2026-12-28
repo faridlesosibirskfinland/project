@@ -1,0 +1,10 @@
+TASK=r01_registered_constructor_stop START=2026-12-28T10:44:01+03:00 LOG=logs/r01_registered_constructor_stop_20261228_104401_q3Azc3.log
+PURPOSE: lazy registered R01 factory, immutable EventRows cache and completed-result recovery
+BOUNDARY: synthetic fixtures; no scientific admission, full dataset, pilot or OS isolation
+test_constructor_hash_obeys_stop_and_reuses_committed_inputs (__main__.RegisteredStorage.test_constructor_hash_obeys_stop_and_reuses_committed_inputs) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.204s
+
+OK
+END=2026-12-28T10:44:03+03:00 STATUS=PASS EXIT=0

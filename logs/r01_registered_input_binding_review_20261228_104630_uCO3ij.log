@@ -1,0 +1,7 @@
+TASK=r01_registered_input_binding_review START=2026-12-28T10:46:30+03:00 LOG=logs/r01_registered_input_binding_review_20261228_104630_uCO3ij.log
+PURPOSE: independent input-object substitution review, temporary fixture only
+FINDING: changed delegate.past passed wrapper guard and backend session with original design
+REGISTERED_CACHE_OBJECT_RETAINED: True
+ACTUAL_BACKEND_INPUT_DIFFERENT: True
+SCIENTIFIC_EXECUTION: NOT_RUN
+END=2026-12-28T10:46:33+03:00 STATUS=PASS EXIT=0

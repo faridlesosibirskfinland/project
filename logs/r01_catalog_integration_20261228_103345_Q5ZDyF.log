@@ -1,0 +1,8 @@
+TASK=r01_catalog_integration START=2026-12-28T10:33:45+03:00 LOG=logs/r01_catalog_integration_20261228_103345_Q5ZDyF.log
+....PASS: full registry metadata without importing Torch
+.
+----------------------------------------------------------------------
+Ran 5 tests in 6.534s
+
+OK
+END=2026-12-28T10:33:55+03:00 STATUS=PASS EXIT=0

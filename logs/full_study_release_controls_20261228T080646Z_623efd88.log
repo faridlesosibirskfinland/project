@@ -1,0 +1,4 @@
+PURPOSE: synthetic reviewed-release loader controls; no scientific data/model execution
+LIMIT: test-only registries/evidence do not establish OS isolation or method qualification
+START_UTC: 2026-12-28T08:06:46.500229+00:00
+LOG: logs/full_study_release_controls_20261228T080646Z_623efd88.log

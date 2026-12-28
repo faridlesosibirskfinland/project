@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "purpose": "F08 bounded SQL R01 metrics component",
+  "source": "MAG_REAL/scripts/r01_sql_metrics.py",
+  "source_sha256": "1f940b0ec64121e992a1e0ed4cc1fa5751b4f425db65281af5bfc8e1785b2d24",
+  "check": "scripts/check_r01_sql_metrics.py",
+  "check_sha256": "8d8affce2942e4286c4cd242200f0d9f3e2120473b858cbc7f8d0d5b074dcf77",
+  "status": "COMPONENT_CHECKS_PASS_INDEPENDENT_REVIEW_PENDING",
+  "scientific_qualification_granted": false,
+  "first_log": "logs/r01_sql_metrics_20261228_104421_97mif2.log",
+  "first_passed_groups": 7,
+  "correction_log": "logs/r01_sql_metrics_cancel_fix_20261228_104454_TnL8mg.log",
+  "corrected_passed_groups": 1,
+  "correction": "Origin SQL connection is the inner context, preserving SQLite stop translation.",
+  "exact_parity": [
+    "ndcg",
+    "recall",
+    "eligible",
+    "excluded",
+    "paired_sha",
+    "collect"
+  ],
+  "contracts": [
+    "positive training users only",
+    "catalog includes all past items including negative-only items",
+    "seen includes every historical contact",
+    "positive known unseen truth labels are deduplicated",
+    "all and only canonical sorted positive users",
+    "rank length=min(k,catalog-seen), unique known unseen items"
+  ],
+  "memory": {
+    "sqlite": "disk TEMP tables; main/temp/attached page caches bounded to 1 MiB per schema",
+    "python": "O(users) paired result and scalar buffers; no all-event/all-pair Python sets",
+    "max_bytes": "explicit preflight for caches, scalar buffers and paired output; not OS RSS limit"
+  },
+  "tests": [
+    "independent scalar oracle and current list evaluator exact result equality",
+    "different databases and same-database windows",
+    "large integer IDs and timestamps above 2**53",
+    "Unicode IDs and canonical ordering",
+    "duplicates, negative-only cold items, excluded full-history user",
+    "missing/extra/unordered users and malformed rankings",
+    "single-pass predictions without event iteration",
+    "entry, SQL progress and prediction cancellation with iterator cleanup",
+    "memory refusal and SQLite temp/cache/mmap settings",
+    "changed source before/during operation; atomic collect"
+  ]
+}

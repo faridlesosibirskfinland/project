@@ -1,0 +1,21 @@
+TASK=r01_disk_integration START=2026-12-28T10:43:19+03:00 LOG=logs/r01_disk_integration_20261228_104318_jp9nh8.log
+test_completed_validation_refuses_changed_backing_source (__main__.DiskIntegration.test_completed_validation_refuses_changed_backing_source) ... ok
+test_full_block_has_identical_values_and_never_materializes_event_iterator (__main__.DiskIntegration.test_full_block_has_identical_values_and_never_materializes_event_iterator) ... FAIL
+test_predictions_continue_and_completed_cache_never_rebuilds_catalog (__main__.DiskIntegration.test_predictions_continue_and_completed_cache_never_rebuilds_catalog) ... ok
+test_resource_limits_mixed_storage_and_changed_source_fail_closed (__main__.DiskIntegration.test_resource_limits_mixed_storage_and_changed_source_fail_closed) ... ok
+test_temporal_route_observes_full_order_duplicate_and_negative_contacts (__main__.DiskIntegration.test_temporal_route_observes_full_order_duplicate_and_negative_contacts) ... ok
+
+======================================================================
+FAIL: test_full_block_has_identical_values_and_never_materializes_event_iterator (__main__.DiskIntegration.test_full_block_has_identical_values_and_never_materializes_event_iterator)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/506e1841ab37/project/scripts/check_r01_disk_integration.py", line 76, in test_full_block_has_identical_values_and_never_materializes_event_iterator
+    self.assertEqual(block.analyze(got_outcomes, GO), expected_analysis)
+AssertionError: {'blo[484 chars]e': '8155cc4c029901b10f812777055f0d8bace7521b2[186 chars]dca'} != {'blo[484 chars]e': '114a4abc2b95301282f2676a96a6997e051176cad[186 chars]89c'}
+Diff is 1085 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 5 tests in 4.693s
+
+FAILED (failures=1)
+END=2026-12-28T10:43:29+03:00 STATUS=FAILED EXIT=1

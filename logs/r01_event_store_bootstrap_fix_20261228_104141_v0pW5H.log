@@ -1,0 +1,17 @@
+TASK=r01_event_store_bootstrap_fix START=2026-12-28T10:41:41+03:00 LOG=logs/r01_event_store_bootstrap_fix_20261228_104141_v0pW5H.log
+PURPOSE: Bounded EventStore exactness/atomicity controls on tiny synthetic inputs; no benchmark
+test_binding_reopen_corruption_change_and_cached_view_guards (__main__.EventStore.test_binding_reopen_corruption_change_and_cached_view_guards) ... ok
+test_catalog_matches_independent_reference_and_existing_prepare (__main__.EventStore.test_catalog_matches_independent_reference_and_existing_prepare) ... ok
+test_catalog_typed_id_order_and_batched_import (__main__.EventStore.test_catalog_typed_id_order_and_batched_import) ... ok
+test_exact_timestamp_comparison_above_float_and_int64_precision (__main__.EventStore.test_exact_timestamp_comparison_above_float_and_int64_precision) ... ok
+test_exclusive_publication_read_only_sql_and_progress_stop (__main__.EventStore.test_exclusive_publication_read_only_sql_and_progress_stop) ... ok
+test_invalid_input_limits_stop_and_source_exception_leave_no_public_store (__main__.EventStore.test_invalid_input_limits_stop_and_source_exception_leave_no_public_store) ... ok
+test_multiset_numeric_equal_times_duplicates_order_and_history_prefix (__main__.EventStore.test_multiset_numeric_equal_times_duplicates_order_and_history_prefix) ... ok
+test_order_duplicates_types_counts_views_and_exact_digests (__main__.EventStore.test_order_duplicates_types_counts_views_and_exact_digests) ... ok
+test_streaming_json_matches_thesis_nested_scalars_and_failures (__main__.EventStore.test_streaming_json_matches_thesis_nested_scalars_and_failures) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 1.702s
+
+OK
+END=2026-12-28T10:41:44+03:00 STATUS=PASS EXIT=0

@@ -1,0 +1,8 @@
+TASK=r01_event_store_controls START=2026-12-28T10:41:17+03:00 LOG=logs/r01_event_store_controls_20261228_104117_LOY7JW.log
+Traceback (most recent call last):
+  File "/workspace/scratch/506e1841ab37/project/scripts/check_r01_event_store.py", line 25, in <module>
+    from thesis import digest as ordinary_digest
+  File "/workspace/scratch/506e1841ab37/project/MAG_REAL/scripts/thesis.py", line 6, in <module>
+    from store import Rejected
+ModuleNotFoundError: No module named 'store'
+END=2026-12-28T10:41:18+03:00 STATUS=FAILED EXIT=1

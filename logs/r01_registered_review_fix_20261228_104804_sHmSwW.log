@@ -1,0 +1,13 @@
+TASK=r01_registered_review_fix START=2026-12-28T10:48:04+03:00 LOG=logs/r01_registered_review_fix_20261228_104804_sHmSwW.log
+PURPOSE: lazy registered R01 factory, immutable EventRows cache and completed-result recovery
+BOUNDARY: synthetic fixtures; no scientific admission, full dataset, pilot or OS isolation
+test_build_68_objects_and_factory_do_not_read_any_input (__main__.RegisteredStorage.test_build_68_objects_and_factory_do_not_read_any_input) ... ok
+test_selected_package_metadata_is_eager_and_cannot_change_before_fit (__main__.RegisteredStorage.test_selected_package_metadata_is_eager_and_cannot_change_before_fit) ... ok
+test_backend_input_view_and_truth_cache_substitution_are_rejected (__main__.RegisteredStorage.test_backend_input_view_and_truth_cache_substitution_are_rejected) ... ok
+test_real_lifecycle_barrier_disk_rows_and_completed_reopen (__main__.RegisteredStorage.test_real_lifecycle_barrier_disk_rows_and_completed_reopen) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 2.196s
+
+OK
+END=2026-12-28T10:48:08+03:00 STATUS=PASS EXIT=0

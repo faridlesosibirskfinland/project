@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "status": "PASS_AFTER_TARGETED_FIXES",
+  "reviewer": "third_archive_audit",
+  "scope": "Root R01 EventRows integration and separate-agent SQL metrics",
+  "source_sha256": {
+    "MAG_REAL/scripts/executor_core.py": "2865e49affb3a5e29678898ab0fcf0dbc94e8b34728ba1cec82fe84ec8faf86f",
+    "MAG_REAL/scripts/r01_block.py": "511a64d18041c25b1cdfd6302f4429757b0408f0c2fc4f7c8ff4b0983e78ade5",
+    "MAG_REAL/scripts/validation_core.py": "5a8cc63f32ff16ac7a06c8a7f7fb0cda56e63e16ec204cee6a9d65b37fcf794e",
+    "MAG_REAL/scripts/outcome_core.py": "8db65955ffb64bb43198317091f6e3406f0d36c4f862ab7c2adc7c646e86e6f3",
+    "MAG_REAL/scripts/r01_sql_metrics.py": "1f940b0ec64121e992a1e0ed4cc1fa5751b4f425db65281af5bfc8e1785b2d24",
+    "scripts/check_r01_disk_integration.py": "25cf46ff0c0790186b7c421adfe5514ba9f8dd6d35b62415d91342835f3ca56c",
+    "scripts/check_r01_sql_metrics.py": "8d8affce2942e4286c4cd242200f0d9f3e2120473b858cbc7f8d0d5b074dcf77",
+    "scripts/check_r01_block.py": "cd63c42260d206d0b60c67240425daf1bd4d4b69d773c2d56c47796f992143b0"
+  },
+  "evidence_sha256": {
+    "logs/r01_disk_integration_20261228_104318_jp9nh8.log": "69eb3efa53af9002f302d1af81aa191ab61c2e5b4abd2292dd6465c4910fe089",
+    "logs/r01_disk_receipt_control_20261228_104405_CrJ2oU.log": "2a2c089f66de303fc7b12803eda438f68b8987b0b2684bd3e81a3303ca4ffc1b",
+    "logs/r01_storage_legacy_controls_20261228_104318_4sHGnq.log": "e93f24688571646bada841fc82389bd86191b1f70be041b4e0c5a4f66d2979d8",
+    "logs/r01_legacy_budget_controls_20261228_104405_9zO83F.log": "17a690dc1c99d80d1592529e1c1e22f41167f64ef725147a80c2de312f2a371c",
+    "logs/r01_disk_stop_binding_controls_20261228_104752_TGaXug.log": "714b7eb39f76320aebe8d2bc471523b7424ebda79426eb63159a6b94970fd433",
+    "logs/r01_read_stop_legacy_controls_20261228_104752_zZcFKP.log": "71ee280a4b98b8e9bcffd13f54c2ac7fb1db8aff4be235fb9c05695e80260447",
+    "logs/r01_sql_metrics_20261228_104421_97mif2.log": "d8e1538ad41c6d1baeb97c3c935a23e7be62a66805aa8bec265cae6b05afabf1",
+    "logs/r01_sql_metrics_cancel_fix_20261228_104454_TnL8mg.log": "fd4de377e6044dd9fcd88ad5b27fb0194558283dd8bb273c4779604d2d55462e",
+    "logs/r01_cached_truth_binding_probe_20261228_104930_YI08pT.log": "bbd499d11d109d83987bf6970bd54aa5c2831b8ccfb37fae3fc050dc34db0945",
+    "logs/r01_truth_cache_binding_reviewfix_20261228_105040_9U0SIQ.log": "ee0fa7538aa66cdcc38d1969a0591ba3ba81526c10d9a695213a32d9318e07ff"
+  },
+  "only_new_control_run_by_reviewer": "test_accepted_truth_cache_cannot_be_substituted_between_outcomes",
+  "complete_suites_repeated": false,
+  "windows_acceptance": false,
+  "isolation_established": false,
+  "scientific_admission_changed": false,
+  "whole_process_ram_proven": false,
+  "findings_closed": [
+    {
+      "id": "READ_STOP_VS_DENIED_FIT",
+      "fix": "Independent read_stop at production call sites; completed cache still does not fit"
+    },
+    {
+      "id": "CACHED_TRUTH_REPLACEMENT",
+      "fix": "Accepted truth object reference and binding pinned and checked before new/cached outcomes"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+TASK=r01_event_store_contract START=2026-12-28T10:44:27+03:00 LOG=logs/r01_event_store_contract_20261228_104427_Gqsl2m.log
+EVENT_STORE_CONTRACT_JSON: logs/r01_event_store_contract_20261228T074427Z_3900af34.json
+EVENT_STORE_CONTRACT_MD: logs/r01_event_store_contract_20261228T074427Z_3900af34.md
+{
+  "MAG_REAL/scripts/r01_event_store.py": "819f6492993d66917b38fd26d57f25da8b7430f571f1ed43f3b383f9c68379c3",
+  "scripts/check_r01_event_store.py": "045ef3cdab1c3c20fd10af4a8c61072468bd2f99145315dbe1e17a7a5eb2bd76",
+  "logs/r01_event_store_bootstrap_fix_20261228_104141_v0pW5H.log": "683ff33bb054b409f674f9ed432766ef7fbbed089bddd969dc599834d1a92588",
+  "logs/r01_event_store_stop_byte_controls_20261228_104302_GtIEVo.log": "7c71c35071222bb06b5b21329a7056d13b07feabd17bf710c31eb7e1e89b470e"
+}
+END=2026-12-28T10:44:27+03:00 STATUS=PASS EXIT=0

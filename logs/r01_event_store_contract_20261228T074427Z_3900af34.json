@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "status": "ENGINEERING_CONTROLS_PASS",
+  "scope": "F08_EVENT_STORAGE",
+  "scientific_admission_changed": false,
+  "benchmark_performed": false,
+  "windows_acceptance": false,
+  "controls": {
+    "baseline_groups": 9,
+    "targeted_byte_stop_groups": 2
+  },
+  "source_sha256": {
+    "MAG_REAL/scripts/r01_event_store.py": "819f6492993d66917b38fd26d57f25da8b7430f571f1ed43f3b383f9c68379c3",
+    "scripts/check_r01_event_store.py": "045ef3cdab1c3c20fd10af4a8c61072468bd2f99145315dbe1e17a7a5eb2bd76",
+    "logs/r01_event_store_bootstrap_fix_20261228_104141_v0pW5H.log": "683ff33bb054b409f674f9ed432766ef7fbbed089bddd969dc599834d1a92588",
+    "logs/r01_event_store_stop_byte_controls_20261228_104302_GtIEVo.log": "7c71c35071222bb06b5b21329a7056d13b07feabd17bf710c31eb7e1e89b470e"
+  },
+  "limits": {
+    "sqlite_main_cache_kib": 1024,
+    "sqlite_temp_cache_kib": 1024,
+    "import_rows_per_batch": 512,
+    "import_serialized_byte_flush": 262144,
+    "whole_process_rss_guarantee": false
+  },
+  "semantics": {
+    "timestamp_storage": "JSON TEXT with exact Python int/float comparison",
+    "positive_normalization": "bool to int; order and duplicates preserved",
+    "digest": "exact thesis JSON bytes, streamed",
+    "multiset": "SQL grouped duplicate counts; numeric 1 equals 1.0",
+    "catalog": "all past items; positive users only; binary positive and history CSR"
+  }
+}

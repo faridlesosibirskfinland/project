@@ -51,7 +51,9 @@ class NativeAdapters(unittest.TestCase):
 
     def test_explicit_schemas_reject_missing_extra_and_invalid_values(self):
         self.assertEqual(native.METHODS, {"Random", "SLIM"})
-        self.assertEqual(len(SUPPORTED_METHODS), 13)
+        self.assertTrue({"Random", "SLIM", "MostPopular", "ItemKNN", "UserKNN", "EASE",
+                         "PureSVD", "iALS", "BPR-MF", "NeuMF", "RecVAE", "DiffRec", "NGCF"}
+                        <= SUPPORTED_METHODS)
         native.validate_parameters("Random", {})
         native.validate_parameters("SLIM", PARAMS)
         for key in PARAMS:

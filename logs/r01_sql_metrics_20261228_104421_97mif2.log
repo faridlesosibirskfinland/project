@@ -1,0 +1,63 @@
+TASK=r01_sql_metrics START=2026-12-28T10:44:21+03:00 LOG=logs/r01_sql_metrics_20261228_104421_97mif2.log
+PURPOSE: bounded SQL R01 metric parity, canonical IDs, cancellation and integrity controls
+BOUNDARY: synthetic fixtures only; no scientific qualification or full study
+test_budget_and_file_backed_bounded_sql_work (__main__.SQLMetrics.test_budget_and_file_backed_bounded_sql_work) ... ok
+test_cancellation_entry_sql_and_prediction_stream_cleanup (__main__.SQLMetrics.test_cancellation_entry_sql_and_prediction_stream_cleanup) ... ERROR
+test_canonical_integer_and_unicode_id_order_without_real_cast (__main__.SQLMetrics.test_canonical_integer_and_unicode_id_order_without_real_cast) ... ok
+test_corruption_rejected_before_publication_and_at_context_exit (__main__.SQLMetrics.test_corruption_rejected_before_publication_and_at_context_exit) ... ok
+test_empty_eligibility_views_and_id_type_mismatch (__main__.SQLMetrics.test_empty_eligibility_views_and_id_type_mismatch) ... ok
+test_exact_metrics_collect_duplicates_and_negative_only_catalog (__main__.SQLMetrics.test_exact_metrics_collect_duplicates_and_negative_only_catalog) ... ok
+test_same_database_window_filters_and_exact_integer_timestamps (__main__.SQLMetrics.test_same_database_window_filters_and_exact_integer_timestamps) ... ok
+test_user_exactness_and_catalog_validation_including_excluded_users (__main__.SQLMetrics.test_user_exactness_and_catalog_validation_including_excluded_users) ... ok
+
+======================================================================
+ERROR: test_cancellation_entry_sql_and_prediction_stream_cleanup (__main__.SQLMetrics.test_cancellation_entry_sql_and_prediction_stream_cleanup)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/506e1841ab37/project/MAG_REAL/scripts/r01_event_store.py", line 163, in _database
+    yield db
+  File "/workspace/scratch/506e1841ab37/project/MAG_REAL/scripts/r01_event_store.py", line 482, in read_connection
+    yield db
+  File "/workspace/scratch/506e1841ab37/project/scripts/check_r01_sql_metrics.py", line 225, in hooked
+    yield db
+  File "/workspace/scratch/506e1841ab37/project/MAG_REAL/scripts/r01_sql_metrics.py", line 199, in evaluate
+    user_count, item_count, retained = _make_tables(db, past, truth, stop, max_bytes)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/506e1841ab37/project/MAG_REAL/scripts/r01_sql_metrics.py", line 81, in _make_tables
+    db.execute("INSERT OR IGNORE INTO metric_seen SELECT e.user_key,e.item_key FROM events e "
+sqlite3.OperationalError: interrupted
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/506e1841ab37/project/scripts/check_r01_sql_metrics.py", line 228, in test_cancellation_entry_sql_and_prediction_stream_cleanup
+    self.evaluate(PREDICTIONS, large, truth, stop=lambda: cancel[0])
+  File "/workspace/scratch/506e1841ab37/project/scripts/check_r01_sql_metrics.py", line 76, in evaluate
+    return sql.evaluate(predictions, past, truth, k, kwargs.pop("stop", GO),
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/506e1841ab37/project/MAG_REAL/scripts/r01_sql_metrics.py", line 197, in evaluate
+    with past.read_connection(stop, temporary=True) as db, truth.read_connection(stop):
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "/workspace/scratch/506e1841ab37/project/scripts/check_r01_sql_metrics.py", line 219, in hooked
+    with original(obj, *args, **kwargs) as db:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "/workspace/scratch/506e1841ab37/project/MAG_REAL/scripts/r01_event_store.py", line 481, in read_connection
+    with _database(self._path, readonly=True, stop=stop, temporary=temporary) as db:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "/workspace/scratch/506e1841ab37/project/MAG_REAL/scripts/r01_event_store.py", line 165, in _database
+    progress.translate(error)
+  File "/workspace/scratch/506e1841ab37/project/MAG_REAL/scripts/r01_event_store.py", line 121, in translate
+    raise RuntimeError("EVENT_STORE_SQLITE:" + type(error).__name__) from error
+RuntimeError: EVENT_STORE_SQLITE:OperationalError
+
+----------------------------------------------------------------------
+Ran 8 tests in 2.800s
+
+FAILED (errors=1)
+END=2026-12-28T10:44:25+03:00 STATUS=FAILED EXIT=1

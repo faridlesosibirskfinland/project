@@ -1,0 +1,10 @@
+TASK=r01_event_store_nested_flush_fix START=2026-12-28T10:46:10+03:00 LOG=logs/r01_event_store_nested_flush_fix_20261228_104610_pR4otD.log
+PURPOSE: Bounded EventStore exactness/atomicity controls on tiny synthetic inputs; no benchmark
+test_nested_multiset_sql_interrupt_reaches_its_origin_handler (__main__.EventStore.test_nested_multiset_sql_interrupt_reaches_its_origin_handler) ... ok
+test_owned_temporary_fsync_uses_a_writable_descriptor (__main__.EventStore.test_owned_temporary_fsync_uses_a_writable_descriptor) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.257s
+
+OK
+END=2026-12-28T10:46:12+03:00 STATUS=PASS EXIT=0

@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "status": "TARGETED_CONTROLS_PASS",
+  "supersedes_code_pins_in": "logs/r01_event_store_contract_20261228T074427Z_3900af34.json",
+  "source_sha256": {
+    "MAG_REAL/scripts/r01_event_store.py": "f52eb8d55564a38dd5a92df2358f6a0c42596ac198b7c2f7fabf97b57c1ae8f1",
+    "scripts/check_r01_event_store.py": "0da15bb4eac193747d1897a9391b7d434b3bd5564a0f51a9491c8368d9c9548d",
+    "logs/r01_event_store_nested_flush_fix_20261228_104610_pR4otD.log": "90282baa49bd480b311db675f4b3ad0412cca8779b18c2243782e6481efcff1e"
+  },
+  "scientific_semantics_changed": false,
+  "public_api_changed": false,
+  "observed_windows_failure": false,
+  "windows_acceptance": false,
+  "changes": [
+    {
+      "id": "OWNED_TEMP_WRITABLE_FLUSH",
+      "source": "root portability review",
+      "change": "Open only the owned temporary file r+b for fsync",
+      "control": "Fake fsync requires write-open mode; normal import and verification succeed"
+    },
+    {
+      "id": "NESTED_SQL_INTERRUPT",
+      "source": "independent SQL metrics reviewer",
+      "change": "Non-origin progress handler preserves SQLITE_INTERRUPT for its originating handler",
+      "control": "Two-connection same_multiset reaches both handlers and raises InterruptedError"
+    }
+  ]
+}

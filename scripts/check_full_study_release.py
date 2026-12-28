@@ -161,7 +161,11 @@ class FullReleaseChecks(unittest.TestCase):
 
     def test_all_transitive_scientific_dependencies_are_mandatory(self):
         dependencies = ("validation_core.py", "outcome_core.py", "study_metrics.py", "r01_native_adapters.py",
-                        "library_catalog.py", "library_engine.py", "full_core.py", "preflight_core.py", "boot.py")
+                        "library_catalog.py", "library_engine.py", "full_core.py", "preflight_core.py", "boot.py",
+                        "r01_adapters.py", "r01_graph_adapters.py", "r01_cluster_adapters.py",
+                        "r01_temporal_adapters.py", "r01_neural_adapters.py", "r01_event_store.py",
+                        "r01_two_tower.py", "r01_sgl.py", "r01_irgan.py",
+                        "r01_sql_metrics.py", "r01_registered_block.py")
         with fixture() as subject:
             original = deepcopy(subject["spec"]["code_pins"])
             for name in dependencies:

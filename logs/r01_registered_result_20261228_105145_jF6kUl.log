@@ -1,0 +1,7 @@
+TASK=r01_registered_result START=2026-12-28T10:51:45+03:00 LOG=logs/r01_registered_result_20261228_105145_jF6kUl.log
+PURPOSE: record limited F08 lazy registered R01 factory and cache delivery
+RESULT_JSON: logs/r01_registered_storage_result_20261228T075145Z_047db5a0.json
+RESULT_MD: logs/r01_registered_storage_result_20261228T075145Z_047db5a0.md
+SOURCE_SHA256: {"MAG_REAL/scripts/full_study_executor.py": "a92c12db74e7befe977160d3797dd2d0a409bd178ae9f91ef246349f54229789", "MAG_REAL/scripts/r01_registered_block.py": "7bc9406a52b7420fa4b4f3f5381714fb5f7c80147900f3d75d4380203745275e", "scripts/check_r01_registered_storage.py": "606aee5a87dc466877aa55af2ea6d0c8c0af9e26720cafc4facb29d5f2cf9ee0"}
+STATUS: PASS; documentation and evidence only
+END=2026-12-28T10:51:45+03:00 STATUS=PASS EXIT=0

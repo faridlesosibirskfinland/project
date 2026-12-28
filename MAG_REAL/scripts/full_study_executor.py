@@ -47,15 +47,23 @@ def build_r01_block(root, spec, *, validation_events, final_training, signature,
                     read_freeze=read_freeze, read_truth=read_truth)
 
 
-def registered_event_rows(root, pin):
-    """Consume every JSONL event from one explicitly registered immutable file."""
+def validate_registered_event_pin(pin):
+    """Validate declared metadata without touching its source, including truth."""
     need(type(pin) is dict and set(pin) == {"path", "sha256", "rows"}
          and sha256_string(pin["sha256"]) and type(pin["rows"]) is int and pin["rows"] > 0,
          "FULL_EVENT_PIN")
     relative = pin["path"]
-    need(type(relative) is str and bool(relative) and "\\" not in relative, "FULL_EVENT_PATH")
+    need(type(relative) is str and bool(relative) and "\\" not in relative and ":" not in relative,
+         "FULL_EVENT_PATH")
     parts = PurePosixPath(relative)
-    need(not parts.is_absolute() and all(part not in ("", ".", "..") for part in parts.parts), "FULL_EVENT_PATH")
+    need(not parts.is_absolute() and str(parts) == relative
+         and all(part not in ("", ".", "..") for part in parts.parts), "FULL_EVENT_PATH")
+    return deepcopy(pin)
+
+
+def registered_event_path(root, pin):
+    pin = validate_registered_event_pin(pin)
+    parts = PurePosixPath(pin["path"])
     root = Path(root).resolve()
     path = root
     for part in parts.parts:
@@ -63,22 +71,58 @@ def registered_event_rows(root, pin):
         need(not path.is_symlink(), "FULL_EVENT_SYMLINK")
     need(path.is_file() and path.resolve().is_relative_to(root), "FULL_EVENT_MISSING")
 
-    def identity():
-        stat = path.stat()
-        return (stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns)
+    return path
 
-    initial = identity()
+
+def registered_event_identity(path):
+    stat = Path(path).stat()
+    return (stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns)
+
+
+def verify_registered_event_source(root, pin, *, stop=None, max_bytes=None):
+    """Verify the complete source SHA cooperatively, without retaining its rows."""
+    need(stop is None or callable(stop), "FULL_EVENT_STOP")
+    need(max_bytes is None or type(max_bytes) is int and max_bytes > 0, "FULL_EVENT_MEMORY")
+    path = registered_event_path(root, pin)
+    initial = registered_event_identity(path)
+    checksum = hashlib.sha256()
+    chunk = 1024 * 1024 if max_bytes is None else min(1024 * 1024, max_bytes)
+    with path.open("rb") as stream:
+        while True:
+            if stop is not None and stop():
+                raise InterruptedError()
+            value = stream.read(chunk)
+            if not value:
+                break
+            checksum.update(value)
+    need(checksum.hexdigest() == pin["sha256"], "FULL_EVENT_SHA256")
+    need(registered_event_identity(path) == initial, "FULL_EVENT_CHANGED")
+    return path, initial
+
+
+def registered_event_rows(root, pin, *, stop=None, max_bytes=None):
+    """Consume every registered JSONL row, with SHA/count checks before/after.
+
+    max_bytes bounds one raw input line and the hashing buffer when supplied.
+    It is not a hard RSS bound for a Python object or the consuming adapter.
+    """
+    pin = validate_registered_event_pin(pin)
+    path, initial = verify_registered_event_source(root, pin, stop=stop, max_bytes=max_bytes)
 
     def verify():
-        need(identity() == initial, "FULL_EVENT_CHANGED")
-        with path.open("rb") as stream:
-            need(hashlib.file_digest(stream, "sha256").hexdigest() == pin["sha256"], "FULL_EVENT_SHA256")
-        need(identity() == initial, "FULL_EVENT_CHANGED")
+        need(registered_event_identity(path) == initial, "FULL_EVENT_CHANGED")
+        _, current = verify_registered_event_source(root, pin, stop=stop, max_bytes=max_bytes)
+        need(current == initial, "FULL_EVENT_CHANGED")
 
-    verify()
     count = 0
-    with path.open("r", encoding="utf-8", newline="") as stream:
-        for line in stream:
+    with path.open("rb") as stream:
+        while True:
+            if stop is not None and stop():
+                raise InterruptedError()
+            line = stream.readline() if max_bytes is None else stream.readline(max_bytes + 1)
+            if not line:
+                break
+            need(max_bytes is None or len(line) <= max_bytes, "FULL_EVENT_MEMORY")
             value = json.loads(line)
             need(type(value) is list and len(value) == 4, "FULL_EVENT_ROW")
             count += 1
@@ -98,14 +142,11 @@ def build_registered_r01(root, state, spec, *, plan, signature, history_path):
     need(type(profile) is str and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,80}", profile), "FULL_R01_PROFILE")
     expected_methods = {job[3] for job in plan if job[0] == "validation" and job[1:3] == ["R01", profile]}
     need(expected_methods and set(settings["grids"]) == expected_methods, "FULL_R01_PROFILE_GRID_SCOPE")
-    # This closure is constructed without opening, parsing, or hashing truth.
-    # The independent evaluation boundary must still be provided by the release.
-    truth_pin = deepcopy(spec["truth"])
-    return build_r01_block(Path(state) / "full_study" / "R01" / profile, settings,
-        validation_events=registered_event_rows(root, deepcopy(spec["validation_events"])),
-        final_training=registered_event_rows(root, deepcopy(spec["final_training"])),
-        signature=signature, plan_sha=digest(plan), read_freeze=StudyFreezeReader(history_path, plan, signature),
-        read_truth=lambda rid: registered_event_rows(root, truth_pin))
+    from r01_registered_block import RegisteredR01Block
+    # Stable methods are bound at startup. No event/truth file or cache is opened
+    # here; the first real operation supplies its cooperative stop callback.
+    return RegisteredR01Block(root, state, spec, signature=signature, plan_sha=digest(plan),
+        read_freeze=StudyFreezeReader(history_path, plan, signature))
 
 
 class StudyFreezeReader:
@@ -241,7 +282,7 @@ class FullStudyExecutor(Execution):
         for key in sorted(self.blocks):
             block = self.blocks[key]
             objects.append(block)
-            for name in ("prepare", "prepare_full", "validate_trial_set", "analyze"):
+            for name in ("prepare", "prepare_full", "validate_trial_set", "evaluate", "analyze"):
                 bind(getattr(block, name, None))
         objects.extend((self.isolated, self.report, self.full_inputs))
         bind(getattr(self.isolated, "evaluate", None))

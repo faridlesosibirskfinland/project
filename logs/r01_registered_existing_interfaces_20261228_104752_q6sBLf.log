@@ -1,0 +1,14 @@
+TASK=r01_registered_existing_interfaces START=2026-12-28T10:47:52+03:00 LOG=logs/r01_registered_existing_interfaces_20261228_104752_q6sBLf.log
+PURPOSE: full-study coordinator engineering controls; no scientific runs or qualification
+START_UTC: 2026-12-28T07:47:53.706281+00:00
+LOG: logs/full_study_executor_controls_20261228T074753Z_9d183358.log
+test_runtime_executable_replacement_is_blocked (__main__.FullStudyChecks.test_runtime_executable_replacement_is_blocked) ... ok
+test_registered_source_is_exhausted_without_prefix_or_implicit_rows (__main__.FullStudyChecks.test_registered_source_is_exhausted_without_prefix_or_implicit_rows) ... ok
+test_real_r01_factory_requires_explicit_settings_and_does_not_read_truth (__main__.FullStudyChecks.test_real_r01_factory_requires_explicit_settings_and_does_not_read_truth) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.724s
+
+OK
+FINISH_UTC: 2026-12-28T07:47:54.430265+00:00 STATUS: PASS EXIT: 0
+END=2026-12-28T10:47:54+03:00 STATUS=PASS EXIT=0

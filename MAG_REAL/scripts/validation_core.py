@@ -4,9 +4,15 @@ import math, time
 from collections import defaultdict
 from pathlib import Path
 from executor_core import predict_catalog, digest, need
+from r01_event_store import EventRows, streaming_digest
 
 
-def evaluate(predictions, past, truth, k, stop, *, collect=None):
+def evaluate(predictions, past, truth, k, stop, *, collect=None, max_bytes=None):
+    if isinstance(past, EventRows) or isinstance(truth, EventRows):
+        need(isinstance(past, EventRows) and isinstance(truth, EventRows), "R01_MIXED_STORAGE")
+        from r01_sql_metrics import evaluate as evaluate_sql
+        return evaluate_sql(predictions, past, truth, k, stop,
+                            collect=collect, max_bytes=max_bytes)
     seen = defaultdict(set)
     users = set()
     items = set()
@@ -49,20 +55,34 @@ def evaluate(predictions, past, truth, k, stop, *, collect=None):
 
 
 class R01Validation:
-    def __init__(self, root, events, cut, end, k, signature):
+    def __init__(self, root, events, cut, end, k, signature, *, max_bytes=None, construction_stop=None):
+        construction_stop = (lambda: False) if construction_stop is None else construction_stop
+        need(callable(construction_stop), "R01_STOP")
+        if construction_stop():
+            raise InterruptedError()
         self.root = Path(root)
         self.root.mkdir(parents=True, exist_ok=True)
         need(cut < end and type(k) == int and k > 0, "WINDOW")
-        self.k, self.cut, self.signature = k, cut, signature
-        self.train, self.validation = [], []
-        for row in events:
-            need(row[0] < end and row[3] in [0, 1], "TEST_IN_VALIDATION")
-            (self.train if row[0] < cut else self.validation).append(row)
-        need(self.train and self.validation, "EMPTY_WINDOW")
+        self.k, self.cut, self.signature, self.max_bytes = k, cut, signature, max_bytes
+        if isinstance(events, EventRows):
+            need(type(max_bytes) is int and max_bytes > 0, "R01_MEMORY_BUDGET")
+            events.validate_window(None, end, stop=construction_stop)
+            self.train, self.validation = events.window(None, cut), events.window(cut, end)
+            populated = (self.train.counts_for(construction_stop)["events"] > 0
+                         and self.validation.counts_for(construction_stop)["events"] > 0)
+        else:
+            self.train, self.validation = [], []
+            for row in events:
+                if construction_stop():
+                    raise InterruptedError()
+                need(row[0] < end and row[3] in [0, 1], "TEST_IN_VALIDATION")
+                (self.train if row[0] < cut else self.validation).append(row)
+            populated = bool(self.train and self.validation)
+        need(populated, "EMPTY_WINDOW")
         self.info = dict(
-            split=digest([cut, end, self.train, self.validation]),
-            queries=digest(self.validation),
-            pool=digest(self.train),
+            split=streaming_digest([cut, end, self.train, self.validation], stop=construction_stop),
+            queries=streaming_digest(self.validation, stop=construction_stop),
+            pool=streaming_digest(self.train, stop=construction_stop),
             metric="nDCG@" + str(k),
             direction="max",
         )
@@ -88,8 +108,10 @@ class R01Validation:
                 params,
                 self.k,
                 stop,
+                max_bytes=self.max_bytes, read_stop=stop,
             )
-            metrics = evaluate(pred, self.train, self.validation, self.k, stop)
+            metrics = evaluate(pred, self.train, self.validation, self.k, stop,
+                               max_bytes=self.max_bytes)
             trials.append(
                 dict(
                     config=config,

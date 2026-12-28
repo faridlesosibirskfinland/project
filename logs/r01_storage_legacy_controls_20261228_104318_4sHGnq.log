@@ -1,0 +1,59 @@
+TASK=r01_storage_legacy_controls START=2026-12-28T10:43:19+03:00 LOG=logs/r01_storage_legacy_controls_20261228_104318_4sHGnq.log
+PURPOSE: synthetic R01Block numerical, barrier, binding and recovery controls
+test_boolean_readers_and_failed_candidate (__main__.R01BlockChecks.test_boolean_readers_and_failed_candidate) ... ok
+test_explicit_settings_and_windows (__main__.R01BlockChecks.test_explicit_settings_and_windows) ... ok
+test_first_truth_must_match_predeclared_hash (__main__.R01BlockChecks.test_first_truth_must_match_predeclared_hash) ... ok
+test_freeze_selection_hashes_and_coverage (__main__.R01BlockChecks.test_freeze_selection_hashes_and_coverage) ... ok
+test_interruption_and_prediction_recovery (__main__.R01BlockChecks.test_interruption_and_prediction_recovery) ... ERROR
+test_numeric_full_block_and_barrier (__main__.R01BlockChecks.test_numeric_full_block_and_barrier) ... ERROR
+test_sealed_prediction_corruption_never_retrains (__main__.R01BlockChecks.test_sealed_prediction_corruption_never_retrains) ... ok
+test_timeout_receipts_and_no_successful_selection (__main__.R01BlockChecks.test_timeout_receipts_and_no_successful_selection) ... ok
+test_truth_window_change_and_stop (__main__.R01BlockChecks.test_truth_window_change_and_stop) ... ok
+test_validation_checkpoint_corruption_stops_block (__main__.R01BlockChecks.test_validation_checkpoint_corruption_stops_block) ... FAIL
+
+======================================================================
+ERROR: test_interruption_and_prediction_recovery (__main__.R01BlockChecks.test_interruption_and_prediction_recovery)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/506e1841ab37/project/scripts/check_r01_block.py", line 350, in test_interruption_and_prediction_recovery
+    block.evaluate("control", first["key"], first["config"], digest(self.holder["lock"]), GO)
+  File "/workspace/scratch/506e1841ab37/project/MAG_REAL/scripts/r01_block.py", line 553, in evaluate
+    prediction_set = self._predictions(rid, store, root, selected, freeze, guarded)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/506e1841ab37/project/MAG_REAL/scripts/r01_block.py", line 505, in _predictions
+    prediction = predict_catalog(
+                 ^^^^^^^^^^^^^^^^
+TypeError: R01BlockChecks.test_interruption_and_prediction_recovery.<locals>.interrupted() got an unexpected keyword argument 'max_bytes'
+
+======================================================================
+ERROR: test_numeric_full_block_and_barrier (__main__.R01BlockChecks.test_numeric_full_block_and_barrier)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/506e1841ab37/project/scripts/check_r01_block.py", line 181, in test_numeric_full_block_and_barrier
+    results = outcomes(block, self.holder)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/506e1841ab37/project/scripts/check_r01_block.py", line 132, in outcomes
+    return [block.evaluate(rid, c["key"], c["config"], digest(lock), GO) for c in lock["choices"]]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/506e1841ab37/project/MAG_REAL/scripts/r01_block.py", line 553, in evaluate
+    prediction_set = self._predictions(rid, store, root, selected, freeze, guarded)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/506e1841ab37/project/MAG_REAL/scripts/r01_block.py", line 505, in _predictions
+    prediction = predict_catalog(
+                 ^^^^^^^^^^^^^^^^
+TypeError: R01BlockChecks.test_numeric_full_block_and_barrier.<locals>.observed() got an unexpected keyword argument 'max_bytes'
+
+======================================================================
+FAIL: test_validation_checkpoint_corruption_stops_block (__main__.R01BlockChecks.test_validation_checkpoint_corruption_stops_block)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/506e1841ab37/project/scripts/check_r01_block.py", line 405, in test_validation_checkpoint_corruption_stops_block
+    with patch.object(validation_core, "predict_catalog", interrupted), self.assertRaises(InterruptedError):
+                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: InterruptedError not raised
+
+----------------------------------------------------------------------
+Ran 10 tests in 8.244s
+
+FAILED (failures=1, errors=2)
+END=2026-12-28T10:43:30+03:00 STATUS=FAILED EXIT=1

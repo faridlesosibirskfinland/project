@@ -1,0 +1,10 @@
+TASK=r01_registered_validation_binding START=2026-12-28T10:49:33+03:00 LOG=logs/r01_registered_validation_binding_20261228_104933_Fk9mmF.log
+PURPOSE: lazy registered R01 factory, immutable EventRows cache and completed-result recovery
+BOUNDARY: synthetic fixtures; no scientific admission, full dataset, pilot or OS isolation
+test_validation_service_method_shadowing_is_rejected (__main__.RegisteredStorage.test_validation_service_method_shadowing_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.173s
+
+OK
+END=2026-12-28T10:49:35+03:00 STATUS=PASS EXIT=0

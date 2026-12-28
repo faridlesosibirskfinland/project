@@ -20,7 +20,9 @@ from pathlib import Path
 from executor_core import digest, encode, need, predict_catalog
 from outcome_core import R01Outcome, analyze as analyze_outcomes
 from validation_core import R01Validation
-from r01_native_adapters import METHODS as NATIVE_METHODS, validate_parameters as validate_native_parameters
+from r01_event_store import EventRows, streaming_digest
+from r01_adapters import (METHODS as NATIVE_METHODS, all_source_files,
+                          dependencies, validate_parameters as validate_native_parameters)
 
 
 CORE_METHODS = frozenset(
@@ -30,7 +32,7 @@ LIBRARY_METHODS = frozenset(("NeuMF", "RecVAE", "DiffRec", "NGCF"))
 SUPPORTED_METHODS = CORE_METHODS | LIBRARY_METHODS | NATIVE_METHODS
 CORE_PARAMS = frozenset(("k", "rank", "alpha", "reg", "steps", "lr", "max_bytes"))
 LIBRARY_PARAMS = frozenset(("epochs", "batch", "params", "gpu"))
-RESOURCE_PARAMS = frozenset(("max_events", "max_users", "max_items", "max_seconds"))
+RESOURCE_PARAMS = frozenset(("max_events", "max_users", "max_items", "max_seconds", "max_bytes"))
 ANALYSIS_PARAMS = frozenset(("baseline", "contrasts", "alpha", "draws", "seed"))
 INTEGRITY_ERRORS = frozenset(("CORRUPT_RESULT", "LOST_RESULT", "CHANGED_REQUEST", "WRITER"))
 
@@ -88,7 +90,7 @@ class _Receipts:
 
 
 class R01Block:
-    """Execution block and evaluator for the 13 implemented R01 routes.
+    """Execution block and evaluator for the explicit registered R01 routes.
 
     Every constructor argument is mandatory. ``grids`` excludes seed. For core
     routes every parameter of ranking_core.fit must be explicit, including the
@@ -96,6 +98,8 @@ class R01Block:
     require epochs, batch, params and gpu. No dependency is installed here.
     Random uses an empty fixed-rule parameter dictionary. SLIM requires l1, l2,
     tolerance, max_iter and max_bytes. Seeds are always separate and explicit.
+    Graph, cluster, temporal and neural adapters define their complete parameter
+    sets in r01_adapters. Their registration here does not grant scientific admission.
 
     ``read_freeze(rid)`` returns the complete global freeze body. ``read_truth(rid)``
     yields timestamp/user/item/positive rows. ``expected_truth_sha`` is the digest
@@ -127,7 +131,12 @@ class R01Block:
         resources,
         read_freeze,
         read_truth,
+        construction_stop=None,
     ):
+        construction_stop = (lambda: False) if construction_stop is None else construction_stop
+        need(callable(construction_stop), "R01_STOP")
+        if construction_stop():
+            raise InterruptedError()
         need(type(profile) is str and bool(profile), "R01_PROFILE")
         need(type(signature) is str and bool(signature), "R01_CODE")
         need(
@@ -204,37 +213,43 @@ class R01Block:
         self.resources = _json_copy(resources)
         self.read_freeze, self.read_truth = read_freeze, read_truth
         self._truth_memory = {}
-        self.events = self._rows(validation_events, None, validation_end)
-        self.past = self._rows(final_training, None, final_cut)
-        need(
-            Counter(r for r in self.past if r[0] < validation_end) == Counter(self.events),
-            "R01_REFIT_HISTORY",
-        )
-        need(
-            len({type(r[1]) for r in self.events + self.past}) == 1
-            and len({type(r[2]) for r in self.events + self.past}) == 1,
-            "R01_ID_TYPE",
-        )
+        self._truth_bindings = {}
+        self.events = self._rows(validation_events, None, validation_end, construction_stop)
+        self.past = self._rows(final_training, None, final_cut, construction_stop)
+        disk_rows = isinstance(self.events, EventRows) or isinstance(self.past, EventRows)
+        if disk_rows:
+            need(isinstance(self.events, EventRows) and isinstance(self.past, EventRows),
+                 "R01_MIXED_STORAGE")
+            need(self.events.same_multiset(self.past.window(None, validation_end), stop=construction_stop),
+                 "R01_REFIT_HISTORY")
+        else:
+            need(Counter(r for r in self.past if r[0] < validation_end) == Counter(self.events),
+                 "R01_REFIT_HISTORY")
+        need(self._id_types(self.events) == self._id_types(self.past), "R01_ID_TYPE")
         packages = ["numpy", "scipy"]
         if set(grids) & LIBRARY_METHODS:
             packages += ["recbole", "torch", "pandas"]
+        for method in set(grids) & NATIVE_METHODS:
+            packages.extend(dependencies(method))
+        packages = sorted(set(packages))
         try:
             versions = {name: version(name) for name in packages}
         except PackageNotFoundError as exc:
             raise RuntimeError("R01_OPTIONAL_DEPENDENCY:" + str(exc)) from exc
-        source_names = (
+        source_names = set((
             "r01_block.py", "validation_core.py", "outcome_core.py", "executor_core.py",
             "ranking_core.py", "study_metrics.py", "library_catalog.py", "library_engine.py",
-            "r01_native_adapters.py",
-        )
+            "r01_native_adapters.py", "r01_event_store.py", "r01_sql_metrics.py",
+        )) | set(all_source_files())
         sources = {
             name: hashlib.sha256(Path(__file__).with_name(name).read_bytes()).hexdigest()
-            for name in source_names
+            for name in sorted(source_names)
         }
         self.design = dict(
             block=["R01", profile], code=signature, plan=plan_sha,
             windows=[validation_cut, validation_end, final_cut, final_end], k=k,
-            validation_events=digest(self.events), final_training=digest(self.past),
+            validation_events=streaming_digest(self.events, stop=construction_stop),
+            final_training=streaming_digest(self.past, stop=construction_stop),
             expected_truth_sha=expected_truth_sha,
             grids=[[m, [[c, p] for c, p in g.items()]] for m, g in self.grids.items()],
             validation_seeds=self.validation_seeds, final_seeds=self.final_seeds,
@@ -243,8 +258,12 @@ class R01Block:
         )
         self.design_sha = digest(self.design)
         self.validation = R01Validation(
-            self.root / "validation", self.events, validation_cut, validation_end, k, signature
+            self.root / "validation", self.events, validation_cut, validation_end, k, signature,
+            max_bytes=self.resources["max_bytes"], construction_stop=construction_stop,
         )
+        self._input_refs = self._inputs()
+        self._input_bindings = self._disk_bindings()
+        self._validation_settings_sha = self._validation_settings_digest()
         self._settings_sha = self._settings_digest()
 
     @staticmethod
@@ -271,6 +290,19 @@ class R01Block:
         _json_copy(params)
 
     def _rows(self, source, start, end, stop=None):
+        if isinstance(source, EventRows):
+            if stop is not None and stop():
+                raise InterruptedError()
+            checked_stop = (lambda: False) if stop is None else stop
+            source.validate_window(start, end, stop=checked_stop)
+            counts = source.counts_for(checked_stop)
+            need(counts["events"] > 0, "R01_EMPTY_INPUT")
+            need(counts["events"] <= self.resources["max_events"], "R01_EVENT_LIMIT")
+            need(counts["users"] <= self.resources["max_users"]
+                 and counts["items"] <= self.resources["max_items"], "R01_DIMENSION_LIMIT")
+            if stop is not None and stop():
+                raise InterruptedError()
+            return source
         rows = []
         for row in source:
             if stop is not None and stop():
@@ -294,6 +326,14 @@ class R01Block:
         )
         return tuple(rows)
 
+    @staticmethod
+    def _id_types(rows):
+        if isinstance(rows, EventRows):
+            return rows.id_types
+        kinds = ({type(r[1]) for r in rows}, {type(r[2]) for r in rows})
+        need(all(len(values) == 1 for values in kinds), "R01_ID_TYPE")
+        return tuple(next(iter(values)) for values in kinds)
+
     def _guard(self, stop):
         need(callable(stop), "R01_STOP")
         started = time.monotonic()
@@ -315,10 +355,39 @@ class R01Block:
             self.validation_seeds, self.final_seeds, self.analysis_settings, self.resources,
         ])
 
+    def _inputs(self):
+        return (self.events, self.past, self.validation,
+                self.validation.train, self.validation.validation)
+
+    def _disk_bindings(self):
+        return tuple(digest(rows.binding) if isinstance(rows, EventRows) else None
+                     for rows in self._inputs())
+
+    def _validation_settings_digest(self):
+        worker = self.validation
+        return digest([worker.k, worker.cut, worker.signature, worker.max_bytes, worker.info])
+
+    def _check_truth_memory(self):
+        need(set(self._truth_memory) == set(self._truth_bindings), "R01_CHANGED_TRUTH_CACHE")
+        for key, rows in self._truth_memory.items():
+            original, binding = self._truth_bindings[key]
+            current = digest(rows.binding) if isinstance(rows, EventRows) else None
+            need(rows is original and current == binding, "R01_CHANGED_TRUTH_CACHE")
+
     def _session(self, rid):
         need(type(rid) is str and bool(rid), "R01_RUN")
         need(digest(self.design) == self.design_sha
              and self._settings_digest() == self._settings_sha, "R01_CHANGED_DESIGN")
+        need(all(actual is original for actual, original in zip(self._inputs(), self._input_refs))
+             and self._disk_bindings() == self._input_bindings
+             and self._validation_settings_digest() == self._validation_settings_sha,
+             "R01_CHANGED_INPUTS")
+        self._check_truth_memory()
+        # A saved trial or outcome is not permission to ignore a changed backing
+        # file. The property checks file identity without materializing any rows.
+        for rows in (self.events, self.past, *self._truth_memory.values()):
+            if isinstance(rows, EventRows):
+                rows.binding
         # A reused run ID must retain the original inputs, code and ordered design.
         directory = self.root / "runs" / digest([self.profile, rid])
         store = _Receipts(directory / "receipts.sqlite", dict(run=rid, **self.design))
@@ -379,7 +448,9 @@ class R01Block:
                     raise
                 except Exception as exc:
                     code = str(exc)
-                    if isinstance(exc, RuntimeError) and code in INTEGRITY_ERRORS:
+                    if isinstance(exc, RuntimeError) and (
+                        code in INTEGRITY_ERRORS or code.startswith("EVENT_STORE_")
+                    ):
                         raise
                     if not code or len(code) > 100 or not all(c in "ABCDEFGHIJKLMNOPQRSTUVWXYZ_0123456789:" for c in code):
                         code = "IMPLEMENTATION_EXCEPTION"
@@ -463,6 +534,7 @@ class R01Block:
                         path, self.past, self.cut, method,
                         dict(self.grids[method][config], seed=seed), self.k,
                         (lambda: True) if sealed is not None else stop,
+                        max_bytes=self.resources["max_bytes"], read_stop=stop,
                     )
                 except InterruptedError:
                     if sealed is not None:
@@ -484,16 +556,24 @@ class R01Block:
         if cache_key not in self._truth_memory:
             rows = self._rows(self.read_truth(rid), self.cut, self.end, stop)
             need(
-                {type(r[1]) for r in rows} == {type(self.past[0][1])}
-                and {type(r[2]) for r in rows} == {type(self.past[0][2])},
+                self._id_types(rows) == self._id_types(self.past),
                 "R01_ID_TYPE",
             )
             if stop():
                 raise InterruptedError()
-            need(digest(rows) == self.expected_truth_sha, "R01_TRUTH_HASH")
+            need(streaming_digest(rows, stop=stop) == self.expected_truth_sha, "R01_TRUTH_HASH")
             store.put("truth", dict(sha=self.expected_truth_sha, rows=len(rows)))
             self._truth_memory[cache_key] = rows
-        return self._truth_memory[cache_key]
+            self._truth_bindings[cache_key] = (
+                rows, digest(rows.binding) if isinstance(rows, EventRows) else None
+            )
+        self._check_truth_memory()
+        cached = self._truth_memory[cache_key]
+        if isinstance(cached, EventRows):
+            # Every subsequent view access checks that the immutable backing file
+            # still matches its open-time identity; do not trust a stale object.
+            cached.validate_window(self.cut, self.end, stop=stop)
+        return cached
 
     def evaluate(self, rid, key, config, freeze, stop):
         guarded, key = self._guard(stop), self._key(key)
@@ -512,6 +592,7 @@ class R01Block:
         worker = R01Outcome(
             root, self.past, lambda: self._truth(rid, store, prediction_set, guarded),
             self.cut, self.end, self.k, self.grids, self.final_seeds, lock,
+            max_bytes=self.resources["max_bytes"],
         )
         result = worker.evaluate(rid, key, config, freeze, guarded)
         expected = {

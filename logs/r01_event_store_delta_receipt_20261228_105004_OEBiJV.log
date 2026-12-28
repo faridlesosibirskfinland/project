@@ -1,0 +1,9 @@
+TASK=r01_event_store_delta_receipt START=2026-12-28T10:50:04+03:00 LOG=logs/r01_event_store_delta_receipt_20261228_105004_OEBiJV.log
+EVENT_STORE_DELTA_JSON: logs/r01_event_store_review_delta_20261228T075004Z_ac11e331.json
+EVENT_STORE_DELTA_MD: logs/r01_event_store_review_delta_20261228T075004Z_ac11e331.md
+{
+  "MAG_REAL/scripts/r01_event_store.py": "f52eb8d55564a38dd5a92df2358f6a0c42596ac198b7c2f7fabf97b57c1ae8f1",
+  "scripts/check_r01_event_store.py": "0da15bb4eac193747d1897a9391b7d434b3bd5564a0f51a9491c8368d9c9548d",
+  "logs/r01_event_store_nested_flush_fix_20261228_104610_pR4otD.log": "90282baa49bd480b311db675f4b3ad0412cca8779b18c2243782e6481efcff1e"
+}
+END=2026-12-28T10:50:04+03:00 STATUS=PASS EXIT=0

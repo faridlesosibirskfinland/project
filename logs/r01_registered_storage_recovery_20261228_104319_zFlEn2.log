@@ -1,0 +1,15 @@
+TASK=r01_registered_storage_recovery START=2026-12-28T10:43:19+03:00 LOG=logs/r01_registered_storage_recovery_20261228_104319_zFlEn2.log
+PURPOSE: lazy registered R01 factory, immutable EventRows cache and completed-result recovery
+BOUNDARY: synthetic fixtures; no scientific admission, full dataset, pilot or OS isolation
+test_changed_source_and_receipt_are_not_rebuilt (__main__.RegisteredStorage.test_changed_source_and_receipt_are_not_rebuilt) ... ok
+test_changed_source_cache_receipt_and_source_counts_fail_closed (__main__.RegisteredStorage.test_changed_source_cache_receipt_and_source_counts_fail_closed) ... ok
+test_full_executor_runtime_references_stay_stable_and_budget_is_explicit (__main__.RegisteredStorage.test_full_executor_runtime_references_stay_stable_and_budget_is_explicit) ... ok
+test_real_lifecycle_barrier_disk_rows_and_completed_reopen (__main__.RegisteredStorage.test_real_lifecycle_barrier_disk_rows_and_completed_reopen) ... ok
+test_registered_source_reader_retains_sha_count_and_stop_guards (__main__.RegisteredStorage.test_registered_source_reader_retains_sha_count_and_stop_guards) ... ok
+test_stop_and_commit_gap_restart_never_overwrite_cache (__main__.RegisteredStorage.test_stop_and_commit_gap_restart_never_overwrite_cache) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 3.058s
+
+OK
+END=2026-12-28T10:43:25+03:00 STATUS=PASS EXIT=0

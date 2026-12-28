@@ -1,0 +1,56 @@
+{
+  "status": "PASS_COMPONENT_INTEGRATION_ONLY",
+  "reviewer": "pilot_code_compat_design",
+  "source_sha256": {
+    "MAG_REAL/scripts/boot.py": "026100a3fec2506d7b7fcc66a1af0ce52456802957513a99675f61f57c6ec417",
+    "MAG_REAL/scripts/executor_core.py": "2865e49affb3a5e29678898ab0fcf0dbc94e8b34728ba1cec82fe84ec8faf86f",
+    "MAG_REAL/scripts/full_study_approval.py": "a76884e36a04f9ca0faaa2c589a5a3a84ef7e339313562aa819c9bf689a38a1b",
+    "MAG_REAL/scripts/full_study_release.py": "6da864575b03134d45221f1fa8aa612d583c781e91a46b39f0cd520f2e42c2ce",
+    "MAG_REAL/scripts/r01_adapters.py": "ac2e47969da641dc5bbc6fade92142b308817500e150e4e8a343db0a1fdf0003",
+    "MAG_REAL/scripts/r01_block.py": "511a64d18041c25b1cdfd6302f4429757b0408f0c2fc4f7c8ff4b0983e78ade5",
+    "MAG_REAL/scripts/r01_cluster_adapters.py": "5b5a8889efb4562c9a65fa5dad74eeaa005af6b9d9b05719376fb39c1fb20fab",
+    "MAG_REAL/scripts/r01_graph_adapters.py": "28f275fc8163a82b70aadec22a72035db5f03c6b1afbd602c9329836cd130025",
+    "MAG_REAL/scripts/r01_irgan.py": "d2375d44eb540450026f5da00fe1aa80447dd5e8231edcf1b1928e9d92ad0073",
+    "MAG_REAL/scripts/r01_native_adapters.py": "dc33a19eab6bc6e640292ecb610eec47bb77ef1b9534618f4af046fa4c312b23",
+    "MAG_REAL/scripts/r01_neural_adapters.py": "fc71a5307beed35620a5a66d27e5aaef1581e84335e2339fcd8e2962ce9f96b0",
+    "MAG_REAL/scripts/r01_sgl.py": "4cfb1ed626b5e502d1caa4f97716fb9898a0a00134a9fcfac731ea144e2225c5",
+    "MAG_REAL/scripts/r01_temporal_adapters.py": "3159148b1674b8105de91c24720f7beb22abbc6c4fb13f9aee6da6fbf0523414",
+    "MAG_REAL/scripts/r01_two_tower.py": "3c6383aad27ce409e3aec0ea2e5279cb930659272e1d00f5bb9f48e869fcd6d2",
+    "scripts/check_full_study_release.py": "51559deee8cde0b16d78634502a20eb49a8442c7bad67e019b03a08690d5e4a7",
+    "scripts/check_r01_catalog_integration.py": "2252126e54c948eb6fb202fb52946004b5bde72b366d1c84b7d917246c96827c"
+  },
+  "reviewed_log_sha256": {
+    "logs/r01_26_catalog_integration_20261228_110603_Y3ZYBs.log": "bee7e3f516d8367f1ec0ffe574513648d0674228a153466a38a3cf3367265d6f"
+  },
+  "checks": [
+    "canonical positive users and all historical item columns",
+    "all-contact seen exclusion and canonical ties",
+    "new methods dispatch only through complete explicit parameter schema",
+    "seed separately supplied",
+    "lazy Torch metadata and selected dependency versions",
+    "per-method cache source/dependency signature",
+    "global R01 design sources and mandatory release pin coverage",
+    "completed cache does not fit; partial cache restarts fit and preserves earlier rows",
+    "all predictions precede truth and final block analysis",
+    "actual scientific release anchor remains None"
+  ],
+  "new_methods": [
+    "Two-Tower",
+    "SGL",
+    "IRGAN"
+  ],
+  "supported_r01": 26,
+  "native_adapters": 15,
+  "integration_groups_read": 7,
+  "training_repeated_by_reviewer": false,
+  "blocking_findings": [],
+  "negative_harness_log": "logs/r01_26_integration_independent_20261228_110806_aA43N8.log",
+  "negative_harness_resolution": "Added required MAG_Handoff/app to reviewer sys.path; no production defect or change",
+  "irgan_delta": "Integration suite predates final additive CSR-format guard; independent byte-delta review confirms valid inputs unchanged",
+  "irgan_review": "logs/r01_irgan_independent_review_20261228T080757Z_d1bd64b0.json",
+  "windows_launcher_review": "separate, awaiting source-ready",
+  "scientific_qualification": false,
+  "windows_acceptance": false,
+  "optimizer_checkpoint": false,
+  "rss_enforcement": false
+}

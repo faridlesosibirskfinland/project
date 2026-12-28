@@ -106,7 +106,7 @@ def arguments(root, holder, reader):
         final_seeds={"MostPopular": [7], "ItemKNN": [11, 13], "EASE": [19]},
         analysis=dict(baseline="MostPopular", contrasts=["ItemKNN", "EASE"],
                       alpha=0.05, draws=100, seed=5),
-        resources=dict(max_events=100, max_users=20, max_items=20, max_seconds=20.0),
+        resources=dict(max_events=100, max_users=20, max_items=20, max_seconds=20.0, max_bytes=16 * 2**20),
         read_freeze=lambda rid: holder["lock"], read_truth=reader,
     )
 
@@ -165,8 +165,11 @@ class R01BlockChecks(unittest.TestCase):
         finished = set()
         original = r01_block.predict_catalog
 
-        def observed(path, events, cut, method, params, k, stop):
-            result = original(path, events, cut, method, params, k, stop)
+        def observed(path, events, cut, method, params, k, stop, *, max_bytes=None, read_stop=None):
+            self.assertEqual(max_bytes, self.kw["resources"]["max_bytes"])
+            self.assertTrue(callable(read_stop))
+            result = original(path, events, cut, method, params, k, stop,
+                              max_bytes=max_bytes, read_stop=read_stop)
             finished.add((method, params["seed"]))
             return result
 
@@ -235,7 +238,7 @@ class R01BlockChecks(unittest.TestCase):
         for change in mutations:
             with self.subTest(fields=sorted(change)), self.assertRaises((RuntimeError, ValueError)):
                 R01Block(**dict(self.kw, **change))
-        self.assertEqual(len(SUPPORTED_METHODS), 13)
+        self.assertTrue(set(METHODS) <= SUPPORTED_METHODS)
         self.assertFalse(self.reads)
 
     def test_boolean_readers_and_failed_candidate(self):
@@ -332,7 +335,7 @@ class R01BlockChecks(unittest.TestCase):
         original = r01_block.predict_catalog
         partial = []
 
-        def interrupted(path, events, cut, method, params, k, stop):
+        def interrupted(path, events, cut, method, params, k, stop, *, max_bytes=None, read_stop=None):
             if method == "ItemKNN":
                 calls = 0
 
@@ -342,8 +345,10 @@ class R01BlockChecks(unittest.TestCase):
                     return stop() or calls >= 3
 
                 partial.append(path)
-                return original(path, events, cut, method, params, k, halt)
-            return original(path, events, cut, method, params, k, stop)
+                return original(path, events, cut, method, params, k, halt,
+                                max_bytes=max_bytes, read_stop=read_stop)
+            return original(path, events, cut, method, params, k, stop,
+                            max_bytes=max_bytes, read_stop=read_stop)
 
         first = self.holder["lock"]["choices"][0]
         with patch.object(r01_block, "predict_catalog", interrupted), self.assertRaises(InterruptedError):
@@ -391,7 +396,7 @@ class R01BlockChecks(unittest.TestCase):
         original = validation_core.predict_catalog
         partial = []
 
-        def interrupted(path, events, cut, method, params, k, stop):
+        def interrupted(path, events, cut, method, params, k, stop, *, max_bytes=None, read_stop=None):
             calls = 0
 
             def halt():
@@ -400,7 +405,8 @@ class R01BlockChecks(unittest.TestCase):
                 return stop() or calls >= 3
 
             partial.append(path)
-            return original(path, events, cut, method, params, k, halt)
+            return original(path, events, cut, method, params, k, halt,
+                            max_bytes=max_bytes, read_stop=read_stop)
 
         with patch.object(validation_core, "predict_catalog", interrupted), self.assertRaises(InterruptedError):
             block.validate_trial_set("control", key, block.grids[key[2]], split, GO)

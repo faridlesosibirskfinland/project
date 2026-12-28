@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "status": "PASS_COMPONENT_ONLY",
+  "reviewer": "pilot_code_compat_design",
+  "author": "ease_latency_review",
+  "purpose": "Independent review of registered lazy R01 block, input cache and runtime binding",
+  "source_sha256": {
+    "MAG_REAL/scripts/r01_registered_block.py": "7bc9406a52b7420fa4b4f3f5381714fb5f7c80147900f3d75d4380203745275e",
+    "MAG_REAL/scripts/full_study_executor.py": "a92c12db74e7befe977160d3797dd2d0a409bd178ae9f91ef246349f54229789",
+    "scripts/check_r01_registered_storage.py": "606aee5a87dc466877aa55af2ea6d0c8c0af9e26720cafc4facb29d5f2cf9ee0"
+  },
+  "findings": [
+    {
+      "code": "BACKEND_INPUT_SUBSTITUTION",
+      "status": "FIXED",
+      "evidence": "logs/r01_registered_input_binding_review_20261228_104630_uCO3ij.log",
+      "correction": "Strong refs and exact EventRows paths/bindings plus validation settings/info; dynamic truth values must match registered truth store."
+    },
+    {
+      "code": "VALIDATION_METHOD_SHADOWING",
+      "status": "FIXED",
+      "evidence": "logs/r01_registered_validation_method_review_20261228_104907_Vr23Fn.log",
+      "correction": "Bind validation.prepare and validation.validate_trial_set method owner/function/code identities."
+    }
+  ],
+  "outstanding_blocking_findings": [],
+  "final_delta_exactly_verified": true,
+  "reviewed_controls": [
+    "logs/r01_registered_storage_recovery_20261228_104319_zFlEn2.log",
+    "logs/r01_registered_constructor_stop_20261228_104401_q3Azc3.log",
+    "logs/r01_registered_commit_source_guard_20261228_104440_5zSMGJ.log",
+    "logs/r01_registered_review_fix_20261228_104804_sHmSwW.log",
+    "logs/r01_registered_validation_binding_20261228_104933_Fk9mmF.log"
+  ],
+  "previous_successful_controls_repeated": false,
+  "checks": [
+    "eager structural validation and selected package metadata only; no event/truth/cache read at constructor",
+    "source SHA/count and cache file/binding/receipt provenance checks",
+    "create-only receipt publication and no overwrite across orphan recovery",
+    "stop propagation through import, construction hashing and operations",
+    "all-model prediction barrier before truth materialization remains in real R01Block",
+    "completed result recovery avoids source parsing, fit and truth reads",
+    "FullStudyExecutor stable references include evaluate and remain guarded after lazy materialization",
+    "backend input/view/validation-method and dynamic truth-cache substitution guards"
+  ],
+  "scientific_qualification_granted": false,
+  "boundaries": [
+    "Synthetic tests and source review only",
+    "No full dataset execution or natural Windows acceptance",
+    "No model/optimizer checkpoint added",
+    "No OS isolation or hard RSS guarantee",
+    "122/122 gate remains unchanged"
+  ]
+}

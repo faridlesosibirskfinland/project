@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "status": "PASS_COMPONENT_ONLY",
+  "purpose": "Limited F08 lazy data materialization",
+  "source_sha256": {
+    "MAG_REAL/scripts/full_study_executor.py": "a92c12db74e7befe977160d3797dd2d0a409bd178ae9f91ef246349f54229789",
+    "MAG_REAL/scripts/r01_registered_block.py": "7bc9406a52b7420fa4b4f3f5381714fb5f7c80147900f3d75d4380203745275e",
+    "scripts/check_r01_registered_storage.py": "606aee5a87dc466877aa55af2ea6d0c8c0af9e26720cafc4facb29d5f2cf9ee0"
+  },
+  "runtime": {
+    "python": "3.12.16",
+    "platform": "Linux",
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.0"
+    }
+  },
+  "implemented": [
+    "Stable registered factory object and methods, no event/truth/cache read for 68 constructed blocks",
+    "Eager complete settings/pin structure and selected dependency-metadata checks, without Torch import",
+    "First actual operation imports/opens immutable EventRows under state/full_study/R01/profile",
+    "Whole registered source SHA and exact row count checks retained; cooperative source hashing and bounded raw line reads",
+    "Create-only commit receipt and UUID SQLite files; interrupted orphan files retained, no cache overwrite",
+    "Cache reopen verifies original source SHA, receipt checksum/identity and full SQLite file SHA",
+    "Construction and subsequent operation stop callbacks propagate to row import, SQL and streaming digests",
+    "Private truth callback creates/opens truth only after real R01 durable prediction barrier",
+    "Backend/service/input/view/settings/runtime references protected; dynamic truth cache bound to actual source store"
+  ],
+  "distinct_control_groups": 13,
+  "execution_note": "Groups executed in focused subsets; affected groups repeated only after concrete fixes. First run had two passing groups and six NameError failures; failed groups subsequently passed.",
+  "control_logs": [
+    "logs/r01_registered_storage_20261228_104233_0pa0h3.log",
+    "logs/r01_registered_storage_recovery_20261228_104319_zFlEn2.log",
+    "logs/r01_registered_constructor_stop_20261228_104401_q3Azc3.log",
+    "logs/r01_registered_commit_source_guard_20261228_104440_5zSMGJ.log",
+    "logs/r01_registered_review_fix_20261228_104804_sHmSwW.log",
+    "logs/r01_registered_validation_binding_20261228_104933_Fk9mmF.log"
+  ],
+  "independent_review": "logs/r01_registered_independent_review_20261228T075105Z_5e110d0c.json",
+  "closed_findings": [
+    {
+      "finding": "Stale identity() name left after source-reader refactor",
+      "evidence": "logs/r01_registered_storage_20261228_104233_0pa0h3.log",
+      "fixed_evidence": "logs/r01_registered_storage_recovery_20261228_104319_zFlEn2.log"
+    },
+    {
+      "finding": "Source change after reader exhaustion but before cache commit",
+      "fixed_evidence": "logs/r01_registered_commit_source_guard_20261228_104440_5zSMGJ.log"
+    },
+    {
+      "finding": "Backend EventRows substitution accepted by method-only binding",
+      "evidence": "logs/r01_registered_input_binding_review_20261228_104630_uCO3ij.log",
+      "fixed_evidence": "logs/r01_registered_review_fix_20261228_104804_sHmSwW.log"
+    },
+    {
+      "finding": "Validation service method shadowing",
+      "evidence": "logs/r01_registered_validation_method_review_20261228_104907_Vr23Fn.log",
+      "fixed_evidence": "logs/r01_registered_validation_binding_20261228_104933_Fk9mmF.log"
+    }
+  ],
+  "scientific_parameters_changed": false,
+  "scientific_admission_granted": false,
+  "full_datasets_run": false,
+  "pilot_run": false,
+  "native_windows_acceptance": false,
+  "os_isolation_claimed": false,
+  "model_checkpoint_F08_closed": false,
+  "commit_push_manifest_by_this_agent": false
+}

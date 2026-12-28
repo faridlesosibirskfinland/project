@@ -1,0 +1,11 @@
+TASK=r01_legacy_budget_controls START=2026-12-28T10:44:05+03:00 LOG=logs/r01_legacy_budget_controls_20261228_104405_9zO83F.log
+PURPOSE: synthetic R01Block numerical, barrier, binding and recovery controls
+test_interruption_and_prediction_recovery (__main__.R01BlockChecks.test_interruption_and_prediction_recovery) ... ok
+test_numeric_full_block_and_barrier (__main__.R01BlockChecks.test_numeric_full_block_and_barrier) ... ok
+test_validation_checkpoint_corruption_stops_block (__main__.R01BlockChecks.test_validation_checkpoint_corruption_stops_block) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 2.887s
+
+OK
+END=2026-12-28T10:44:13+03:00 STATUS=PASS EXIT=0

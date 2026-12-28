@@ -1,0 +1,6 @@
+TASK=r01_registered_validation_method_review START=2026-12-28T10:49:07+03:00 LOG=logs/r01_registered_validation_method_review_20261228_104907_Vr23Fn.log
+FINDING: unregistered runtime method accepted: prepare
+FINDING: unregistered runtime method accepted: validate_trial_set
+SOURCE_SHA256: ff0d86cd99078a908b9979572cfa35c7c41c60d7d85e2050f10d9c4da056412d
+SCIENTIFIC_EXECUTION: NOT_RUN
+END=2026-12-28T10:49:09+03:00 STATUS=PASS EXIT=0

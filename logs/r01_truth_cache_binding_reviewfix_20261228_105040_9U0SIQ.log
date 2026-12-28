@@ -1,0 +1,8 @@
+TASK=r01_truth_cache_binding_reviewfix START=2026-12-28T10:50:40+03:00 LOG=logs/r01_truth_cache_binding_reviewfix_20261228_105040_9U0SIQ.log
+test_accepted_truth_cache_cannot_be_substituted_between_outcomes (__main__.DiskIntegration.test_accepted_truth_cache_cannot_be_substituted_between_outcomes) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 1.085s
+
+OK
+END=2026-12-28T10:50:43+03:00 STATUS=PASS EXIT=0

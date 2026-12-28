@@ -4,20 +4,23 @@ import math
 from pathlib import Path
 from validation_core import predict_catalog, evaluate, need, digest
 from study_metrics import paired
+from r01_event_store import EventRows, streaming_digest
 
 
 class R01Outcome:
-    def __init__(self, root, training, read_truth, cut, end, k, grids, seeds, lock):
+    def __init__(self, root, training, read_truth, cut, end, k, grids, seeds, lock, *, max_bytes=None):
         self.root = Path(root)
         self.root.mkdir(parents=True, exist_ok=True)
         need(
             cut < end
             and type(k) == int
             and k > 0
-            and all(r[0] < cut for r in training),
+            and (training.validate_window(None, cut) if isinstance(training, EventRows)
+                 else all(r[0] < cut for r in training)),
             "TRAIN",
         )
-        self.past = tuple(training)
+        self.past = training if isinstance(training, EventRows) else tuple(training)
+        self.max_bytes = max_bytes
         self.read_truth = read_truth
         self.cut, self.end, self.k = cut, end, k
         self.grids, self.seeds, self.lock = grids, seeds, lock
@@ -47,20 +50,24 @@ class R01Outcome:
                 dict(params, seed=seed),
                 self.k,
                 stop,
+                max_bytes=self.max_bytes, read_stop=stop,
             )
             outputs.append((seed, pred))
         if stop():
             raise InterruptedError
-        truth = tuple(self.read_truth())
+        source = self.read_truth()
+        truth = source if isinstance(source, EventRows) else tuple(source)
         need(
             truth
-            and all(self.cut <= t < self.end and y in (0, 1) for t, u, i, y in truth),
+            and (truth.validate_window(self.cut, self.end, stop=stop) if isinstance(truth, EventRows)
+                 else all(self.cut <= t < self.end and y in (0, 1) for t, u, i, y in truth)),
             "TEST_WINDOW",
         )
         repeats = []
         for seed, pred in outputs:
             rows = []
-            metrics = evaluate(pred, self.past, truth, self.k, stop, collect=rows)
+            metrics = evaluate(pred, self.past, truth, self.k, stop, collect=rows,
+                               max_bytes=self.max_bytes)
             repeats.append(
                 dict(
                     seed=seed,
@@ -73,7 +80,7 @@ class R01Outcome:
             key=key,
             config=config,
             freeze=freeze,
-            window=digest([self.past, truth, self.cut, self.end, self.k]),
+            window=streaming_digest([self.past, truth, self.cut, self.end, self.k], stop=stop),
             repeats=repeats,
         )
 

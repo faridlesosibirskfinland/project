@@ -124,6 +124,13 @@ def _load(root, state, plan, full_inputs):
                      "MAG_REAL/scripts/executor_core.py", "MAG_REAL/scripts/ranking_core.py",
                      "MAG_REAL/scripts/validation_core.py", "MAG_REAL/scripts/outcome_core.py",
                      "MAG_REAL/scripts/study_metrics.py", "MAG_REAL/scripts/r01_native_adapters.py",
+                     "MAG_REAL/scripts/r01_adapters.py", "MAG_REAL/scripts/r01_graph_adapters.py",
+                     "MAG_REAL/scripts/r01_cluster_adapters.py", "MAG_REAL/scripts/r01_temporal_adapters.py",
+                     "MAG_REAL/scripts/r01_neural_adapters.py",
+                     "MAG_REAL/scripts/r01_two_tower.py", "MAG_REAL/scripts/r01_sgl.py",
+                     "MAG_REAL/scripts/r01_irgan.py",
+                     "MAG_REAL/scripts/r01_event_store.py", "MAG_REAL/scripts/r01_sql_metrics.py",
+                     "MAG_REAL/scripts/r01_registered_block.py",
                      "MAG_REAL/scripts/library_catalog.py", "MAG_REAL/scripts/library_engine.py",
                      "MAG_REAL/scripts/full_core.py", "MAG_REAL/scripts/preflight_core.py",
                      "MAG_REAL/scripts/boot.py"}

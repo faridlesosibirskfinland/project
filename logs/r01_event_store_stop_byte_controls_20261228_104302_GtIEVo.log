@@ -1,0 +1,10 @@
+TASK=r01_event_store_stop_byte_controls START=2026-12-28T10:43:02+03:00 LOG=logs/r01_event_store_stop_byte_controls_20261228_104302_GtIEVo.log
+PURPOSE: Bounded EventStore exactness/atomicity controls on tiny synthetic inputs; no benchmark
+test_import_byte_bound_and_complete_long_id_rows (__main__.EventStore.test_import_byte_bound_and_complete_long_id_rows) ... ok
+test_window_counts_and_sql_stop_propagation (__main__.EventStore.test_window_counts_and_sql_stop_propagation) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.264s
+
+OK
+END=2026-12-28T10:43:04+03:00 STATUS=PASS EXIT=0

@@ -270,7 +270,7 @@ class FullStudyChecks(unittest.TestCase):
             grids={"MostPopular": {"fixed": dict(k=1, rank=2, alpha=1.0, reg=1.0, steps=1, lr=0.01, max_bytes=1048576)}},
             validation_seeds={"MostPopular": 17}, final_seeds={"MostPopular": [29]},
             analysis=dict(baseline="MostPopular", contrasts=[], alpha=0.05, draws=20, seed=7),
-            resources=dict(max_events=100, max_users=10, max_items=10, max_seconds=10))
+            resources=dict(max_events=100, max_users=10, max_items=10, max_seconds=10, max_bytes=16 * 2**20))
         block = build_r01_block(self.root / "r01", spec, validation_events=valid, final_training=valid,
             signature=SIGNATURE, plan_sha=digest(PLAN), read_freeze=lambda rid: None,
             read_truth=lambda rid: calls.append(rid))

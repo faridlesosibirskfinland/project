@@ -1,0 +1,8 @@
+TASK=r01_disk_receipt_control START=2026-12-28T10:44:05+03:00 LOG=logs/r01_disk_receipt_control_20261228_104405_CrJ2oU.log
+test_full_block_has_identical_values_and_never_materializes_event_iterator (__main__.DiskIntegration.test_full_block_has_identical_values_and_never_materializes_event_iterator) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 1.993s
+
+OK
+END=2026-12-28T10:44:13+03:00 STATUS=PASS EXIT=0

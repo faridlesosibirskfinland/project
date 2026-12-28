@@ -247,13 +247,44 @@ class Execution:
         )
 
 
-def predict_catalog(path, events, cut, method, params, k, stop):
-    """Training records only. Commit per-user predictions before private truth is read."""
-    from r01_native_adapters import METHODS as NATIVE_METHODS
+def predict_catalog(path, events, cut, method, params, k, stop, *, max_bytes=None, read_stop=None):
+    """Commit predictions before truth; separate read cancellation from denied fit.
 
-    events = list(events)
-    need(k > 0 and all(row[0] < cut for row in events), "FUTURE_TRAIN")
-    users, items, x, history = prepare(events, cut)
+    R01 production callers pass read_stop explicitly. A sealed prediction set
+    supplies stop=True to forbid fitting, while read_stop remains the real pause
+    callback. Legacy direct calls can still restore a complete cache with a
+    denied-fit callback and no read cancellation callback.
+    """
+    from r01_adapters import METHODS as NATIVE_METHODS, dependencies, source_files
+    from r01_event_store import EventRows, streaming_digest
+
+    read_stop = (lambda: False) if read_stop is None else read_stop
+    need(callable(read_stop), "R01_STOP")
+    if read_stop():
+        raise InterruptedError()
+    disk_rows = isinstance(events, EventRows)
+    if disk_rows:
+        need(k > 0 and type(max_bytes) is int and max_bytes > 0, "R01_MEMORY_BUDGET")
+        events.validate_window(None, cut, stop=read_stop)
+        # A completed checkpoint must return without fitting or consulting the
+        # training stop callback (the sealed evaluator deliberately denies fit).
+        # Count on disk first; construct CSR only if predictions remain missing.
+        with events.read_connection(read_stop) as source:
+            where, values = events.sql_filter("e", cut=cut)
+            user_count = source.execute(
+                "SELECT count(*) FROM (SELECT user_key FROM events e WHERE ("
+                + where + ") AND positive=1 GROUP BY user_key COLLATE EVENT_ID)", values
+            ).fetchone()[0]
+    else:
+        source, events = iter(events), []
+        for row in source:
+            if read_stop():
+                raise InterruptedError()
+            need(row[0] < cut, "FUTURE_TRAIN")
+            events.append(row)
+        need(k > 0, "FUTURE_TRAIN")
+        user_count = len({row[1] for row in events if row[3]})
+    need(user_count > 0, "EMPTY_TRAIN")
     optional = method in {"NeuMF", "RecVAE", "DiffRec", "NGCF"}
     native = method in NATIVE_METHODS
     extra = b""
@@ -270,9 +301,10 @@ def predict_catalog(path, events, cut, method, params, k, stop):
     if native:
         from importlib.metadata import version
 
-        extra += Path(__file__).with_name("r01_native_adapters.py").read_bytes()
-        extra += encode([version(n) for n in ("numpy", "scipy")]).encode()
-    signature = digest(
+        extra += b"".join(Path(__file__).with_name(name).read_bytes()
+                          for name in source_files(method))
+        extra += encode([[name, version(name)] for name in dependencies(method)]).encode()
+    signature = streaming_digest(
         [
             events,
             cut,
@@ -282,9 +314,10 @@ def predict_catalog(path, events, cut, method, params, k, stop):
             hashlib.sha256(
                 Path(__file__).with_name("ranking_core.py").read_bytes()
                 + Path(__file__).read_bytes()
+                + Path(__file__).with_name("r01_event_store.py").read_bytes()
                 + extra
             ).hexdigest(),
-        ]
+        ], stop=read_stop,
     )
     with contextlib.closing(sqlite3.connect(path)) as db:
         with db:
@@ -298,24 +331,32 @@ def predict_catalog(path, events, cut, method, params, k, stop):
         sig, n = db.execute(
             "select signature,done from checkpoint where id=1"
         ).fetchone()
-        need(sig == signature and 0 <= n <= len(users), "CHANGED_REQUEST")
+        need(sig == signature and 0 <= n <= user_count, "CHANGED_REQUEST")
         rows = []
         for i, p, h in db.execute("select * from predictions order by pos"):
+            if read_stop():
+                raise InterruptedError()
             need(i == len(rows) and digest([sig, i, p]) == h, "CORRUPT_RESULT")
             rows.append(json.loads(p))
         need(n == len(rows), "LOST_RESULT")
-        if n == len(users):
+        if n == user_count:
             return rows
         if stop():
             raise InterruptedError()
+        if disk_rows:
+            users, items, x, history = events.catalog(cut, stop=stop, max_bytes=max_bytes)
+        else:
+            users, items, x, history = prepare(events, cut)
+        need(len(users) == user_count, "CHANGED_REQUEST")
         if optional:
             from library_catalog import scorer
 
             ctx = scorer(path, signature, method, x, stop, **params)
         elif native:
-            from r01_native_adapters import fit as native_fit
+            from r01_adapters import fit as native_fit
 
-            ctx = contextlib.nullcontext(native_fit(method, x, stop=stop, **params))
+            ctx = contextlib.nullcontext(native_fit(method, x, stop=stop,
+                context=dict(events=events, users=users, items=items, cut=cut), **params))
         else:
             ctx = contextlib.nullcontext(fit(method, x, stop=stop, **params))
         with ctx as score:

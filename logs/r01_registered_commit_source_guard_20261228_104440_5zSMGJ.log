@@ -1,0 +1,10 @@
+TASK=r01_registered_commit_source_guard START=2026-12-28T10:44:40+03:00 LOG=logs/r01_registered_commit_source_guard_20261228_104440_5zSMGJ.log
+PURPOSE: lazy registered R01 factory, immutable EventRows cache and completed-result recovery
+BOUNDARY: synthetic fixtures; no scientific admission, full dataset, pilot or OS isolation
+test_source_change_after_reader_exhaustion_cannot_publish_cache_commit (__main__.RegisteredStorage.test_source_change_after_reader_exhaustion_cannot_publish_cache_commit) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.096s
+
+OK
+END=2026-12-28T10:44:43+03:00 STATUS=PASS EXIT=0

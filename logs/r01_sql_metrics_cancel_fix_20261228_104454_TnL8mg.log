@@ -1,0 +1,10 @@
+TASK=r01_sql_metrics_cancel_fix START=2026-12-28T10:44:54+03:00 LOG=logs/r01_sql_metrics_cancel_fix_20261228_104454_TnL8mg.log
+PURPOSE: bounded SQL R01 metric parity, canonical IDs, cancellation and integrity controls
+BOUNDARY: synthetic fixtures only; no scientific qualification or full study
+test_cancellation_entry_sql_and_prediction_stream_cleanup (__main__.SQLMetrics.test_cancellation_entry_sql_and_prediction_stream_cleanup) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 1.296s
+
+OK
+END=2026-12-28T10:44:57+03:00 STATUS=PASS EXIT=0

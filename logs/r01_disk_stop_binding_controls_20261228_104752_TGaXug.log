@@ -1,0 +1,10 @@
+TASK=r01_disk_stop_binding_controls START=2026-12-28T10:47:52+03:00 LOG=logs/r01_disk_stop_binding_controls_20261228_104752_TGaXug.log
+test_read_cancellation_is_independent_of_sealed_fit_denial (__main__.DiskIntegration.test_read_cancellation_is_independent_of_sealed_fit_denial) ... ok
+test_existing_design_rejects_replaced_inputs_and_validation_settings (__main__.DiskIntegration.test_existing_design_rejects_replaced_inputs_and_validation_settings) ... ok
+test_full_block_has_identical_values_and_never_materializes_event_iterator (__main__.DiskIntegration.test_full_block_has_identical_values_and_never_materializes_event_iterator) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.031s
+
+OK
+END=2026-12-28T10:47:56+03:00 STATUS=PASS EXIT=0

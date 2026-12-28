@@ -1,0 +1,11 @@
+PURPOSE: synthetic reviewed-release loader controls; no scientific data/model execution
+LIMIT: test-only registries/evidence do not establish OS isolation or method qualification
+START_UTC: 2026-12-28T08:07:04.510678+00:00
+LOG: logs/full_study_release_controls_20261228T080704Z_6f4a4bcc.log
+test_all_transitive_scientific_dependencies_are_mandatory (__main__.FullReleaseChecks.test_all_transitive_scientific_dependencies_are_mandatory) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 1.900s
+
+OK
+FINISH_UTC: 2026-12-28T08:07:06.411068+00:00 STATUS: PASS EXIT: 0

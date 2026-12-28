@@ -1,0 +1,41 @@
+{
+  "purpose": "Record native Windows site startup without claiming research or UI acceptance",
+  "recorded_utc": "2026-12-28T07:14:58+00:00",
+  "evidence": [
+    {
+      "path": "logs/boot_20261228_140726_aeeeb0bd.log",
+      "bytes": 419,
+      "sha256": "f58780e4e6e9b4ac22c4783a2dd13ab1f306f000f82f5920449f6ce06fce3d13"
+    },
+    {
+      "path": "logs/site_real_20261228_140732_60fe8bba.log",
+      "bytes": 237,
+      "sha256": "cf51d2be8a0b9915b556138369a14464a30abf05964620c5b24b77c42465adda"
+    }
+  ],
+  "observed_start_local": "2026-12-28T14:07:32+07:00",
+  "observed_start_utc": "2026-12-28T07:07:32+00:00",
+  "url": "http://127.0.0.1:10843/",
+  "libraries": {
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "torch": "2.8.0+cpu",
+    "lightgbm": "4.6.0",
+    "pyarrow": "20.0.0"
+  },
+  "startup": "SERVER_CREATED_AND_URL_ANNOUNCED",
+  "manifest_check_marker": true,
+  "errors_in_supplied_logs": false,
+  "final_exit_status_present": false,
+  "current_liveness": "NOT_PROBED_FROM_THIS_SESSION",
+  "rendered_page_acceptance": "NOT_IN_LOGS",
+  "input_state": "NOT_IN_LOGS",
+  "student_clicks": "User explicitly stated no site buttons were pressed",
+  "command_effect": "boot.py starts the site automatically; it does not start scientific training",
+  "full_scientific_release": "NOT_READY; existing F04-F10 remain open",
+  "additional_pilot_required": false,
+  "owner_republication_required": false,
+  "optional_existing_state_export": "http://127.0.0.1:10843/api/thesis.zip",
+  "network_actions": "none",
+  "model_runs": 0
+}

@@ -1,0 +1,8 @@
+TASK=BOOT_REAL START=2026-12-28T14:07:26+07:00 LOG=logs/boot_20261228_140726_aeeeb0bd.log
+LINE_ENDINGS_RESTORED 0
+VERIFIED MAG_WINDOWS
+LAUNCH python.exe
+LINE_ENDINGS_RESTORED 0
+TASK=SITE_REAL START=2026-12-28T14:07:32+07:00 LOG=logs/site_real_20261228_140732_60fe8bba.log
+LIBS {'numpy': '2.2.6', 'scipy': '1.15.3', 'torch': '2.8.0+cpu', 'lightgbm': '4.6.0', 'pyarrow': '20.0.0'}
+MAG_URL=http://127.0.0.1:10843/

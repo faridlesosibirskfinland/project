@@ -1,0 +1,21 @@
+TASK=research_publication_checkpoint START=2026-12-28T10:02:28+03:00 LOG=logs/research_publication_checkpoint_20261228_100228_E9XifG.log
+original.json 79
+extension.json 118
+SHA256SUMS 568
+SHIPPED_EXECUTABLE_CODE: unchanged from 45fc198
+CHANGED_DOCUMENT_MANIFEST_ENTRIES: 4 verified
+[work/q10-windows-handoff 0c62e6a] docs: record owner publication 45fc198 and pending Windows site startup
+ 12 files changed, 571 insertions(+), 9 deletions(-)
+ create mode 100644 logs/commit_research_publication_20261228_b9ab4821.py
+ create mode 100644 logs/github_update_20261228T065335Z_d7ded617.log
+ create mode 100644 logs/record_research_publication_20261228_b9ab4821.py
+ create mode 100644 logs/research_delivery_receipt_commit_20261228_095029_7L5mJR.log
+ create mode 100644 logs/research_publication_manifest_20261228_100204_ckybge.log
+ create mode 100644 logs/research_publication_receipt_20261228T070127Z_905185f5.json
+ create mode 100644 logs/research_publication_record_20261228_100121_GXFGR2.log
+LOCAL_RECEIPT_COMMIT: 0c62e6a849f7fd0c17e6bca1949f9ac735ef4546
+PUBLISHED_MAIN: 45fc198d633c69e2ea4646a2262fa453025da747
+OWNER_REPUBLICATION_REQUIRED: no
+SCIENTIFIC_LAUNCH: BLOCKED; NATIVE_SITE_STARTUP: PENDING
+REMOTE_WRITES: none
+END=2026-12-28T10:02:28+03:00 STATUS=PASS EXIT=0

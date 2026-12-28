@@ -1,0 +1,12 @@
+{
+  "base": "45fc198d633c69e2ea4646a2262fa453025da747",
+  "target": "49488999e4f2cbd3fe15e0903db3078f323fb960",
+  "archive": "logs/r01_owner_package_20261228/MAG_STUDY_UPDATE_20261228T082235Z_51f30206.zip",
+  "archive_sha256": "af6df2a01d4dddc31690cecf8b9104ad203e1d52674abc2343632f371f5cba02",
+  "owner_file": "/workspace/scratch/506e1841ab37/delivery_R01_COMPONENTS_20261228/UPDATE_MAG_STUDY_4948899.py",
+  "owner_sha256": "803645e030140fa874f88b2d3bc95af734b12d159c9bf20f9de92c83dd44deb1",
+  "student_file": "/workspace/scratch/506e1841ab37/delivery_R01_COMPONENTS_20261228/STUDENT_UPDATE_RESEARCH.py",
+  "student_sha256": "f8eae63ec10ae779b7b36d10db773aba8f8ef2f79bc5e3ca8ecd1973c9608281",
+  "github_publication": "PENDING_OWNER_EXECUTION",
+  "native_windows_acceptance": "PENDING"
+}

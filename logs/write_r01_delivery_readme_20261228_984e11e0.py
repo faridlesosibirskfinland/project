@@ -10,10 +10,12 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def main():
     destination = Path(sys.argv[1]).resolve()
-    target = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    target = (sys.argv[2] if len(sys.argv) > 2 else
+              subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip())
     owner_name = "UPDATE_MAG_STUDY_" + target[:7] + ".py"
     owner = destination / owner_name
-    student = destination / "STUDENT_UPDATE_RESEARCH.py"
+    student_name = "STUDENT_UPDATE_RESEARCH_" + target[:7] + ".py"
+    student = destination / student_name
     if not owner.is_file() or not student.is_file():
         raise RuntimeError("Both verified delivery entries must already exist")
     hashes = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in (owner, student)}
@@ -74,13 +76,13 @@ python3 -I -X utf8 -B -u {owner_name}
 Дождитесь успешной публикации владельца. В окне терминала работающего MAG
 нажмите Ctrl+C. Дождитесь завершения процесса; закрытие вкладки браузера
 само по себе сервер не останавливает.
-Сохраните новый `STUDENT_UPDATE_RESEARCH.py` в `C:\\MAG`.
-Существующий одноимённый помощник заменяется этой новой проверенной версией.
+Сохраните новый `{student_name}` в `C:\\MAG`.
+В этой поставке имя помощника содержит номер целевой версии {target[:7]}.
 В Git Bash/UCRT64 выполните:
 
 ```bash
 cd /c/MAG &&
-./runtime/python.exe -I -X utf8 -B -u STUDENT_UPDATE_RESEARCH.py &&
+./runtime/python.exe -I -X utf8 -B -u {student_name} &&
 ./runtime/python.exe -I -X utf8 -B -u scripts/check_r01_windows.py
 ```
 

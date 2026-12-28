@@ -1,0 +1,889 @@
+{
+  "schema": "MAG_R01_ROUTE_INVENTORY_1",
+  "started_utc": "2026-12-28T06:33:38.958651+00:00",
+  "finished_utc": "2026-12-28T06:33:38.980956+00:00",
+  "scope": {
+    "methods": 122,
+    "cells": 538,
+    "blocks": 68,
+    "operations": 1214,
+    "R01_methods": 26,
+    "R01_profiles": [
+      "ML1",
+      "ML20",
+      "AB",
+      "OR",
+      "GO"
+    ],
+    "R01_cells": 130
+  },
+  "implemented_R01_routes": 13,
+  "new_routes": [
+    "Random",
+    "SLIM"
+  ],
+  "disconnected_R01_routes": [
+    "AsymKNN",
+    "IRGAN",
+    "ItemKNN-BM25",
+    "KMeans-Pop",
+    "KMeans-UserKNN",
+    "LightGCN",
+    "MultiDAE",
+    "MultiVAE",
+    "P3α",
+    "RP3β",
+    "RecentPop",
+    "SGL",
+    "Two-Tower"
+  ],
+  "scientific_admission_changed": false,
+  "scientific_admitted_methods": 0,
+  "routes": [
+    {
+      "method": "MostPopular",
+      "profiles": [
+        "ML1",
+        "ML20",
+        "AB",
+        "OR",
+        "GO"
+      ],
+      "adapter": "IMPLEMENTED_COMPONENT",
+      "parameter_schema": {
+        "k": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "rank": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "alpha": {
+          "type": "number",
+          "minimum": 0,
+          "finite": true
+        },
+        "reg": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "finite": true
+        },
+        "steps": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "lr": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "finite": true
+        },
+        "max_bytes": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "all_schema_fields_required": true,
+      "additional_fields_allowed": false,
+      "scientific_admission": "PENDING",
+      "registry_tier_is_not_admission": "CORE",
+      "remaining_registry_check": "Разные счётчики для корзин, реплик и бинарных матриц. Сверить частоты только до границы. В холодном каталоге проверить долю ничьих.",
+      "library_caveat": null
+    },
+    {
+      "method": "ItemKNN",
+      "profiles": [
+        "ML1",
+        "ML20",
+        "AB",
+        "OR",
+        "GO"
+      ],
+      "adapter": "IMPLEMENTED_COMPONENT",
+      "parameter_schema": {
+        "k": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "rank": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "alpha": {
+          "type": "number",
+          "minimum": 0,
+          "finite": true
+        },
+        "reg": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "finite": true
+        },
+        "steps": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "lr": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "finite": true
+        },
+        "max_bytes": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "all_schema_fields_required": true,
+      "additional_fields_allowed": false,
+      "scientific_admission": "PENDING",
+      "registry_tier_is_not_admission": "CORE",
+      "remaining_registry_check": "Агрегация по исходящим соседям. Проверить направление отсечения top-k и отдельные ветви R09/R11.",
+      "library_caveat": null
+    },
+    {
+      "method": "iALS",
+      "profiles": [
+        "ML1",
+        "ML20",
+        "AB",
+        "OR",
+        "GO"
+      ],
+      "adapter": "IMPLEMENTED_COMPONENT",
+      "parameter_schema": {
+        "k": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "rank": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "alpha": {
+          "type": "number",
+          "minimum": 0,
+          "finite": true
+        },
+        "reg": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "finite": true
+        },
+        "steps": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "lr": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "finite": true
+        },
+        "max_bytes": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "all_schema_fields_required": true,
+      "additional_fields_allowed": false,
+      "scientific_admission": "PENDING",
+      "registry_tier_is_not_admission": "CORE",
+      "remaining_registry_check": "Три чередования, ранг 6. Проверить нормальные уравнения при доверии 1+12x и стабилизацию цели.",
+      "library_caveat": null
+    },
+    {
+      "method": "BPR-MF",
+      "profiles": [
+        "ML1",
+        "ML20",
+        "AB",
+        "OR",
+        "GO"
+      ],
+      "adapter": "IMPLEMENTED_COMPONENT",
+      "parameter_schema": {
+        "k": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "rank": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "alpha": {
+          "type": "number",
+          "minimum": 0,
+          "finite": true
+        },
+        "reg": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "finite": true
+        },
+        "steps": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "lr": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "finite": true
+        },
+        "max_bytes": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "all_schema_fields_required": true,
+      "additional_fields_allowed": false,
+      "scientific_admission": "PENDING",
+      "registry_tier_is_not_admission": "CORE",
+      "remaining_registry_check": "Два прохода максимум по 1200 троек. Проверить градиент пары и полное покрытие обучающих взаимодействий.",
+      "library_caveat": null
+    },
+    {
+      "method": "Random",
+      "profiles": [
+        "ML1",
+        "ML20",
+        "AB",
+        "OR",
+        "GO"
+      ],
+      "adapter": "IMPLEMENTED_COMPONENT",
+      "parameter_schema": {},
+      "all_schema_fields_required": true,
+      "additional_fields_allowed": false,
+      "scientific_admission": "PENDING",
+      "registry_tier_is_not_admission": "CORE",
+      "remaining_registry_check": "Одна инициализация 42. Проверить равномерность и разброс списка по независимым seed.",
+      "library_caveat": null
+    },
+    {
+      "method": "RecentPop",
+      "profiles": [
+        "ML1",
+        "ML20",
+        "AB",
+        "OR",
+        "GO"
+      ],
+      "adapter": "NOT_CONNECTED",
+      "parameter_schema": null,
+      "all_schema_fields_required": false,
+      "additional_fields_allowed": false,
+      "scientific_admission": "PENDING",
+      "registry_tier_is_not_admission": "CORE",
+      "remaining_registry_check": "Квантиль 0,8 по последним контактам. Отличить частоту пар от числа событий фиксированного окна.",
+      "library_caveat": null
+    },
+    {
+      "method": "UserKNN",
+      "profiles": [
+        "ML1",
+        "ML20",
+        "AB",
+        "OR",
+        "GO"
+      ],
+      "adapter": "IMPLEMENTED_COMPONENT",
+      "parameter_schema": {
+        "k": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "rank": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "alpha": {
+          "type": "number",
+          "minimum": 0,
+          "finite": true
+        },
+        "reg": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "finite": true
+        },
+        "steps": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "lr": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "finite": true
+        },
+        "max_bytes": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "all_schema_fields_required": true,
+      "additional_fields_allowed": false,
+      "scientific_admission": "PENDING",
+      "registry_tier_is_not_admission": "CORE",
+      "remaining_registry_check": "Косинус строк, 12 соседей. Сверить исключение себя, разреженные строки и нормировку.",
+      "library_caveat": null
+    },
+    {
+      "method": "ItemKNN-BM25",
+      "profiles": [
+        "ML1",
+        "ML20",
+        "AB",
+        "OR",
+        "GO"
+      ],
+      "adapter": "NOT_CONNECTED",
+      "parameter_schema": null,
+      "all_schema_fields_required": false,
+      "additional_fields_allowed": false,
+      "scientific_admission": "PENDING",
+      "registry_tier_is_not_admission": "CORE",
+      "remaining_registry_check": "Проверить определение IDF и влияние нормировки длины после косинуса на бинарных данных.",
+      "library_caveat": null
+    },
+    {
+      "method": "AsymKNN",
+      "profiles": [
+        "ML1",
+        "ML20",
+        "AB",
+        "OR",
+        "GO"
+      ],
+      "adapter": "NOT_CONNECTED",
+      "parameter_schema": null,
+      "all_schema_fields_required": false,
+      "additional_fields_allowed": false,
+      "scientific_admission": "PENDING",
+      "registry_tier_is_not_admission": "CORE",
+      "remaining_registry_check": "Степени 0,3 и 0,7. Проверить асимметрию на объектах с разным числом контактов.",
+      "library_caveat": null
+    },
+    {
+      "method": "KMeans-Pop",
+      "profiles": [
+        "ML1",
+        "ML20",
+        "AB",
+        "OR",
+        "GO"
+      ],
+      "adapter": "NOT_CONNECTED",
+      "parameter_schema": null,
+      "all_schema_fields_required": false,
+      "additional_fields_allowed": false,
+      "scientific_admission": "PENDING",
+      "registry_tier_is_not_admission": "CORE",
+      "remaining_registry_check": "Шесть итераций Ллойда, пять центров. Проверить сходимость, пустые группы, исключение запроса.",
+      "library_caveat": null
+    },
+    {
+      "method": "KMeans-UserKNN",
+      "profiles": [
+        "ML1",
+        "ML20",
+        "AB",
+        "OR",
+        "GO"
+      ],
+      "adapter": "NOT_CONNECTED",
+      "parameter_schema": null,
+      "all_schema_fields_required": false,
+      "additional_fields_allowed": false,
+      "scientific_admission": "PENDING",
+      "registry_tier_is_not_admission": "CORE",
+      "remaining_registry_check": "Отбор соседей внутри кластера. Проверить одиночные кластеры и устойчивость к перестановке пользователей.",
+      "library_caveat": null
+    },
+    {
+      "method": "P3α",
+      "profiles": [
+        "ML1",
+        "ML20",
+        "AB",
+        "OR",
+        "GO"
+      ],
+      "adapter": "NOT_CONNECTED",
+      "parameter_schema": null,
+      "all_schema_fields_required": false,
+      "additional_fields_allowed": false,
+      "scientific_admission": "PENDING",
+      "registry_tier_is_not_admission": "CORE",
+      "remaining_registry_check": "Степень 0,8 на двух переходах. Проверить произведение операторов случайного блуждания.",
+      "library_caveat": null
+    },
+    {
+      "method": "RP3β",
+      "profiles": [
+        "ML1",
+        "ML20",
+        "AB",
+        "OR",
+        "GO"
+      ],
+      "adapter": "NOT_CONNECTED",
+      "parameter_schema": null,
+      "all_schema_fields_required": false,
+      "additional_fields_allowed": false,
+      "scientific_admission": "PENDING",
+      "registry_tier_is_not_admission": "CORE",
+      "remaining_registry_check": "Штраф 0,45 по популярности получателя. Проверить сведение к P3 при нулевом штрафе.",
+      "library_caveat": null
+    },
+    {
+      "method": "SLIM",
+      "profiles": [
+        "ML1",
+        "ML20",
+        "AB",
+        "OR",
+        "GO"
+      ],
+      "adapter": "IMPLEMENTED_COMPONENT",
+      "parameter_schema": {
+        "l1": {
+          "type": "number",
+          "minimum": 0,
+          "finite": true
+        },
+        "l2": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "finite": true
+        },
+        "tolerance": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "finite": true
+        },
+        "max_iter": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_bytes": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "all_schema_fields_required": true,
+      "additional_fields_allowed": false,
+      "scientific_admission": "PENDING",
+      "registry_tier_is_not_admission": "CORE",
+      "remaining_registry_check": "22 проекции. Проверить остаток условий оптимальности, неотрицательность, нулевую диагональ и L1.",
+      "library_caveat": null
+    },
+    {
+      "method": "EASE",
+      "profiles": [
+        "ML1",
+        "ML20",
+        "AB",
+        "OR",
+        "GO"
+      ],
+      "adapter": "IMPLEMENTED_COMPONENT",
+      "parameter_schema": {
+        "k": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "rank": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "alpha": {
+          "type": "number",
+          "minimum": 0,
+          "finite": true
+        },
+        "reg": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "finite": true
+        },
+        "steps": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "lr": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "finite": true
+        },
+        "max_bytes": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "all_schema_fields_required": true,
+      "additional_fields_allowed": false,
+      "scientific_admission": "PENDING",
+      "registry_tier_is_not_admission": "CORE",
+      "remaining_registry_check": "Регуляризация 15. Сверить независимые гребневые регрессии с исключением целевого столбца.",
+      "library_caveat": null
+    },
+    {
+      "method": "PureSVD",
+      "profiles": [
+        "ML1",
+        "ML20",
+        "AB",
+        "OR",
+        "GO"
+      ],
+      "adapter": "IMPLEMENTED_COMPONENT",
+      "parameter_schema": {
+        "k": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "rank": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "alpha": {
+          "type": "number",
+          "minimum": 0,
+          "finite": true
+        },
+        "reg": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "finite": true
+        },
+        "steps": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "lr": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "finite": true
+        },
+        "max_bytes": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "all_schema_fields_required": true,
+      "additional_fields_allowed": false,
+      "scientific_admission": "PENDING",
+      "registry_tier_is_not_admission": "CORE",
+      "remaining_registry_check": "Ранг 6. Сверить ошибку реконструкции с хвостом спектра и обработку равных сингулярных значений.",
+      "library_caveat": null
+    },
+    {
+      "method": "NeuMF",
+      "profiles": [
+        "ML1",
+        "ML20",
+        "AB",
+        "OR",
+        "GO"
+      ],
+      "adapter": "IMPLEMENTED_COMPONENT",
+      "parameter_schema": {
+        "epochs": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "batch": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "params": {
+          "type": "object",
+          "minProperties": 1
+        },
+        "gpu": {
+          "type": "boolean"
+        }
+      },
+      "all_schema_fields_required": true,
+      "additional_fields_allowed": false,
+      "scientific_admission": "PENDING",
+      "registry_tier_is_not_admission": "REDUCED",
+      "remaining_registry_check": "Проверить независимость эмбеддингов GMF и MLP, объединение ветвей и loss оригинала.",
+      "library_caveat": "RecBole 1.2.1 required; complete catalog must have positive train support; effective backend configuration must be registered"
+    },
+    {
+      "method": "Two-Tower",
+      "profiles": [
+        "ML1",
+        "ML20",
+        "AB",
+        "OR",
+        "GO"
+      ],
+      "adapter": "NOT_CONNECTED",
+      "parameter_schema": null,
+      "all_schema_fields_required": false,
+      "additional_fields_allowed": false,
+      "scientific_admission": "PENDING",
+      "registry_tier_is_not_admission": "CORE",
+      "remaining_registry_check": "Две нормированные проекции, парная потеря. Зафиксировать признаки и распределение отрицательных примеров.",
+      "library_caveat": null
+    },
+    {
+      "method": "MultiDAE",
+      "profiles": [
+        "ML1",
+        "ML20",
+        "AB",
+        "OR",
+        "GO"
+      ],
+      "adapter": "NOT_CONNECTED",
+      "parameter_schema": null,
+      "all_schema_fields_required": false,
+      "additional_fields_allowed": false,
+      "scientific_admission": "PENDING",
+      "registry_tier_is_not_admission": "CORE",
+      "remaining_registry_check": "Проверить мультиномиальную потерю и отключение dropout на оценке.",
+      "library_caveat": null
+    },
+    {
+      "method": "MultiVAE",
+      "profiles": [
+        "ML1",
+        "ML20",
+        "AB",
+        "OR",
+        "GO"
+      ],
+      "adapter": "NOT_CONNECTED",
+      "parameter_schema": null,
+      "all_schema_fields_required": false,
+      "additional_fields_allowed": false,
+      "scientific_admission": "PENDING",
+      "registry_tier_is_not_admission": "CORE",
+      "remaining_registry_check": "Фиксированный вес KL. Сверить ELBO, расписание KL и использование среднего при выдаче.",
+      "library_caveat": null
+    },
+    {
+      "method": "RecVAE",
+      "profiles": [
+        "ML1",
+        "ML20",
+        "AB",
+        "OR",
+        "GO"
+      ],
+      "adapter": "IMPLEMENTED_COMPONENT",
+      "parameter_schema": {
+        "epochs": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "batch": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "params": {
+          "type": "object",
+          "minProperties": 1
+        },
+        "gpu": {
+          "type": "boolean"
+        }
+      },
+      "all_schema_fields_required": true,
+      "additional_fields_allowed": false,
+      "scientific_admission": "PENDING",
+      "registry_tier_is_not_admission": "REDUCED",
+      "remaining_registry_check": "Снимок prior до обучения. Проверить обновление предыдущего энкодера и чередование фаз.",
+      "library_caveat": "RecBole 1.2.1 required; complete catalog must have positive train support; effective backend configuration must be registered"
+    },
+    {
+      "method": "NGCF",
+      "profiles": [
+        "ML1",
+        "ML20",
+        "AB",
+        "OR",
+        "GO"
+      ],
+      "adapter": "IMPLEMENTED_COMPONENT",
+      "parameter_schema": {
+        "epochs": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "batch": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "params": {
+          "type": "object",
+          "minProperties": 1
+        },
+        "gpu": {
+          "type": "boolean"
+        }
+      },
+      "all_schema_fields_required": true,
+      "additional_fields_allowed": false,
+      "scientific_admission": "PENDING",
+      "registry_tier_is_not_admission": "REDUCED",
+      "remaining_registry_check": "Проверить объединение слоёв, нормировку и сообщения с поэлементными произведениями.",
+      "library_caveat": "RecBole 1.2.1 required; complete catalog must have positive train support; effective backend configuration must be registered"
+    },
+    {
+      "method": "LightGCN",
+      "profiles": [
+        "ML1",
+        "ML20",
+        "AB",
+        "OR",
+        "GO"
+      ],
+      "adapter": "NOT_CONNECTED",
+      "parameter_schema": null,
+      "all_schema_fields_required": false,
+      "additional_fields_allowed": false,
+      "scientific_admission": "PENDING",
+      "registry_tier_is_not_admission": "CORE",
+      "remaining_registry_check": "Два слоя с усреднением. Сверить с явной степенью нормированной двудольной матрицы и полной BPR-целью.",
+      "library_caveat": null
+    },
+    {
+      "method": "SGL",
+      "profiles": [
+        "ML1",
+        "ML20",
+        "AB",
+        "OR",
+        "GO"
+      ],
+      "adapter": "NOT_CONNECTED",
+      "parameter_schema": null,
+      "all_schema_fields_required": false,
+      "additional_fields_allowed": false,
+      "scientific_admission": "PENDING",
+      "registry_tier_is_not_admission": "CORE",
+      "remaining_registry_check": "Две маски рёбер. Проверить независимость представлений, температуру и отрицательные пары.",
+      "library_caveat": null
+    },
+    {
+      "method": "DiffRec",
+      "profiles": [
+        "ML1",
+        "ML20",
+        "AB",
+        "OR",
+        "GO"
+      ],
+      "adapter": "IMPLEMENTED_COMPONENT",
+      "parameter_schema": {
+        "epochs": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "batch": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "params": {
+          "type": "object",
+          "minProperties": 1
+        },
+        "gpu": {
+          "type": "boolean"
+        }
+      },
+      "all_schema_fields_required": true,
+      "additional_fields_allowed": false,
+      "scientific_admission": "PENDING",
+      "registry_tier_is_not_admission": "REDUCED",
+      "remaining_registry_check": "Три шага эвристического восстановления. Сверить прямой процесс и обратное распределение.",
+      "library_caveat": "RecBole 1.2.1 required; complete catalog must have positive train support; effective backend configuration must be registered"
+    },
+    {
+      "method": "IRGAN",
+      "profiles": [
+        "ML1",
+        "ML20",
+        "AB",
+        "OR",
+        "GO"
+      ],
+      "adapter": "NOT_CONNECTED",
+      "parameter_schema": null,
+      "all_schema_fields_required": false,
+      "additional_fields_allowed": false,
+      "scientific_admission": "PENDING",
+      "registry_tier_is_not_admission": "REDUCED",
+      "remaining_registry_check": "Проверить раздельные обновления генератора и дискриминатора и оценку градиента политики.",
+      "library_caveat": null
+    }
+  ],
+  "seed_contract": {
+    "in_grid": false,
+    "validation_seeds": "explicit nonnegative integer for each method",
+    "final_seeds": "explicit nonempty unique nonnegative integer list for each method"
+  },
+  "resources_contract": {
+    "required": [
+      "max_events",
+      "max_users",
+      "max_items",
+      "max_seconds"
+    ],
+    "behavior": "reject over-limit input; never truncate; cooperative time checks"
+  },
+  "not_approved_scientific_defaults": [
+    "30+30-day windows",
+    "seeds 17/29/43/61/89",
+    "20000 bootstrap draws",
+    "primary contrasts",
+    "100 warmup requests and 5 timing passes",
+    "full-study model/search/resource budgets"
+  ],
+  "registry_metrics": {
+    "R01": "nDCG@10, Recall@10"
+  },
+  "F05_remaining": "Other 63 task/profile blocks and their full scientific adapters remain separate integration work.",
+  "F06_remaining": {
+    "P5": "registered pretraining/tokenizer/templates and full catalog decoding",
+    "TIGER": "full encoder/RQ-VAE, temporal semantic codebook, collisions and autoregressive catalog generation",
+    "KBRD": "complete entity linking/graph, recommendation and dialogue generation",
+    "KGSF": "complete word/entity graphs, alignment losses and dialogue generation",
+    "DDPG": "registered and validated environment/action/reward/horizon with independent trajectories"
+  },
+  "limits": [
+    "Implemented routes do not establish all 130 R01 cells as executable on arbitrary inputs.",
+    "The four library routes refuse cold catalog columns without a registered rule.",
+    "Python prediction barriers do not provide OS isolation.",
+    "Interrupted native fit restarts; per-user completed predictions are durable.",
+    "No experimental parameter values, labels, admission flags or registry coverage were changed."
+  ],
+  "available_packages_in_review_environment": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "recbole": null,
+    "torch": null,
+    "pandas": "2.2.3"
+  },
+  "source_sha256": {
+    "MAG_REAL/scripts/r01_native_adapters.py": "dc33a19eab6bc6e640292ecb610eec47bb77ef1b9534618f4af046fa4c312b23",
+    "MAG_REAL/scripts/executor_core.py": "564bd27920fba617f10156ec0755f836ed9e0f01e59b5b22087184a7d96613ea",
+    "MAG_REAL/scripts/r01_block.py": "954ebad07419833dc0ffbb9c4111ce81fc53146dc509d4edc60f9d1227ffef0f",
+    "MAG_REAL/scripts/validation_core.py": "ba6e637ce2d45b8bc37c7b87c2ca5f41f9ad1b22c1f9cb1b8c76e829480214a2",
+    "MAG_REAL/scripts/outcome_core.py": "8be814065e8c8658e63bd8eb5c5a7feb7ab8c0f312bad91af04b9828c5674275",
+    "MAG_REAL/scripts/library_catalog.py": "77fecb321170b0263b1854dd3e5a45fbdc5d1c4a06a1cdd42e78343472bce834",
+    "MAG_REAL/scripts/library_engine.py": "8d238b1089af0719070ee24ed520737668b382df41e10a52651ad26fd02025cb",
+    "MAG_REAL/scripts/factor_checks.py": "7e22c25324c2d30efa8458f7de3f5c644d542be6f6b3c19e3565cd7e6546a60a",
+    "MAG_REAL/science/methods.json": "11e8e9c4eb4aee9367cdf7583829d9626db3f68204eea01f093d45d340e770f3",
+    "MAG_REAL/science/cells.csv": "5770bada0b50234864a774a996ce8df33df5db9cfff62f80eddbe5f270f73e4c",
+    "MAG_REAL/science/PROTOCOL.md": "7fc2decea0e1d59614d6b35c4e04a83a4935fef8b5ae4ab3566c62979a70d125"
+  },
+  "validation_logs": [
+    "logs/r01_native_adapters_20261228_093210_0g9r8N.log",
+    "logs/r01_native_existing_routes_20261228_093232_vOpiE6.log"
+  ],
+  "status": "INVENTORY_AND_COMPONENT_INTEGRATION_COMPLETE"
+}

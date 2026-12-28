@@ -1,0 +1,14 @@
+TASK=r01_native_adapters START=2026-12-28T09:32:10+03:00 LOG=logs/r01_native_adapters_20261228_093210_0g9r8N.log
+PURPOSE: Random/SLIM R01 adapters; synthetic numerical and integration controls only
+test_explicit_schemas_reject_missing_extra_and_invalid_values (__main__.NativeAdapters.test_explicit_schemas_reject_missing_extra_and_invalid_values) ... ok
+test_prediction_resume_and_exact_request_binding (__main__.NativeAdapters.test_prediction_resume_and_exact_request_binding) ... ok
+test_random_canonical_uniform_stream_and_call_order (__main__.NativeAdapters.test_random_canonical_uniform_stream_and_call_order) ... ok
+test_real_block_validation_freeze_predictions_truth_and_analysis (__main__.NativeAdapters.test_real_block_validation_freeze_predictions_truth_and_analysis) ... ok
+test_slim_csr_guard_no_truncation_and_no_false_convergence (__main__.NativeAdapters.test_slim_csr_guard_no_truncation_and_no_false_convergence) ... ok
+test_slim_matches_checked_solver_and_independent_kkt (__main__.NativeAdapters.test_slim_matches_checked_solver_and_independent_kkt) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.800s
+
+OK
+END=2026-12-28T09:32:13+03:00 STATUS=PASS EXIT=0

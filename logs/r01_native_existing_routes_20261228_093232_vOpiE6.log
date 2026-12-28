@@ -1,0 +1,10 @@
+TASK=r01_native_existing_routes START=2026-12-28T09:32:32+03:00 LOG=logs/r01_native_existing_routes_20261228_093232_vOpiE6.log
+PURPOSE: synthetic R01Block numerical, barrier, binding and recovery controls
+test_explicit_settings_and_windows (__main__.R01BlockChecks.test_explicit_settings_and_windows) ... ok
+test_numeric_full_block_and_barrier (__main__.R01BlockChecks.test_numeric_full_block_and_barrier) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.802s
+
+OK
+END=2026-12-28T09:32:34+03:00 STATUS=PASS EXIT=0

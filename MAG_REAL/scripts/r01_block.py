@@ -20,13 +20,14 @@ from pathlib import Path
 from executor_core import digest, encode, need, predict_catalog
 from outcome_core import R01Outcome, analyze as analyze_outcomes
 from validation_core import R01Validation
+from r01_native_adapters import METHODS as NATIVE_METHODS, validate_parameters as validate_native_parameters
 
 
 CORE_METHODS = frozenset(
     ("MostPopular", "ItemKNN", "UserKNN", "EASE", "PureSVD", "iALS", "BPR-MF")
 )
 LIBRARY_METHODS = frozenset(("NeuMF", "RecVAE", "DiffRec", "NGCF"))
-SUPPORTED_METHODS = CORE_METHODS | LIBRARY_METHODS
+SUPPORTED_METHODS = CORE_METHODS | LIBRARY_METHODS | NATIVE_METHODS
 CORE_PARAMS = frozenset(("k", "rank", "alpha", "reg", "steps", "lr", "max_bytes"))
 LIBRARY_PARAMS = frozenset(("epochs", "batch", "params", "gpu"))
 RESOURCE_PARAMS = frozenset(("max_events", "max_users", "max_items", "max_seconds"))
@@ -87,12 +88,14 @@ class _Receipts:
 
 
 class R01Block:
-    """Execution block and evaluator for the 11 existing R01 routes.
+    """Execution block and evaluator for the 13 implemented R01 routes.
 
     Every constructor argument is mandatory. ``grids`` excludes seed. For core
     routes every parameter of ranking_core.fit must be explicit, including the
     parameters that its shared validation checks require. Optional library routes
     require epochs, batch, params and gpu. No dependency is installed here.
+    Random uses an empty fixed-rule parameter dictionary. SLIM requires l1, l2,
+    tolerance, max_iter and max_bytes. Seeds are always separate and explicit.
 
     ``read_freeze(rid)`` returns the complete global freeze body. ``read_truth(rid)``
     yields timestamp/user/item/positive rows. ``expected_truth_sha`` is the digest
@@ -222,6 +225,7 @@ class R01Block:
         source_names = (
             "r01_block.py", "validation_core.py", "outcome_core.py", "executor_core.py",
             "ranking_core.py", "study_metrics.py", "library_catalog.py", "library_engine.py",
+            "r01_native_adapters.py",
         )
         sources = {
             name: hashlib.sha256(Path(__file__).with_name(name).read_bytes()).hexdigest()
@@ -254,6 +258,8 @@ class R01Block:
                 and _number(params["alpha"]) and params["alpha"] >= 0,
                 "R01_PARAMETERS",
             )
+        elif method in NATIVE_METHODS:
+            validate_native_parameters(method, params)
         else:
             need(set(params) == LIBRARY_PARAMS, "R01_EXPLICIT_LIBRARY_PARAMETERS")
             need(

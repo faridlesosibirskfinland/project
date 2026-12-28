@@ -229,13 +229,13 @@ class R01BlockChecks(unittest.TestCase):
             dict(validation_seeds={}),
             dict(final_seeds=dict(self.kw["final_seeds"], EASE=[1, 1])),
             dict(final_seeds=dict(self.kw["final_seeds"], EASE=[True])),
-            dict(grids={"Random": {"one": {}}}),
+            dict(grids={"RecentPop": {"one": {}}}),
             dict(grids={"MostPopular": {"one": {"rank": 1}}}),
         ]
         for change in mutations:
             with self.subTest(fields=sorted(change)), self.assertRaises((RuntimeError, ValueError)):
                 R01Block(**dict(self.kw, **change))
-        self.assertEqual(len(SUPPORTED_METHODS), 11)
+        self.assertEqual(len(SUPPORTED_METHODS), 13)
         self.assertFalse(self.reads)
 
     def test_boolean_readers_and_failed_candidate(self):

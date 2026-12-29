@@ -1,0 +1,15 @@
+TASK=fix203_code START=2026-12-29T05:49:50+00:00 LOG=logs/fix203_code_20261229_054950_wiYncK.log
+[main 1da3f77] Build a profile-specific Unicode environment for A1, bind live preflight and retain Windows API errors
+ 19 files changed, 914 insertions(+), 163 deletions(-)
+ create mode 100644 MAG_REAL/scripts/native_diagnostics.py
+ create mode 100644 logs/fix203_api_20261229_054637_i3hh9L.log
+ create mode 100644 logs/fix203_cmd_20261229_054652_OPnuF1.log
+ create mode 100644 logs/fix203_selected_20261229_054925_ROfMuU.log
+ create mode 100644 logs/fix203_source_20261229_054212_OI7d1V.log
+ create mode 100644 scripts/check_win203.py
+ create mode 100644 scripts/register_win203.py
+A1 win203.1 1da3f77b9ad98b378947f26e14b1d1f3b3d9286c 9b78ad52eaf1b4a46eb2fdfefa864183e9f72a2029713e6ce37e367d0cefa0be {'path': 'MAG_REAL/science/A1_protocol.json', 'sha256': 'ff30d9d4c9efd5b9f8cfa02f5555a2d6838e53bbcf5c69236e43dadf5165ef41'} 19
+{"status": "BLOCKED", "run": "NOT_CONFIRMED", "winerror": 203, "operation": null, "commit": "26f998afe81e431a3c05eb3fad9d18c0ebd9ebaf"}
+cd22c44a2c5317b429cf5075bba80ea139b0f8a24d28aec00295d9145a6f874d 1214 68 538
+Counter({None: 336, 'r01-v1': 130, 'r02-v1': 32, 'x05-v1': 18, 'r11-v1': 12, 'r21-v1': 6, 'x07-v1': 4}) Counter({'PENDING': 538})
+END=2026-12-29T05:49:53+00:00 STATUS=PASS EXIT=0

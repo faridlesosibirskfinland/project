@@ -14704,7 +14704,7 @@
     "MAG_REAL/scripts/r01_sources.py": "f2511982c3f9cbd84b91b11047fc9a8be7d92a3a9c7b9dbb89fcbdaa31df4ac0",
     "MAG_REAL/scripts/r01_sql_metrics.py": "4d04929f90067361458501e6920cbba2cbcbdb3ee0d90f9743f975c756128128",
     "MAG_REAL/scripts/r01_worker.py": "7a8f06c422178ec636fd495887bbfe460b82d60716e8cbffbc51b84ab091e846",
-    "MAG_REAL/scripts/windows_isolation.py": "b8799f4290d6234212dcaf2d512a96eee81681c88bd82783bc56cc674a8fadf2",
+    "MAG_REAL/scripts/windows_isolation.py": "b2405438ef51a4ed7d01122faa9d2659a46d2ca9b904289d0e3bcb6864ed4636",
     "MAG_REAL/scripts/worker_guard.py": "cf1fd78c3a8463c510fd2c905b4b3eda121cdea59616f42f0e2df57a9db39761"
    },
    "historical": "checked/scripts/core.py#L202",
@@ -14731,7 +14731,7 @@
     "MAG_REAL/scripts/r01_sql_metrics.py": "4d04929f90067361458501e6920cbba2cbcbdb3ee0d90f9743f975c756128128",
     "MAG_REAL/scripts/r01_worker.py": "7a8f06c422178ec636fd495887bbfe460b82d60716e8cbffbc51b84ab091e846",
     "MAG_REAL/scripts/ranking_core.py": "fb38d8fa00483d1017fd47ac5667db468c78feb07c5bf89ed0e9aae87a8f597e",
-    "MAG_REAL/scripts/windows_isolation.py": "b8799f4290d6234212dcaf2d512a96eee81681c88bd82783bc56cc674a8fadf2",
+    "MAG_REAL/scripts/windows_isolation.py": "b2405438ef51a4ed7d01122faa9d2659a46d2ca9b904289d0e3bcb6864ed4636",
     "MAG_REAL/scripts/worker_guard.py": "cf1fd78c3a8463c510fd2c905b4b3eda121cdea59616f42f0e2df57a9db39761"
    },
    "historical": "checked/scripts/core.py#L226",
@@ -14783,7 +14783,7 @@
     "MAG_REAL/scripts/r01_sources.py": "f2511982c3f9cbd84b91b11047fc9a8be7d92a3a9c7b9dbb89fcbdaa31df4ac0",
     "MAG_REAL/scripts/r01_sql_metrics.py": "4d04929f90067361458501e6920cbba2cbcbdb3ee0d90f9743f975c756128128",
     "MAG_REAL/scripts/r01_worker.py": "7a8f06c422178ec636fd495887bbfe460b82d60716e8cbffbc51b84ab091e846",
-    "MAG_REAL/scripts/windows_isolation.py": "b8799f4290d6234212dcaf2d512a96eee81681c88bd82783bc56cc674a8fadf2",
+    "MAG_REAL/scripts/windows_isolation.py": "b2405438ef51a4ed7d01122faa9d2659a46d2ca9b904289d0e3bcb6864ed4636",
     "MAG_REAL/scripts/worker_guard.py": "cf1fd78c3a8463c510fd2c905b4b3eda121cdea59616f42f0e2df57a9db39761"
    },
    "historical": "checked/scripts/neural.py#L119",
@@ -14811,7 +14811,7 @@
     "MAG_REAL/scripts/r01_sql_metrics.py": "4d04929f90067361458501e6920cbba2cbcbdb3ee0d90f9743f975c756128128",
     "MAG_REAL/scripts/r01_worker.py": "7a8f06c422178ec636fd495887bbfe460b82d60716e8cbffbc51b84ab091e846",
     "MAG_REAL/scripts/ranking_core.py": "fb38d8fa00483d1017fd47ac5667db468c78feb07c5bf89ed0e9aae87a8f597e",
-    "MAG_REAL/scripts/windows_isolation.py": "b8799f4290d6234212dcaf2d512a96eee81681c88bd82783bc56cc674a8fadf2",
+    "MAG_REAL/scripts/windows_isolation.py": "b2405438ef51a4ed7d01122faa9d2659a46d2ca9b904289d0e3bcb6864ed4636",
     "MAG_REAL/scripts/worker_guard.py": "cf1fd78c3a8463c510fd2c905b4b3eda121cdea59616f42f0e2df57a9db39761"
    },
    "historical": "checked/scripts/core.py#L217",
@@ -14865,7 +14865,7 @@
     "MAG_REAL/scripts/r01_sources.py": "f2511982c3f9cbd84b91b11047fc9a8be7d92a3a9c7b9dbb89fcbdaa31df4ac0",
     "MAG_REAL/scripts/r01_sql_metrics.py": "4d04929f90067361458501e6920cbba2cbcbdb3ee0d90f9743f975c756128128",
     "MAG_REAL/scripts/r01_worker.py": "7a8f06c422178ec636fd495887bbfe460b82d60716e8cbffbc51b84ab091e846",
-    "MAG_REAL/scripts/windows_isolation.py": "b8799f4290d6234212dcaf2d512a96eee81681c88bd82783bc56cc674a8fadf2",
+    "MAG_REAL/scripts/windows_isolation.py": "b2405438ef51a4ed7d01122faa9d2659a46d2ca9b904289d0e3bcb6864ed4636",
     "MAG_REAL/scripts/worker_guard.py": "cf1fd78c3a8463c510fd2c905b4b3eda121cdea59616f42f0e2df57a9db39761"
    },
    "historical": "checked/scripts/neural.py#L180",
@@ -14892,7 +14892,7 @@
     "MAG_REAL/scripts/r01_sql_metrics.py": "4d04929f90067361458501e6920cbba2cbcbdb3ee0d90f9743f975c756128128",
     "MAG_REAL/scripts/r01_worker.py": "7a8f06c422178ec636fd495887bbfe460b82d60716e8cbffbc51b84ab091e846",
     "MAG_REAL/scripts/ranking_core.py": "fb38d8fa00483d1017fd47ac5667db468c78feb07c5bf89ed0e9aae87a8f597e",
-    "MAG_REAL/scripts/windows_isolation.py": "b8799f4290d6234212dcaf2d512a96eee81681c88bd82783bc56cc674a8fadf2",
+    "MAG_REAL/scripts/windows_isolation.py": "b2405438ef51a4ed7d01122faa9d2659a46d2ca9b904289d0e3bcb6864ed4636",
     "MAG_REAL/scripts/worker_guard.py": "cf1fd78c3a8463c510fd2c905b4b3eda121cdea59616f42f0e2df57a9db39761"
    },
    "historical": "checked/scripts/core.py#L197",
@@ -14919,7 +14919,7 @@
     "MAG_REAL/scripts/r01_sources.py": "f2511982c3f9cbd84b91b11047fc9a8be7d92a3a9c7b9dbb89fcbdaa31df4ac0",
     "MAG_REAL/scripts/r01_sql_metrics.py": "4d04929f90067361458501e6920cbba2cbcbdb3ee0d90f9743f975c756128128",
     "MAG_REAL/scripts/r01_worker.py": "7a8f06c422178ec636fd495887bbfe460b82d60716e8cbffbc51b84ab091e846",
-    "MAG_REAL/scripts/windows_isolation.py": "b8799f4290d6234212dcaf2d512a96eee81681c88bd82783bc56cc674a8fadf2",
+    "MAG_REAL/scripts/windows_isolation.py": "b2405438ef51a4ed7d01122faa9d2659a46d2ca9b904289d0e3bcb6864ed4636",
     "MAG_REAL/scripts/worker_guard.py": "cf1fd78c3a8463c510fd2c905b4b3eda121cdea59616f42f0e2df57a9db39761"
    },
    "historical": "checked/scripts/core.py#L206",
@@ -14944,7 +14944,7 @@
     "MAG_REAL/scripts/r01_sources.py": "f2511982c3f9cbd84b91b11047fc9a8be7d92a3a9c7b9dbb89fcbdaa31df4ac0",
     "MAG_REAL/scripts/r01_sql_metrics.py": "4d04929f90067361458501e6920cbba2cbcbdb3ee0d90f9743f975c756128128",
     "MAG_REAL/scripts/r01_worker.py": "7a8f06c422178ec636fd495887bbfe460b82d60716e8cbffbc51b84ab091e846",
-    "MAG_REAL/scripts/windows_isolation.py": "b8799f4290d6234212dcaf2d512a96eee81681c88bd82783bc56cc674a8fadf2",
+    "MAG_REAL/scripts/windows_isolation.py": "b2405438ef51a4ed7d01122faa9d2659a46d2ca9b904289d0e3bcb6864ed4636",
     "MAG_REAL/scripts/worker_guard.py": "cf1fd78c3a8463c510fd2c905b4b3eda121cdea59616f42f0e2df57a9db39761"
    },
    "historical": "checked/scripts/core.py#L70",
@@ -14970,7 +14970,7 @@
     "MAG_REAL/scripts/r01_sources.py": "f2511982c3f9cbd84b91b11047fc9a8be7d92a3a9c7b9dbb89fcbdaa31df4ac0",
     "MAG_REAL/scripts/r01_sql_metrics.py": "4d04929f90067361458501e6920cbba2cbcbdb3ee0d90f9743f975c756128128",
     "MAG_REAL/scripts/r01_worker.py": "7a8f06c422178ec636fd495887bbfe460b82d60716e8cbffbc51b84ab091e846",
-    "MAG_REAL/scripts/windows_isolation.py": "b8799f4290d6234212dcaf2d512a96eee81681c88bd82783bc56cc674a8fadf2",
+    "MAG_REAL/scripts/windows_isolation.py": "b2405438ef51a4ed7d01122faa9d2659a46d2ca9b904289d0e3bcb6864ed4636",
     "MAG_REAL/scripts/worker_guard.py": "cf1fd78c3a8463c510fd2c905b4b3eda121cdea59616f42f0e2df57a9db39761"
    },
    "historical": "checked/scripts/core.py#L211",
@@ -15013,7 +15013,7 @@
     "MAG_REAL/scripts/r01_sources.py": "f2511982c3f9cbd84b91b11047fc9a8be7d92a3a9c7b9dbb89fcbdaa31df4ac0",
     "MAG_REAL/scripts/r01_sql_metrics.py": "4d04929f90067361458501e6920cbba2cbcbdb3ee0d90f9743f975c756128128",
     "MAG_REAL/scripts/r01_worker.py": "7a8f06c422178ec636fd495887bbfe460b82d60716e8cbffbc51b84ab091e846",
-    "MAG_REAL/scripts/windows_isolation.py": "b8799f4290d6234212dcaf2d512a96eee81681c88bd82783bc56cc674a8fadf2",
+    "MAG_REAL/scripts/windows_isolation.py": "b2405438ef51a4ed7d01122faa9d2659a46d2ca9b904289d0e3bcb6864ed4636",
     "MAG_REAL/scripts/worker_guard.py": "cf1fd78c3a8463c510fd2c905b4b3eda121cdea59616f42f0e2df57a9db39761"
    },
    "historical": "checked/scripts/neural.py#L146",
@@ -15040,7 +15040,7 @@
     "MAG_REAL/scripts/r01_sql_metrics.py": "4d04929f90067361458501e6920cbba2cbcbdb3ee0d90f9743f975c756128128",
     "MAG_REAL/scripts/r01_worker.py": "7a8f06c422178ec636fd495887bbfe460b82d60716e8cbffbc51b84ab091e846",
     "MAG_REAL/scripts/ranking_core.py": "fb38d8fa00483d1017fd47ac5667db468c78feb07c5bf89ed0e9aae87a8f597e",
-    "MAG_REAL/scripts/windows_isolation.py": "b8799f4290d6234212dcaf2d512a96eee81681c88bd82783bc56cc674a8fadf2",
+    "MAG_REAL/scripts/windows_isolation.py": "b2405438ef51a4ed7d01122faa9d2659a46d2ca9b904289d0e3bcb6864ed4636",
     "MAG_REAL/scripts/worker_guard.py": "cf1fd78c3a8463c510fd2c905b4b3eda121cdea59616f42f0e2df57a9db39761"
    },
    "historical": "checked/scripts/core.py#L190",
@@ -15078,7 +15078,7 @@
     "MAG_REAL/scripts/r01_sources.py": "f2511982c3f9cbd84b91b11047fc9a8be7d92a3a9c7b9dbb89fcbdaa31df4ac0",
     "MAG_REAL/scripts/r01_sql_metrics.py": "4d04929f90067361458501e6920cbba2cbcbdb3ee0d90f9743f975c756128128",
     "MAG_REAL/scripts/r01_worker.py": "7a8f06c422178ec636fd495887bbfe460b82d60716e8cbffbc51b84ab091e846",
-    "MAG_REAL/scripts/windows_isolation.py": "b8799f4290d6234212dcaf2d512a96eee81681c88bd82783bc56cc674a8fadf2",
+    "MAG_REAL/scripts/windows_isolation.py": "b2405438ef51a4ed7d01122faa9d2659a46d2ca9b904289d0e3bcb6864ed4636",
     "MAG_REAL/scripts/worker_guard.py": "cf1fd78c3a8463c510fd2c905b4b3eda121cdea59616f42f0e2df57a9db39761"
    },
    "historical": "checked/scripts/neural.py#L119",
@@ -15120,7 +15120,7 @@
     "MAG_REAL/scripts/r01_sources.py": "f2511982c3f9cbd84b91b11047fc9a8be7d92a3a9c7b9dbb89fcbdaa31df4ac0",
     "MAG_REAL/scripts/r01_sql_metrics.py": "4d04929f90067361458501e6920cbba2cbcbdb3ee0d90f9743f975c756128128",
     "MAG_REAL/scripts/r01_worker.py": "7a8f06c422178ec636fd495887bbfe460b82d60716e8cbffbc51b84ab091e846",
-    "MAG_REAL/scripts/windows_isolation.py": "b8799f4290d6234212dcaf2d512a96eee81681c88bd82783bc56cc674a8fadf2",
+    "MAG_REAL/scripts/windows_isolation.py": "b2405438ef51a4ed7d01122faa9d2659a46d2ca9b904289d0e3bcb6864ed4636",
     "MAG_REAL/scripts/worker_guard.py": "cf1fd78c3a8463c510fd2c905b4b3eda121cdea59616f42f0e2df57a9db39761"
    },
    "historical": "checked/scripts/neural.py#L119",
@@ -15159,7 +15159,7 @@
     "MAG_REAL/scripts/r01_sources.py": "f2511982c3f9cbd84b91b11047fc9a8be7d92a3a9c7b9dbb89fcbdaa31df4ac0",
     "MAG_REAL/scripts/r01_sql_metrics.py": "4d04929f90067361458501e6920cbba2cbcbdb3ee0d90f9743f975c756128128",
     "MAG_REAL/scripts/r01_worker.py": "7a8f06c422178ec636fd495887bbfe460b82d60716e8cbffbc51b84ab091e846",
-    "MAG_REAL/scripts/windows_isolation.py": "b8799f4290d6234212dcaf2d512a96eee81681c88bd82783bc56cc674a8fadf2",
+    "MAG_REAL/scripts/windows_isolation.py": "b2405438ef51a4ed7d01122faa9d2659a46d2ca9b904289d0e3bcb6864ed4636",
     "MAG_REAL/scripts/worker_guard.py": "cf1fd78c3a8463c510fd2c905b4b3eda121cdea59616f42f0e2df57a9db39761"
    },
    "historical": "checked/scripts/neural.py#L146",
@@ -15202,7 +15202,7 @@
     "MAG_REAL/scripts/r01_sources.py": "f2511982c3f9cbd84b91b11047fc9a8be7d92a3a9c7b9dbb89fcbdaa31df4ac0",
     "MAG_REAL/scripts/r01_sql_metrics.py": "4d04929f90067361458501e6920cbba2cbcbdb3ee0d90f9743f975c756128128",
     "MAG_REAL/scripts/r01_worker.py": "7a8f06c422178ec636fd495887bbfe460b82d60716e8cbffbc51b84ab091e846",
-    "MAG_REAL/scripts/windows_isolation.py": "b8799f4290d6234212dcaf2d512a96eee81681c88bd82783bc56cc674a8fadf2",
+    "MAG_REAL/scripts/windows_isolation.py": "b2405438ef51a4ed7d01122faa9d2659a46d2ca9b904289d0e3bcb6864ed4636",
     "MAG_REAL/scripts/worker_guard.py": "cf1fd78c3a8463c510fd2c905b4b3eda121cdea59616f42f0e2df57a9db39761"
    },
    "historical": "checked/scripts/neural.py#L53",
@@ -15227,7 +15227,7 @@
     "MAG_REAL/scripts/r01_sources.py": "f2511982c3f9cbd84b91b11047fc9a8be7d92a3a9c7b9dbb89fcbdaa31df4ac0",
     "MAG_REAL/scripts/r01_sql_metrics.py": "4d04929f90067361458501e6920cbba2cbcbdb3ee0d90f9743f975c756128128",
     "MAG_REAL/scripts/r01_worker.py": "7a8f06c422178ec636fd495887bbfe460b82d60716e8cbffbc51b84ab091e846",
-    "MAG_REAL/scripts/windows_isolation.py": "b8799f4290d6234212dcaf2d512a96eee81681c88bd82783bc56cc674a8fadf2",
+    "MAG_REAL/scripts/windows_isolation.py": "b2405438ef51a4ed7d01122faa9d2659a46d2ca9b904289d0e3bcb6864ed4636",
     "MAG_REAL/scripts/worker_guard.py": "cf1fd78c3a8463c510fd2c905b4b3eda121cdea59616f42f0e2df57a9db39761"
    },
    "historical": "checked/scripts/core.py#L213",
@@ -15254,7 +15254,7 @@
     "MAG_REAL/scripts/r01_sql_metrics.py": "4d04929f90067361458501e6920cbba2cbcbdb3ee0d90f9743f975c756128128",
     "MAG_REAL/scripts/r01_worker.py": "7a8f06c422178ec636fd495887bbfe460b82d60716e8cbffbc51b84ab091e846",
     "MAG_REAL/scripts/ranking_core.py": "fb38d8fa00483d1017fd47ac5667db468c78feb07c5bf89ed0e9aae87a8f597e",
-    "MAG_REAL/scripts/windows_isolation.py": "b8799f4290d6234212dcaf2d512a96eee81681c88bd82783bc56cc674a8fadf2",
+    "MAG_REAL/scripts/windows_isolation.py": "b2405438ef51a4ed7d01122faa9d2659a46d2ca9b904289d0e3bcb6864ed4636",
     "MAG_REAL/scripts/worker_guard.py": "cf1fd78c3a8463c510fd2c905b4b3eda121cdea59616f42f0e2df57a9db39761"
    },
    "historical": "checked/scripts/core.py#L230",
@@ -15280,7 +15280,7 @@
     "MAG_REAL/scripts/r01_sources.py": "f2511982c3f9cbd84b91b11047fc9a8be7d92a3a9c7b9dbb89fcbdaa31df4ac0",
     "MAG_REAL/scripts/r01_sql_metrics.py": "4d04929f90067361458501e6920cbba2cbcbdb3ee0d90f9743f975c756128128",
     "MAG_REAL/scripts/r01_worker.py": "7a8f06c422178ec636fd495887bbfe460b82d60716e8cbffbc51b84ab091e846",
-    "MAG_REAL/scripts/windows_isolation.py": "b8799f4290d6234212dcaf2d512a96eee81681c88bd82783bc56cc674a8fadf2",
+    "MAG_REAL/scripts/windows_isolation.py": "b2405438ef51a4ed7d01122faa9d2659a46d2ca9b904289d0e3bcb6864ed4636",
     "MAG_REAL/scripts/worker_guard.py": "cf1fd78c3a8463c510fd2c905b4b3eda121cdea59616f42f0e2df57a9db39761"
    },
    "historical": "checked/scripts/core.py#L213",
@@ -15300,7 +15300,7 @@
     "MAG_REAL/scripts/r01_sources.py": "f2511982c3f9cbd84b91b11047fc9a8be7d92a3a9c7b9dbb89fcbdaa31df4ac0",
     "MAG_REAL/scripts/r01_sql_metrics.py": "4d04929f90067361458501e6920cbba2cbcbdb3ee0d90f9743f975c756128128",
     "MAG_REAL/scripts/r01_worker.py": "7a8f06c422178ec636fd495887bbfe460b82d60716e8cbffbc51b84ab091e846",
-    "MAG_REAL/scripts/windows_isolation.py": "b8799f4290d6234212dcaf2d512a96eee81681c88bd82783bc56cc674a8fadf2",
+    "MAG_REAL/scripts/windows_isolation.py": "b2405438ef51a4ed7d01122faa9d2659a46d2ca9b904289d0e3bcb6864ed4636",
     "MAG_REAL/scripts/worker_guard.py": "cf1fd78c3a8463c510fd2c905b4b3eda121cdea59616f42f0e2df57a9db39761"
    },
    "historical": "checked/scripts/core.py#L189",
@@ -15342,7 +15342,7 @@
     "MAG_REAL/scripts/r01_sources.py": "f2511982c3f9cbd84b91b11047fc9a8be7d92a3a9c7b9dbb89fcbdaa31df4ac0",
     "MAG_REAL/scripts/r01_sql_metrics.py": "4d04929f90067361458501e6920cbba2cbcbdb3ee0d90f9743f975c756128128",
     "MAG_REAL/scripts/r01_worker.py": "7a8f06c422178ec636fd495887bbfe460b82d60716e8cbffbc51b84ab091e846",
-    "MAG_REAL/scripts/windows_isolation.py": "b8799f4290d6234212dcaf2d512a96eee81681c88bd82783bc56cc674a8fadf2",
+    "MAG_REAL/scripts/windows_isolation.py": "b2405438ef51a4ed7d01122faa9d2659a46d2ca9b904289d0e3bcb6864ed4636",
     "MAG_REAL/scripts/worker_guard.py": "cf1fd78c3a8463c510fd2c905b4b3eda121cdea59616f42f0e2df57a9db39761"
    },
    "historical": "checked/scripts/neural.py#L119",
@@ -15367,7 +15367,7 @@
     "MAG_REAL/scripts/r01_sql_metrics.py": "4d04929f90067361458501e6920cbba2cbcbdb3ee0d90f9743f975c756128128",
     "MAG_REAL/scripts/r01_temporal_adapters.py": "3159148b1674b8105de91c24720f7beb22abbc6c4fb13f9aee6da6fbf0523414",
     "MAG_REAL/scripts/r01_worker.py": "7a8f06c422178ec636fd495887bbfe460b82d60716e8cbffbc51b84ab091e846",
-    "MAG_REAL/scripts/windows_isolation.py": "b8799f4290d6234212dcaf2d512a96eee81681c88bd82783bc56cc674a8fadf2",
+    "MAG_REAL/scripts/windows_isolation.py": "b2405438ef51a4ed7d01122faa9d2659a46d2ca9b904289d0e3bcb6864ed4636",
     "MAG_REAL/scripts/worker_guard.py": "cf1fd78c3a8463c510fd2c905b4b3eda121cdea59616f42f0e2df57a9db39761"
    },
    "historical": "checked/scripts/core.py#L194",
@@ -15423,7 +15423,7 @@
     "MAG_REAL/scripts/r01_sources.py": "f2511982c3f9cbd84b91b11047fc9a8be7d92a3a9c7b9dbb89fcbdaa31df4ac0",
     "MAG_REAL/scripts/r01_sql_metrics.py": "4d04929f90067361458501e6920cbba2cbcbdb3ee0d90f9743f975c756128128",
     "MAG_REAL/scripts/r01_worker.py": "7a8f06c422178ec636fd495887bbfe460b82d60716e8cbffbc51b84ab091e846",
-    "MAG_REAL/scripts/windows_isolation.py": "b8799f4290d6234212dcaf2d512a96eee81681c88bd82783bc56cc674a8fadf2",
+    "MAG_REAL/scripts/windows_isolation.py": "b2405438ef51a4ed7d01122faa9d2659a46d2ca9b904289d0e3bcb6864ed4636",
     "MAG_REAL/scripts/worker_guard.py": "cf1fd78c3a8463c510fd2c905b4b3eda121cdea59616f42f0e2df57a9db39761"
    },
    "historical": "checked/scripts/neural.py#L146",
@@ -15448,7 +15448,7 @@
     "MAG_REAL/scripts/r01_sources.py": "f2511982c3f9cbd84b91b11047fc9a8be7d92a3a9c7b9dbb89fcbdaa31df4ac0",
     "MAG_REAL/scripts/r01_sql_metrics.py": "4d04929f90067361458501e6920cbba2cbcbdb3ee0d90f9743f975c756128128",
     "MAG_REAL/scripts/r01_worker.py": "7a8f06c422178ec636fd495887bbfe460b82d60716e8cbffbc51b84ab091e846",
-    "MAG_REAL/scripts/windows_isolation.py": "b8799f4290d6234212dcaf2d512a96eee81681c88bd82783bc56cc674a8fadf2",
+    "MAG_REAL/scripts/windows_isolation.py": "b2405438ef51a4ed7d01122faa9d2659a46d2ca9b904289d0e3bcb6864ed4636",
     "MAG_REAL/scripts/worker_guard.py": "cf1fd78c3a8463c510fd2c905b4b3eda121cdea59616f42f0e2df57a9db39761"
    },
    "historical": "checked/scripts/core.py#L220",
@@ -15497,7 +15497,7 @@
     "MAG_REAL/scripts/r01_sql_metrics.py": "4d04929f90067361458501e6920cbba2cbcbdb3ee0d90f9743f975c756128128",
     "MAG_REAL/scripts/r01_two_tower.py": "3c6383aad27ce409e3aec0ea2e5279cb930659272e1d00f5bb9f48e869fcd6d2",
     "MAG_REAL/scripts/r01_worker.py": "7a8f06c422178ec636fd495887bbfe460b82d60716e8cbffbc51b84ab091e846",
-    "MAG_REAL/scripts/windows_isolation.py": "b8799f4290d6234212dcaf2d512a96eee81681c88bd82783bc56cc674a8fadf2",
+    "MAG_REAL/scripts/windows_isolation.py": "b2405438ef51a4ed7d01122faa9d2659a46d2ca9b904289d0e3bcb6864ed4636",
     "MAG_REAL/scripts/worker_guard.py": "cf1fd78c3a8463c510fd2c905b4b3eda121cdea59616f42f0e2df57a9db39761"
    },
    "historical": "checked/scripts/neural.py#L89",
@@ -15524,7 +15524,7 @@
     "MAG_REAL/scripts/r01_sql_metrics.py": "4d04929f90067361458501e6920cbba2cbcbdb3ee0d90f9743f975c756128128",
     "MAG_REAL/scripts/r01_worker.py": "7a8f06c422178ec636fd495887bbfe460b82d60716e8cbffbc51b84ab091e846",
     "MAG_REAL/scripts/ranking_core.py": "fb38d8fa00483d1017fd47ac5667db468c78feb07c5bf89ed0e9aae87a8f597e",
-    "MAG_REAL/scripts/windows_isolation.py": "b8799f4290d6234212dcaf2d512a96eee81681c88bd82783bc56cc674a8fadf2",
+    "MAG_REAL/scripts/windows_isolation.py": "b2405438ef51a4ed7d01122faa9d2659a46d2ca9b904289d0e3bcb6864ed4636",
     "MAG_REAL/scripts/worker_guard.py": "cf1fd78c3a8463c510fd2c905b4b3eda121cdea59616f42f0e2df57a9db39761"
    },
    "historical": "checked/scripts/core.py#L196",
@@ -15551,7 +15551,7 @@
     "MAG_REAL/scripts/r01_sql_metrics.py": "4d04929f90067361458501e6920cbba2cbcbdb3ee0d90f9743f975c756128128",
     "MAG_REAL/scripts/r01_worker.py": "7a8f06c422178ec636fd495887bbfe460b82d60716e8cbffbc51b84ab091e846",
     "MAG_REAL/scripts/ranking_core.py": "fb38d8fa00483d1017fd47ac5667db468c78feb07c5bf89ed0e9aae87a8f597e",
-    "MAG_REAL/scripts/windows_isolation.py": "b8799f4290d6234212dcaf2d512a96eee81681c88bd82783bc56cc674a8fadf2",
+    "MAG_REAL/scripts/windows_isolation.py": "b2405438ef51a4ed7d01122faa9d2659a46d2ca9b904289d0e3bcb6864ed4636",
     "MAG_REAL/scripts/worker_guard.py": "cf1fd78c3a8463c510fd2c905b4b3eda121cdea59616f42f0e2df57a9db39761"
    },
    "historical": "checked/scripts/core.py#L225",
@@ -15579,7 +15579,7 @@
     "MAG_REAL/scripts/r02_sources.py": "b9313565c8171ef6d4b367c10d915745e8779732f0f3f1b7df5e88ed5b7b5c67",
     "MAG_REAL/scripts/ranking_core.py": "fb38d8fa00483d1017fd47ac5667db468c78feb07c5bf89ed0e9aae87a8f597e",
     "MAG_REAL/scripts/study_masks.py": "75562462461622afa1a40fd425911eafc51d3f12b92636f65b769e2a483f6a2a",
-    "MAG_REAL/scripts/windows_isolation.py": "b8799f4290d6234212dcaf2d512a96eee81681c88bd82783bc56cc674a8fadf2",
+    "MAG_REAL/scripts/windows_isolation.py": "b2405438ef51a4ed7d01122faa9d2659a46d2ca9b904289d0e3bcb6864ed4636",
     "MAG_REAL/scripts/worker_guard.py": "cf1fd78c3a8463c510fd2c905b4b3eda121cdea59616f42f0e2df57a9db39761"
    },
    "historical": "checked/scripts/core.py#L226",
@@ -15608,7 +15608,7 @@
     "MAG_REAL/scripts/r02_sources.py": "b9313565c8171ef6d4b367c10d915745e8779732f0f3f1b7df5e88ed5b7b5c67",
     "MAG_REAL/scripts/ranking_core.py": "fb38d8fa00483d1017fd47ac5667db468c78feb07c5bf89ed0e9aae87a8f597e",
     "MAG_REAL/scripts/study_masks.py": "75562462461622afa1a40fd425911eafc51d3f12b92636f65b769e2a483f6a2a",
-    "MAG_REAL/scripts/windows_isolation.py": "b8799f4290d6234212dcaf2d512a96eee81681c88bd82783bc56cc674a8fadf2",
+    "MAG_REAL/scripts/windows_isolation.py": "b2405438ef51a4ed7d01122faa9d2659a46d2ca9b904289d0e3bcb6864ed4636",
     "MAG_REAL/scripts/worker_guard.py": "cf1fd78c3a8463c510fd2c905b4b3eda121cdea59616f42f0e2df57a9db39761"
    },
    "historical": "checked/scripts/core.py#L217",
@@ -15636,7 +15636,7 @@
     "MAG_REAL/scripts/r02_sources.py": "b9313565c8171ef6d4b367c10d915745e8779732f0f3f1b7df5e88ed5b7b5c67",
     "MAG_REAL/scripts/ranking_core.py": "fb38d8fa00483d1017fd47ac5667db468c78feb07c5bf89ed0e9aae87a8f597e",
     "MAG_REAL/scripts/study_masks.py": "75562462461622afa1a40fd425911eafc51d3f12b92636f65b769e2a483f6a2a",
-    "MAG_REAL/scripts/windows_isolation.py": "b8799f4290d6234212dcaf2d512a96eee81681c88bd82783bc56cc674a8fadf2",
+    "MAG_REAL/scripts/windows_isolation.py": "b2405438ef51a4ed7d01122faa9d2659a46d2ca9b904289d0e3bcb6864ed4636",
     "MAG_REAL/scripts/worker_guard.py": "cf1fd78c3a8463c510fd2c905b4b3eda121cdea59616f42f0e2df57a9db39761"
    },
    "historical": "checked/scripts/core.py#L197",
@@ -15680,7 +15680,7 @@
     "MAG_REAL/scripts/r01_worker.py": "7a8f06c422178ec636fd495887bbfe460b82d60716e8cbffbc51b84ab091e846",
     "MAG_REAL/scripts/r02_sources.py": "b9313565c8171ef6d4b367c10d915745e8779732f0f3f1b7df5e88ed5b7b5c67",
     "MAG_REAL/scripts/study_masks.py": "75562462461622afa1a40fd425911eafc51d3f12b92636f65b769e2a483f6a2a",
-    "MAG_REAL/scripts/windows_isolation.py": "b8799f4290d6234212dcaf2d512a96eee81681c88bd82783bc56cc674a8fadf2",
+    "MAG_REAL/scripts/windows_isolation.py": "b2405438ef51a4ed7d01122faa9d2659a46d2ca9b904289d0e3bcb6864ed4636",
     "MAG_REAL/scripts/worker_guard.py": "cf1fd78c3a8463c510fd2c905b4b3eda121cdea59616f42f0e2df57a9db39761"
    },
    "historical": "checked/scripts/neural.py#L146",
@@ -15708,7 +15708,7 @@
     "MAG_REAL/scripts/r02_sources.py": "b9313565c8171ef6d4b367c10d915745e8779732f0f3f1b7df5e88ed5b7b5c67",
     "MAG_REAL/scripts/ranking_core.py": "fb38d8fa00483d1017fd47ac5667db468c78feb07c5bf89ed0e9aae87a8f597e",
     "MAG_REAL/scripts/study_masks.py": "75562462461622afa1a40fd425911eafc51d3f12b92636f65b769e2a483f6a2a",
-    "MAG_REAL/scripts/windows_isolation.py": "b8799f4290d6234212dcaf2d512a96eee81681c88bd82783bc56cc674a8fadf2",
+    "MAG_REAL/scripts/windows_isolation.py": "b2405438ef51a4ed7d01122faa9d2659a46d2ca9b904289d0e3bcb6864ed4636",
     "MAG_REAL/scripts/worker_guard.py": "cf1fd78c3a8463c510fd2c905b4b3eda121cdea59616f42f0e2df57a9db39761"
    },
    "historical": "checked/scripts/core.py#L190",
@@ -15751,7 +15751,7 @@
     "MAG_REAL/scripts/r01_worker.py": "7a8f06c422178ec636fd495887bbfe460b82d60716e8cbffbc51b84ab091e846",
     "MAG_REAL/scripts/r02_sources.py": "b9313565c8171ef6d4b367c10d915745e8779732f0f3f1b7df5e88ed5b7b5c67",
     "MAG_REAL/scripts/study_masks.py": "75562462461622afa1a40fd425911eafc51d3f12b92636f65b769e2a483f6a2a",
-    "MAG_REAL/scripts/windows_isolation.py": "b8799f4290d6234212dcaf2d512a96eee81681c88bd82783bc56cc674a8fadf2",
+    "MAG_REAL/scripts/windows_isolation.py": "b2405438ef51a4ed7d01122faa9d2659a46d2ca9b904289d0e3bcb6864ed4636",
     "MAG_REAL/scripts/worker_guard.py": "cf1fd78c3a8463c510fd2c905b4b3eda121cdea59616f42f0e2df57a9db39761"
    },
    "historical": "checked/scripts/neural.py#L119",
@@ -15778,7 +15778,7 @@
     "MAG_REAL/scripts/r01_worker.py": "7a8f06c422178ec636fd495887bbfe460b82d60716e8cbffbc51b84ab091e846",
     "MAG_REAL/scripts/r02_sources.py": "b9313565c8171ef6d4b367c10d915745e8779732f0f3f1b7df5e88ed5b7b5c67",
     "MAG_REAL/scripts/study_masks.py": "75562462461622afa1a40fd425911eafc51d3f12b92636f65b769e2a483f6a2a",
-    "MAG_REAL/scripts/windows_isolation.py": "b8799f4290d6234212dcaf2d512a96eee81681c88bd82783bc56cc674a8fadf2",
+    "MAG_REAL/scripts/windows_isolation.py": "b2405438ef51a4ed7d01122faa9d2659a46d2ca9b904289d0e3bcb6864ed4636",
     "MAG_REAL/scripts/worker_guard.py": "cf1fd78c3a8463c510fd2c905b4b3eda121cdea59616f42f0e2df57a9db39761"
    },
    "historical": "checked/scripts/core.py#L213",
@@ -15806,7 +15806,7 @@
     "MAG_REAL/scripts/r02_sources.py": "b9313565c8171ef6d4b367c10d915745e8779732f0f3f1b7df5e88ed5b7b5c67",
     "MAG_REAL/scripts/ranking_core.py": "fb38d8fa00483d1017fd47ac5667db468c78feb07c5bf89ed0e9aae87a8f597e",
     "MAG_REAL/scripts/study_masks.py": "75562462461622afa1a40fd425911eafc51d3f12b92636f65b769e2a483f6a2a",
-    "MAG_REAL/scripts/windows_isolation.py": "b8799f4290d6234212dcaf2d512a96eee81681c88bd82783bc56cc674a8fadf2",
+    "MAG_REAL/scripts/windows_isolation.py": "b2405438ef51a4ed7d01122faa9d2659a46d2ca9b904289d0e3bcb6864ed4636",
     "MAG_REAL/scripts/worker_guard.py": "cf1fd78c3a8463c510fd2c905b4b3eda121cdea59616f42f0e2df57a9db39761"
    },
    "historical": "checked/scripts/core.py#L225",
@@ -15822,7 +15822,7 @@
     "MAG_REAL/scripts/r01_sources.py": "f2511982c3f9cbd84b91b11047fc9a8be7d92a3a9c7b9dbb89fcbdaa31df4ac0",
     "MAG_REAL/scripts/r11_study.py": "5b56fe3f8f6e1ed9465ccd07e83bd8c83e49d73d436e9e79bd7a0e81df348349",
     "MAG_REAL/scripts/study_masks.py": "75562462461622afa1a40fd425911eafc51d3f12b92636f65b769e2a483f6a2a",
-    "MAG_REAL/scripts/windows_isolation.py": "b8799f4290d6234212dcaf2d512a96eee81681c88bd82783bc56cc674a8fadf2",
+    "MAG_REAL/scripts/windows_isolation.py": "b2405438ef51a4ed7d01122faa9d2659a46d2ca9b904289d0e3bcb6864ed4636",
     "MAG_REAL/scripts/worker_guard.py": "cf1fd78c3a8463c510fd2c905b4b3eda121cdea59616f42f0e2df57a9db39761"
    },
    "historical": "checked/scripts/core.py#L274",
@@ -15838,7 +15838,7 @@
     "MAG_REAL/scripts/r01_sources.py": "f2511982c3f9cbd84b91b11047fc9a8be7d92a3a9c7b9dbb89fcbdaa31df4ac0",
     "MAG_REAL/scripts/r11_study.py": "5b56fe3f8f6e1ed9465ccd07e83bd8c83e49d73d436e9e79bd7a0e81df348349",
     "MAG_REAL/scripts/study_masks.py": "75562462461622afa1a40fd425911eafc51d3f12b92636f65b769e2a483f6a2a",
-    "MAG_REAL/scripts/windows_isolation.py": "b8799f4290d6234212dcaf2d512a96eee81681c88bd82783bc56cc674a8fadf2",
+    "MAG_REAL/scripts/windows_isolation.py": "b2405438ef51a4ed7d01122faa9d2659a46d2ca9b904289d0e3bcb6864ed4636",
     "MAG_REAL/scripts/worker_guard.py": "cf1fd78c3a8463c510fd2c905b4b3eda121cdea59616f42f0e2df57a9db39761"
    },
    "historical": "checked/scripts/core.py#L274",
@@ -15856,7 +15856,7 @@
     "MAG_REAL/scripts/r01_sources.py": "f2511982c3f9cbd84b91b11047fc9a8be7d92a3a9c7b9dbb89fcbdaa31df4ac0",
     "MAG_REAL/scripts/r11_study.py": "5b56fe3f8f6e1ed9465ccd07e83bd8c83e49d73d436e9e79bd7a0e81df348349",
     "MAG_REAL/scripts/study_masks.py": "75562462461622afa1a40fd425911eafc51d3f12b92636f65b769e2a483f6a2a",
-    "MAG_REAL/scripts/windows_isolation.py": "b8799f4290d6234212dcaf2d512a96eee81681c88bd82783bc56cc674a8fadf2",
+    "MAG_REAL/scripts/windows_isolation.py": "b2405438ef51a4ed7d01122faa9d2659a46d2ca9b904289d0e3bcb6864ed4636",
     "MAG_REAL/scripts/worker_guard.py": "cf1fd78c3a8463c510fd2c905b4b3eda121cdea59616f42f0e2df57a9db39761"
    },
    "historical": "checked/scripts/core.py#L197",
@@ -15872,7 +15872,7 @@
     "MAG_REAL/scripts/r01_sources.py": "f2511982c3f9cbd84b91b11047fc9a8be7d92a3a9c7b9dbb89fcbdaa31df4ac0",
     "MAG_REAL/scripts/r11_study.py": "5b56fe3f8f6e1ed9465ccd07e83bd8c83e49d73d436e9e79bd7a0e81df348349",
     "MAG_REAL/scripts/study_masks.py": "75562462461622afa1a40fd425911eafc51d3f12b92636f65b769e2a483f6a2a",
-    "MAG_REAL/scripts/windows_isolation.py": "b8799f4290d6234212dcaf2d512a96eee81681c88bd82783bc56cc674a8fadf2",
+    "MAG_REAL/scripts/windows_isolation.py": "b2405438ef51a4ed7d01122faa9d2659a46d2ca9b904289d0e3bcb6864ed4636",
     "MAG_REAL/scripts/worker_guard.py": "cf1fd78c3a8463c510fd2c905b4b3eda121cdea59616f42f0e2df57a9db39761"
    },
    "historical": "checked/scripts/core.py#L190",
@@ -15891,7 +15891,7 @@
     "MAG_REAL/scripts/r21_study.py": "50aae06f9d91ad9afc3218d70ee4eba36b002f27f6d735feecf3bd83a2a667c2",
     "MAG_REAL/scripts/ranking_core.py": "fb38d8fa00483d1017fd47ac5667db468c78feb07c5bf89ed0e9aae87a8f597e",
     "MAG_REAL/scripts/rerank_worker.py": "aabad3aa2c24203b950c9f8f8b8d1eaff8afc23da81714c713aa7e040e24eef9",
-    "MAG_REAL/scripts/windows_isolation.py": "b8799f4290d6234212dcaf2d512a96eee81681c88bd82783bc56cc674a8fadf2",
+    "MAG_REAL/scripts/windows_isolation.py": "b2405438ef51a4ed7d01122faa9d2659a46d2ca9b904289d0e3bcb6864ed4636",
     "MAG_REAL/scripts/worker_guard.py": "cf1fd78c3a8463c510fd2c905b4b3eda121cdea59616f42f0e2df57a9db39761"
    },
    "historical": "checked/scripts/core.py#L320",
@@ -15910,7 +15910,7 @@
     "MAG_REAL/scripts/r21_study.py": "50aae06f9d91ad9afc3218d70ee4eba36b002f27f6d735feecf3bd83a2a667c2",
     "MAG_REAL/scripts/ranking_core.py": "fb38d8fa00483d1017fd47ac5667db468c78feb07c5bf89ed0e9aae87a8f597e",
     "MAG_REAL/scripts/rerank_worker.py": "aabad3aa2c24203b950c9f8f8b8d1eaff8afc23da81714c713aa7e040e24eef9",
-    "MAG_REAL/scripts/windows_isolation.py": "b8799f4290d6234212dcaf2d512a96eee81681c88bd82783bc56cc674a8fadf2",
+    "MAG_REAL/scripts/windows_isolation.py": "b2405438ef51a4ed7d01122faa9d2659a46d2ca9b904289d0e3bcb6864ed4636",
     "MAG_REAL/scripts/worker_guard.py": "cf1fd78c3a8463c510fd2c905b4b3eda121cdea59616f42f0e2df57a9db39761"
    },
    "historical": "checked/scripts/core.py#L178",
@@ -15927,7 +15927,7 @@
     "MAG_REAL/scripts/r21_study.py": "50aae06f9d91ad9afc3218d70ee4eba36b002f27f6d735feecf3bd83a2a667c2",
     "MAG_REAL/scripts/ranking_core.py": "fb38d8fa00483d1017fd47ac5667db468c78feb07c5bf89ed0e9aae87a8f597e",
     "MAG_REAL/scripts/rerank_worker.py": "aabad3aa2c24203b950c9f8f8b8d1eaff8afc23da81714c713aa7e040e24eef9",
-    "MAG_REAL/scripts/windows_isolation.py": "b8799f4290d6234212dcaf2d512a96eee81681c88bd82783bc56cc674a8fadf2",
+    "MAG_REAL/scripts/windows_isolation.py": "b2405438ef51a4ed7d01122faa9d2659a46d2ca9b904289d0e3bcb6864ed4636",
     "MAG_REAL/scripts/worker_guard.py": "cf1fd78c3a8463c510fd2c905b4b3eda121cdea59616f42f0e2df57a9db39761"
    },
    "historical": "checked/scripts/core.py#L174",
@@ -15949,7 +15949,7 @@
     "MAG_REAL/scripts/ctr_worker.py": "625d7b3756f81cbbf598ca4dd826daa09fcf96b1ac0bd67381f75eb3467afb84",
     "MAG_REAL/scripts/final_evaluator.py": "2e16169b67847146eb8e9f2c85324d4151040bfe9133dbfddddc5646442692a5",
     "MAG_REAL/scripts/heldout.py": "e9097bfc3e6573635fd5edbea16dd8b4cefa2519ad48d18152b02c108956b55f",
-    "MAG_REAL/scripts/windows_isolation.py": "b8799f4290d6234212dcaf2d512a96eee81681c88bd82783bc56cc674a8fadf2",
+    "MAG_REAL/scripts/windows_isolation.py": "b2405438ef51a4ed7d01122faa9d2659a46d2ca9b904289d0e3bcb6864ed4636",
     "MAG_REAL/scripts/worker_guard.py": "cf1fd78c3a8463c510fd2c905b4b3eda121cdea59616f42f0e2df57a9db39761"
    },
    "historical": "checked/scripts/special.py#L91",
@@ -15971,7 +15971,7 @@
     "MAG_REAL/scripts/ctr_worker.py": "625d7b3756f81cbbf598ca4dd826daa09fcf96b1ac0bd67381f75eb3467afb84",
     "MAG_REAL/scripts/final_evaluator.py": "2e16169b67847146eb8e9f2c85324d4151040bfe9133dbfddddc5646442692a5",
     "MAG_REAL/scripts/heldout.py": "e9097bfc3e6573635fd5edbea16dd8b4cefa2519ad48d18152b02c108956b55f",
-    "MAG_REAL/scripts/windows_isolation.py": "b8799f4290d6234212dcaf2d512a96eee81681c88bd82783bc56cc674a8fadf2",
+    "MAG_REAL/scripts/windows_isolation.py": "b2405438ef51a4ed7d01122faa9d2659a46d2ca9b904289d0e3bcb6864ed4636",
     "MAG_REAL/scripts/worker_guard.py": "cf1fd78c3a8463c510fd2c905b4b3eda121cdea59616f42f0e2df57a9db39761"
    },
    "historical": "checked/scripts/special.py#L91",
@@ -15993,7 +15993,7 @@
     "MAG_REAL/scripts/ctr_worker.py": "625d7b3756f81cbbf598ca4dd826daa09fcf96b1ac0bd67381f75eb3467afb84",
     "MAG_REAL/scripts/final_evaluator.py": "2e16169b67847146eb8e9f2c85324d4151040bfe9133dbfddddc5646442692a5",
     "MAG_REAL/scripts/heldout.py": "e9097bfc3e6573635fd5edbea16dd8b4cefa2519ad48d18152b02c108956b55f",
-    "MAG_REAL/scripts/windows_isolation.py": "b8799f4290d6234212dcaf2d512a96eee81681c88bd82783bc56cc674a8fadf2",
+    "MAG_REAL/scripts/windows_isolation.py": "b2405438ef51a4ed7d01122faa9d2659a46d2ca9b904289d0e3bcb6864ed4636",
     "MAG_REAL/scripts/worker_guard.py": "cf1fd78c3a8463c510fd2c905b4b3eda121cdea59616f42f0e2df57a9db39761"
    },
    "historical": "checked/scripts/special.py#L91",
@@ -16015,7 +16015,7 @@
     "MAG_REAL/scripts/ctr_worker.py": "625d7b3756f81cbbf598ca4dd826daa09fcf96b1ac0bd67381f75eb3467afb84",
     "MAG_REAL/scripts/final_evaluator.py": "2e16169b67847146eb8e9f2c85324d4151040bfe9133dbfddddc5646442692a5",
     "MAG_REAL/scripts/heldout.py": "e9097bfc3e6573635fd5edbea16dd8b4cefa2519ad48d18152b02c108956b55f",
-    "MAG_REAL/scripts/windows_isolation.py": "b8799f4290d6234212dcaf2d512a96eee81681c88bd82783bc56cc674a8fadf2",
+    "MAG_REAL/scripts/windows_isolation.py": "b2405438ef51a4ed7d01122faa9d2659a46d2ca9b904289d0e3bcb6864ed4636",
     "MAG_REAL/scripts/worker_guard.py": "cf1fd78c3a8463c510fd2c905b4b3eda121cdea59616f42f0e2df57a9db39761"
    },
    "historical": "checked/scripts/special.py#L91 MAG_REAL/scripts/exposure.py#L6",
@@ -16037,7 +16037,7 @@
     "MAG_REAL/scripts/ctr_worker.py": "625d7b3756f81cbbf598ca4dd826daa09fcf96b1ac0bd67381f75eb3467afb84",
     "MAG_REAL/scripts/final_evaluator.py": "2e16169b67847146eb8e9f2c85324d4151040bfe9133dbfddddc5646442692a5",
     "MAG_REAL/scripts/heldout.py": "e9097bfc3e6573635fd5edbea16dd8b4cefa2519ad48d18152b02c108956b55f",
-    "MAG_REAL/scripts/windows_isolation.py": "b8799f4290d6234212dcaf2d512a96eee81681c88bd82783bc56cc674a8fadf2",
+    "MAG_REAL/scripts/windows_isolation.py": "b2405438ef51a4ed7d01122faa9d2659a46d2ca9b904289d0e3bcb6864ed4636",
     "MAG_REAL/scripts/worker_guard.py": "cf1fd78c3a8463c510fd2c905b4b3eda121cdea59616f42f0e2df57a9db39761"
    },
    "historical": "checked/scripts/neural.py#L74 checked/scripts/special.py#L91",
@@ -16059,7 +16059,7 @@
     "MAG_REAL/scripts/ctr_worker.py": "625d7b3756f81cbbf598ca4dd826daa09fcf96b1ac0bd67381f75eb3467afb84",
     "MAG_REAL/scripts/final_evaluator.py": "2e16169b67847146eb8e9f2c85324d4151040bfe9133dbfddddc5646442692a5",
     "MAG_REAL/scripts/heldout.py": "e9097bfc3e6573635fd5edbea16dd8b4cefa2519ad48d18152b02c108956b55f",
-    "MAG_REAL/scripts/windows_isolation.py": "b8799f4290d6234212dcaf2d512a96eee81681c88bd82783bc56cc674a8fadf2",
+    "MAG_REAL/scripts/windows_isolation.py": "b2405438ef51a4ed7d01122faa9d2659a46d2ca9b904289d0e3bcb6864ed4636",
     "MAG_REAL/scripts/worker_guard.py": "cf1fd78c3a8463c510fd2c905b4b3eda121cdea59616f42f0e2df57a9db39761"
    },
    "historical": "checked/scripts/special.py#L91",
@@ -16080,7 +16080,7 @@
     "MAG_REAL/scripts/ctr_worker.py": "625d7b3756f81cbbf598ca4dd826daa09fcf96b1ac0bd67381f75eb3467afb84",
     "MAG_REAL/scripts/final_evaluator.py": "2e16169b67847146eb8e9f2c85324d4151040bfe9133dbfddddc5646442692a5",
     "MAG_REAL/scripts/heldout.py": "e9097bfc3e6573635fd5edbea16dd8b4cefa2519ad48d18152b02c108956b55f",
-    "MAG_REAL/scripts/windows_isolation.py": "b8799f4290d6234212dcaf2d512a96eee81681c88bd82783bc56cc674a8fadf2",
+    "MAG_REAL/scripts/windows_isolation.py": "b2405438ef51a4ed7d01122faa9d2659a46d2ca9b904289d0e3bcb6864ed4636",
     "MAG_REAL/scripts/worker_guard.py": "cf1fd78c3a8463c510fd2c905b4b3eda121cdea59616f42f0e2df57a9db39761"
    },
    "historical": "checked/scripts/special.py#L83",
@@ -16096,7 +16096,7 @@
     "MAG_REAL/scripts/ctr_worker.py": "625d7b3756f81cbbf598ca4dd826daa09fcf96b1ac0bd67381f75eb3467afb84",
     "MAG_REAL/scripts/final_evaluator.py": "2e16169b67847146eb8e9f2c85324d4151040bfe9133dbfddddc5646442692a5",
     "MAG_REAL/scripts/heldout.py": "e9097bfc3e6573635fd5edbea16dd8b4cefa2519ad48d18152b02c108956b55f",
-    "MAG_REAL/scripts/windows_isolation.py": "b8799f4290d6234212dcaf2d512a96eee81681c88bd82783bc56cc674a8fadf2",
+    "MAG_REAL/scripts/windows_isolation.py": "b2405438ef51a4ed7d01122faa9d2659a46d2ca9b904289d0e3bcb6864ed4636",
     "MAG_REAL/scripts/worker_guard.py": "cf1fd78c3a8463c510fd2c905b4b3eda121cdea59616f42f0e2df57a9db39761"
    },
    "historical": "checked/scripts/special.py#L91",
@@ -16118,7 +16118,7 @@
     "MAG_REAL/scripts/ctr_worker.py": "625d7b3756f81cbbf598ca4dd826daa09fcf96b1ac0bd67381f75eb3467afb84",
     "MAG_REAL/scripts/final_evaluator.py": "2e16169b67847146eb8e9f2c85324d4151040bfe9133dbfddddc5646442692a5",
     "MAG_REAL/scripts/heldout.py": "e9097bfc3e6573635fd5edbea16dd8b4cefa2519ad48d18152b02c108956b55f",
-    "MAG_REAL/scripts/windows_isolation.py": "b8799f4290d6234212dcaf2d512a96eee81681c88bd82783bc56cc674a8fadf2",
+    "MAG_REAL/scripts/windows_isolation.py": "b2405438ef51a4ed7d01122faa9d2659a46d2ca9b904289d0e3bcb6864ed4636",
     "MAG_REAL/scripts/worker_guard.py": "cf1fd78c3a8463c510fd2c905b4b3eda121cdea59616f42f0e2df57a9db39761"
    },
    "historical": "checked/scripts/special.py#L91",
@@ -16132,7 +16132,7 @@
     "MAG_REAL/scripts/ctr_study.py": "e1db94f7df924f24170e6c5b52ce02bce32b0be492ff39e577564e788763d69d",
     "MAG_REAL/scripts/final_evaluator.py": "2e16169b67847146eb8e9f2c85324d4151040bfe9133dbfddddc5646442692a5",
     "MAG_REAL/scripts/policy_worker.py": "e45483bbe0dac3bb2c495ae66012e834f970297531ba9e3afa60d3585bae2c82",
-    "MAG_REAL/scripts/windows_isolation.py": "b8799f4290d6234212dcaf2d512a96eee81681c88bd82783bc56cc674a8fadf2",
+    "MAG_REAL/scripts/windows_isolation.py": "b2405438ef51a4ed7d01122faa9d2659a46d2ca9b904289d0e3bcb6864ed4636",
     "MAG_REAL/scripts/worker_guard.py": "cf1fd78c3a8463c510fd2c905b4b3eda121cdea59616f42f0e2df57a9db39761",
     "MAG_REAL/scripts/x07_study.py": "fd8ac942a1e6d0e69be0638c6b53baad9a70b7301a58650a740ca987eaea0ad7"
    },
@@ -16149,7 +16149,7 @@
     "MAG_REAL/scripts/ctr_study.py": "e1db94f7df924f24170e6c5b52ce02bce32b0be492ff39e577564e788763d69d",
     "MAG_REAL/scripts/final_evaluator.py": "2e16169b67847146eb8e9f2c85324d4151040bfe9133dbfddddc5646442692a5",
     "MAG_REAL/scripts/policy_worker.py": "e45483bbe0dac3bb2c495ae66012e834f970297531ba9e3afa60d3585bae2c82",
-    "MAG_REAL/scripts/windows_isolation.py": "b8799f4290d6234212dcaf2d512a96eee81681c88bd82783bc56cc674a8fadf2",
+    "MAG_REAL/scripts/windows_isolation.py": "b2405438ef51a4ed7d01122faa9d2659a46d2ca9b904289d0e3bcb6864ed4636",
     "MAG_REAL/scripts/worker_guard.py": "cf1fd78c3a8463c510fd2c905b4b3eda121cdea59616f42f0e2df57a9db39761",
     "MAG_REAL/scripts/x07_study.py": "fd8ac942a1e6d0e69be0638c6b53baad9a70b7301a58650a740ca987eaea0ad7"
    },
@@ -16166,7 +16166,7 @@
     "MAG_REAL/scripts/ctr_study.py": "e1db94f7df924f24170e6c5b52ce02bce32b0be492ff39e577564e788763d69d",
     "MAG_REAL/scripts/final_evaluator.py": "2e16169b67847146eb8e9f2c85324d4151040bfe9133dbfddddc5646442692a5",
     "MAG_REAL/scripts/policy_worker.py": "e45483bbe0dac3bb2c495ae66012e834f970297531ba9e3afa60d3585bae2c82",
-    "MAG_REAL/scripts/windows_isolation.py": "b8799f4290d6234212dcaf2d512a96eee81681c88bd82783bc56cc674a8fadf2",
+    "MAG_REAL/scripts/windows_isolation.py": "b2405438ef51a4ed7d01122faa9d2659a46d2ca9b904289d0e3bcb6864ed4636",
     "MAG_REAL/scripts/worker_guard.py": "cf1fd78c3a8463c510fd2c905b4b3eda121cdea59616f42f0e2df57a9db39761",
     "MAG_REAL/scripts/x07_study.py": "fd8ac942a1e6d0e69be0638c6b53baad9a70b7301a58650a740ca987eaea0ad7"
    },
@@ -16181,7 +16181,7 @@
     "MAG_REAL/scripts/ctr_study.py": "e1db94f7df924f24170e6c5b52ce02bce32b0be492ff39e577564e788763d69d",
     "MAG_REAL/scripts/final_evaluator.py": "2e16169b67847146eb8e9f2c85324d4151040bfe9133dbfddddc5646442692a5",
     "MAG_REAL/scripts/policy_worker.py": "e45483bbe0dac3bb2c495ae66012e834f970297531ba9e3afa60d3585bae2c82",
-    "MAG_REAL/scripts/windows_isolation.py": "b8799f4290d6234212dcaf2d512a96eee81681c88bd82783bc56cc674a8fadf2",
+    "MAG_REAL/scripts/windows_isolation.py": "b2405438ef51a4ed7d01122faa9d2659a46d2ca9b904289d0e3bcb6864ed4636",
     "MAG_REAL/scripts/worker_guard.py": "cf1fd78c3a8463c510fd2c905b4b3eda121cdea59616f42f0e2df57a9db39761",
     "MAG_REAL/scripts/x07_study.py": "fd8ac942a1e6d0e69be0638c6b53baad9a70b7301a58650a740ca987eaea0ad7"
    },

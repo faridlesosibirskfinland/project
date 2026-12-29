@@ -65,7 +65,7 @@ def main():
         if active:
             owner, action, dep = (
                 "student",
-                "Запустить A1 после автоматической проверки. Вернуть ZIP.",
+                "Обновить A1 до win203.1. Вернуть ZIP после первой операции или ошибки.",
                 "Windows AppContainer, ML1, CPU, disk, RAM",
             )
         entries.append(
@@ -74,11 +74,11 @@ def main():
                 task=t,
                 profile=p,
                 method=m,
-                status="PENDING_NATIVE" if active else "DEFERRED",
+                status="FIX_AWAITING_NATIVE" if active else "DEFERRED",
                 evidence=SELECTED_PATH
                 if active
                 else "project/FULL_STUDY_MATRIX.json#" + row["implementation"],
-                reason=None if active else row["defect"],
+                reason="26f998a BLOCKED WinError 203 before split, win203.1 pending native" if active else row["defect"],
                 owner=owner,
                 action=action,
                 dependency=dep,

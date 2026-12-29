@@ -1,0 +1,307 @@
+{
+  "release_id": "MAG-A1-R01-ML1-20261229",
+  "source_commit": "1da3f77b9ad98b378947f26e14b1d1f3b3d9286c",
+  "protocol": {
+    "path": "MAG_REAL/science/A1_protocol.json",
+    "sha256": "ff30d9d4c9efd5b9f8cfa02f5555a2d6838e53bbcf5c69236e43dadf5165ef41"
+  },
+  "cells": [
+    [
+      "R01",
+      "ML1",
+      "MostPopular"
+    ],
+    [
+      "R01",
+      "ML1",
+      "ItemKNN"
+    ],
+    [
+      "R01",
+      "ML1",
+      "iALS"
+    ],
+    [
+      "R01",
+      "ML1",
+      "EASE"
+    ]
+  ],
+  "queue": [
+    [
+      "split",
+      "R01",
+      "ML1"
+    ],
+    [
+      "validation",
+      "R01",
+      "ML1",
+      "MostPopular",
+      "fixed",
+      17
+    ],
+    [
+      "validation",
+      "R01",
+      "ML1",
+      "ItemKNN",
+      "primary",
+      17
+    ],
+    [
+      "validation",
+      "R01",
+      "ML1",
+      "ItemKNN",
+      "second",
+      17
+    ],
+    [
+      "validation",
+      "R01",
+      "ML1",
+      "iALS",
+      "primary",
+      17
+    ],
+    [
+      "validation",
+      "R01",
+      "ML1",
+      "iALS",
+      "second",
+      17
+    ],
+    [
+      "validation",
+      "R01",
+      "ML1",
+      "EASE",
+      "primary",
+      17
+    ],
+    [
+      "validation",
+      "R01",
+      "ML1",
+      "EASE",
+      "second",
+      17
+    ],
+    [
+      "freeze"
+    ],
+    [
+      "predict",
+      "R01",
+      "ML1",
+      "MostPopular",
+      17
+    ],
+    [
+      "predict",
+      "R01",
+      "ML1",
+      "ItemKNN",
+      17
+    ],
+    [
+      "predict",
+      "R01",
+      "ML1",
+      "iALS",
+      17
+    ],
+    [
+      "predict",
+      "R01",
+      "ML1",
+      "iALS",
+      29
+    ],
+    [
+      "predict",
+      "R01",
+      "ML1",
+      "iALS",
+      43
+    ],
+    [
+      "predict",
+      "R01",
+      "ML1",
+      "iALS",
+      61
+    ],
+    [
+      "predict",
+      "R01",
+      "ML1",
+      "iALS",
+      89
+    ],
+    [
+      "predict",
+      "R01",
+      "ML1",
+      "EASE",
+      17
+    ],
+    [
+      "test",
+      "R01",
+      "ML1"
+    ],
+    [
+      "report"
+    ]
+  ],
+  "code": [
+    {
+      "path": "MAG_REAL/scripts/full_study_release.py",
+      "sha256": "f351f04c4076d52287e387f00918161508d8653f012a21b3bbd0955effabf8b4"
+    },
+    {
+      "path": "MAG_REAL/scripts/full_study_executor.py",
+      "sha256": "82969f36758e78566067e77a3db265f8e479d21e468bcb7cd4c85b6f5b5d43b6"
+    },
+    {
+      "path": "MAG_REAL/scripts/release_worker.py",
+      "sha256": "ff0d96b662a47c22007ffada877974c5de79bd20dbb6c35be83513a1d62f89e9"
+    },
+    {
+      "path": "MAG_REAL/scripts/release_metrics.py",
+      "sha256": "9685558ab0dcb2ef1fd275fcfe7fa76577397fb67bb089f0bb6940e1d10269ee"
+    },
+    {
+      "path": "MAG_REAL/scripts/release_runtime.py",
+      "sha256": "762cc5f95b28fba520b1055386f3ea540af2b1ec3199956900fdb4eba9f033c8"
+    },
+    {
+      "path": "MAG_REAL/scripts/r01_sources.py",
+      "sha256": "f2511982c3f9cbd84b91b11047fc9a8be7d92a3a9c7b9dbb89fcbdaa31df4ac0"
+    },
+    {
+      "path": "MAG_REAL/scripts/ranking_core.py",
+      "sha256": "fb38d8fa00483d1017fd47ac5667db468c78feb07c5bf89ed0e9aae87a8f597e"
+    },
+    {
+      "path": "MAG_REAL/scripts/worker_guard.py",
+      "sha256": "cf1fd78c3a8463c510fd2c905b4b3eda121cdea59616f42f0e2df57a9db39761"
+    },
+    {
+      "path": "MAG_REAL/scripts/windows_isolation.py",
+      "sha256": "b2405438ef51a4ed7d01122faa9d2659a46d2ca9b904289d0e3bcb6864ed4636"
+    },
+    {
+      "path": "MAG_REAL/scripts/study_metrics.py",
+      "sha256": "13513a21931e16084ef3c5d5beb3fb356bfd0873f6f2298daf5189eeb9b0152a"
+    },
+    {
+      "path": "MAG_REAL/scripts/thesis.py",
+      "sha256": "2ab8d43a41032e8db8f0d47e55d510897eef31d62edc5c24c151d32409b6bd91"
+    },
+    {
+      "path": "MAG_REAL/scripts/final_evaluator.py",
+      "sha256": "2e16169b67847146eb8e9f2c85324d4151040bfe9133dbfddddc5646442692a5"
+    },
+    {
+      "path": "MAG_REAL/scripts/boot.py",
+      "sha256": "fd812152deecae6c85423be49bea9a15504b0b5c00085fd70246224f090cb5e9"
+    },
+    {
+      "path": "MAG_REAL/scripts/ctr_full_block.py",
+      "sha256": "e4bad24371cd371c5d3779ce4cb1b2debfa5dae65b827725a7748cd11cccb43b"
+    },
+    {
+      "path": "MAG_REAL/scripts/webapp.py",
+      "sha256": "601a499a25c65fa873e64b777da8a68b1ae351fade6feceb628cd69c7c2fb7d5"
+    },
+    {
+      "path": "MAG_REAL/scripts/wheels.json",
+      "sha256": "1d52ed91f9eacca910759e43a87d874dec04a3088576f5e34a91163eaced27bf"
+    },
+    {
+      "path": "scripts/check_r01_windows.py",
+      "sha256": "b7a28f8071fc09481328cf6007189e9fb6932705b9163b00cc30e0cca172d2c1"
+    },
+    {
+      "path": "scripts/check_q10_windows.py",
+      "sha256": "7a6c06d92917d39efec1df40e8d478f6724ae06d609673220ffc965e6ce3fca6"
+    },
+    {
+      "path": "scripts/fetch_data.py",
+      "sha256": "7f505cb58d1ac0e8b2512fa23eb5d170894f386ac7d1160a7b3a5ff892fef0e2"
+    },
+    {
+      "path": "project/START_DECISIONS_20261229.md",
+      "sha256": "2482edc0467c1791deb1684e3f52c80929207d5e7b5bd75a222bb3c6792dab38"
+    },
+    {
+      "path": "project/STUDY_PROPOSAL_ORIGINAL.json",
+      "sha256": "01cb452591ab96c42b6975388ca4dec1ef86c53b83fc75dbc7a1adea632eeb1f"
+    },
+    {
+      "path": "checked/scope.json",
+      "sha256": "370725f8f1aff533059bd266c85c6953fb65583f3a76e9edcb67755e8a765868"
+    },
+    {
+      "path": "MAG_REAL/scripts/native_diagnostics.py",
+      "sha256": "d032b5eeff83e6896317511f9e00d0a4ef2e0809489f5afb4a4be4a71710db17"
+    }
+  ],
+  "checks": [
+    "budget",
+    "implementation",
+    "isolation",
+    "leakage",
+    "license",
+    "metrics",
+    "protocol",
+    "recovery",
+    "reference",
+    "source",
+    "split"
+  ],
+  "evidence": [
+    {
+      "path": "logs/fix203_source_20261229_054212_OI7d1V.log",
+      "sha256": "b42ad54043ce2e3a3c6546e9538a177cd2e4d2bfe392baf98d6c774b675aa6e7"
+    },
+    {
+      "path": "logs/fix203_api_20261229_054637_i3hh9L.log",
+      "sha256": "bc2103070c9c1918811d419dc71cff0c880550228c65da0eb23dbe467c7175ce"
+    },
+    {
+      "path": "logs/fix203_cmd_20261229_054652_OPnuF1.log",
+      "sha256": "11288dfd96e91bd5a96a96d8ab966bf9d990dbc37154e2c21a39a0693b47b10a"
+    },
+    {
+      "path": "logs/fix203_selected_20261229_054925_ROfMuU.log",
+      "sha256": "c53e2621c65b386cad7bc2d98d418cfff947b77bf4f805ed43b05c5bd6f8dfff"
+    },
+    {
+      "path": "logs/start29_verify_20261229_050212_CF6yaV.log",
+      "sha256": "ec05f47f8db80bd3ac267ae54b0eaea28d44aa35af44781059794191840d5104"
+    },
+    {
+      "path": "logs/close29_ml_population_20261229_040144_BDXfRE.log",
+      "sha256": "1a13f575ac935d30326fc91886edce047610474a2dccfd4651eab63b861c6b42"
+    },
+    {
+      "path": "project/RELEASE_A1_REVIEW.md",
+      "sha256": "c5c826ceb7327f19e442ac5dc7094c8dbd15323946aa7b0dd61f590e2b7fa1d7"
+    },
+    {
+      "path": "MAG_REAL/science/A1.json",
+      "sha256": "7a80cf15864cf5524fb21afc6ef5e7f1e7e98f942f9daff8d3dd0c3b141d7f55"
+    }
+  ],
+  "native": "REQUIRED_BEFORE_START",
+  "technical_revision": "win203.1",
+  "parent": {
+    "path": "MAG_REAL/science/A1.json",
+    "sha256": "7a80cf15864cf5524fb21afc6ef5e7f1e7e98f942f9daff8d3dd0c3b141d7f55"
+  }
+}

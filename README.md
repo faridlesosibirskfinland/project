@@ -3,8 +3,8 @@
 **Цель: 122 метода, 538 сочетаний задачи, данных и метода, 68 блоков сравнения, 1214 крупных операций.**
 
 **Выпуск MAG-A1-R01-ML1-20261229** включает MostPopular, ItemKNN, iALS и EASE на MovieLens 1M.
-Выпуск имеет отдельную очередь из 19 операций и обязательную проверку Windows. Квитанции запуска пока нет.
-[Регистрация](MAG_REAL/science/A1.json) · [Проверки](project/RELEASE_A1_REVIEW.md) · [Остаток](project/SCIENTIFIC_BLOCKERS.md).
+Выпуск имеет отдельную очередь из 19 операций и обязательную проверку Windows. На 26f998a Windows вернула ошибку 203 до первой операции. Для технической ревизии win203.1 ожидается новая квитанция.
+[Регистрация](MAG_REAL/science/A1.json) · [Привязки win203.1](MAG_REAL/science/A1_win203.json) · [Проверки](project/RELEASE_A1_REVIEW.md) · [Остаток](project/SCIENTIFIC_BLOCKERS.md).
 
 ## Сайт
 

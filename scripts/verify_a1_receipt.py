@@ -6,6 +6,7 @@ from functools import lru_cache
 
 ROOT = Path(__file__).resolve().parents[1]
 A1 = "40bb0c8a1c917364d8df49e6cbfce2c8da4a0c96"
+TECH = "A1_win203.json"
 SCIENCE = ROOT / "MAG_REAL/science"
 
 
@@ -25,7 +26,7 @@ def digest(value):
 
 
 @lru_cache(maxsize=32)
-def commit_pin(commit):
+def commit_pin(commit, filename="A1.json"):
     check(re.fullmatch("[0-9a-f]{40}", commit), "COMMIT_FORMAT")
 
     def git(*args):
@@ -34,7 +35,9 @@ def commit_pin(commit):
     git("merge-base", "--is-ancestor", A1, commit)
     git("merge-base", "--is-ancestor", commit, "origin/main")
     check(
-        git("show", commit + ":MAG_REAL/science/A1.json") == (SCIENCE / "A1.json").read_bytes(),
+        git("show", commit + ":MAG_REAL/science/" + filename) == (SCIENCE / filename).read_bytes()
+        and sha((SCIENCE / filename).read_bytes()).encode()
+        in git("show", commit + ":MAG_REAL/scripts/full_study_approval.py"),
         "COMMIT_RELEASE",
     )
     return sha(git("show", commit + ":SHA256SUMS"))
@@ -73,21 +76,60 @@ def inspect(path):
 
         if "failure.json" in names:
             return dict(status="BOOT_FAILED", run="NOT_CONFIRMED")
-        raw = (SCIENCE / "A1.json").read_bytes()
+        if "export_error.json" in names:
+            return dict(status="EXPORT_FAILED", run="NOT_CONFIRMED")
+        filename = TECH if TECH in names else "A1.json"
+        raw = (SCIENCE / filename).read_bytes()
         manifest = json.loads(raw)
         signature = sha(raw)
         protocol = manifest["protocol"]["sha256"]
         check(
-            archive.read("A1.json") == raw and sha(archive.read("A1_protocol.json")) == protocol,
+            archive.read(filename) == raw and sha(archive.read("A1_protocol.json")) == protocol,
             "RELEASE_CHANGED",
         )
         p = read("A1_protocol.json")
         s = read("state.json")
         rid = s["id"]
-        if not rid:
-            return dict(status="NO_STUDY_ID", run="NOT_CONFIRMED")
         native = s["native"]
+        if filename == TECH:
+            check(read("native_diagnostics.json")["native"] == native, "NATIVE_DIAGNOSTICS")
+        if not rid:
+            if not native["ready"]:
+                check(
+                    s["done"] == 0
+                    and s["state"] == "BLOCKED"
+                    and not s["admission"]["gate"]["launch_allowed"],
+                    "BLOCKED_STATE",
+                )
+                return dict(
+                    status="BLOCKED",
+                    run="NOT_CONFIRMED",
+                    winerror=native.get("winerror"),
+                    operation=native.get("failure", {}).get("operation"),
+                    commit=native.get("commit"),
+                )
+            return dict(status="NO_STUDY_ID", run="NOT_CONFIRMED")
         env = read("environment.json")
+
+        def technical(item):
+            check(
+                re.fullmatch("[0-9a-f]{32}", item["run_id"])
+                and item["ready"] is True
+                and item["status"] == "PASS_NATIVE_RELEASE"
+                and item["release"] == signature
+                and item["release_id"] == p["release_id"]
+                and item["protocol_sha256"] == protocol
+                and item["environment_sha256"] == digest(env)
+                and item["runtime_signature"] == env["runtime"]
+                and item["source"] == p["source"]["sha256"]
+                and item["isolation"]["denied"] == 6
+                and item["isolation"]["mode"] == "appcontainer-no-capabilities"
+                and item["manifest_sha256"] == commit_pin(item["commit"], filename),
+                "TECHNICAL_BINDING",
+            )
+
+        if filename == TECH:
+            technical(native)
         check(
             re.fullmatch("[0-9a-f]{32}", rid)
             and s["release_id"] == p["release_id"]
@@ -104,7 +146,7 @@ def inspect(path):
             and env["code"] == signature
             and env["runtime"] == native["runtime_signature"]
             and re.fullmatch("[a-f0-9]{64}", env["runtime"])
-            and native["manifest_sha256"] == commit_pin(native["commit"]),
+            and native["manifest_sha256"] == commit_pin(native["commit"], filename),
             "NATIVE_BINDING",
         )
         queue = read("queue.json")
@@ -140,7 +182,15 @@ def inspect(path):
                     and event["versions"] == env,
                     "RELEASE_EVENT",
                 )
-                commit_pin(event["commit"])
+                commit_pin(event["commit"], filename)
+                if filename == TECH:
+                    check(
+                        event["native_run_id"] == event["native"]["run_id"]
+                        and event["native_sha256"] == digest(event["native"])
+                        and event["commit"] == event["native"]["commit"],
+                        "EVENT_NATIVE",
+                    )
+                    technical(event["native"])
                 bound = True
             elif kind == "OPERATION_STARTED":
                 check(bound and index == pos < len(queue) and json.loads(value) == queue[pos], "START_ORDER")

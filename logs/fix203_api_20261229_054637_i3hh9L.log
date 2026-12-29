@@ -1,0 +1,5 @@
+TASK=fix203_api START=2026-12-29T05:46:37+00:00 LOG=logs/fix203_api_20261229_054637_i3hh9L.log
+1 file reformatted
+PASS minimal parent, case-insensitive keys, empty optional values, duplicate/NUL rejection, UTF-16LE incl. surrogate pair
+PASS mocked CreateProcessW WinError 203 captured before cleanup, secondary HRESULT retained, successful BOOL ignores stale 203, suspended child assigned before resume. No Windows claim.
+END=2026-12-29T05:46:37+00:00 STATUS=PASS EXIT=0

@@ -107,7 +107,7 @@ can create descendants in the interval before the job assignment.
             getattr(kernel, name).restype = returns
         self.handle = kernel.CreateJobObjectW(None, None)
         if not self.handle:
-            raise Blocked("WINDOWS_JOB_CREATE_FAILED " + str(c.get_last_error()))
+            self._raise_api("CreateJobObjectW")
         limits = Extended()
         limits.BasicLimitInformation.LimitFlags = 0x2000  # JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE
         if worker:
@@ -115,9 +115,24 @@ can create descendants in the interval before the job assignment.
             limits.BasicLimitInformation.ActiveProcessLimit = 1
             limits.ProcessMemoryLimit = 8 * 2**30
         if not kernel.SetInformationJobObject(self.handle, 9, c.byref(limits), c.sizeof(limits)):
-            error = c.get_last_error()
-            self.close()
-            raise Blocked("WINDOWS_JOB_LIMITS_FAILED " + str(error))
+            try:
+                self._raise_api("SetInformationJobObject")
+            except OSError as primary:
+                try:
+                    self.close()
+                except OSError as secondary:
+                    primary.add_note("CloseHandle: " + str(secondary.winerror))
+                raise
+
+    def _raise_api(self, name):
+        error = self.c.WinError(self.c.get_last_error())
+        error.operation = name
+        raise error
+
+    def assign_handle(self, process_handle):
+        """Assign the suspended process directly. Never reopen it by PID."""
+        if not self.kernel.AssignProcessToJobObject(self.handle, process_handle):
+            self._raise_api("AssignProcessToJobObject")
 
     def assign(self, pid):
         # PROCESS_SET_QUOTA | PROCESS_TERMINATE, required by the documented API.
@@ -132,7 +147,8 @@ can create descendants in the interval before the job assignment.
 
     def close(self):
         if self.handle is not None:
-            require(self.kernel.CloseHandle(self.handle), "WINDOWS_JOB_CLOSE_FAILED")
+            if not self.kernel.CloseHandle(self.handle):
+                self._raise_api("CloseHandle.job")
             self.handle = None
 
 

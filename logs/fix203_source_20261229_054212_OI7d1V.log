@@ -1,0 +1,16 @@
+TASK=fix203_source START=2026-12-29T05:42:12+00:00 LOG=logs/fix203_source_20261229_054212_OI7d1V.log
+SHA256 3ed2a40436d222ec8497139f7c93decdfe1acd32c76e1fdf4e76ae899c78a9b9 CRC=47/47 queue and protocol identical
+release_id MAG-A1-R01-ML1-20261229
+protocol_sha256 ff30d9d4c9efd5b9f8cfa02f5555a2d6838e53bbcf5c69236e43dadf5165ef41
+state BLOCKED
+id 
+done 0
+total 19
+next_phase split
+validation_metrics 0
+final_metrics False
+{'commit': '26f998afe81e431a3c05eb3fad9d18c0ebd9ebaf', 'status': 'OSError', 'winerror': 203, 'ready': False, 'runtime_signature': '31de5f6f0c7ed3e64d6b2098579353f1b3a34ae77c31c3ed4945d6a368d228e3', 'source': 'a6898adb50b9ca05aa231689da44c217cb524e7ebd39d264c56e2832f2c54e20', 'started': '2026-12-29T12:31:35+07:00', 'finished': '2026-12-29T12:31:53+07:00', 'disk_bytes': 84548669440, 'available_bytes': 10997473280, 'manifest_sha256': '5a3d7ebd361eec5eb424f51691fc42bd90c6ef98049a5d4d10481f6ce00fb803'}
+gate {'launch_allowed': False, 'qualified': 0, 'required': 4} diagnostic members []
+ZIP state fields ['available_bytes', 'commit', 'disk_bytes', 'finished', 'license', 'manifest_sha256', 'ready', 'runtime_signature', 'source', 'started', 'status', 'winerror']
+ENV {'code': '7a80cf15864cf5524fb21afc6ef5e7f1e7e98f942f9daff8d3dd0c3b141d7f55', 'engine': 'MAG_REAL_2', 'machine': 'AMD64', 'platform': 'Windows', 'python': '3.13.17', 'runtime': '31de5f6f0c7ed3e64d6b2098579353f1b3a34ae77c31c3ed4945d6a368d228e3', 'scope': '370725f8f1aff533059bd266c85c6953fb65583f3a76e9edcb67755e8a765868', 'versions': {'lightgbm': '4.6.0', 'numpy': '2.2.6', 'pyarrow': '20.0.0', 'scipy': '1.15.3', 'torch': '2.8.0+cpu'}}
+END=2026-12-29T05:42:12+00:00 STATUS=PASS EXIT=0

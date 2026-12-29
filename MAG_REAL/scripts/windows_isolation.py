@@ -11,7 +11,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import sys
-import tempfile
+from native_diagnostics import step, cleanup, temporary, presence, diagnostic
 import uuid
 from boot import need, sha
 
@@ -30,25 +30,105 @@ def api(library, name, ret, args):
     return fn
 
 
-def check(ok):
+def check(ok, operation):
+    # A successful BOOL/HANDLE has no associated last-error contract.
     if not ok:
-        raise c.WinError(c.get_last_error())
+        code = c.get_last_error()
+        error = c.WinError(code)
+        error.operation = operation
+        raise error
+
+
+def hresult(value, operation):
+    if value & 0x80000000:
+        error = OSError(operation)
+        error.hresult = value & 0xFFFFFFFF
+        error.operation = operation
+        raise error
+
+
+def close_handle(handle):
+    check(api("kernel32", "CloseHandle", D, [P])(handle), "CloseHandle")
+
+
+def system_folder(function):
+    buf = c.create_unicode_buffer(32768)
+    length = api("kernel32", function, D, [W, D])(buf, len(buf))
+    check(length, function)
+    need(length < len(buf) and Path(buf.value).is_absolute(), "SYSTEM_DIRECTORY")
+    return Path(buf.value)
+
+
+def local_folder(text):
+    folder = W()
+    free = api("ole32", "CoTaskMemFree", None, [P])
+    get = api("userenv", "GetAppContainerFolderPath", c.c_int32, [W, P])
+    hresult(get(text, c.byref(folder)), "GetAppContainerFolderPath")
+    try:
+        need(bool(folder.value) and Path(folder.value).is_absolute(), "APPCONTAINER_LOCAL_FOLDER")
+        return Path(folder.value)
+    finally:
+        free(folder)
+
+
+def child_environment(system, binaries, local, scratch):
+    # LocalAppData is supplied by the newly created profile, never by the parent.
+    temp = str(local / "Temp")
+    result = {
+        k: "1" for k in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS", "NUMEXPR_NUM_THREADS")
+    }
+    result.update(
+        SYSTEMROOT=str(system),
+        WINDIR=str(system),
+        PATH=str(binaries),
+        LOCALAPPDATA=str(local),
+        TEMP=temp,
+        TMP=temp,
+        TMPDIR=temp,
+        HOME=str(scratch),
+        USERPROFILE=str(scratch),
+        SQLITE_TMPDIR=str(scratch),
+        CUDA_VISIBLE_DEVICES="",
+    )
+    return result
+
+
+def environment_block(env):
+    values = {}
+    for key, value in env.items():
+        name = key.upper()
+        need(
+            key and key.isascii() and "=" not in key and "\0" not in key + value and name not in values,
+            "INVALID_ENVIRONMENT_KEY",
+        )
+        values[name] = value
+    need(
+        all(values.get(k) for k in ("SYSTEMROOT", "PATH", "LOCALAPPDATA", "TMP", "TEMP")),
+        "MISSING_CHILD_FOLDER",
+    )
+    # Explicit UTF-16LE bytes also handle non-BMP characters on 16-bit wchar_t.
+    raw = "".join(k + "=" + values[k] + "\0" for k in sorted(values)) + "\0"
+    return c.create_string_buffer(raw.encode("utf-16-le"), len(raw.encode("utf-16-le")))
 
 
 def verify_token():
     """Check primary token, not the impersonation state of a single thread."""
     token = P()
-    check(api("advapi32", "OpenProcessToken", D, [P, D, P])(P(-1), 8, c.byref(token)))
+    check(api("advapi32", "OpenProcessToken", D, [P, D, P])(P(-1), 8, c.byref(token)), "OpenProcessToken")
     try:
         value, length = D(), D()
         get = api("advapi32", "GetTokenInformation", D, [P, D, P, D, P])
-        check(get(token, 29, c.byref(value), 4, c.byref(length)))  # TokenIsAppContainer
+        check(
+            get(token, 29, c.byref(value), 4, c.byref(length)), "GetTokenInformation.IsAppContainer"
+        )  # TokenIsAppContainer
         need(value.value == 1, "WORKER_NOT_APPCONTAINER")
         groups = c.create_string_buffer(4096)
-        check(get(token, 30, groups, c.sizeof(groups), c.byref(length)))  # TokenCapabilities
+        check(
+            get(token, 30, groups, c.sizeof(groups), c.byref(length)), "GetTokenInformation.Capabilities"
+        )  # TokenCapabilities
         need(D.from_buffer(groups).value == 0, "WORKER_UNEXPECTED_CAPABILITIES")
     finally:
-        api("kernel32", "CloseHandle", D, [P])(token)
+        cleanup(close_handle, token)
     return "appcontainer-no-capabilities"
 
 
@@ -56,20 +136,22 @@ def verify_token():
 def profile():
     name = "MAG.Worker." + uuid.uuid4().hex
     sid = P()
-    create = api("userenv", "CreateAppContainerProfile", c.c_long, [W, W, W, P, D, P])
-    delete = api("userenv", "DeleteAppContainerProfile", c.c_long, [W])
+    create = api("userenv", "CreateAppContainerProfile", c.c_int32, [W, W, W, P, D, P])
+    delete = api("userenv", "DeleteAppContainerProfile", c.c_int32, [W])
     result = create(name, name, "MAG isolated worker", None, 0, c.byref(sid))
-    need(result == 0, "APPCONTAINER_CREATE_" + str(result & 0xFFFFFFFF))
+    hresult(result, "CreateAppContainerProfile")
     try:
         text = W()
-        check(api("advapi32", "ConvertSidToStringSidW", D, [P, P])(sid, c.byref(text)))
+        check(
+            api("advapi32", "ConvertSidToStringSidW", D, [P, P])(sid, c.byref(text)), "ConvertSidToStringSidW"
+        )
         try:
             yield sid, text.value
         finally:
             api("kernel32", "LocalFree", P, [P])(text)
     finally:
         api("advapi32", "FreeSid", P, [P])(sid)
-        need(delete(name) == 0, "APPCONTAINER_CLEANUP")
+        cleanup(lambda: hresult(delete(name), "DeleteAppContainerProfile"))
 
 
 class Startup(c.Structure):
@@ -126,22 +208,31 @@ class ContainerProcess(subprocess.Popen):
             need(sys.version_info[:2] == (3, 13) and c.sizeof(Startup) == 112, "CONTAINER_ABI")
             self._start(args, cwd, env, [int(h) for h in (p2cread, c2pwrite, errwrite)])
         finally:
-            self._close_pipe_fds(p2cread, p2cwrite, c2pread, c2pwrite, errread, errwrite)
+            cleanup(self._close_pipe_fds, p2cread, p2cwrite, c2pread, c2pwrite, errread, errwrite)
 
     def _start(self, args, cwd, env, handles):
         init = api("kernel32", "InitializeProcThreadAttributeList", D, [P, D, D, P])
         update = api("kernel32", "UpdateProcThreadAttribute", D, [P, D, S, P, S, P, P])
         create = api("kernel32", "CreateProcessW", D, [W, W, P, P, D, D, P, W, P, P])
         length = S()
-        init(None, 2, 0, c.byref(length))
+        sized = init(None, 2, 0, c.byref(length))
+        if not sized:
+            code = c.get_last_error()
+            if code != 122:
+                error = c.WinError(code)
+                error.operation = "InitializeProcThreadAttributeList.size"
+                raise error
         need(length.value > 0, "CONTAINER_ATTRIBUTE_SIZE")
         attrs = c.create_string_buffer(length.value)
-        check(init(attrs, 2, 0, c.byref(length)))
+        check(init(attrs, 2, 0, c.byref(length)), "InitializeProcThreadAttributeList")
         try:
             caps = Capabilities(self.sid, None, 0, 0)
             inherited = (P * 3)(*handles)
             for attribute, item in [(0x20009, caps), (0x20002, inherited)]:
-                check(update(attrs, 0, attribute, c.byref(item), c.sizeof(item), None, None))
+                check(
+                    update(attrs, 0, attribute, c.byref(item), c.sizeof(item), None, None),
+                    "UpdateProcThreadAttribute." + ("capabilities" if attribute == 0x20009 else "handles"),
+                )
             startup = Startup(
                 size=c.sizeof(Startup),
                 flags=0x100,
@@ -152,7 +243,7 @@ class ContainerProcess(subprocess.Popen):
             )
             info = Information()
             cmd = c.create_unicode_buffer(subprocess.list2cmdline(args))
-            environment = c.create_unicode_buffer("".join(k + "=" + v + "\0" for k, v in sorted(env.items())))
+            environment = environment_block(env)
             # CREATE_SUSPENDED, CREATE_UNICODE_ENVIRONMENT, EXTENDED_STARTUPINFO_PRESENT, CREATE_NO_WINDOW
             check(
                 create(
@@ -166,20 +257,25 @@ class ContainerProcess(subprocess.Popen):
                     str(cwd),
                     c.byref(startup),
                     c.byref(info),
-                )
+                ),
+                "CreateProcessW",
             )
             try:
-                self.job.assign(info.pid)
-                check(api("kernel32", "ResumeThread", D, [P])(info.thread) != 0xFFFFFFFF)
+                self.job.assign_handle(info.process)
+                check(api("kernel32", "ResumeThread", D, [P])(info.thread) != 0xFFFFFFFF, "ResumeThread")
                 self._handle = subprocess.Handle(info.process)
                 self.pid = info.pid
                 self._child_created = True
             except BaseException:
-                api("kernel32", "TerminateProcess", D, [P, D])(info.process, 1)
-                api("kernel32", "CloseHandle", D, [P])(info.process)
+                cleanup(
+                    lambda: check(
+                        api("kernel32", "TerminateProcess", D, [P, D])(info.process, 1), "TerminateProcess"
+                    )
+                )
+                cleanup(close_handle, info.process)
                 raise
             finally:
-                api("kernel32", "CloseHandle", D, [P])(info.thread)
+                cleanup(close_handle, info.thread)
         finally:
             api("kernel32", "DeleteProcThreadAttributeList", None, [P])(attrs)
 
@@ -249,57 +345,82 @@ def isolated(script, work, env, request):
         return
     from check_r01_windows import _WindowsJob
 
-    with profile() as (sid, sid_text), tempfile.TemporaryDirectory() as tmp, ExitStack() as stack:
+    with ExitStack() as stack:
+        with step("profile", "CreateAppContainerProfile"):
+            sid, sid_text = stack.enter_context(profile())
+            local = local_folder(sid_text)
+        with step("staging", "TemporaryDirectory"):
+            tmp = stack.enter_context(temporary())
         base = Path(tmp).resolve()
         scratch = base / "work"
         scratch.mkdir()
         # Grant access before copying so children inherit only these local ACLs.
-        system = Path(os.environ["SystemRoot"])
+        system = system_folder("GetSystemWindowsDirectoryW")
+        binaries = system_folder("GetSystemDirectoryW")
         for folder, options in (
             (base, ["/grant", "*" + sid_text + ":(OI)(CI)RX"]),
             (scratch, ["/grant", "*" + sid_text + ":(OI)(CI)M"]),
             (scratch, ["/setintegritylevel", "(OI)(CI)L"]),
         ):
-            subprocess.run(
-                [str(system / "System32/icacls.exe"), str(folder), *options],
-                stdout=subprocess.DEVNULL,
-                check=True,
-            )
-        runtime = Path(sys.executable).parent.resolve()
-        need(runtime.parent == ROOT / "MAG_REAL" and runtime.name.startswith("env313_"), "WORK_RUNTIME")
-        checked_tree(runtime)
-        selected=Path(script).name=="release_worker.py"
-        def exclude(folder,names):
-            if selected and Path(folder).name=="site-packages":
-                return [n for n in names if not n.startswith(("numpy","scipy"))]
-            return []
-        shutil.copytree(runtime, base / "python", copy_function=shutil.copyfile,ignore=exclude)
-        for relative in ("MAG_REAL/scripts", "MAG_Handoff/app", "checked/scripts"):
-            target = base / relative
-            target.mkdir(parents=True)
-            for path in (ROOT / relative).iterdir():
-                if selected and (relative!="MAG_REAL/scripts" or path.name not in
-                        {"release_worker.py","worker_guard.py","windows_isolation.py","ranking_core.py","boot.py"}):
-                    continue
-                if path.suffix in (".py", ".json") and path.is_file() and not path.is_symlink():
-                    shutil.copyfile(path, target / path.name)
-        results = copy_inputs(request, base, scratch)
-        args[0] = str(base / "python/python.exe")
-        args[-1] = str(base / "MAG_REAL/scripts" / Path(script).name)
-        minimal = {
-            k: "1"
-            for k in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS", "NUMEXPR_NUM_THREADS")
-        }
-        minimal.update(SystemRoot=str(system), PATH=str(system / "System32"), CUDA_VISIBLE_DEVICES="")
-        for key in ("HOME", "USERPROFILE", "TEMP", "TMP", "TMPDIR", "SQLITE_TMPDIR"):
-            minimal[key] = str(scratch)
-        job = _WindowsJob(worker=True)
-        stack.callback(job.close)
-        proc = ContainerProcess.__new__(ContainerProcess)
-        proc.job, proc.sid = job, sid
-        proc.__init__(args, cwd=scratch, env=minimal, stderr=subprocess.DEVNULL, **pipes)
-        with proc:
-            yield proc
-        need(proc.returncode == 0, "APPCONTAINER_WORKER_FAILED")
-        job.close()
+            with step(
+                "acl", "icacls." + ("scratch" if folder == scratch else "staging") + "." + options[0][1:]
+            ):
+                subprocess.run(
+                    [str(binaries / "icacls.exe"), str(folder), *options],
+                    stdout=subprocess.DEVNULL,
+                    stderr=subprocess.DEVNULL,
+                    check=True,
+                )
+        with step("staging", "copy_runtime"):
+            runtime = Path(sys.executable).parent.resolve()
+            need(runtime.parent == ROOT / "MAG_REAL" and runtime.name.startswith("env313_"), "WORK_RUNTIME")
+            checked_tree(runtime)
+            selected = Path(script).name == "release_worker.py"
+
+            def exclude(folder, names):
+                if selected and Path(folder).name == "site-packages":
+                    return [n for n in names if not n.startswith(("numpy", "scipy"))]
+                return []
+
+            shutil.copytree(runtime, base / "python", copy_function=shutil.copyfile, ignore=exclude)
+            for relative in ("MAG_REAL/scripts", "MAG_Handoff/app", "checked/scripts"):
+                target = base / relative
+                target.mkdir(parents=True)
+                for path in (ROOT / relative).iterdir():
+                    if selected and (
+                        relative != "MAG_REAL/scripts"
+                        or path.name
+                        not in {
+                            "release_worker.py",
+                            "native_diagnostics.py",
+                            "worker_guard.py",
+                            "windows_isolation.py",
+                            "ranking_core.py",
+                            "boot.py",
+                        }
+                    ):
+                        continue
+                    if path.suffix in (".py", ".json") and path.is_file() and not path.is_symlink():
+                        shutil.copyfile(path, target / path.name)
+            results = copy_inputs(request, base, scratch)
+            args[0] = str(base / "python/python.exe")
+            args[-1] = str(base / "MAG_REAL/scripts" / Path(script).name)
+        minimal = child_environment(system, binaries, local, scratch)
+        with step("job", "CreateJobObjectW"):
+            job = _WindowsJob(worker=True)
+        try:
+            proc = ContainerProcess.__new__(ContainerProcess)
+            proc.job, proc.sid = job, sid
+            try:
+                proc.__init__(args, cwd=scratch, env=minimal, stderr=subprocess.DEVNULL, **pipes)
+            except Exception as exc:
+                exc.child_env = presence(minimal)
+                diagnostic(exc, "process", "ContainerProcess")
+                raise
+            with proc:
+                yield proc
+            if proc.returncode != 0:
+                raise subprocess.CalledProcessError(proc.returncode, "worker")
+        finally:
+            cleanup(job.close)
         publish(results)

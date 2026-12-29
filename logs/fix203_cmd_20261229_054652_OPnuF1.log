@@ -1,0 +1,9 @@
+TASK=fix203_cmd START=2026-12-29T05:46:52+00:00 LOG=logs/fix203_cmd_20261229_054652_OPnuF1.log
+Wine command routing and embedded interpreter ABI only. AppContainer and native execution unverified.
+wine: created the configuration directory '/tmp/tmp2phz03t3/prefix'
+PASS Wine Win32 directory API and Unicode child block, stale last-error ignored
+SHIPPED_EXECUTE_CHILD ['self', 'args', 'executable', 'preexec_fn', 'close_fds', 'pass_fds', 'cwd', 'env', 'startupinfo', 'creationflags', 'shell', 'p2cread', 'p2cwrite', 'c2pread', 'c2pwrite', 'errread', 'errwrite', 'unused_restore_signals', 'unused_gid', 'unused_gids', 'unused_uid', 'unused_umask', 'unused_start_new_session', 'unused_process_group']
+PASS CMD_CHAIN_ABI 3.13.17 112
+X connection to :99 broken (explicit kill or server shutdown).
+X connection to :99 broken (explicit kill or server shutdown).
+END=2026-12-29T05:47:01+00:00 STATUS=PASS EXIT=0

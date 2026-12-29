@@ -1,14 +1,15 @@
 """In-memory consistency fixtures. No native claims, no student data."""
 
-import io, json, zipfile, sys
+import io, json, zipfile, sys, subprocess
 from types import SimpleNamespace
-from verify_a1_receipt import digest, sha, SCIENCE, A1, commit_pin, inspect
+from verify_a1_receipt import digest, sha, SCIENCE, TECH, commit_pin, inspect
 
 sys.path.insert(0, str(SCIENCE.parent / "scripts"))
 sys.path.insert(1, str(SCIENCE.parents[1] / "MAG_Handoff/app"))
 from thesis import Study
 
-raw = (SCIENCE / "A1.json").read_bytes()
+A1 = subprocess.check_output(["git", "rev-parse", "origin/main"], cwd=SCIENCE, text=True).strip()
+raw = (SCIENCE / TECH).read_bytes()
 manifest = json.loads(raw)
 protocol = (SCIENCE / "A1_protocol.json").read_bytes()
 p = json.loads(protocol)
@@ -21,7 +22,11 @@ native = dict(
     release=sha(raw),
     source=p["source"]["sha256"],
     commit=A1,
-    manifest_sha256=commit_pin(A1),
+    manifest_sha256=commit_pin(A1, TECH),
+    run_id="b" * 32,
+    release_id=p["release_id"],
+    protocol_sha256=sha(protocol),
+    environment_sha256=digest(env),
     runtime_signature=env["runtime"],
     isolation=dict(mode="appcontainer-no-capabilities", denied=6, numpy="2.2.6", scipy="1.15.3"),
 )
@@ -47,7 +52,8 @@ def sample(bad_csv=False):
         Study._tables(
             SimpleNamespace(plan=queue, selected=True, release=None), archive, [] if bad_csv else rows
         )
-        archive.writestr("A1.json", raw)
+        archive.writestr(TECH, raw)
+        archive.writestr("native_diagnostics.json", json.dumps(dict(native=native, failures=[])))
         archive.writestr("A1_protocol.json", protocol)
         for key, value in (
             ("state", s),
@@ -75,6 +81,9 @@ events.append(
                 protocol_sha256=sha(protocol),
                 release_sha256=sha(raw),
                 commit=A1,
+                native=native,
+                native_run_id=native["run_id"],
+                native_sha256=digest(native),
             )
         ),
     ]

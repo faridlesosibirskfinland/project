@@ -233,6 +233,7 @@ def main():
                     require(code == 200, "audit_export")
                     with zipfile.ZipFile(io.BytesIO(data)) as archive:
                         exported = json.loads(archive.read("state.json"))
+                        require(len(set(archive.namelist()))==len(archive.namelist()) and json.loads(archive.read("native_diagnostics.json"))["native"] == exported["native"], "unique_native_diagnostics")
                         require(exported["admission"]["scope"] == admission["scope"], "exported_admission_contract")
                         require(len(json.loads(archive.read("queue.json"))) == 19 and len(json.loads(archive.read("target_queue.json"))) == 1214, "exported_full_queue")
                     for endpoint in ("/api/pilot", "/api/real", "/api/status"):

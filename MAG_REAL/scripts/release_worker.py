@@ -12,6 +12,7 @@ if __name__ == "__main__":
 
 from boot import need
 from worker_guard import restrict
+from native_diagnostics import step, diagnostic
 
 
 def peak():
@@ -23,7 +24,8 @@ def peak():
         check(
             api("psapi", "GetProcessMemoryInfo", c.c_int, [c.c_void_p, c.c_void_p, c.c_uint32])(
                 c.c_void_p(-1), c.byref(counters), c.sizeof(counters)
-            )
+            ),
+            "GetProcessMemoryInfo",
         )
         return counters[1]
     import resource
@@ -70,7 +72,8 @@ def main():
         Path("/usr/lib"),
         Path("/dev/urandom"),
     ]
-    mode = restrict(header["deny"], [str(p) for p in paths if p.exists()], [os.getcwd()])
+    with step("worker", "verify_token_and_deny_read"):
+        mode = restrict(header["deny"], [str(p) for p in paths if p.exists()], [os.getcwd()])
     for path in header["deny"]:
         try:
             fd = os.open(path, os.O_WRONLY)
@@ -79,11 +82,12 @@ def main():
         os.close(fd)
         raise RuntimeError("PRIVATE_FILE_WRITABLE")
     # Verify both the runtime and a writable private scratch directory.
-    import numpy, scipy
-    import ranking_core
+    with step("worker", "numeric_import"):
+        import numpy, scipy
+        import ranking_core
 
     assert callable(ranking_core.fit)
-    with open("scratch", "xb") as out:
+    with step("worker", "scratch_write"), open("scratch", "xb") as out:
         out.write(b"ok")
     raw = sys.stdin.buffer.read()
     value = predict(header, raw) if header["method"] else {}
@@ -103,4 +107,8 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except Exception as exc:
+        print(json.dumps(dict(failure=diagnostic(exc, "worker", "release_worker"))), flush=True)
+        raise SystemExit(1)

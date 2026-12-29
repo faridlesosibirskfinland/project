@@ -9,7 +9,61 @@ import shutil
 import sys
 import tempfile
 from boot import need, read, sha, now
-from windows_isolation import isolated
+import uuid, hashlib, subprocess, weakref
+from windows_isolation import isolated, api, check, P
+from native_diagnostics import step, diagnostic, presence, temporary, cleanup
+
+# Only this process can authorize an executor, and only after its own probe.
+_live = weakref.WeakKeyDictionary()
+
+
+def digest(value):
+    return hashlib.sha256(
+        json.dumps(value, ensure_ascii=False, allow_nan=False, sort_keys=True, separators=(",", ":")).encode()
+    ).hexdigest()
+
+
+def context():
+    keys = {"SYSTEMROOT", "WINDIR", "LOCALAPPDATA", "TEMP", "TMP", "USERPROFILE", "PATH"}
+    return (
+        os.getpid(),
+        sys.executable,
+        sys.version,
+        tuple(sorted((k.upper(), v) for k, v in os.environ.items() if k.upper() in keys)),
+    )
+
+
+def current(release):
+    item = _live.get(release)
+    return bool(
+        item
+        and release.native
+        and item == (context(), digest(release.native))
+        and release.native["protocol_sha256"] == release.protocol_sha256
+        and release.native["source"] == release.protocol["source"]["sha256"]
+        and release.native["release"] == release.signature
+    )
+
+
+def check_version(release):
+    from check_q10_windows import git, installed_python
+    from full_study_release import verify_selected
+
+    root = release.root
+    need(current(release), "STALE_NATIVE_RECEIPT")
+    receipt = release.native
+    need(
+        sha(root / "SHA256SUMS") == receipt["manifest_sha256"]
+        and git(root, "rev-parse", "HEAD") == receipt["commit"],
+        "VERSION_CHANGED",
+    )
+    verify_selected(root, release.manifest)
+    py, runtime = installed_python(root)
+    need(
+        py.resolve() == Path(sys.executable).resolve() and runtime == receipt["runtime_signature"],
+        "RUNTIME_MISMATCH",
+    )
+
 
 GIB = 2**30
 
@@ -20,7 +74,10 @@ def resources(state, initial=False):
     if os.name == "nt":
         memory = (ctypes.c_ulonglong * 8)()
         memory[0] = ctypes.sizeof(memory)
-        need(ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(memory)), "MEMORY_STATUS")
+        check(
+            api("kernel32", "GlobalMemoryStatusEx", ctypes.c_int, [P])(ctypes.byref(memory)),
+            "GlobalMemoryStatusEx",
+        )
         need(memory[2] >= (3 if initial else 1) * GIB, "RAM_RESERVE")
         return dict(available_bytes=memory[2], disk_bytes=shutil.disk_usage(state).free)
     return {}
@@ -28,7 +85,7 @@ def resources(state, initial=False):
 
 def run_worker(state, deny, stop, *, method=None, params=None, seed=None, view=None):
     resources(state, True)
-    with tempfile.TemporaryDirectory(dir=state) as folder:
+    with temporary(dir=state) as folder:
         env = dict(
             os.environ,
             OPENBLAS_NUM_THREADS="1",
@@ -61,11 +118,20 @@ def run_worker(state, deny, stop, *, method=None, params=None, seed=None, view=N
                     except TimeoutError:
                         if transfer.done():
                             raise
-                need(proc.returncode == 0, "ISOLATED_FIT_FAILED")
+                if proc.returncode:
+                    exc = subprocess.CalledProcessError(proc.returncode, "worker")
+                    if data and len(data) < 16384:
+                        try:
+                            exc.child = json.loads(data)["failure"]
+                        except (ValueError, TypeError, KeyError):
+                            pass
+                    diagnostic(exc, "process", "worker_exit")
+                    raise exc
             finally:
                 if proc.poll() is None:
-                    proc.kill()
-    body = json.loads(data)
+                    cleanup(proc.kill)
+    with step("worker", "read_receipt"):
+        body = json.loads(data)
     expected = (
         body["mode"].startswith("landlock-")
         if sys.platform == "linux"
@@ -75,17 +141,14 @@ def run_worker(state, deny, stop, *, method=None, params=None, seed=None, view=N
     return body
 
 
-def startup(root, state, release):
-    result = dict(ready=False, status="PENDING_NATIVE", started=now())
-    if sys.platform != "win32":
-        return result
-    try:
-        from check_q10_windows import git, installed_python, ordinary_file, safe_relative
-        import fetch_data
-        import zipfile
+def _installation(root, result):
+    from check_q10_windows import git, installed_python, ordinary_file, safe_relative
 
-        result.update(resources(state, True))
+    with step("installation", "git_revision"):
+        result.update(commit=git(root, "rev-parse", "HEAD"), manifest_sha256=sha(root / "SHA256SUMS"))
+    with step("installation", "embedded_python"):
         py, runtime = installed_python(root)
+        result["runtime_signature"] = runtime
         need(py.resolve() == Path(sys.executable).resolve(), "RUNTIME_MISMATCH")
         for name, expected in read(root / "MAG_REAL/scripts/original.json").items():
             if name.startswith("runtime/") and not name.endswith("._pth"):
@@ -95,50 +158,96 @@ def startup(root, state, release):
             == ["python313.zip", ".", "Lib/site-packages", "import site"],
             "RUNTIME_PATHS",
         )
-        result.update(
-            commit=git(root, "rev-parse", "HEAD"),
-            runtime_signature=runtime,
-            manifest_sha256=sha(root / "SHA256SUMS"),
-        )
+    with step("installation", "shipment"):
         need(not git(root, "status", "--porcelain", "--untracked-files=no"), "TRACKED_CHANGES")
         for line in (root / "SHA256SUMS").read_text(encoding="utf-8").splitlines():
             need(sha(ordinary_file(root, safe_relative(line[66:]))) == line[:64], "SHIPMENT_CHANGED")
-        archive = release.archive
-        need(archive.resolve() == archive, "ARCHIVE_PATH")
-        archive.parent.mkdir(parents=True, exist_ok=True)
-        if not archive.exists():
-            fetch_data.resolve(
-                "ML1.zip",
-                read(root / "checked/inputs.json"),
-                archive.parent,
-                [root / "mag8/cache", root.parent / "data/mag_verified_cache"],
-                True,
-                None,
+
+
+def _source(root, release):
+    import fetch_data, zipfile
+
+    archive = release.archive
+    need(archive.resolve() == archive, "ARCHIVE_PATH")
+    archive.parent.mkdir(parents=True, exist_ok=True)
+    if not archive.exists():
+        fetch_data.resolve(
+            "ML1.zip",
+            read(root / "checked/inputs.json"),
+            archive.parent,
+            [root / "mag8/cache", root.parent / "data/mag_verified_cache"],
+            True,
+            None,
+        )
+    need(archive.resolve() == archive and sha(archive) == release.protocol["source"]["sha256"], "ML1_ARCHIVE")
+    with zipfile.ZipFile(archive) as z:
+        need(b"USAGE LICENSE" in z.read("ml-1m/README"), "ML1_LICENSE")
+    return sha(archive)
+
+
+def _windows():
+    return sys.platform == "win32"
+
+
+def startup(root, state, release, environment):
+    _live.pop(release, None)
+    release.native = None
+    result = dict(
+        run_id=uuid.uuid4().hex,
+        ready=False,
+        status="PENDING_NATIVE",
+        started=now(),
+        protocol_sha256=release.protocol_sha256,
+        release=release.signature,
+        variables=presence(os.environ),
+        release_id=release.release_id,
+    )
+    if not _windows():
+        return result
+    try:
+        _installation(root, result)
+        result["environment_sha256"] = digest(
+            dict(environment, code=release.signature, runtime=result["runtime_signature"])
+        )
+        with step("resources", "disk_memory"):
+            result.update(resources(state, True))
+        with step("source", "verify_ML1"):
+            result.update(
+                source=_source(root, release),
+                license="GroupLens research only / attribution / no redistribution",
             )
-        need(
-            archive.resolve() == archive and sha(archive) == release.protocol["source"]["sha256"],
-            "ML1_ARCHIVE",
-        )
-        with zipfile.ZipFile(archive) as z:
-            need(b"USAGE LICENSE" in z.read("ml-1m/README"), "ML1_LICENSE")
-        result.update(
-            license="GroupLens research only / attribution / no redistribution", source=sha(archive)
-        )
-        with tempfile.TemporaryDirectory(dir=state) as temp:
+        with step("isolation", "private_probes"), temporary(dir=state) as temp:
             deny = [Path(temp) / name for name in ("derived", "truth", "results", "cache")]
             for p in deny:
                 p.write_bytes(b"private")
-            result["isolation"] = run_worker(state, [archive, state / "thesis.sqlite3", *deny], lambda: False)
-        need(
-            (result["isolation"]["numpy"], result["isolation"]["scipy"]) == ("2.2.6", "1.15.3"),
-            "NUMERIC_VERSION",
+            with step("isolation", "run_worker"):
+                result["isolation"] = run_worker(
+                    state, [release.archive, state / "thesis.sqlite3", *deny], lambda: False
+                )
+            probe = result["isolation"]
+            need(
+                probe["denied"] == 6 and (probe["numpy"], probe["scipy"]) == ("2.2.6", "1.15.3"),
+                "NUMERIC_VERSION",
+            )
+            if sys.platform == "win32":
+                need(probe["mode"] == "appcontainer-no-capabilities", "WORKER_NOT_APPCONTAINER")
+        result.update(
+            ready=True,
+            status="PASS_NATIVE_RELEASE" if sys.platform == "win32" else "ENGINEERING_FIXTURE",
+            finished=now(),
         )
-        result.update(ready=True, status="PASS_NATIVE_RELEASE", release=release.signature)
-        release.native = result.copy()
+        _live[release] = (context(), digest(result))
+        release.native = result
     except Exception as exc:
-        code = str(exc)
-        result["status"] = code if code.isidentifier() and code.isupper() else type(exc).__name__
-        result["winerror"] = getattr(exc, "winerror", None)
-    result["finished"] = now()
+        _live.pop(release, None)
+        item = diagnostic(exc, "preflight", "startup")
+        code = item["description"]
+        result.update(
+            ready=False,
+            status=code if code.isidentifier() and code.isupper() else item["type"],
+            winerror=item["winerror"],
+            failure=item,
+            finished=now(),
+        )
     print("RELEASE_PREFLIGHT", json.dumps(result), flush=True)
     return result

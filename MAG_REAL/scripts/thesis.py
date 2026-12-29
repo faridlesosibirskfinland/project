@@ -5,6 +5,7 @@ import time
 from ctr_full_block import _lock
 from boot import EXT, read, sha, now, need
 from store import Rejected
+from native_diagnostics import diagnostic, reason as describe_failure
 
 BASE = EXT / "science"
 SESSION_SECONDS = 12 * 60 * 60
@@ -163,6 +164,7 @@ class Study:
         self.active = ""
         self.lease = state / "study.lock"
         self.native = self.audit = None
+        self.failures = []
         with _lock(self.lease), self.db() as db:
             db.execute("CREATE TABLE IF NOT EXISTS events(id TEXT,utc TEXT,pos INTEGER,event TEXT,detail TEXT)")
             db.execute(
@@ -186,13 +188,14 @@ class Study:
             self.release=load_selected(EXT.parent,self.path.parent,self.target)
             self.plan=self.release.plan
             self.release_load=dict(status="REGISTERED",code=self.release.release_id)
-            self.native=startup(EXT.parent,self.path.parent,self.release)
+            self.native=startup(EXT.parent,self.path.parent,self.release,self.env)
             self.env=dict(self.env,code=self.release.signature,runtime=self.native.get("runtime_signature"))
         except ReleaseBlocked as error:
             self.release=None
             self.plan=[]
             self.release_load=dict(status="BLOCKED",code=error.code,details=error.details)
-            self.native=dict(ready=False,status=error.code)
+            self.native=dict(run_id=uuid.uuid4().hex,ready=False,status=error.code,finished=now(),
+                failure=diagnostic(error.__cause__ or error,"installation","load_selected"))
 
     def bind_full_inputs(self, full_inputs):
         from full_study_release import ReleaseBlocked
@@ -218,6 +221,7 @@ class Study:
     def allowed(self):
         if self.selected:
             return bool(self.release and self.native and self.native["ready"] and self.release.approved
+                        and self.native is self.release.native and self.native["environment_sha256"]==digest(self.env)
                         and self.plan and self.plan==self.release.manifest["queue"])
         if self.audit is not None and not self.audit.ready():
             return False
@@ -235,9 +239,16 @@ class Study:
             from full_study_release import SCOPE
             methods=list(self.release.methods) if self.release else []
             reason=self.native["status"]
-            text="Запустите исследование. Передайте первый ZIP после получения метрик подбора."
+            text="Запустите исследование. Передайте ZIP после сохранения первой операции или при ошибке."
             if not allowed:
-                text="Передайте ZIP с диагностикой проверки. Код " + reason
+                reason=reason if not self.native["ready"] else "VERSION_OR_INPUT_CHANGED"
+                item=self.native.get("failure")
+                detail=describe_failure(item) if item else reason
+                text="Запуск закрыт. " + detail + ". Скачайте ZIP и передайте владельцу."
+                if reason in ("RAM_RESERVE","DISK_RESERVE"):
+                    text+=" Освободите память или место на диске и перезапустите MAG."
+            elif state=="ERROR":
+                text="Операция остановлена. Скачайте ZIP и передайте владельцу."
             elif state=="DONE":
                 text="Выпуск завершён. Передайте ZIP для проверки результатов."
             elif state in ("RUNNING","STOPPING","PAUSING"):
@@ -433,6 +444,13 @@ class Study:
                 raise
 
     def _launch(self, op, s, lease, hours):
+        if self.selected:
+            from release_runtime import check_version
+            try:
+                check_version(self.release)
+            except Exception as exc:
+                self.failures.append(diagnostic(exc,"launch","check_version"))
+                raise Rejected("Проверка версии не прошла. Передайте ZIP владельцу.") from exc
         signature = digest([self.env, self.release.signature, self.plan])
         with self.db() as db:
             latest = db.execute("SELECT id,state FROM run ORDER BY rowid DESC LIMIT 1").fetchone()
@@ -465,7 +483,8 @@ class Study:
             if self.selected:
                 record=dict(study_id=rid,release_id=self.release.release_id,commit=self.native["commit"],
                             protocol_sha256=self.release.protocol_sha256,artifacts="private/"+rid,
-                            versions=self.env,release_sha256=self.release.signature)
+                            versions=self.env,release_sha256=self.release.signature,
+                            native_run_id=self.native["run_id"],native_sha256=digest(self.native),native=self.native)
                 db.execute("INSERT INTO events VALUES(?,?,?,?,?)",(rid,now(),s["done"],"RELEASE",encode(record)))
                 print("RELEASE",encode(record),flush=True)
             db.execute("INSERT INTO events VALUES(?,?,?,?,?)", (rid, now(), s["done"], op, signature))
@@ -586,6 +605,12 @@ class Study:
                 state = "DONE"
         except Exception as e:
             self.error = type(e).__name__
+            if self.selected:
+                item=diagnostic(e,"operation",self.plan[pos][0] if 0<=pos<len(self.plan) else "verify")
+                item.update(run_id=self.native["run_id"],study_id=rid,position=pos)
+                self.failures.append(item)
+                self.error=describe_failure(item)
+                print("THESIS_DIAGNOSTIC",encode(item),flush=True)
             if re.fullmatch(r"[A-Z][A-Z_0-9]{2,100}", str(e)):
                 self.error += " " + str(e)
             elif isinstance(e, OSError):
@@ -605,6 +630,22 @@ class Study:
             self.worker.join()
 
     def export(self):
+        try:
+            return self._export()
+        except Exception as exc:
+            if not self.selected:
+                raise
+            item=diagnostic(exc,"export","audit_zip")
+            self.failures.append(item)
+            print("THESIS_DIAGNOSTIC",encode(item),flush=True)
+            # Start a new in-memory archive after a partial read/write failure.
+            buf=io.BytesIO()
+            with zipfile.ZipFile(buf,"w") as archive:
+                archive.writestr("export_error.json",encode(item))
+                archive.writestr("native_diagnostics.json",encode(dict(native=self.native,failures=self.failures)))
+            return buf.getvalue()
+
+    def _export(self):
         buf = io.BytesIO()
         with (
             self.lock,
@@ -627,6 +668,7 @@ class Study:
                 z.writestr("events.json", encode(events))
             z.writestr("queue.json", encode(self.plan))
             if self.selected:
+                z.writestr("native_diagnostics.json",encode(dict(native=self.native,failures=self.failures)))
                 z.writestr("environment.json",encode(self.env))
                 z.writestr("target_queue.json",encode(self.target))
             if self.audit is not None:

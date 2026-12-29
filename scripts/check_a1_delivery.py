@@ -1,4 +1,4 @@
-"""Simulate a student's fast-forward from the pre-A1 tree in a disposable local clone."""
+"""Simulate a student's fast-forward from the blocked A1 tree in a disposable local clone."""
 
 from pathlib import Path
 import subprocess
@@ -15,7 +15,7 @@ with tempfile.TemporaryDirectory() as work:
     def run(*cmd):
         subprocess.run(cmd, check=True, cwd=clone)
 
-    run("git", "switch", "--quiet", "-c", "pre-a1", "95f624f")
+    run("git", "switch", "--quiet", "-c", "blocked-a1", "26f998a")
     run("git", "pull", "--quiet", "--ff-only", "origin", "main")
     run("git", "diff", "--exit-code", "origin/main", "HEAD")
     run("git", "rev-parse", "HEAD")

@@ -530,11 +530,12 @@ class SelectedExecutor:
     def approved(self):
         from full_study_approval import SELECTED_SHA256
         from boot import sha
+        from release_runtime import current
 
         return (
             self.signature == SELECTED_SHA256
             and self.binding == digest([self.manifest, self.protocol, self.plan])
-            and self.native is not None
+            and current(self)
             and self.native.get("ready") is True
             and self.native["release"] == self.signature
             and self.archive.resolve() == self.archive
@@ -585,15 +586,14 @@ class SelectedExecutor:
         )
 
     def _barrier(self, rid, job, previous):
-        from boot import read, sha
-        from full_study_release import verify_selected
+        from boot import read
+        from release_runtime import check_version
 
         need(
             self.approved and len(previous) < len(self.plan) and job == self.plan[len(previous)],
             "UNREGISTERED_OPERATION",
         )
-        verify_selected(self.root, self.manifest)
-        need(sha(self.root / "SHA256SUMS") == self.native["manifest_sha256"], "VERSION_CHANGED")
+        check_version(self)
         dbpath = self.state / "thesis.sqlite3"
         with closing(sqlite3.connect(dbpath.as_uri() + "?mode=ro", uri=True)) as db:
             need(

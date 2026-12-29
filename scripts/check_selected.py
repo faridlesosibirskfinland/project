@@ -1,6 +1,6 @@
 """Small engineering fixtures only. No scientific source or pilot execution."""
 
-import io, json, tempfile, zipfile, threading
+import io, json, tempfile, zipfile, threading, sys
 from pathlib import Path
 from unittest.mock import patch
 import numpy as np
@@ -8,7 +8,8 @@ from register_selected import protocol, ROOT, read, sha, compile_plan, selected_
 from thesis import Study, Rejected
 from full_study_release import load_selected, ReleaseBlocked
 import full_study_approval as anchor
-from release_runtime import resources
+from release_runtime import resources, startup
+import release_runtime as runtime
 from release_metrics import targets, view, evaluate, check_ranks
 import ranking_core
 import r01_sources
@@ -79,6 +80,7 @@ def run(root):
         )
     rows.append((1, 10, 2, p["windows"]["final_end"] - 1))
     with zipfile.ZipFile(path, "w") as archive:
+        archive.writestr("ml-1m/README", "USAGE LICENSE (synthetic)")
         archive.writestr("ml-1m/ratings.dat", "".join("::".join(map(str, row)) + "\n" for row in rows))
     p["source"] = dict(
         sha256=sha(path),
@@ -105,7 +107,18 @@ def run(root):
     (root / "SHA256SUMS").write_bytes(b"fixture")
     state = root / "teststate"
     state.mkdir()
-    with patch.object(anchor, "SELECTED_SHA256", sha(f)):
+    py = Path(sys.executable)
+
+    def install(base, result):
+        result.update(commit="fixture", runtime_signature="fixture", manifest_sha256=sha(base / "SHA256SUMS"))
+
+    with (
+        patch.object(anchor, "SELECTED_SHA256", sha(f)),
+        patch.object(runtime, "_windows", return_value=True),
+        patch.object(runtime, "_installation", side_effect=install),
+        patch("check_q10_windows.git", return_value="fixture"),
+        patch("check_q10_windows.installed_python", return_value=(py, "fixture")),
+    ):
 
         def create():
             q = Study(state, scope, dict(fixture=True))
@@ -115,16 +128,45 @@ def run(root):
             q.release_load = dict(status="FIXTURE")
             q.native = dict(ready=False, status="PENDING")
             reject(lambda: q.command(dict(action="start", id="")))
-            q.release.native = q.native = dict(
-                ready=True,
-                release=sha(f),
-                status="TEST_ONLY",
-                commit="fixture",
-                manifest_sha256=sha(root / "SHA256SUMS"),
+            q.env.update(code=sha(f), runtime="fixture")
+            failure = OSError("hidden-path")
+            failure.winerror = 203
+            failure.operation = "CreateProcessW"
+            with patch.object(runtime, "run_worker", side_effect=failure):
+                q.native = startup(root, state, q.release, q.env)
+            assert not q.allowed() and q.native["winerror"] == 203
+            reject(lambda: q.command(dict(action="start", id="")))
+            with zipfile.ZipFile(io.BytesIO(q.export())) as z:
+                status = json.loads(z.read("state.json"))
+                assert len(z.namelist()) == len(set(z.namelist())) and z.testzip() is None
+                assert status["state"] == "BLOCKED" and status["done"] in (0, 2)
+                assert "hidden-path" not in z.read("native_diagnostics.json").decode()
+                assert "CreateProcessW" in status["admission"]["next_action"]["text"]
+            with patch.object(q, "_export", side_effect=OSError("private-path")):
+                with zipfile.ZipFile(io.BytesIO(q.export())) as z:
+                    assert json.loads(z.read("export_error.json"))["phase"] == "export"
+            failed = q.native
+            q.native = startup(root, state, q.release, q.env)
+            assert q.native["ready"] and q.native["run_id"] != failed["run_id"]
+            assert q.native["isolation"]["mode"].startswith("landlock-")
+            other = load_selected(root, state, target)
+            other.native = q.native
+            assert not other.approved
+            q.native["commit"] = "changed"
+            assert not q.allowed()
+            q.native["commit"] = "fixture"
+            assert q.allowed()
+            print(
+                "PASS fixture only, injected WinError 203, ZIP on BLOCKED, export failure fallback, new preflight, foreign receipt denied"
             )
             return q
 
         q = create()
+        original_zip = path.read_bytes()
+        path.write_bytes(b"changed")
+        assert not q.allowed()
+        path.write_bytes(original_zip)
+        assert q.allowed()
         reject(lambda: q.command(dict(action="start", id="", method="SLIM")))
         reject(lambda: q.release._test("bad", [], lambda: False))
         reject(lambda: q.release.execute_interruptible("bad", ["test", "R01", "ML1"], [], lambda: False))

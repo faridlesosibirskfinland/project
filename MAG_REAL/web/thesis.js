@@ -54,13 +54,14 @@
     el('Qualification').textContent = 'Научный допуск: ' + admission.gate.qualified + ' / ' + admission.gate.required + '. Для запуска нужен весь состав одновременно.';
     const phase = {split:'Подготовка', validation:'Выбор параметров', freeze:'Фиксация', test:'Итоговая оценка', analysis:'Анализ', report:'Отчёт'};
     const current = s.active ? s.active.split(' · ').slice(1).join(' · ') : '';
-    el('Active').textContent = s.error || (s.pause_reason === 'SESSION_LIMIT' && 'Прошло 12 часов. Сохранена серия ' + s.id + '. Для следующего сеанса нажмите «Продолжить исследование».') || (s.id ? [phase[s.next_phase], current, 'Серия ' + s.id].filter(Boolean).join(' · ') : 'Научная серия ещё не запущена.');
+    el('Active').textContent = s.error || (s.pause_reason === 'SESSION_LIMIT' && 'Сеанс завершён по времени. Сохранена серия ' + s.id + '. Для следующего сеанса нажмите «Продолжить исследование».') || (s.id ? [phase[s.next_phase], current, 'Серия ' + s.id].filter(Boolean).join(' · ') : 'Научная серия ещё не запущена.');
     el('Blockers').replaceChildren();
     for (const blocker of admission.blockers || []) {const item = document.createElement('li'); item.textContent = blocker.message; el('Blockers').append(item);}
     el('Requirements').hidden = !(admission.blockers || []).length;
     const a = s.audit, f = s.full;
     const auditBusy = ['RUNNING','STOPPING'].includes(a.state), fullBusy = ['RUNNING','STOPPING'].includes(f.state);
     const operationBusy = runningStates.includes(s.state);
+    el('Hours').disabled = operationBusy || !permitted;
     el('Start').hidden = !!s.id;
     el('Start').disabled = busy || !connected || !permitted || s.state !== 'READY' || auditBusy || fullBusy;
     el('Resume').hidden = !['STOPPED','PAUSED','INTERRUPTED','ERROR'].includes(s.state);
@@ -112,7 +113,11 @@
     }
   }
   ['Start','Resume','Pause','Stop'].forEach(id => el(id).addEventListener('click', () => {
-    if (state && !el(id).disabled) void refresh({action:id.toLowerCase(), id:state.id});
+    if (state && !el(id).disabled) {
+      const command = {action:id.toLowerCase(), id:state.id};
+      if (id === 'Start' || id === 'Resume') command.hours = Number(el('Hours').value || '12');
+      void refresh(command);
+    }
   }));
   for (const [prefix,key] of [['Full','full'],['Input','audit']]) {
     ['Start','Resume','Stop'].forEach(id => el(prefix + id).addEventListener('click', () => {

@@ -156,7 +156,10 @@ def check_session_limit():
         assert saved["state"] == "PAUSED" and saved["done"] == 0
         assert saved["pause_reason"] == "SESSION_LIMIT"
         q.release = Cooperative(q)
-        q.command(dict(action="resume", id=rid))
+        for hours in [False,0,13,1.5,"1"]:
+            denied(lambda: q.command(dict(action="resume",id=rid,hours=hours)))
+        q.command(dict(action="resume", id=rid, hours=2))
+        assert q.snapshot()["session_seconds"]==7200
         assert q.release.enter.wait(5)
         q.command(dict(action="pause", id=rid))
         q.release.leave.set()

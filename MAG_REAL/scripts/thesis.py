@@ -72,6 +72,7 @@ def approved_release(*, state=None, plan=None, full_inputs=None):
 
 class Study:
     def __init__(self, state, scope, env):
+        self.session_seconds = SESSION_SECONDS
         self.rows = read(BASE / "methods.json")
         self.plan = compile_plan(scope)
         stage = read(BASE / "stage.json")
@@ -224,8 +225,8 @@ class Study:
             blockers.append(dict(code="FULL_RELEASE_NOT_APPROVED", owner="developer",
                 message="Полный научный исполнитель ещё не принят: нужны все адаптеры, зарегистрированный протокол и независимое оценивание."))
         if release_load.get("code") == "SCIENTIFIC_RELEASE_NOT_REVIEWED":
-            blockers.append(dict(code="PROTOCOL_DECISIONS", owner="owner",
-                message="Владелец должен согласовать научные параметры в project/SCIENTIFIC_DECISIONS_REQUIRED.md."))
+            blockers.append(dict(code="PROTOCOL_REGISTRATION", owner="developer",
+                message="Решения 1–10 утверждены. Разработчику нужно завершить регистрацию всех блоков и проверить доступ к официальной оценке MPD."))
         if qualified != len(methods):
             blockers.append(dict(code="METHOD_QUALIFICATION_PENDING", owner="developer",
                 message=f"Научный допуск подтверждён для {qualified} из {len(methods)} методов. Требуется весь состав одновременно."))
@@ -335,7 +336,7 @@ class Study:
                 total=len(self.plan),
                 active=self.active,
                 pause_reason=pause_reason,
-                session_seconds=SESSION_SECONDS,
+                session_seconds=self.session_seconds,
                 error=error,
                 native=self.native,
                 release_id=getattr(self.release, "signature", None),
@@ -347,9 +348,12 @@ class Study:
 
     def command(self, x):
         with self.lock:
-            if not isinstance(x, dict) or set(x) != {"action", "id"}:
+            if not isinstance(x, dict) or set(x) not in ({"action", "id"},{"action","id","hours"}):
                 raise Rejected("Неверные параметры ВКР")
             op = x["action"]
+            hours=x.get("hours",12)
+            if type(hours) is not int or not 1<=hours<=12 or ("hours" in x and op not in ("start","resume")):
+                raise Rejected("Продолжительность сеанса от 1 до 12 целых часов")
             s = self.snapshot()
             if x["id"] != s["id"]:
                 raise Rejected("Обновите номер серии ВКР")
@@ -373,7 +377,7 @@ class Study:
             lease = contextlib.ExitStack()
             try:
                 lease.enter_context(_lock(self.lease))
-                return self._launch(op, s, lease)
+                return self._launch(op, s, lease, hours)
             except OSError as exc:
                 lease.close()
                 raise Rejected("Не удалось заблокировать очередь ВКР") from exc
@@ -381,7 +385,7 @@ class Study:
                 lease.close()
                 raise
 
-    def _launch(self, op, s, lease):
+    def _launch(self, op, s, lease, hours):
         signature = digest([self.env, self.release.signature, self.plan])
         with self.db() as db:
             latest = db.execute("SELECT id,state FROM run ORDER BY rowid DESC LIMIT 1").fetchone()
@@ -412,6 +416,8 @@ class Study:
             else:
                 raise Rejected("Недопустимый переход ВКР")
             db.execute("INSERT INTO events VALUES(?,?,?,?,?)", (rid, now(), s["done"], op, signature))
+            db.execute("INSERT INTO events VALUES(?,?,?,?,?)",(rid,now(),s["done"],"SESSION_SECONDS",str(hours*3600)))
+        self.session_seconds=hours*3600
         self.halt.clear()
         self.error = ""
         self.worker = threading.Thread(
@@ -467,7 +473,7 @@ class Study:
     def process(self, rid):
         pos = -1
         state = "ERROR"
-        deadline = time.monotonic() + SESSION_SECONDS
+        deadline = time.monotonic() + self.session_seconds
         reason = ""
 
         def cancelled():
@@ -594,10 +600,16 @@ class Study:
             if job[0] == "freeze" and body:
                 archive.writestr("freeze.json", encode(body))
             if job[0] == "test":
-                for run in body.get("repeats", []):
+                runs=body.get("repeats", [])
+                if "metrics" in body:
+                    runs=[dict(seed=body.get("prediction",{}).get("seed"),metrics=body["metrics"])]
+                for run in runs:
                     for metric, value in run["metrics"].items():
                         if type(value) in (float, int) or value is None:
                             writer.writerow([*job[1:], body["config"], run["seed"], metric, value])
+                        elif metric.endswith("_interval") and type(value) is list and len(value)==2:
+                            for end,limit in zip(("lower","upper"),value):
+                                writer.writerow([*job[1:],body["config"],run["seed"],metric+"_"+end,limit])
             if job[0] == "analysis":
                 analyses.append(dict(key=job[1:], analysis=body))
             if job[0] == "report":

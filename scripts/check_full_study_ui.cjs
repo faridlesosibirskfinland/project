@@ -60,8 +60,9 @@ async function main(){
   state.admission.gate.launch_allowed=true;state.admission.blockers=[];state.admission.next_action={actor:'student',code:'START_FULL_STUDY',text:'Контрольный полный допуск.'};
   await refresh();assert(!get('vStart').disabled);await click('vStart');assert(!get('vPause').disabled);assert.equal(get('vPause').hidden,false);
   await click('vPause');assert(!get('vResume').disabled);assert.equal(get('vResume').hidden,false);
-  await click('vResume');assert(!get('vStop').disabled);await click('vStop');assert(!get('vResume').disabled);
+  get('vHours').value='4';await click('vResume');assert(!get('vStop').disabled);await click('vStop');assert(!get('vResume').disabled);
   const operations=calls.filter(c=>c.options.method==='POST').map(c=>JSON.parse(c.options.body));
+  assert.equal(operations[0].hours,12);assert.equal(operations[2].hours,4);
   assert.deepEqual(operations.map(o=>o.action),['start','pause','resume','stop']);assert(operations.slice(1).every(o=>o.id==='a'.repeat(32)));
   console.log('PASS: qualification count alone does not unlock; authorized scientific lifecycle preserves run id');
   await click('vFullStart');assert.equal(state.full.state,'RUNNING');assert(get('vStart').disabled);assert(get('vInputStart').disabled);await click('vFullStop');

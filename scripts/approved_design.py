@@ -190,6 +190,7 @@ def expand(draft):
             n: sha(ROOT / n)
             for n in (
                 "checked/inputs.json",
+                "project/RANKING_SOURCE_PINS.json",
                 "MAG_REAL/scripts/full_sources.json",
                 "MAG_REAL/scripts/wheels.json",
                 "MAG_REAL/science/windows.json",

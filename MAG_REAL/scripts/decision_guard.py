@@ -65,3 +65,22 @@ def verify_design(root, plan, block_rows, grids, protocol):
                 from r02_sources import FOLDS
 
                 need(all(cfg[k] == v for k, v in FOLDS.items()), "APPROVED_R02")
+
+
+def verify_ranking_sources(root, rows):
+    """The release must reproduce the reviewed source layout, including the separate target pin."""
+    pins = read(Path(root) / "project/RANKING_SOURCE_PINS.json")
+    for (task, profile), row in rows.items():
+        if task not in ("R01", "R02"):
+            continue
+        need(
+            profile in pins[task] and task + "/" + profile not in pins["excluded"],
+            "RANKING_SOURCE_NOT_RESOLVED",
+        )
+        reference = pins[task][profile]
+        spec = row["spec"]
+        need(
+            all(spec[k] == reference[k] for k in ("validation_events", "final_training", "truth"))
+            and spec["settings"]["expected_truth_sha"] == reference["expected_truth_sha"],
+            "RANKING_SOURCE_CHANGED",
+        )

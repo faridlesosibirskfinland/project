@@ -12949,6 +12949,7 @@
   },
   "pinned_inputs": {
     "checked/inputs.json": "41a09fa5a83f3debf197d8bdeb55da3c73e67a8ed987d113a0885f010af3dbd2",
+    "project/RANKING_SOURCE_PINS.json": "52e9f05f06d53a8ee3c493b8c5d80386c4e003fecdd55d0bec4d2c119981bbb7",
     "MAG_REAL/scripts/full_sources.json": "661f318aeb45c4a61f28187a36354fd2b2f2d631dc92ac3ea93c989d1068384a",
     "MAG_REAL/scripts/wheels.json": "1d52ed91f9eacca910759e43a87d874dec04a3088576f5e34a91163eaced27bf",
     "MAG_REAL/science/windows.json": "ea67f6b2de0eecbe78395cb973e56533d1826b36f30cced243d6add1acc1959b",

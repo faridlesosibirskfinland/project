@@ -347,10 +347,11 @@ def _load(root, state, plan, full_inputs):
         row["factory"] in {"r01-v1", "r02-v1", "r11-v1", "r21-v1", "x05-v1", "x07-v1"}
         for row in block_rows.values()
     ):
-        from decision_guard import verify_design
+        from decision_guard import verify_design, verify_ranking_sources
 
         try:
             verify_design(root, plan, block_rows, cell_grids, protocol)
+            verify_ranking_sources(root, block_rows)
         except (ValueError, TypeError, KeyError, OSError, RuntimeError) as error:
             raise ReleaseBlocked("APPROVED_DESIGN_MISMATCH") from error
     signature = code_signature(plan, spec["protocol"]["sha256"], pins, spec["blocks"], spec["cell_grids"])

@@ -1,0 +1,4 @@
+TASK=start29_receipt START=2026-12-29T05:18:09+00:00 LOG=logs/start29_receipt_20261229_051809_dm16UM.log
+2 files reformatted
+PASS in-memory fixture only, no Windows receipt. BOOT and start event alone insufficient. Committed split distinguished from quality, tamper rejected.
+END=2026-12-29T05:18:09+00:00 STATUS=PASS EXIT=0

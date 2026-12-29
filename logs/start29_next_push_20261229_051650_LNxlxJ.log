@@ -1,0 +1,49 @@
+TASK=start29_next_push START=2026-12-29T05:16:50+00:00 LOG=logs/start29_next_push_20261229_051650_LNxlxJ.log
+ MAG_REAL/scripts/catalog_queries.py              |  91 +++++++++++
+ MAG_REAL/scripts/ctr_step.py                     |  37 +++++
+ MAG_REAL/scripts/ctr_study.py                    |  57 ++++++-
+ MAG_REAL/scripts/ctr_worker.py                   |  23 ++-
+ MAG_REAL/scripts/extension.json                  |   7 +-
+ MAG_REAL/scripts/r17_ranking.py                  | 105 ++++++++++++
+ SHA256SUMS                                       |  31 ++--
+ logs/start29_after_20261229_051634_bmof5d.log    |  35 ++++
+ logs/start29_cmdfix_20261229_050849_WfAX7h.log   |   8 +
+ logs/start29_publish_20261229_050619_0kzYON.log  |  43 +++++
+ logs/start29_replay_20261229_051534_DXgBhY.log   |  21 +++
+ logs/start29_transfer_20261229_051224_VqqcDk.log |  11 ++
+ logs/start29_updates_20261229_051336_RSl3XY.log  |  33 ++++
+ project/CURRENT_STATE.md                         |  12 ++
+ project/FULL_STUDY_MATRIX.json                   | 194 +++++++++++++++--------
+ project/PROJECT_CONTEXT.md                       |  12 ++
+ project/README_PROJECT_HISTORY.md                |  12 ++
+ project/SCIENTIFIC_MATRIX.json                   | 106 ++++++-------
+ project/TODO.md                                  |  12 ++
+ scripts/check_catalog_queries.py                 |  93 +++++++++++
+ scripts/check_ctr_updates.py                     |  41 +++++
+ scripts/check_selected_cmd.sh                    |  41 +++++
+ scripts/check_transfer_ranking.py                |  78 +++++++++
+ scripts/selected_matrix.py                       | 127 ++++++++++-----
+ scripts/student_update_research.py               |   2 +-
+ scripts/study_inventory.py                       |  37 +++--
+ 26 files changed, 1069 insertions(+), 200 deletions(-)
+[main 826dccf] Extend R01/R23 query alignment, target-only transfer ranking and sparse X05 updates after A1
+ 26 files changed, 1069 insertions(+), 200 deletions(-)
+ create mode 100644 MAG_REAL/scripts/catalog_queries.py
+ create mode 100644 MAG_REAL/scripts/ctr_step.py
+ create mode 100644 MAG_REAL/scripts/r17_ranking.py
+ create mode 100644 logs/start29_after_20261229_051634_bmof5d.log
+ create mode 100644 logs/start29_cmdfix_20261229_050849_WfAX7h.log
+ create mode 100644 logs/start29_publish_20261229_050619_0kzYON.log
+ create mode 100644 logs/start29_replay_20261229_051534_DXgBhY.log
+ create mode 100644 logs/start29_transfer_20261229_051224_VqqcDk.log
+ create mode 100644 logs/start29_updates_20261229_051336_RSl3XY.log
+ create mode 100644 scripts/check_catalog_queries.py
+ create mode 100644 scripts/check_ctr_updates.py
+ create mode 100644 scripts/check_selected_cmd.sh
+ create mode 100644 scripts/check_transfer_ranking.py
+From github.com:faridlesosibirskfinland/project
+ * branch            main       -> FETCH_HEAD
+To github.com:faridlesosibirskfinland/project.git
+   40bb0c8..826dccf  HEAD -> main
+LOCAL_HEAD=826dccf44306ccc5e7c4ee5f4925ac1f7ec30fa7 VERIFIED_REMOTE_MAIN=826dccf44306ccc5e7c4ee5f4925ac1f7ec30fa7
+END=2026-12-29T05:17:01+00:00 STATUS=PASS EXIT=0

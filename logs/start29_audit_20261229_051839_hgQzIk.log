@@ -1,0 +1,12 @@
+TASK=start29_audit START=2026-12-29T05:18:40+00:00 LOG=logs/start29_audit_20261229_051839_hgQzIk.log
+1 file reformatted
+PASS in-memory fixture only, no Windows receipt. BOOT and start event alone insufficient. Committed split distinguished from quality, tamper rejected.
+PASS synthetic ledger only: validation, first-candidate tie, freeze, all seeds, paired summaries, report
+original.json 79
+extension.json 163
+SHA256SUMS 682
+Updated 22 helper pins
+original.json 79
+extension.json 163
+SHA256SUMS 682
+END=2026-12-29T05:18:40+00:00 STATUS=PASS EXIT=0

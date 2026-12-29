@@ -1,0 +1,35 @@
+TASK=start29_after START=2026-12-29T05:16:34+00:00 LOG=logs/start29_after_20261229_051634_bmof5d.log
+2 files reformatted
+cd22c44a2c5317b429cf5075bba80ea139b0f8a24d28aec00295d9145a6f874d 1214 68 538
+Counter({None: 336, 'r01-v1': 130, 'r02-v1': 32, 'x05-v1': 18, 'r11-v1': 12, 'r21-v1': 6, 'x07-v1': 4}) Counter({'PENDING': 538})
+Selected 4 deferred 534 target 538
+original.json 79
+extension.json 163
+SHA256SUMS 680
+Updated 22 helper pins
+original.json 79
+extension.json 163
+SHA256SUMS 680
+PURPOSE: assembled full-study HTTP, real controller startup, historical evidence and strict admission
+MANIFEST: VERIFIED
+STARTUP_SUBSTITUTIONS: torch metadata/thread setter; native booster metadata
+LINE_ENDINGS_RESTORED 0
+LIBS {'numpy': '2.2.6', 'scipy': '1.15.3', 'torch': 'startup-only-stub', 'startup_booster': 'startup-only-stub', 'pyarrow': '20.0.0'}
+PASS: actual Study startup accepts current code while marking historical component evidence
+PASS: one scientific interface; no pilot/demo/technical navigation or scripts
+PASS: admission/export/full scope and legacy read endpoints preserved; no model starts
+BOUNDARY: actual main/route/controller constructors; startup metadata stubs; no browser, Windows runtime, data download or training
+STATUS: PASS_FULL_STUDY_SITE
+test_inference (__main__.Checks.test_inference) ... ok
+test_owner (__main__.Checks.test_owner) ... ok
+test_tables (__main__.Checks.test_tables) ... ok
+test_windows_staging (__main__.Checks.test_windows_staging) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.132s
+
+OK
+PASS 100000 user draws, seed averaging, Bonferroni, missing pair rejected
+PASS original 824 calls R01/X05, AV hour, RecVAE, DiffRec, changed design rejected
+PASS Windows staging paths on Linux; NT token and ACL not exercised
+END=2026-12-29T05:16:41+00:00 STATUS=PASS EXIT=0

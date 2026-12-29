@@ -53,6 +53,7 @@ def main():
         else:
             import torch as T
             from heldout import Ads
+            from ctr_step import use_sparse_updates, step
 
             T.set_num_threads(1)
             T.set_num_interop_threads(1)
@@ -62,16 +63,23 @@ def main():
                 buf.seek(0)
                 with np.load(buf, allow_pickle=False) as data:
                     data["warmup"]
-            model = Ads(method, int(sizes.sum()), fields, params["rank"])
+            model = use_sparse_updates(Ads(method, int(sizes.sum()), fields, params["rank"]))
     mode = restrict(request["deny"])
     send(mode=mode)
     seen = positives = 0
+    finished = False
     count = request["count"]
     if method == "LightGBM":
         Y = np.empty(count, dtype=np.int32)
     for line in sys.stdin.buffer:
         row = json.loads(line)
         action = row["action"]
+        need((action == "predict") == finished, "CTR_PHASE")
+        if action in ("restore", "save"):
+            need(
+                method not in ("LightGBM", "PriorCTR") and (seen == 0 if action == "restore" else seen > 0),
+                "CTR_CHECKPOINT_PHASE",
+            )
         if action == "save":
             buf = io.BytesIO()
             np.savez(buf, **{k: v.numpy() for k, v in model.state_dict().items()})
@@ -83,6 +91,7 @@ def main():
             with np.load(io.BytesIO(sys.stdin.buffer.read(row["length"])), allow_pickle=False) as data:
                 model.load_state_dict({k: T.from_numpy(data[k]) for k in data.files}, strict=True)
             seen = row["seen"]
+            need(type(seen) is int and 0 < seen <= count, "CTR_RESTORE_COUNT")
             send(seen=seen)
             continue
         if action == "finish":
@@ -108,15 +117,20 @@ def main():
                 temporary.close()
             elif method != "PriorCTR":
                 model.eval()
+            finished = True
             send(trained=seen)
             continue
         n = len(row["x"])
+        need(n > 0 and (finished or seen + n <= count), "CTR_BATCH_COUNT")
         if method != "PriorCTR":
             raw = np.asarray(row["x"], dtype=np.float64)
             need(raw.shape == (n, fields) and np.isfinite(raw).all(), "CTR_FEATURE_SHAPE")
             if method != "LightGBM":
                 ids = np.zeros_like(raw, dtype=np.int64)
                 ids[:, : len(categories)] = raw[:, : len(categories)]
+                need(
+                    np.array_equal(ids[:, : len(categories)], raw[:, : len(categories)]), "CTR_FRACTIONAL_ID"
+                )
                 need((ids >= 0).all() and (ids < sizes).all(), "CTR_CATEGORY_RANGE")
                 raw[:, : len(categories)] = 1
                 args = T.from_numpy(ids + offsets), T.tensor(raw, dtype=T.float32)
@@ -134,12 +148,7 @@ def main():
                 )
                 need(T.isfinite(loss).item(), "CTR_NONFINITE_LOSS")
                 loss.backward()
-                T.nn.utils.clip_grad_norm_(model.parameters(), params["clip_norm"], error_if_nonfinite=True)
-                # Plain SGD without momentum. No optimizer buffers or random sampling.
-                with T.no_grad():
-                    for tensor in model.parameters():
-                        if tensor.grad is not None:
-                            tensor.add_(tensor.grad, alpha=-params["lr"])
+                step(model, params["lr"], params["clip_norm"])
             seen += n
             send(seen=seen)
         elif action == "predict":

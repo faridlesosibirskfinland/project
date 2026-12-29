@@ -1,0 +1,43 @@
+TASK=start29_publish START=2026-12-29T05:06:19+00:00 LOG=logs/start29_publish_20261229_050619_0kzYON.log
+ MAG_REAL/science/A1.json                         |  278 +
+ MAG_REAL/science/A1_protocol.json                |  179 +
+ MAG_REAL/scripts/extension.json                  |   23 +-
+ MAG_REAL/scripts/full_study_approval.py          |    2 +-
+ README.md                                        |   18 +-
+ SHA256SUMS                                       |   56 +-
+ logs/start29_code_20261229_050451_ozzWv7.log     |   39 +
+ logs/start29_delivery_20261229_050607_dzpQWe.log |   64 +
+ logs/start29_register_20261229_050451_SGMu3O.log |    3 +
+ logs/start29_site_20261229_050459_XMUJTf.log     |   21 +
+ project/CURRENT_STATE.md                         |   13 +
+ project/FULL_STUDY_DELIVERY_STATUS.md            |   13 +
+ project/FULL_STUDY_MATRIX.json                   |  118 +-
+ project/FULL_STUDY_READINESS.md                  |   13 +
+ project/PROJECT_CONTEXT.md                       |   13 +
+ project/README_PROJECT_HISTORY.md                |    9 +
+ project/RUN_FULL_STUDY_RU.md                     |   31 +-
+ project/SCIENTIFIC_BLOCKERS.md                   |   18 +
+ project/SCIENTIFIC_MATRIX.json                   | 7534 ++++++++++++++++++++++
+ project/TODO.md                                  |   15 +
+ scripts/build_manifest.py                        |    3 +-
+ scripts/selected_matrix.py                       |   53 +
+ scripts/student_update_research.py               |   18 +-
+ 23 files changed, 8409 insertions(+), 125 deletions(-)
+[main 40bb0c8] Register MAG A1 for four MovieLens 1M comparisons with mandatory Windows checks
+ 23 files changed, 8409 insertions(+), 125 deletions(-)
+ create mode 100644 MAG_REAL/science/A1.json
+ create mode 100644 MAG_REAL/science/A1_protocol.json
+ create mode 100644 logs/start29_code_20261229_050451_ozzWv7.log
+ create mode 100644 logs/start29_delivery_20261229_050607_dzpQWe.log
+ create mode 100644 logs/start29_register_20261229_050451_SGMu3O.log
+ create mode 100644 logs/start29_site_20261229_050459_XMUJTf.log
+ create mode 100644 project/SCIENTIFIC_BLOCKERS.md
+ create mode 100644 project/SCIENTIFIC_MATRIX.json
+ create mode 100644 scripts/selected_matrix.py
+From github.com:faridlesosibirskfinland/project
+ * branch            main       -> FETCH_HEAD
+To github.com:faridlesosibirskfinland/project.git
+   95f624f..40bb0c8  HEAD -> main
+40bb0c8a1c917364d8df49e6cbfce2c8da4a0c96
+40bb0c8a1c917364d8df49e6cbfce2c8da4a0c96	refs/heads/main
+END=2026-12-29T05:06:33+00:00 STATUS=PASS EXIT=0

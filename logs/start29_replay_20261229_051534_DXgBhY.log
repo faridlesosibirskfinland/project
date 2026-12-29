@@ -1,0 +1,21 @@
+TASK=start29_replay START=2026-12-29T05:15:34+00:00 LOG=logs/start29_replay_20261229_051534_DXgBhY.log
+PASS rejected PHYSICAL_WINDOW
+PASS rejected CATALOG_TASK
+PASS rejected UNUSED_CORE_SETTING
+PASS rejected QUERY_BINDING
+PASS rejected QUERY_BINDING
+PASS MostPopular all grid candidates on past-only fixture
+PASS ItemKNN all grid candidates on past-only fixture
+PASS iALS all grid candidates on past-only fixture
+PASS BPR-MF all grid candidates on past-only fixture
+PASS EASE all grid candidates on past-only fixture
+PASS UserKNN all grid candidates on past-only fixture
+PASS PureSVD all grid candidates on past-only fixture
+PASS Random all grid candidates on past-only fixture
+PASS RecentPop all grid candidates on past-only fixture
+PASS ItemKNN-BM25 all grid candidates on past-only fixture
+PASS AsymKNN all grid candidates on past-only fixture
+PASS P3α all grid candidates on past-only fixture
+PASS RP3β all grid candidates on past-only fixture
+PASS 13 R01 scorers, five exact R23 replays, logical clock only, no admission
+END=2026-12-29T05:15:53+00:00 STATUS=PASS EXIT=0

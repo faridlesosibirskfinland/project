@@ -53,7 +53,7 @@
   "action": "Квалифицировать исполнителя, привязать входы и зарегистрировать протокол.",
   "dependency": "effective config, isolation, memory, evaluation",
   "release": null,
-  "log": "logs/start29_scope_20261229_045520_4JwmQZ.log"
+  "log": "logs/start29_replay_20261229_051534_DXgBhY.log"
  },
  {
   "block": "R01/ML1",
@@ -67,7 +67,7 @@
   "action": "Квалифицировать исполнителя, привязать входы и зарегистрировать протокол.",
   "dependency": "effective config, isolation, memory, evaluation",
   "release": null,
-  "log": "logs/start29_scope_20261229_045520_4JwmQZ.log"
+  "log": "logs/start29_replay_20261229_051534_DXgBhY.log"
  },
  {
   "block": "R01/ML1",
@@ -81,7 +81,7 @@
   "action": "Квалифицировать исполнителя, привязать входы и зарегистрировать протокол.",
   "dependency": "effective config, isolation, memory, evaluation",
   "release": null,
-  "log": "logs/start29_scope_20261229_045520_4JwmQZ.log"
+  "log": "logs/start29_replay_20261229_051534_DXgBhY.log"
  },
  {
   "block": "R01/ML1",
@@ -95,7 +95,7 @@
   "action": "Квалифицировать исполнителя, привязать входы и зарегистрировать протокол.",
   "dependency": "effective config, isolation, memory, evaluation",
   "release": null,
-  "log": "logs/start29_scope_20261229_045520_4JwmQZ.log"
+  "log": "logs/start29_replay_20261229_051534_DXgBhY.log"
  },
  {
   "block": "R01/ML1",
@@ -109,7 +109,7 @@
   "action": "Квалифицировать исполнителя, привязать входы и зарегистрировать протокол.",
   "dependency": "effective config, isolation, memory, evaluation",
   "release": null,
-  "log": "logs/start29_scope_20261229_045520_4JwmQZ.log"
+  "log": "logs/start29_replay_20261229_051534_DXgBhY.log"
  },
  {
   "block": "R01/ML1",
@@ -123,7 +123,7 @@
   "action": "Квалифицировать исполнителя, привязать входы и зарегистрировать протокол.",
   "dependency": "effective config, isolation, memory, evaluation",
   "release": null,
-  "log": "logs/start29_scope_20261229_045520_4JwmQZ.log"
+  "log": "logs/start29_replay_20261229_051534_DXgBhY.log"
  },
  {
   "block": "R01/ML1",
@@ -165,7 +165,7 @@
   "action": "Квалифицировать исполнителя, привязать входы и зарегистрировать протокол.",
   "dependency": "effective config, isolation, memory, evaluation",
   "release": null,
-  "log": "logs/start29_scope_20261229_045520_4JwmQZ.log"
+  "log": "logs/start29_replay_20261229_051534_DXgBhY.log"
  },
  {
   "block": "R01/ML1",
@@ -179,7 +179,7 @@
   "action": "Квалифицировать исполнителя, привязать входы и зарегистрировать протокол.",
   "dependency": "effective config, isolation, memory, evaluation",
   "release": null,
-  "log": "logs/start29_scope_20261229_045520_4JwmQZ.log"
+  "log": "logs/start29_replay_20261229_051534_DXgBhY.log"
  },
  {
   "block": "R01/ML1",
@@ -221,7 +221,7 @@
   "action": "Квалифицировать исполнителя, привязать входы и зарегистрировать протокол.",
   "dependency": "effective config, isolation, memory, evaluation",
   "release": null,
-  "log": "logs/start29_scope_20261229_045520_4JwmQZ.log"
+  "log": "logs/start29_replay_20261229_051534_DXgBhY.log"
  },
  {
   "block": "R01/ML1",
@@ -5423,13 +5423,13 @@
   "profile": "CD",
   "method": "MostPopular",
   "status": "DEFERRED",
-  "evidence": "project/FULL_STUDY_MATRIX.json#historical/MostPopular",
+  "evidence": "project/FULL_STUDY_MATRIX.json#historical/R17/MostPopular",
   "reason": "Разные счётчики для корзин, реплик и бинарных матриц. Сверить частоты только до границы. В холодном каталоге проверить долю ничьих.",
   "owner": "developer",
   "action": "Подключить полный цикл обучения, прогноза и оценки для R17/CD.",
   "dependency": "reviewerID identity, aligned two-domain training",
   "release": null,
-  "log": "logs/start29_scope_20261229_045520_4JwmQZ.log"
+  "log": "logs/start29_transfer_20261229_051224_VqqcDk.log"
  },
  {
   "block": "R17/CD",
@@ -5437,13 +5437,13 @@
   "profile": "CD",
   "method": "BPR-MF",
   "status": "DEFERRED",
-  "evidence": "project/FULL_STUDY_MATRIX.json#historical/BPR-MF",
+  "evidence": "project/FULL_STUDY_MATRIX.json#historical/R17/BPR-MF",
   "reason": "Два прохода максимум по 1200 троек. Проверить градиент пары и полное покрытие обучающих взаимодействий.",
   "owner": "developer",
   "action": "Подключить полный цикл обучения, прогноза и оценки для R17/CD.",
   "dependency": "reviewerID identity, aligned two-domain training",
   "release": null,
-  "log": "logs/start29_scope_20261229_045520_4JwmQZ.log"
+  "log": "logs/start29_transfer_20261229_051224_VqqcDk.log"
  },
  {
   "block": "R17/CD",
@@ -5451,7 +5451,7 @@
   "profile": "CD",
   "method": "CMF",
   "status": "DEFERRED",
-  "evidence": "project/FULL_STUDY_MATRIX.json#historical/CMF",
+  "evidence": "project/FULL_STUDY_MATRIX.json#historical/R17/CMF",
   "reason": "SVD конкатенации двух матриц. Зафиксировать отличие от взвешенной совместной факторизации пропусков.",
   "owner": "developer",
   "action": "Подключить полный цикл обучения, прогноза и оценки для R17/CD.",
@@ -5465,7 +5465,7 @@
   "profile": "CD",
   "method": "EMCDR",
   "status": "DEFERRED",
-  "evidence": "project/FULL_STUDY_MATRIX.json#historical/EMCDR",
+  "evidence": "project/FULL_STUDY_MATRIX.json#historical/R17/EMCDR",
   "reason": "Проверить обучение отображения только на общих обучающих пользователях.",
   "owner": "developer",
   "action": "Подключить полный цикл обучения, прогноза и оценки для R17/CD.",
@@ -5479,13 +5479,13 @@
   "profile": "CD",
   "method": "CoNet",
   "status": "DEFERRED",
-  "evidence": "project/FULL_STUDY_MATRIX.json#historical/CoNet",
+  "evidence": "project/FULL_STUDY_MATRIX.json#historical/R17/CoNet",
   "reason": "Проверить направления переноса, слои связи и изоляцию целевых взаимодействий.",
   "owner": "developer",
   "action": "Подключить полный цикл обучения, прогноза и оценки для R17/CD.",
   "dependency": "reviewerID identity, aligned two-domain training",
   "release": null,
-  "log": "logs/start29_scope_20261229_045520_4JwmQZ.log"
+  "log": "logs/start29_transfer_20261229_051224_VqqcDk.log"
  },
  {
   "block": "R17/DC",
@@ -5493,13 +5493,13 @@
   "profile": "DC",
   "method": "MostPopular",
   "status": "DEFERRED",
-  "evidence": "project/FULL_STUDY_MATRIX.json#historical/MostPopular",
+  "evidence": "project/FULL_STUDY_MATRIX.json#historical/R17/MostPopular",
   "reason": "Разные счётчики для корзин, реплик и бинарных матриц. Сверить частоты только до границы. В холодном каталоге проверить долю ничьих.",
   "owner": "developer",
   "action": "Подключить полный цикл обучения, прогноза и оценки для R17/DC.",
   "dependency": "reviewerID identity, aligned two-domain training",
   "release": null,
-  "log": "logs/start29_scope_20261229_045520_4JwmQZ.log"
+  "log": "logs/start29_transfer_20261229_051224_VqqcDk.log"
  },
  {
   "block": "R17/DC",
@@ -5507,13 +5507,13 @@
   "profile": "DC",
   "method": "BPR-MF",
   "status": "DEFERRED",
-  "evidence": "project/FULL_STUDY_MATRIX.json#historical/BPR-MF",
+  "evidence": "project/FULL_STUDY_MATRIX.json#historical/R17/BPR-MF",
   "reason": "Два прохода максимум по 1200 троек. Проверить градиент пары и полное покрытие обучающих взаимодействий.",
   "owner": "developer",
   "action": "Подключить полный цикл обучения, прогноза и оценки для R17/DC.",
   "dependency": "reviewerID identity, aligned two-domain training",
   "release": null,
-  "log": "logs/start29_scope_20261229_045520_4JwmQZ.log"
+  "log": "logs/start29_transfer_20261229_051224_VqqcDk.log"
  },
  {
   "block": "R17/DC",
@@ -5521,7 +5521,7 @@
   "profile": "DC",
   "method": "CMF",
   "status": "DEFERRED",
-  "evidence": "project/FULL_STUDY_MATRIX.json#historical/CMF",
+  "evidence": "project/FULL_STUDY_MATRIX.json#historical/R17/CMF",
   "reason": "SVD конкатенации двух матриц. Зафиксировать отличие от взвешенной совместной факторизации пропусков.",
   "owner": "developer",
   "action": "Подключить полный цикл обучения, прогноза и оценки для R17/DC.",
@@ -5535,7 +5535,7 @@
   "profile": "DC",
   "method": "EMCDR",
   "status": "DEFERRED",
-  "evidence": "project/FULL_STUDY_MATRIX.json#historical/EMCDR",
+  "evidence": "project/FULL_STUDY_MATRIX.json#historical/R17/EMCDR",
   "reason": "Проверить обучение отображения только на общих обучающих пользователях.",
   "owner": "developer",
   "action": "Подключить полный цикл обучения, прогноза и оценки для R17/DC.",
@@ -5549,13 +5549,13 @@
   "profile": "DC",
   "method": "CoNet",
   "status": "DEFERRED",
-  "evidence": "project/FULL_STUDY_MATRIX.json#historical/CoNet",
+  "evidence": "project/FULL_STUDY_MATRIX.json#historical/R17/CoNet",
   "reason": "Проверить направления переноса, слои связи и изоляцию целевых взаимодействий.",
   "owner": "developer",
   "action": "Подключить полный цикл обучения, прогноза и оценки для R17/DC.",
   "dependency": "reviewerID identity, aligned two-domain training",
   "release": null,
-  "log": "logs/start29_scope_20261229_045520_4JwmQZ.log"
+  "log": "logs/start29_transfer_20261229_051224_VqqcDk.log"
  },
  {
   "block": "R18/WE",
@@ -5919,7 +5919,7 @@
   "action": "Подключить полный цикл обучения, прогноза и оценки для R23/ML1.",
   "dependency": "Разные счётчики для корзин, реплик и бинарных матриц. Сверить частоты только до границы. В холодном каталоге проверить долю ничьих.",
   "release": null,
-  "log": "logs/start29_scope_20261229_045520_4JwmQZ.log"
+  "log": "logs/start29_replay_20261229_051534_DXgBhY.log"
  },
  {
   "block": "R23/ML1",
@@ -5933,7 +5933,7 @@
   "action": "Подключить полный цикл обучения, прогноза и оценки для R23/ML1.",
   "dependency": "Агрегация по исходящим соседям. Проверить направление отсечения top-k и отдельные ветви R09/R11.",
   "release": null,
-  "log": "logs/start29_scope_20261229_045520_4JwmQZ.log"
+  "log": "logs/start29_replay_20261229_051534_DXgBhY.log"
  },
  {
   "block": "R23/ML1",
@@ -5947,7 +5947,7 @@
   "action": "Подключить полный цикл обучения, прогноза и оценки для R23/ML1.",
   "dependency": "Три чередования, ранг 6. Проверить нормальные уравнения при доверии 1+12x и стабилизацию цели.",
   "release": null,
-  "log": "logs/start29_scope_20261229_045520_4JwmQZ.log"
+  "log": "logs/start29_replay_20261229_051534_DXgBhY.log"
  },
  {
   "block": "R23/ML1",
@@ -5961,7 +5961,7 @@
   "action": "Подключить полный цикл обучения, прогноза и оценки для R23/ML1.",
   "dependency": "Два прохода максимум по 1200 троек. Проверить градиент пары и полное покрытие обучающих взаимодействий.",
   "release": null,
-  "log": "logs/start29_scope_20261229_045520_4JwmQZ.log"
+  "log": "logs/start29_replay_20261229_051534_DXgBhY.log"
  },
  {
   "block": "R23/ML1",
@@ -5975,7 +5975,7 @@
   "action": "Подключить полный цикл обучения, прогноза и оценки для R23/ML1.",
   "dependency": "Регуляризация 15. Сверить независимые гребневые регрессии с исключением целевого столбца.",
   "release": null,
-  "log": "logs/start29_scope_20261229_045520_4JwmQZ.log"
+  "log": "logs/start29_replay_20261229_051534_DXgBhY.log"
  },
  {
   "block": "R23/ML1",
@@ -6087,7 +6087,7 @@
   "action": "Подключить полный цикл обучения, прогноза и оценки для R23/ML20.",
   "dependency": "Разные счётчики для корзин, реплик и бинарных матриц. Сверить частоты только до границы. В холодном каталоге проверить долю ничьих.",
   "release": null,
-  "log": "logs/start29_scope_20261229_045520_4JwmQZ.log"
+  "log": "logs/start29_replay_20261229_051534_DXgBhY.log"
  },
  {
   "block": "R23/ML20",
@@ -6101,7 +6101,7 @@
   "action": "Подключить полный цикл обучения, прогноза и оценки для R23/ML20.",
   "dependency": "Агрегация по исходящим соседям. Проверить направление отсечения top-k и отдельные ветви R09/R11.",
   "release": null,
-  "log": "logs/start29_scope_20261229_045520_4JwmQZ.log"
+  "log": "logs/start29_replay_20261229_051534_DXgBhY.log"
  },
  {
   "block": "R23/ML20",
@@ -6115,7 +6115,7 @@
   "action": "Подключить полный цикл обучения, прогноза и оценки для R23/ML20.",
   "dependency": "Три чередования, ранг 6. Проверить нормальные уравнения при доверии 1+12x и стабилизацию цели.",
   "release": null,
-  "log": "logs/start29_scope_20261229_045520_4JwmQZ.log"
+  "log": "logs/start29_replay_20261229_051534_DXgBhY.log"
  },
  {
   "block": "R23/ML20",
@@ -6129,7 +6129,7 @@
   "action": "Подключить полный цикл обучения, прогноза и оценки для R23/ML20.",
   "dependency": "Два прохода максимум по 1200 троек. Проверить градиент пары и полное покрытие обучающих взаимодействий.",
   "release": null,
-  "log": "logs/start29_scope_20261229_045520_4JwmQZ.log"
+  "log": "logs/start29_replay_20261229_051534_DXgBhY.log"
  },
  {
   "block": "R23/ML20",
@@ -6143,7 +6143,7 @@
   "action": "Подключить полный цикл обучения, прогноза и оценки для R23/ML20.",
   "dependency": "Регуляризация 15. Сверить независимые гребневые регрессии с исключением целевого столбца.",
   "release": null,
-  "log": "logs/start29_scope_20261229_045520_4JwmQZ.log"
+  "log": "logs/start29_replay_20261229_051534_DXgBhY.log"
  },
  {
   "block": "R23/ML20",
@@ -7109,7 +7109,7 @@
   "action": "Квалифицировать исполнителя, привязать входы и зарегистрировать протокол.",
   "dependency": "full row counts, train dictionaries, memory, independent metrics",
   "release": null,
-  "log": "logs/start29_scope_20261229_045520_4JwmQZ.log"
+  "log": "logs/start29_updates_20261229_051336_RSl3XY.log"
  },
  {
   "block": "X05/CR",
@@ -7123,7 +7123,7 @@
   "action": "Квалифицировать исполнителя, привязать входы и зарегистрировать протокол.",
   "dependency": "full row counts, train dictionaries, memory, independent metrics",
   "release": null,
-  "log": "logs/start29_scope_20261229_045520_4JwmQZ.log"
+  "log": "logs/start29_updates_20261229_051336_RSl3XY.log"
  },
  {
   "block": "X05/CR",
@@ -7137,7 +7137,7 @@
   "action": "Квалифицировать исполнителя, привязать входы и зарегистрировать протокол.",
   "dependency": "full row counts, train dictionaries, memory, independent metrics",
   "release": null,
-  "log": "logs/start29_scope_20261229_045520_4JwmQZ.log"
+  "log": "logs/start29_updates_20261229_051336_RSl3XY.log"
  },
  {
   "block": "X05/CR",
@@ -7151,7 +7151,7 @@
   "action": "Квалифицировать исполнителя, привязать входы и зарегистрировать протокол.",
   "dependency": "full row counts, train dictionaries, memory, independent metrics",
   "release": null,
-  "log": "logs/start29_scope_20261229_045520_4JwmQZ.log"
+  "log": "logs/start29_updates_20261229_051336_RSl3XY.log"
  },
  {
   "block": "X05/CR",
@@ -7165,7 +7165,7 @@
   "action": "Квалифицировать исполнителя, привязать входы и зарегистрировать протокол.",
   "dependency": "full row counts, train dictionaries, memory, independent metrics",
   "release": null,
-  "log": "logs/start29_scope_20261229_045520_4JwmQZ.log"
+  "log": "logs/start29_updates_20261229_051336_RSl3XY.log"
  },
  {
   "block": "X05/CR",
@@ -7179,7 +7179,7 @@
   "action": "Квалифицировать исполнителя, привязать входы и зарегистрировать протокол.",
   "dependency": "full row counts, train dictionaries, memory, independent metrics",
   "release": null,
-  "log": "logs/start29_scope_20261229_045520_4JwmQZ.log"
+  "log": "logs/start29_updates_20261229_051336_RSl3XY.log"
  },
  {
   "block": "X05/CR",
@@ -7193,7 +7193,7 @@
   "action": "Квалифицировать исполнителя, привязать входы и зарегистрировать протокол.",
   "dependency": "full row counts, train dictionaries, memory, independent metrics",
   "release": null,
-  "log": "logs/start29_scope_20261229_045520_4JwmQZ.log"
+  "log": "logs/start29_updates_20261229_051336_RSl3XY.log"
  },
  {
   "block": "X05/CR",
@@ -7207,7 +7207,7 @@
   "action": "Квалифицировать исполнителя, привязать входы и зарегистрировать протокол.",
   "dependency": "full row counts, train dictionaries, memory, independent metrics",
   "release": null,
-  "log": "logs/start29_scope_20261229_045520_4JwmQZ.log"
+  "log": "logs/start29_updates_20261229_051336_RSl3XY.log"
  },
  {
   "block": "X05/CR",
@@ -7221,7 +7221,7 @@
   "action": "Квалифицировать исполнителя, привязать входы и зарегистрировать протокол.",
   "dependency": "full row counts, train dictionaries, memory, independent metrics",
   "release": null,
-  "log": "logs/start29_scope_20261229_045520_4JwmQZ.log"
+  "log": "logs/start29_updates_20261229_051336_RSl3XY.log"
  },
  {
   "block": "X05/AV",
@@ -7235,7 +7235,7 @@
   "action": "Квалифицировать исполнителя, привязать входы и зарегистрировать протокол.",
   "dependency": "full row counts, train dictionaries, memory, independent metrics",
   "release": null,
-  "log": "logs/start29_scope_20261229_045520_4JwmQZ.log"
+  "log": "logs/start29_updates_20261229_051336_RSl3XY.log"
  },
  {
   "block": "X05/AV",
@@ -7249,7 +7249,7 @@
   "action": "Квалифицировать исполнителя, привязать входы и зарегистрировать протокол.",
   "dependency": "full row counts, train dictionaries, memory, independent metrics",
   "release": null,
-  "log": "logs/start29_scope_20261229_045520_4JwmQZ.log"
+  "log": "logs/start29_updates_20261229_051336_RSl3XY.log"
  },
  {
   "block": "X05/AV",
@@ -7263,7 +7263,7 @@
   "action": "Квалифицировать исполнителя, привязать входы и зарегистрировать протокол.",
   "dependency": "full row counts, train dictionaries, memory, independent metrics",
   "release": null,
-  "log": "logs/start29_scope_20261229_045520_4JwmQZ.log"
+  "log": "logs/start29_updates_20261229_051336_RSl3XY.log"
  },
  {
   "block": "X05/AV",
@@ -7277,7 +7277,7 @@
   "action": "Квалифицировать исполнителя, привязать входы и зарегистрировать протокол.",
   "dependency": "full row counts, train dictionaries, memory, independent metrics",
   "release": null,
-  "log": "logs/start29_scope_20261229_045520_4JwmQZ.log"
+  "log": "logs/start29_updates_20261229_051336_RSl3XY.log"
  },
  {
   "block": "X05/AV",
@@ -7291,7 +7291,7 @@
   "action": "Квалифицировать исполнителя, привязать входы и зарегистрировать протокол.",
   "dependency": "full row counts, train dictionaries, memory, independent metrics",
   "release": null,
-  "log": "logs/start29_scope_20261229_045520_4JwmQZ.log"
+  "log": "logs/start29_updates_20261229_051336_RSl3XY.log"
  },
  {
   "block": "X05/AV",
@@ -7305,7 +7305,7 @@
   "action": "Квалифицировать исполнителя, привязать входы и зарегистрировать протокол.",
   "dependency": "full row counts, train dictionaries, memory, independent metrics",
   "release": null,
-  "log": "logs/start29_scope_20261229_045520_4JwmQZ.log"
+  "log": "logs/start29_updates_20261229_051336_RSl3XY.log"
  },
  {
   "block": "X05/AV",
@@ -7319,7 +7319,7 @@
   "action": "Квалифицировать исполнителя, привязать входы и зарегистрировать протокол.",
   "dependency": "full row counts, train dictionaries, memory, independent metrics",
   "release": null,
-  "log": "logs/start29_scope_20261229_045520_4JwmQZ.log"
+  "log": "logs/start29_updates_20261229_051336_RSl3XY.log"
  },
  {
   "block": "X05/AV",
@@ -7333,7 +7333,7 @@
   "action": "Квалифицировать исполнителя, привязать входы и зарегистрировать протокол.",
   "dependency": "full row counts, train dictionaries, memory, independent metrics",
   "release": null,
-  "log": "logs/start29_scope_20261229_045520_4JwmQZ.log"
+  "log": "logs/start29_updates_20261229_051336_RSl3XY.log"
  },
  {
   "block": "X05/AV",
@@ -7347,7 +7347,7 @@
   "action": "Квалифицировать исполнителя, привязать входы и зарегистрировать протокол.",
   "dependency": "full row counts, train dictionaries, memory, independent metrics",
   "release": null,
-  "log": "logs/start29_scope_20261229_045520_4JwmQZ.log"
+  "log": "logs/start29_updates_20261229_051336_RSl3XY.log"
  },
  {
   "block": "X06/CO",

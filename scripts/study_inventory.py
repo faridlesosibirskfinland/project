@@ -179,6 +179,7 @@ def build():
                     "ctr_full_block.py",
                     "ctr_study.py",
                     "ctr_worker.py",
+                    "ctr_step.py",
                     "heldout.py",
                     "worker_guard.py",
                     "windows_isolation.py",
@@ -190,14 +191,12 @@ def build():
                 if m in ("LightGBM", "PriorCTR")
                 else "raw shards / SGD weights and shard position / predictions"
             )
-        elif m == "CoNet":
-            files.extend(
-                [
-                    "MAG_REAL/scripts/r17_inputs.py",
-                    "MAG_REAL/scripts/conet_core.py",
-                    "MAG_REAL/scripts/conet_schedule.py",
-                ]
-            )
+        elif t == "R17" and m in {"BPR-MF", "MostPopular", "CoNet"}:
+            files.extend(["MAG_REAL/scripts/r17_inputs.py", "MAG_REAL/scripts/r17_ranking.py"])
+            if m == "CoNet":
+                files.extend(["MAG_REAL/scripts/conet_core.py", "MAG_REAL/scripts/conet_schedule.py"])
+            else:
+                files.append("MAG_REAL/scripts/ranking_core.py")
         elif t == "X08":
             files.extend(
                 "MAG_REAL/scripts/" + n
@@ -211,9 +210,29 @@ def build():
             )
         elif t in ("R19", "R23"):
             files.append("MAG_REAL/scripts/query_contracts.py")
+        if t in ("R01", "R23") and m in {
+            "MostPopular",
+            "ItemKNN",
+            "BPR-MF",
+            "iALS",
+            "EASE",
+            "LightGCN",
+            "MultiVAE",
+            "UserKNN",
+            "PureSVD",
+            "Random",
+            "RecentPop",
+            "ItemKNN-BM25",
+            "AsymKNN",
+            "P3α",
+            "RP3β",
+        }:
+            files.append("MAG_REAL/scripts/catalog_queries.py")
         if factory and factory not in BLOCK_FACTORIES:
             raise ValueError("UNBOUND_FACTORY")
-        impl = (factory or ("historical/" + t if t in ("R19", "R23", "X08") else "historical")) + "/" + m
+        impl = (
+            (factory or ("historical/" + t if t in ("R17", "R19", "R23", "X08") else "historical")) + "/" + m
+        )
         implementations[impl] = dict(
             files={f: sha(ROOT / f) for f in files},
             contract=params,

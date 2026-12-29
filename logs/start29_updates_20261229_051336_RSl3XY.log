@@ -1,0 +1,33 @@
+TASK=start29_updates START=2026-12-29T05:13:36+00:00 LOG=logs/start29_updates_20261229_051336_RSl3XY.log
+5 files reformatted
+PASS LR both candidates, repeated features, clipped and unclipped steps, reload
+PASS FM both candidates, repeated features, clipped and unclipped steps, reload
+PASS FFM both candidates, repeated features, clipped and unclipped steps, reload
+PASS Wide&Deep both candidates, repeated features, clipped and unclipped steps, reload
+PASS DeepFM both candidates, repeated features, clipped and unclipped steps, reload
+PASS DCN-V2 both candidates, repeated features, clipped and unclipped steps, reload
+PASS AutoInt both candidates, repeated features, clipped and unclipped steps, reload
+AV LR landlock-8
+AV FM landlock-8
+AV FFM landlock-8
+AV Wide&Deep landlock-8
+AV DeepFM landlock-8
+AV DCN-V2 landlock-8
+AV AutoInt landlock-8
+AV PriorCTR landlock-8
+AV LightGBM landlock-8
+CR LR landlock-8
+CR FM landlock-8
+CR FFM landlock-8
+CR Wide&Deep landlock-8
+CR DeepFM landlock-8
+CR DCN-V2 landlock-8
+CR AutoInt landlock-8
+CR PriorCTR landlock-8
+CR LightGBM landlock-8
+.
+----------------------------------------------------------------------
+Ran 1 test in 79.453s
+
+OK
+END=2026-12-29T05:15:00+00:00 STATUS=PASS EXIT=0

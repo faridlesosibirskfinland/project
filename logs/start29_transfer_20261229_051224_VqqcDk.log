@@ -1,0 +1,11 @@
+TASK=start29_transfer START=2026-12-29T05:12:24+00:00 LOG=logs/start29_transfer_20261229_051224_VqqcDk.log
+2 files reformatted
+PASS rejection R17_NO_BPR_COLD
+PASS rejection R17_POPULATION
+PASS rejection R17_PREDICT_MEMORY
+PASS CD target-only popularity/BPR, CoNet exact blocked top10, common ASIN, negatives, boundary
+PASS rejection R17_NO_BPR_COLD
+PASS rejection R17_POPULATION
+PASS rejection R17_PREDICT_MEMORY
+PASS DC target-only popularity/BPR, CoNet exact blocked top10, common ASIN, negatives, boundary
+END=2026-12-29T05:12:25+00:00 STATUS=PASS EXIT=0

@@ -9,6 +9,7 @@ import os
 from pathlib import Path
 import re
 import sqlite3
+import shutil
 from windows_isolation import isolated
 import sys
 import tempfile
@@ -66,7 +67,7 @@ def worker(request, script=WORKER):
     )
     with (
         tempfile.TemporaryDirectory() as work,
-        isolated(script,work,environment,request) as process,
+        isolated(script, work, environment, request) as process,
     ):
 
         def call(data, payload=b""):
@@ -80,7 +81,12 @@ def worker(request, script=WORKER):
 
         try:
             mode = call(request)["mode"]
-            need(mode.startswith("landlock-") if sys.platform=="linux" else mode=="appcontainer-no-capabilities", "CTR_WORKER_MODE")
+            need(
+                mode.startswith("landlock-")
+                if sys.platform == "linux"
+                else mode == "appcontainer-no-capabilities",
+                "CTR_WORKER_MODE",
+            )
             yield call, process.stdout, mode
             process.stdin.close()
             need(process.wait() == 0, "CTR_WORKER_FAILED")
@@ -177,7 +183,10 @@ class CTRStudy:
             features[name] = tuple(features[name])
         self.root = Path(state) / "full_study" / "X05" / self.profile
         if self.profile == "AV":
-            need(split["axis"]=="column" and split["column"]==1 and 1 in features["ignored_columns"], "AV_HOUR_SPLIT_ONLY")
+            need(
+                split["axis"] == "column" and split["column"] == 1 and 1 in features["ignored_columns"],
+                "AV_HOUR_SPLIT_ONLY",
+            )
         self.input = CTRFullBlock(
             self.root,
             SourceSpec(**spec["source"]),
@@ -230,6 +239,15 @@ class CTRStudy:
         return folder, manifest["outputs"]
 
     def predict(self, rid, key, config, seed, split, freeze, stop):
+        need(
+            len(key) == 3
+            and list(key[:2]) == self.key
+            and key[2] in self.grids
+            and config in self.grids[key[2]]
+            and type(seed) is int
+            and (seed in self.seeds if freeze else seed == self.validation_seed),
+            "CTR_REGISTERED_OPERATION",
+        )
         method = key[2]
         params = self.grids[method][config]
         folder, parts = self.inputs(rid, split, stop)
@@ -258,8 +276,24 @@ class CTRStudy:
             need(count * 4 + min(200000, count) * fields * 8 <= self.memory, "CTR_LIGHTGBM_MATRIX_MEMORY")
         elif method != "PriorCTR":
             k = 0 if method == "LR" else params["rank"] * (fields if method == "FFM" else 1)
-            need(32 * (sum(sizes) + numbers) * (1 + k) + 32*params["batch"]*fields*(k+1) <= self.memory, "CTR_EMBEDDING_MEMORY")
-        deny = [str(folder / parts["test"][0]["labels"]), str(folder / "manifest.json")]
+            need(
+                32 * (sum(sizes) + numbers) * (1 + k) + 32 * params["batch"] * fields * (k + 1)
+                <= self.memory,
+                "CTR_EMBEDDING_MEMORY",
+            )
+        # Space for old and new exact checkpoints plus a complete prediction file.
+        checkpoint_bytes = 0 if "epochs" not in params else 4 * (sum(sizes) + numbers) * (k + 1)
+        need(
+            shutil.disk_usage(job).free
+            > 2 * checkpoint_bytes + 64 * sum(item["rows"] for item in parts[target]),
+            "CTR_OUTPUT_DISK",
+        )
+        deny = [
+            str(folder / parts["test"][0]["labels"]),
+            str(folder / "manifest.json"),
+            str(folder / "vocabulary.sqlite"),
+            str(folder / parts[target][-1]["labels"]),
+        ]
         request = dict(
             method=method, sizes=sizes, numbers=numbers, params=params, count=count, seed=seed, deny=deny
         )
@@ -308,6 +342,7 @@ class CTRStudy:
                     need(result["seen"] == seen, "CTR_PROGRESS")
                 if "epochs" in params and (i + 1 == len(train) * params["epochs"] or (i + 1) % 16 == 0):
                     length = call(dict(action="save"))["length"]
+                    need(0 < length <= self.memory and shutil.disk_usage(job).free > length, "CTR_SAVE_LIMIT")
                     path = job / (uuid.uuid4().hex + ".npz")
                     with path.open("xb") as f:
                         while length:
@@ -341,7 +376,17 @@ class CTRStudy:
                 out.flush()
                 os.fsync(out.fileno())
         os.replace(temporary, output)
-        saved = dict(binding=binding, sha=_file_sha(output, stop), seed=seed, mode=mode)
+        effective = {k: v for k, v in params.items() if not (method == "LR" and k == "rank")}
+        saved = dict(
+            binding=binding,
+            sha=_file_sha(output, stop),
+            seed=seed,
+            mode=mode,
+            effective=effective,
+            field_sizes=sizes,
+            numeric_fields=numbers,
+            optimizer="sparse_embedding_sgd" if "epochs" in params else None,
+        )
         _atomic_json(receipt, saved)
         return output, saved
 

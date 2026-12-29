@@ -47,7 +47,7 @@ with tempfile.TemporaryDirectory() as d:
     q = Study(state, scope, {"engine": "fixture"})
     assert q.snapshot()["state"] == "BLOCKED"
     for op in ("start", "resume"):
-        denied(lambda: q.command(dict(action=op, id="")))
+        denied(lambda op=op: q.command(dict(action=op, id="")))
     assert len(q.plan) == 1214
     r = Markers(q)
     for a in q.rows[:-1]:
@@ -157,7 +157,7 @@ def check_session_limit():
         assert saved["pause_reason"] == "SESSION_LIMIT"
         q.release = Cooperative(q)
         for hours in [False,0,13,1.5,"1"]:
-            denied(lambda: q.command(dict(action="resume",id=rid,hours=hours)))
+            denied(lambda hours=hours: q.command(dict(action="resume",id=rid,hours=hours)))
         q.command(dict(action="resume", id=rid, hours=2))
         assert q.snapshot()["session_seconds"]==7200
         assert q.release.enter.wait(5)

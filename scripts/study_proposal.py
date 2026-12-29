@@ -262,9 +262,9 @@ def ctr(profile):
             group_policy="reject_cross_partition",
         ),
         features=dict(
-            categorical_columns=list(range(1, 23) if av else range(14, 40)),
+            categorical_columns=list(range(2, 23) if av else range(14, 40)),
             numeric_columns=[] if av else list(range(1, 14)),
-            ignored_columns=[],
+            ignored_columns=[1] if av else [],
             min_category_count=10,
             rare_category="zero",
             categorical_missing="category",
@@ -345,7 +345,8 @@ def proposal():
 
 
 if __name__ == "__main__":
-    data = proposal()
+    from approved_design import expand
+    data = expand(proposal())
     path = ROOT / "project/STUDY_PROPOSAL.json"
     payload = (json.dumps(data, ensure_ascii=False, indent=2) + "\n").encode()
     import sys
@@ -355,4 +356,4 @@ if __name__ == "__main__":
             raise SystemExit("PROPOSAL_DRIFT")
     else:
         path.write_bytes(payload)
-    print("DRAFT, NO REGISTRATION", digest(data), len(data["R01"]["grids"]), len(data["X05"]))
+    print("DESIGN APPROVED, REGISTRATION INCOMPLETE", digest(data), len(data["R01"]["grids"]), len(data["X05"]))

@@ -1,7 +1,6 @@
 """Full, immutable sources, distinct from engineering inputs and experiment results."""
 
 import hashlib, os, json, shutil, threading, uuid, zipfile, tarfile, codecs, csv
-from pathlib import Path
 from boot import need, now, read, HERE
 from store import Rejected
 from preflight_core import Preflight
@@ -292,7 +291,7 @@ class FullInputs(Preflight):
             for p, meta in self.sources.items():
                 interrupted(self.stop.is_set)
 
-                def update(phase, n):
+                def update(phase, n, p=p, meta=meta):
                     with self.lock:
                         d.update(profile=p, phase=phase, current=n, size=meta["size"])
 

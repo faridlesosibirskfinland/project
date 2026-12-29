@@ -133,7 +133,7 @@ def registered_event_rows(root, pin, *, stop=None, max_bytes=None):
     verify()
 
 
-def build_registered_r01(root, state, spec, *, plan, signature, history_path):
+def build_registered_r01(root, state, spec, *, plan, signature, history_path, task="R01"):
     """Static release-registry factory; never imports a module named in JSON."""
     need(type(spec) is dict and set(spec) == {"settings", "validation_events", "final_training", "truth"},
          "FULL_REGISTERED_R01_SPEC")
@@ -141,12 +141,12 @@ def build_registered_r01(root, state, spec, *, plan, signature, history_path):
     need(type(settings) is dict and set(settings) == R01_SPEC_FIELDS, "FULL_R01_EXPLICIT_SPEC_REQUIRED")
     profile = settings["profile"]
     need(type(profile) is str and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,80}", profile), "FULL_R01_PROFILE")
-    expected_methods = {job[3] for job in plan if job[0] == "validation" and job[1:3] == ["R01", profile]}
+    expected_methods = {job[3] for job in plan if job[0] == "validation" and job[1:3] == [task, profile]}
     need(expected_methods and set(settings["grids"]) == expected_methods, "FULL_R01_PROFILE_GRID_SCOPE")
     from r01_registered_block import RegisteredR01Block
     # Stable methods are bound at startup. No event/truth file or cache is opened
     # here; the first real operation supplies its cooperative stop callback.
-    return RegisteredR01Block(root, state, spec, signature=signature, plan_sha=digest(plan),
+    return RegisteredR01Block(root, state, spec, task=task, signature=signature, plan_sha=digest(plan),
         read_freeze=StudyFreezeReader(history_path, plan, signature))
 
 
@@ -283,7 +283,7 @@ class FullStudyExecutor(Execution):
         for key in sorted(self.blocks):
             block = self.blocks[key]
             objects.append(block)
-            for name in ("prepare", "prepare_full", "validate_trial_set", "evaluate", "analyze"):
+            for name in ("prepare", "prepare_full", "validate_trial_set", "predict", "score", "evaluate", "analyze"):
                 bind(getattr(block, name, None))
         objects.extend((self.isolated, self.report, self.full_inputs))
         bind(getattr(self.isolated, "evaluate", None))

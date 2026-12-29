@@ -11,6 +11,9 @@ from boot import need, read
 from thesis import digest, encode
 from full_study_executor import StudyFreezeReader
 from ctr_study import CTRStudy, score
+from r11_study import BasketStudy
+from r21_study import RerankStudy
+from x07_study import BanditStudy
 from r01_registered_block import RegisteredR01Block
 from r01_worker import run as restricted_r01
 
@@ -61,7 +64,7 @@ class FinalEvaluator:
         block = self.blocks[tuple(key[:2])]
         if isinstance(block, RegisteredR01Block):
             return restricted_r01(block, rid, stop, validation=[key, grid, split])
-        need(isinstance(block, CTRStudy), "VALIDATION_UNSUPPORTED")
+        need(isinstance(block, (CTRStudy, BasketStudy, BanditStudy, RerankStudy)), "VALIDATION_UNSUPPORTED")
         return block.validate_trial_set(rid, key, grid, split, stop)
 
     def evaluate(self, rid, key, config, freeze, stop):
@@ -82,6 +85,58 @@ class FinalEvaluator:
             need(predictions["freeze"] == freeze, "R01_FINAL_FREEZE")
             seal(path / (digest(key[:2]) + ".json"), predictions)
             return block.evaluate(rid, key, config, freeze, stop)
+        if isinstance(block, RerankStudy):
+            outputs = block.predict(rid, key, config, split, frozen, stop)
+            receipt = outputs[1]
+            seal(
+                path / (digest(key) + ".json"),
+                dict(choice=choice, freeze=freeze, split=digest(split), output=receipt),
+            )
+            return dict(
+                key=key,
+                run=rid,
+                config=config,
+                freeze=freeze,
+                code=self.signature,
+                params_sha=choice["params_sha"],
+                split=digest(split),
+                prediction=receipt,
+                metrics=block.score(outputs, True, stop),
+            )
+        if isinstance(block, BanditStudy):
+            output = block.predict(rid, key, config, split, freeze, stop)
+            seal(
+                path / (digest(key) + ".json"),
+                dict(choice=choice, freeze=freeze, split=digest(split), output=output),
+            )
+            return dict(
+                key=key,
+                run=rid,
+                config=config,
+                freeze=freeze,
+                code=self.signature,
+                params_sha=choice["params_sha"],
+                split=digest(split),
+                prediction=output,
+                metrics=block.score(rid, split, output, True, stop),
+            )
+        if isinstance(block, BasketStudy):
+            output, receipt = block.predict(rid, key, config, split, freeze, stop)
+            seal(
+                path / (digest(key) + ".json"),
+                dict(choice=choice, freeze=freeze, split=digest(split), output=receipt),
+            )
+            return dict(
+                key=key,
+                run=rid,
+                config=config,
+                freeze=freeze,
+                code=self.signature,
+                params_sha=choice["params_sha"],
+                split=digest(split),
+                prediction=receipt,
+                metrics=block.score(output, receipt, split, stop),
+            )
         need(isinstance(block, CTRStudy) and key[:2] == block.key, "FINAL_TASK_UNSUPPORTED")
         # No final label stream is parsed until all seeds have committed scores.
         outputs = [block.predict(rid, key, config, seed, split, freeze, stop) for seed in block.seeds]
@@ -109,8 +164,14 @@ class FinalEvaluator:
 def factory(root, state, spec, *, blocks, plan, signature):
     need(
         spec == {"mode": "restricted-pipes-v1"}
-        and all(isinstance(b, (CTRStudy, RegisteredR01Block)) for b in blocks.values()),
+        and all(
+            isinstance(b, (CTRStudy, RegisteredR01Block, BasketStudy, BanditStudy, RerankStudy))
+            for b in blocks.values()
+        ),
         "FINAL_UNSUPPORTED_ISOLATION",
     )
-    need(os.name == "posix" and os.uname().sysname == "Linux", "FINAL_PLATFORM_NOT_VERIFIED")
+    need(
+        os.name == "nt" or (os.name == "posix" and os.uname().sysname == "Linux"),
+        "FINAL_PLATFORM_NOT_VERIFIED",
+    )
     return FinalEvaluator(state, blocks, plan, signature)

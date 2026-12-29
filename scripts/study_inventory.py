@@ -76,10 +76,10 @@ def build():
         files = [source] if (ROOT / source).is_file() else []
         factory, params, recovery = None, None, None
         defect = spec["check"]
-        if t == "R01":
+        if t in ("R01", "R02"):
             if m not in SUPPORTED_METHODS:
                 raise ValueError(key)
-            factory = "r01-v1"
+            factory = t.lower() + "-v1"
             files = [
                 "MAG_REAL/scripts/" + n
                 for n in (
@@ -89,11 +89,16 @@ def build():
                     "r01_sql_metrics.py",
                     "r01_worker.py",
                     "worker_guard.py",
+                    "windows_isolation.py",
                     "r01_sources.py",
                     "final_evaluator.py",
                 )
             ]
+            if t == "R02":
+                files.extend(["MAG_REAL/scripts/r02_sources.py", "MAG_REAL/scripts/study_masks.py"])
             if m in CORE_METHODS:
+                if m == "EASE":
+                    files.append("MAG_REAL/scripts/ease_disk.py")
                 params = sorted(CORE_PARAMS)
                 files.append("MAG_REAL/scripts/ranking_core.py")
             elif m in LIBRARY_METHODS:
@@ -108,6 +113,61 @@ def build():
                 params = sorted(r01_adapters._module(m).PARAMETERS[m])
                 files.extend("MAG_REAL/scripts/" + n for n in r01_adapters.source_files(m))
             recovery = "completed trials / sealed predictions"
+        elif t == "X07":
+            from x07_study import FIELDS
+
+            factory = "x07-v1"
+            params = [FIELDS[m]] if FIELDS[m] else []
+            files = [
+                "MAG_REAL/scripts/" + n
+                for n in (
+                    "x07_study.py",
+                    "policy_worker.py",
+                    "bandit_core.py",
+                    "ctr_study.py",
+                    "worker_guard.py",
+                    "windows_isolation.py",
+                    "final_evaluator.py",
+                )
+            ]
+            recovery = "repeat incomplete operation, seal frozen distributions"
+        elif t == "R21":
+            factory = "r21-v1"
+            params = [] if m == "OriginalOrder" else ["weight"]
+            files = [
+                "MAG_REAL/scripts/" + n
+                for n in (
+                    "r21_study.py",
+                    "rerank_worker.py",
+                    "ranking_core.py",
+                    "r01_registered_block.py",
+                    "r01_sql_metrics.py",
+                    "ctr_study.py",
+                    "worker_guard.py",
+                    "windows_isolation.py",
+                    "final_evaluator.py",
+                )
+            ]
+            recovery = "completed prediction file per candidate, otherwise repeat fit"
+        elif t == "R11":
+            from r11_study import GRIDS
+
+            factory = "r11-v1"
+            params = sorted(next(iter(GRIDS[m].values())))
+            files = [
+                "MAG_REAL/scripts/" + n
+                for n in (
+                    "r11_study.py",
+                    "basket_worker.py",
+                    "r01_sources.py",
+                    "study_masks.py",
+                    "ctr_study.py",
+                    "worker_guard.py",
+                    "windows_isolation.py",
+                    "final_evaluator.py",
+                )
+            ]
+            recovery = "completed prediction file per candidate, otherwise repeat fit"
         elif t == "X05" and (CODE / "ctr_study.py").exists():
             from ctr_study import PARAMETERS
 
@@ -121,6 +181,7 @@ def build():
                     "ctr_worker.py",
                     "heldout.py",
                     "worker_guard.py",
+                    "windows_isolation.py",
                     "final_evaluator.py",
                 )
             ]
@@ -130,12 +191,29 @@ def build():
                 else "raw shards / SGD weights and shard position / predictions"
             )
         elif m == "CoNet":
-            files.extend(["MAG_REAL/scripts/r17_inputs.py", "MAG_REAL/scripts/conet_core.py"])
-        elif m == "DDPG":
-            files.extend(["MAG_REAL/scripts/online_ddpg.py", "MAG_REAL/scripts/policy_evaluation.py"])
+            files.extend(
+                [
+                    "MAG_REAL/scripts/r17_inputs.py",
+                    "MAG_REAL/scripts/conet_core.py",
+                    "MAG_REAL/scripts/conet_schedule.py",
+                ]
+            )
+        elif t == "X08":
+            files.extend(
+                "MAG_REAL/scripts/" + n
+                for n in (
+                    "x08_response.py",
+                    "policy_core.py",
+                    "kuai_trace.py",
+                    "online_ddpg.py",
+                    "policy_evaluation.py",
+                )
+            )
+        elif t in ("R19", "R23"):
+            files.append("MAG_REAL/scripts/query_contracts.py")
         if factory and factory not in BLOCK_FACTORIES:
             raise ValueError("UNBOUND_FACTORY")
-        impl = (factory or "historical") + "/" + m
+        impl = (factory or ("historical/" + t if t in ("R19", "R23", "X08") else "historical")) + "/" + m
         implementations[impl] = dict(
             files={f: sha(ROOT / f) for f in files},
             contract=params,
@@ -150,7 +228,14 @@ def build():
                 implementation=impl,
                 factory=factory,
                 validation="grid" if factory else None,
-                predictions={"R01": "catalog Top-K", "X05": "click probability"}.get(t),
+                predictions={
+                    "R01": "catalog Top-K",
+                    "R02": "static catalog Top-K",
+                    "R21": "common ItemKNN Top100 to Top10",
+                    "X07": "frozen action probabilities",
+                    "R11": "masked basket Top-10",
+                    "X05": "click probability",
+                }.get(t),
                 metrics=task["metrics"],
                 leakage="OS review required",
                 recovery=recovery,

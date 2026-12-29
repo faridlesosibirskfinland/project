@@ -51,6 +51,7 @@ def acquire(root, meta, net, stop, progress):
         ):
             return existing
     need(net is not None, "LOCAL_SOURCE_MISSING")
+    need(meta["file"] != "MP.zip", "MPD_LICENSED_LOCAL_SOURCE_REQUIRED")
     size = meta["size"]
     start = partial.stat().st_size if partial.exists() else 0
     need(start <= size, "PART_SIZE")
@@ -198,6 +199,9 @@ def full_rows(path, p, stop):
                         len(r) == (23 if p == "AV" else 40) and r[0] in ("0", "1"),
                         "CTR_ROW",
                     )
+                if p=="AV":
+                    need(len(r[1])==8 and r[1].isascii() and r[1].isdigit() and
+                         141021<=int(r[1][:6])<=141030 and int(r[1][6:])<24, "AV_ABSOLUTE_HOUR")
                 yield name, r
 
 

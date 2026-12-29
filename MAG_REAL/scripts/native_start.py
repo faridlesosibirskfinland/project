@@ -3,6 +3,7 @@
 import json
 from pathlib import Path
 import subprocess
+import shutil
 import sys
 import tempfile
 
@@ -53,6 +54,15 @@ def startup(root):
 
     result = dict(ready=False, status="NATIVE_CHECK_FAILED", started=now())
     try:
+        from mpd_contract import inspect_local
+        result["mpd"] = inspect_local(root)
+        result["free_disk_bytes"] = shutil.disk_usage(root).free
+        if sys.platform == "win32":
+            import ctypes
+            memory = (ctypes.c_ulonglong * 8)()
+            memory[0] = ctypes.sizeof(memory)
+            need(ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(memory)), "MEMORY_STATUS")
+            result["ram_bytes"], result["available_bytes"] = memory[1], memory[2]
         commit = git(root, "rev-parse", "HEAD")
         manifest = sha(root / "SHA256SUMS")
         py, runtime = installed_python(root)
@@ -80,7 +90,7 @@ def startup(root):
         result["components"] = receipt
         # Probe access without exposing real student records to a diagnostic worker.
         with tempfile.TemporaryDirectory(dir=root / "logs") as folder:
-            probes = [Path(folder) / name for name in ("target", "cache")]
+            probes = [Path(folder) / name for name in ("target", "cache", "archive", "database")]
             for path in probes:
                 path.write_bytes(b"access probe")
             request = dict(
@@ -92,18 +102,10 @@ def startup(root):
                 count=1,
                 deny=list(map(str, probes)),
             )
-            proc = subprocess.run(
-                [str(py), "-I", "-B", "-X", "utf8", "-u", str(root / "MAG_REAL/scripts/ctr_worker.py")],
-                input=json.dumps(request) + "\n",
-                text=True,
-                encoding="utf-8",
-                cwd=folder,
-                stdout=subprocess.PIPE,
-                timeout=60,
-                check=True,
-            )
-            result["access_probe"] = json.loads(proc.stdout)["mode"]
-            need(result["access_probe"] == "restricted-thread", "ACCESS_PROBE")
+            from ctr_study import worker
+            with worker(request) as (_, _, mode):
+                result["access_probe"] = mode
+                need(mode == "appcontainer-no-capabilities", "ACCESS_PROBE")
         result.update(ready=True, status="COMPONENTS_ONLY")
     except Exception as error:
         code = str(error)

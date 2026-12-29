@@ -9,7 +9,7 @@ import os
 from pathlib import Path
 import re
 import sqlite3
-import subprocess
+from windows_isolation import isolated
 import sys
 import tempfile
 import time
@@ -55,7 +55,7 @@ def validate(method, params):
 
 
 @contextmanager
-def worker(request):
+def worker(request, script=WORKER):
     environment = dict(
         os.environ,
         OMP_NUM_THREADS="1",
@@ -66,14 +66,7 @@ def worker(request):
     )
     with (
         tempfile.TemporaryDirectory() as work,
-        subprocess.Popen(
-            [sys.executable, "-I", "-B", "-u", "-X", "utf8", str(WORKER)],
-            cwd=work,
-            stdin=subprocess.PIPE,
-            stdout=subprocess.PIPE,
-            close_fds=True,
-            env=environment,
-        ) as process,
+        isolated(script,work,environment,request) as process,
     ):
 
         def call(data, payload=b""):
@@ -87,7 +80,7 @@ def worker(request):
 
         try:
             mode = call(request)["mode"]
-            need(mode.startswith("landlock-") or mode == "restricted-thread", "CTR_WORKER_MODE")
+            need(mode.startswith("landlock-") if sys.platform=="linux" else mode=="appcontainer-no-capabilities", "CTR_WORKER_MODE")
             yield call, process.stdout, mode
             process.stdin.close()
             need(process.wait() == 0, "CTR_WORKER_FAILED")
@@ -183,6 +176,8 @@ class CTRStudy:
         for name in ("categorical_columns", "numeric_columns", "ignored_columns"):
             features[name] = tuple(features[name])
         self.root = Path(state) / "full_study" / "X05" / self.profile
+        if self.profile == "AV":
+            need(split["axis"]=="column" and split["column"]==1 and 1 in features["ignored_columns"], "AV_HOUR_SPLIT_ONLY")
         self.input = CTRFullBlock(
             self.root,
             SourceSpec(**spec["source"]),
@@ -262,8 +257,8 @@ class CTRStudy:
         if method == "LightGBM":
             need(count * 4 + min(200000, count) * fields * 8 <= self.memory, "CTR_LIGHTGBM_MATRIX_MEMORY")
         elif method != "PriorCTR":
-            k = params["rank"] * (fields if method == "FFM" else 1)
-            need(8 * (sum(sizes) + numbers) * (1 + k) <= self.memory, "CTR_EMBEDDING_MEMORY")
+            k = 0 if method == "LR" else params["rank"] * (fields if method == "FFM" else 1)
+            need(32 * (sum(sizes) + numbers) * (1 + k) + 32*params["batch"]*fields*(k+1) <= self.memory, "CTR_EMBEDDING_MEMORY")
         deny = [str(folder / parts["test"][0]["labels"]), str(folder / "manifest.json")]
         request = dict(
             method=method, sizes=sizes, numbers=numbers, params=params, count=count, seed=seed, deny=deny

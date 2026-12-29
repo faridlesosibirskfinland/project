@@ -80,7 +80,7 @@ The anonymous, non-inheritable handle has KILL_ON_JOB_CLOSE and no breakaway.
 Only the guarded bootstrap runs until assignment succeeds. No ML/test code
 can create descendants in the interval before the job assignment.
 """
-    def __init__(self):
+    def __init__(self, *, worker=False):
         import ctypes as c
         self.c = c
         class Basic(c.Structure):
@@ -110,6 +110,10 @@ can create descendants in the interval before the job assignment.
             raise Blocked("WINDOWS_JOB_CREATE_FAILED " + str(c.get_last_error()))
         limits = Extended()
         limits.BasicLimitInformation.LimitFlags = 0x2000  # JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE
+        if worker:
+            limits.BasicLimitInformation.LimitFlags |= 0x108
+            limits.BasicLimitInformation.ActiveProcessLimit = 1
+            limits.ProcessMemoryLimit = 8 * 2**30
         if not kernel.SetInformationJobObject(self.handle, 9, c.byref(limits), c.sizeof(limits)):
             error = c.get_last_error()
             self.close()

@@ -1,15 +1,13 @@
 """Restrict a fresh, trusted, single-thread worker after imports, before input.
 
 Linux Landlock denies filesystem I/O and TCP bind/connect for this thread and
-its descendants. Windows impersonation restricts the current thread only. It
-is a preflight mechanism, insufficient for admitting arbitrary native libraries.
+its descendants. Windows requires a capability-free primary AppContainer token.
 """
 
 import ctypes as c
 import os
 import platform
 import sys
-import uuid
 
 
 def linux(readonly=(), writable=()):
@@ -52,60 +50,14 @@ def linux(readonly=(), writable=()):
     return "landlock-" + str(abi)
 
 
-def windows_thread():
-    from ctypes import wintypes as w
-
-    kernel = c.WinDLL("kernel32", use_last_error=True)
-    api = c.WinDLL("advapi32", use_last_error=True)
-    ptr = c.c_void_p
-
-    class Restriction(c.Structure):
-        _fields_ = [("sid", ptr), ("attrs", w.DWORD)]
-
-    def checked(name, types, *args):
-        fn = getattr(api, name)
-        fn.argtypes = types
-        fn.restype = w.BOOL
-        if not fn(*args):
-            raise c.WinError(c.get_last_error())
-
-    token, restricted, impersonation, sid = ptr(), ptr(), ptr(), ptr()
-    try:
-        checked("OpenProcessToken", [ptr, w.DWORD, ptr], ptr(-1), 0xA, c.byref(token))
-        name = "S-1-5-21-" + "-".join(str(int.from_bytes(uuid.uuid4().bytes[:4], "little")) for _ in range(4))
-        checked("ConvertStringSidToSidW", [w.LPCWSTR, ptr], name, c.byref(sid))
-        item = Restriction(sid, 0)
-        checked(
-            "CreateRestrictedToken",
-            [ptr, w.DWORD, w.DWORD, ptr, w.DWORD, ptr, w.DWORD, ptr, ptr],
-            token,
-            1,
-            0,
-            None,
-            0,
-            None,
-            1,
-            c.byref(item),
-            c.byref(restricted),
-        )
-        checked("DuplicateToken", [ptr, c.c_int, ptr], restricted, 2, c.byref(impersonation))
-        checked("SetThreadToken", [ptr, ptr], None, impersonation)
-    finally:
-        for handle in (impersonation, restricted, token):
-            if handle:
-                kernel.CloseHandle(handle)
-        if sid:
-            kernel.LocalFree(sid)
-    return "restricted-thread"
-
-
 def restrict(probes, readonly=(), writable=()):
     if sys.platform == "linux":
         if len(os.listdir("/proc/self/task")) != 1:
             raise RuntimeError("WORKER_NOT_SINGLE_THREADED")
         mode = linux(readonly, writable)
-    elif os.name == "nt" and not readonly and not writable:
-        mode = windows_thread()
+    elif os.name == "nt":
+        from windows_isolation import verify_token
+        mode = verify_token()
     else:
         raise RuntimeError("NO_WORKER_ISOLATION")
     if not probes:

@@ -1,10 +1,10 @@
 """Restricted R01 validation and prediction. No evaluator, database or label grant."""
 
 import contextlib
+from concurrent.futures import ThreadPoolExecutor
 import json
 import os
 from pathlib import Path
-import subprocess
 import sys
 import tempfile
 
@@ -16,7 +16,7 @@ from thesis import digest
 
 
 def run(block, rid, stop, *, validation=None, frozen=None):
-    need(sys.platform == "linux" and (validation is None) != (frozen is None), "R01_WORKER_POLICY")
+    need(sys.platform in ("linux","win32") and (validation is None) != (frozen is None), "R01_WORKER_POLICY")
     block._guard()
     delegate = block._materialize(stop)
     store, _ = delegate._session(rid)
@@ -34,6 +34,7 @@ def run(block, rid, stop, *, validation=None, frozen=None):
     request = dict(
         root=str(block.root),
         settings=block._settings,
+        task=block.task,
         rid=rid,
         history=history,
         plan_sha=block.plan_sha,
@@ -43,7 +44,7 @@ def run(block, rid, stop, *, validation=None, frozen=None):
         writable=list(map(str, allowed)),
         deny=[str(truth)],
     )
-    with tempfile.TemporaryDirectory() as work:
+    with tempfile.TemporaryDirectory(dir=block.root) as work:
         env = dict(
             os.environ,
             OPENBLAS_NUM_THREADS="1",
@@ -55,24 +56,23 @@ def run(block, rid, stop, *, validation=None, frozen=None):
             TMPDIR=work,
             SQLITE_TMPDIR=work,
         )
-        with subprocess.Popen(
-            [sys.executable, "-I", "-B", "-u", "-X", "utf8", str(Path(__file__).resolve())],
-            cwd=work,
-            env=env,
-            stdin=subprocess.PIPE,
-            stdout=subprocess.PIPE,
-            close_fds=True,
-        ) as process:
+        from windows_isolation import isolated
+        with isolated(Path(__file__).resolve(),work,env,request) as process, ThreadPoolExecutor(max_workers=1) as pipe:
             payload = json.dumps(request, allow_nan=False).encode()
+            # A full 538-choice freeze exceeds the OS pipe buffer. Keep a
+            # single writer alive across cancellation polls, including on NT.
+            transfer = pipe.submit(process.communicate, payload)
             try:
                 while True:
                     if stop():
                         raise InterruptedError()
                     try:
-                        data, _ = process.communicate(payload, timeout=0.5)
+                        data, _ = transfer.result(timeout=0.5)
                         break
-                    except subprocess.TimeoutExpired:
-                        payload = None
+                    except TimeoutError:
+                        if transfer.done():
+                            data, _ = transfer.result()
+                            break
                 need(process.returncode == 0, "R01_WORKER_EXIT")
             finally:
                 if process.poll() is None:
@@ -80,7 +80,7 @@ def run(block, rid, stop, *, validation=None, frozen=None):
     block._guard()
     value = json.loads(data)
     name = "prediction_set" if frozen else "validation:" + validation[0][2]
-    need(value["mode"].startswith("landlock-") and store.get(name) == value["body"], "R01_WORKER_RECEIPT")
+    need((value["mode"].startswith("landlock-") if sys.platform=="linux" else value["mode"]=="appcontainer-no-capabilities") and store.get(name) == value["body"], "R01_WORKER_RECEIPT")
     print("R01_RESTRICTED", value["mode"], rid, name, flush=True)
     return value["body"]
 
@@ -115,6 +115,7 @@ def main():
         block = R01Block(
             Path(request["root"]),
             **request["settings"],
+            task=request["task"],
             signature=request["signature"],
             plan_sha=request["plan_sha"],
             validation_events=train,

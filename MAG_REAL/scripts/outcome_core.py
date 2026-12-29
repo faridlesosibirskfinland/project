@@ -8,7 +8,8 @@ from r01_event_store import EventRows, streaming_digest
 
 
 class R01Outcome:
-    def __init__(self, root, training, read_truth, cut, end, k, grids, seeds, lock, *, max_bytes=None):
+    def __init__(self, root, training, read_truth, cut, end, k, grids, seeds, lock, *, max_bytes=None, task="R01"):
+        self.task=task
         self.root = Path(root)
         self.root.mkdir(parents=True, exist_ok=True)
         need(
@@ -27,7 +28,7 @@ class R01Outcome:
 
     def evaluate(self, rid, key, config, freeze, stop):
         method = key[2]
-        need(key[0] == "R01" and freeze == digest(self.lock), "FREEZE")
+        need(key[0] == self.task and freeze == digest(self.lock), "FREEZE")
         choices = [r for r in self.lock["choices"] if r["key"] == key]
         need(len(choices) == 1 and choices[0]["config"] == config, "SELECTION")
         params = self.grids[method][config]
@@ -66,13 +67,14 @@ class R01Outcome:
         repeats = []
         for seed, pred in outputs:
             rows = []
-            metrics = evaluate(pred, self.past, truth, self.k, stop, collect=rows,
+            coverage = {}
+            metrics = evaluate(pred, self.past, truth, self.k, stop, collect=rows, coverage=coverage,
                                max_bytes=self.max_bytes)
             repeats.append(
                 dict(
                     seed=seed,
                     predictions=digest(pred),
-                    metrics=metrics,
+                    metrics=metrics, coverage=coverage,
                     units=[[digest([rid, key[:2], u]), a, b] for u, a, b in rows],
                 )
             )
@@ -88,6 +90,7 @@ class R01Outcome:
 def analyze(values, stop, *, baseline, contrasts, alpha, draws, seed):
     need(values and 0 < alpha < 1 and draws > 0, "DESIGN")
     base = values[0]
+    coverage = base["repeats"][0].get("coverage") if base["repeats"] else None
     means = {}
     users = None
     for v in values:
@@ -105,6 +108,7 @@ def analyze(values, stop, *, baseline, contrasts, alpha, draws, seed):
         need(runs and len({r["seed"] for r in runs}) == len(runs), "REPEATS")
         data = []
         for r in runs:
+            need(r.get("coverage") == coverage, "COVERAGE")
             d = {u: (a, b) for u, a, b in r["units"]}
             if users is None:
                 users = set(d)
@@ -132,15 +136,21 @@ def analyze(values, stop, *, baseline, contrasts, alpha, draws, seed):
             m != baseline and m in means and baseline in means and m not in estimates,
             "CONTRAST",
         )
-        estimates[m] = paired(scores(m), scores(baseline), seed, draws, alpha)
+        estimates[m] = paired(scores(m), scores(baseline), seed, draws, alpha, stop=stop)
     return dict(
-        block=base["key"][:2],
+        block=base["key"][:2], coverage=coverage,
         users=len(users),
         baseline=baseline,
         alpha=alpha,
         draws=draws,
         seed=seed,
         vs_baseline=estimates,
+        per_seed={v["key"][2]: [dict(seed=r["seed"], ndcg=math.fsum(t[1] for t in r["units"])/len(users),
+                   recall=math.fsum(t[2] for t in r["units"])/len(users)) for r in v["repeats"]] for v in values},
+        confirmatory=(base["key"][0]=="R01" and base["key"][1] in ("ML1","ML20","OR","AB","GO")
+                      and baseline=="MostPopular" and set(contrasts)=={"ItemKNN","EASE","iALS"}
+                      and draws==100000 and seed==17 and alpha==0.05/15),
+        inference="paired user percentile interval conditional on selected configs and seeds; small samples limit precision",
         quality={
             m: dict(
                 ndcg=math.fsum(x[0] for x in d.values()) / len(users),

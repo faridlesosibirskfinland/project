@@ -82,7 +82,7 @@ def importance(reward, logged, target):
     )
 
 
-def paired(a, b, seed, draws, alpha):
+def paired(a, b, seed, draws, alpha, *, stop=lambda: False):
     # Keys must be the independent sampling units, after aggregation over repeats.
     require(a.keys() == b.keys() and len(a) > 1 and draws > 0 and 0 < alpha < 1)
     ids = sorted(a)
@@ -92,6 +92,8 @@ def paired(a, b, seed, draws, alpha):
     means = np.empty(draws)
     batch = max(1, 250000 // len(d))
     for start in range(0, draws, batch):
+        if stop():
+            raise InterruptedError()
         count = min(batch, draws - start)
         means[start : start + count] = rng.choice(d, (count, len(d))).mean(1)
     return dict(

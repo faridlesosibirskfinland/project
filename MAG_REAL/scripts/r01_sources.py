@@ -23,7 +23,7 @@ from thesis import digest
 FILES = {"ML1": "ML1.zip", "ML20": "ML20.zip", "AB": "AB.csv", "GO": "GO.gz", "OR": "OR.zip"}
 
 
-def retail(archive):
+def retail(archive, *, invoices=False):
     # Both sheets, unlike the historical sample reader. Excel 1900 calendar.
     with archive.open("online_retail_II.xlsx") as xlsx, zipfile.ZipFile(xlsx) as book:
         root = ET.fromstring(book.read("xl/workbook.xml"))
@@ -63,7 +63,10 @@ def retail(archive):
                         seconds = round((float(data["E"]) - 25569) * 86400)
                         user = float(data["G"])
                         need(user.is_integer() and user > 0, "R01_RETAIL_USER")
-                        yield seconds, str(int(user)), data["B"], 1
+                        if invoices:
+                            yield seconds, str(int(user)), data["B"], data["A"]
+                        else:
+                            yield seconds, str(int(user)), data["B"], 1
 
 
 def events(profile, path):

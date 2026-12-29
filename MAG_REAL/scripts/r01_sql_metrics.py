@@ -176,7 +176,28 @@ def _paired(db, k, stop):
     return result
 
 
-def evaluate(predictions, past, truth, k, stop, *, collect=None, max_bytes):
+def _coverage(db, truth, users, items, eligible):
+    # Assign a single reason in order, then distinguish repeat events from unique labels.
+    where, params = truth.sql_filter("t")
+    rows = db.execute("""
+        SELECT CASE WHEN t.positive=0 THEN 'nonpositive'
+                    WHEN u.token IS NULL THEN 'no_positive_history'
+                    WHEN i.token IS NULL THEN 'outside_catalog'
+                    WHEN s.item_key IS NOT NULL THEN 'seen'
+                    ELSE 'eligible_events' END AS reason, count(*)
+        FROM r01_truth.events t
+        LEFT JOIN metric_users u ON u.token=t.user_key COLLATE EVENT_ID
+        LEFT JOIN metric_items i ON i.token=t.item_key COLLATE EVENT_ID
+        LEFT JOIN metric_seen s ON s.user_key=t.user_key COLLATE EVENT_ID
+                              AND s.item_key=t.item_key COLLATE EVENT_ID
+        WHERE """ + where + " GROUP BY reason", params)
+    counts = dict(nonpositive=0, no_positive_history=0, outside_catalog=0, seen=0, eligible_events=0)
+    counts.update(rows)
+    return dict(counts, past_positive_users=users, eligible_users=eligible, catalog=items,
+                eligible_targets=db.execute("SELECT count(*) FROM metric_labels").fetchone()[0])
+
+
+def evaluate(predictions, past, truth, k, stop, *, collect=None, coverage=None, max_bytes):
     """Evaluate canonical rankings against two immutable EventRows/windows.
 
     Predictions may be a one-pass iterable of (user, rank-list/tuple) pairs.
@@ -202,6 +223,8 @@ def evaluate(predictions, past, truth, k, stop, *, collect=None, max_bytes):
             _stage_predictions(db, predictions, id_types, item_count, k, retained, max_bytes, stop)
             result = _paired(db, k, stop)
             need(result, "R01_USERS")
+            if coverage is not None:
+                counts = _coverage(db, truth, user_count, item_count, len(result))
             metrics = dict(ndcg=math.fsum(row[1] for row in result) / len(result),
                            recall=math.fsum(row[2] for row in result) / len(result),
                            eligible=len(result), excluded=user_count - len(result),
@@ -214,6 +237,8 @@ def evaluate(predictions, past, truth, k, stop, *, collect=None, max_bytes):
     # Source guards can still reject corruption when their contexts close.
     # Do not publish even paired rows until both guards have succeeded.
     _stop(stop)
+    if coverage is not None:
+        coverage.update(counts)
     if collect is not None:
         collect.extend(result)
     return metrics

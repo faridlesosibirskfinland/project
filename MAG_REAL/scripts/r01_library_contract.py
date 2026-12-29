@@ -201,6 +201,8 @@ def effective_configuration(config, args, params, root):
     if config["model"] == "RecVAE":
         conditional["beta"] = "inactive while gamma is nonzero" if params["gamma"] else "active"
     if config["model"] == "DiffRec":
+        conditional["sampling_steps"] = ("no initial forward noise" if params["sampling_steps"]==0
+            else "noise the input to the requested step") + "; reverse steps=" + str(params["steps"])
         conditional.update(w_min="inactive for time-aware=False", w_max="inactive for time-aware=False",
             noise_min="inactive for cosine/binomial schedule" if params["noise_schedule"] in {"cosine", "binomial"} else "active",
             noise_max="inactive for cosine/binomial schedule" if params["noise_schedule"] in {"cosine", "binomial"} else "active",

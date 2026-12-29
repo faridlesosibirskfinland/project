@@ -55,6 +55,14 @@ def scalar_oracle(predictions, past, truth, k):
 
 
 class SQLMetrics(unittest.TestCase):
+    def test_denominators(self):
+        for past, truth in ((PAST, TRUTH), (self.source(PAST), self.source(TRUTH))):
+            coverage = {}
+            legacy_evaluate(PREDICTIONS, past, truth, 3, GO, max_bytes=BUDGET, coverage=coverage)
+            self.assertEqual(coverage, dict(nonpositive=2, no_positive_history=1, outside_catalog=1,
+                                           seen=5, eligible_events=5, past_positive_users=5,
+                                           eligible_users=3, catalog=7, eligible_targets=4))
+
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory(prefix="r01_sql_metrics_", dir=ROOT / "logs")
         self.root = Path(self.temporary.name)

@@ -135,6 +135,7 @@ class R01Block:
         read_freeze,
         read_truth,
         construction_stop=None,
+        task='R01',
     ):
         construction_stop = (lambda: False) if construction_stop is None else construction_stop
         need(callable(construction_stop), "R01_STOP")
@@ -205,6 +206,8 @@ class R01Block:
             and _integer(analysis["seed"], 0),
             "R01_ANALYSIS",
         )
+        need(task in {"R01","R02"}, "RANKING_TASK")
+        self.task = task
         self.root, self.profile = Path(root), profile
         self.signature, self.plan_sha = signature, plan_sha
         self.expected_truth_sha = expected_truth_sha
@@ -241,7 +244,7 @@ class R01Block:
             raise RuntimeError("R01_OPTIONAL_DEPENDENCY:" + str(exc)) from exc
         source_names = set((
             "r01_block.py", "validation_core.py", "outcome_core.py", "executor_core.py",
-            "ranking_core.py", "study_metrics.py", "library_catalog.py", "library_engine.py",
+            "ranking_core.py", "ease_disk.py", "study_metrics.py", "library_catalog.py", "library_engine.py",
             "r01_library_contract.py",
             "r01_native_adapters.py", "r01_event_store.py", "r01_sql_metrics.py",
         )) | set(all_source_files())
@@ -250,7 +253,7 @@ class R01Block:
             for name in sorted(source_names)
         }
         self.design = dict(
-            block=["R01", profile], code=signature, plan=plan_sha,
+            block=[task, profile], code=signature, plan=plan_sha,
             windows=[validation_cut, validation_end, final_cut, final_end], k=k,
             validation_events=streaming_digest(self.events, stop=construction_stop),
             final_training=streaming_digest(self.past, stop=construction_stop),
@@ -263,7 +266,7 @@ class R01Block:
         self.design_sha = digest(self.design)
         self.validation = R01Validation(
             self.root / "validation", self.events, validation_cut, validation_end, k, signature,
-            max_bytes=self.resources["max_bytes"], construction_stop=construction_stop,
+            max_bytes=self.resources["max_bytes"], construction_stop=construction_stop, task=task,
         )
         self._input_refs = self._inputs()
         self._input_bindings = self._disk_bindings()
@@ -354,7 +357,7 @@ class R01Block:
 
     def _settings_digest(self):
         return digest([
-            self.profile, self.signature, self.plan_sha, self.expected_truth_sha,
+            self.task, self.profile, self.signature, self.plan_sha, self.expected_truth_sha,
             self.k, self.cut, self.end,
             [[m, list(grid.items())] for m, grid in self.grids.items()],
             self.validation_seeds, self.final_seeds, self.analysis_settings, self.resources,
@@ -413,7 +416,7 @@ class R01Block:
     def _key(self, key):
         need(
             type(key) in (list, tuple) and len(key) == 3
-            and list(key[:2]) == ["R01", self.profile] and key[2] in self.grids,
+            and list(key[:2]) == [self.task, self.profile] and key[2] in self.grids,
             "R01_KEY",
         )
         return list(key)
@@ -502,7 +505,7 @@ class R01Block:
         for choice in lock["choices"]:
             need(type(choice) is dict and type(choice.get("key")) is list
                  and len(choice["key"]) == 3, "R01_FREEZE_CHOICE")
-            if choice["key"][:2] == ["R01", self.profile]:
+            if choice["key"][:2] == [self.task, self.profile]:
                 own.append(choice)
         need(
             len(own) == len(self.grids)
@@ -606,7 +609,7 @@ class R01Block:
             return saved
         worker = R01Outcome(
             root, self.past, lambda: self._truth(rid, store, prediction_set, guarded),
-            self.cut, self.end, self.k, self.grids, self.final_seeds, lock,
+            self.cut, self.end, self.k, self.grids, self.final_seeds, lock, task=self.task,
             max_bytes=self.resources["max_bytes"],
         )
         result = worker.evaluate(rid, key, config, freeze, guarded)
@@ -629,7 +632,7 @@ class R01Block:
         need(type(values) is list and len(values) == len(self.grids), "R01_OUTCOMES")
         need(
             all(type(v) is dict and type(v.get("key")) is list and len(v["key"]) == 3
-                and v["key"][:2] == ["R01", self.profile]
+                and v["key"][:2] == [self.task, self.profile]
                 and v.get("r01_design") == self.design_sha
                 and v.get("truth_sha") == self.expected_truth_sha for v in values)
             and {v["key"][2] for v in values} == set(self.grids)

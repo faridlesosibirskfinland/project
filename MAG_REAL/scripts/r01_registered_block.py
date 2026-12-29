@@ -102,7 +102,7 @@ class RegisteredR01Block:
     """One stable dispatch object; data and the backend are materialized lazily."""
     _METHODS = ("prepare", "validate_trial_set", "evaluate", "analyze")
 
-    def __init__(self, source_root, state, spec, *, signature, plan_sha, read_freeze):
+    def __init__(self, source_root, state, spec, *, signature, plan_sha, read_freeze, task='R01'):
         need(type(spec) is dict and set(spec) == {"settings", "validation_events", "final_training", "truth"},
              "FULL_REGISTERED_R01_SPEC")
         self._spec = deepcopy(spec)
@@ -114,13 +114,15 @@ class RegisteredR01Block:
         self._source_root = Path(source_root).resolve()
         state = Path(state).resolve()
         need(state.is_relative_to(self._source_root), "FULL_R01_STATE_PATH")
-        self.root = state / "full_study" / "R01" / settings["profile"]
+        need(task in {"R01","R02"},"RANKING_TASK")
+        self.task=task
+        self.root = state / "full_study" / task / settings["profile"]
         self.signature, self.plan_sha = signature, plan_sha
         self._spec_sha = digest(self._spec)
         self._settings = settings
         self._packages = package_versions(settings["grids"])
         self._freeze_reader = read_freeze
-        self._binding = digest([str(self._source_root), str(self.root), signature, plan_sha, self._spec, self._packages])
+        self._binding = digest([self.task,str(self._source_root), str(self.root), signature, plan_sha, self._spec, self._packages])
         self._factory = R01Block
         self._factory_refs = _references(self._factory, ("__init__", *self._METHODS))
         self._reader_ref = read_freeze
@@ -144,7 +146,7 @@ class RegisteredR01Block:
         return self._delegate is not None
 
     def _guard(self):
-        need(self._binding == digest([str(self._source_root), str(self.root), self.signature,
+        need(self._binding == digest([self.task,str(self._source_root), str(self.root), self.signature,
                                       self.plan_sha, self._spec, self._packages])
              and self._settings == self._spec["settings"] and self._freeze_reader is self._reader_ref,
              "FULL_R01_CHANGED_BINDING")
@@ -298,7 +300,7 @@ class RegisteredR01Block:
         if self._delegate is None:
             events = self._event_rows("validation_events", stop)
             past = self._event_rows("final_training", stop)
-            delegate = self._factory(self.root, **deepcopy(self._settings), validation_events=events,
+            delegate = self._factory(self.root, task=self.task, **deepcopy(self._settings), validation_events=events,
                 final_training=past, signature=self.signature, plan_sha=self.plan_sha,
                 read_freeze=self._freeze_reader, read_truth=self._truth_reader, construction_stop=stop)
             need(delegate.design["packages"] == self._packages, "FULL_R01_DEPENDENCIES_CHANGED")
@@ -332,7 +334,13 @@ class RegisteredR01Block:
     def prepare(self, rid, stop):
         # Auto-convert only the explicitly pinned layout of the registered
         # two-window design. Existing external event pins retain their contract.
-        if self._spec["validation_events"]["path"].startswith("data/r01_prepared/"):
+        if self.task=="R02":
+            from r02_sources import prepare, FOLDS
+            need(all(self._settings[k]==v for k,v in FOLDS.items()),"STATIC_FOLDS")
+            receipt=prepare(self._source_root,self.profile,stop)
+            need(all(receipt[k]==self._spec[k] for k in ("validation_events","final_training","truth"))
+                 and receipt["expected_truth_sha"]==self._settings["expected_truth_sha"],"STATIC_PINS")
+        elif self._spec["validation_events"]["path"].startswith("data/r01_prepared/"):
             from r01_sources import prepare
             from boot import read, EXT
             windows = {k:self._settings[k] for k in ("validation_cut", "validation_end", "final_cut", "final_end")}

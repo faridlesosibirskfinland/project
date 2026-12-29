@@ -268,11 +268,19 @@ def isolated(script, work, env, request):
         runtime = Path(sys.executable).parent.resolve()
         need(runtime.parent == ROOT / "MAG_REAL" and runtime.name.startswith("env313_"), "WORK_RUNTIME")
         checked_tree(runtime)
-        shutil.copytree(runtime, base / "python", copy_function=shutil.copyfile)
+        selected=Path(script).name=="release_worker.py"
+        def exclude(folder,names):
+            if selected and Path(folder).name=="site-packages":
+                return [n for n in names if not n.startswith(("numpy","scipy"))]
+            return []
+        shutil.copytree(runtime, base / "python", copy_function=shutil.copyfile,ignore=exclude)
         for relative in ("MAG_REAL/scripts", "MAG_Handoff/app", "checked/scripts"):
             target = base / relative
             target.mkdir(parents=True)
             for path in (ROOT / relative).iterdir():
+                if selected and (relative!="MAG_REAL/scripts" or path.name not in
+                        {"release_worker.py","worker_guard.py","windows_isolation.py","ranking_core.py","boot.py"}):
+                    continue
                 if path.suffix in (".py", ".json") and path.is_file() and not path.is_symlink():
                     shutil.copyfile(path, target / path.name)
         results = copy_inputs(request, base, scratch)

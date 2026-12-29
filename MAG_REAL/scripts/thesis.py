@@ -1,4 +1,4 @@
-"""Server-side all-or-nothing scientific admission. Never call probe or measure."""
+"""Server-side admission for pinned subsets and the legacy full plan. Never call probe or measure."""
 
 import contextlib, csv, hashlib, io, json, re, sqlite3, threading, uuid, zipfile
 import time
@@ -74,7 +74,8 @@ class Study:
     def __init__(self, state, scope, env):
         self.session_seconds = SESSION_SECONDS
         self.rows = read(BASE / "methods.json")
-        self.plan = compile_plan(scope)
+        self.plan = self.target = compile_plan(scope)
+        self.selected = False
         stage = read(BASE / "stage.json")
         ledger = {
             (r["task"], r["dataset"], r["method"]): r["component"]
@@ -177,6 +178,22 @@ class Study:
                 "UPDATE run SET state='INTERRUPTED' WHERE state IN ('RUNNING','STOPPING','PAUSING')"
             )
 
+    def bind_selected(self):
+        from full_study_release import load_selected,ReleaseBlocked
+        from release_runtime import startup
+        self.selected=True
+        try:
+            self.release=load_selected(EXT.parent,self.path.parent,self.target)
+            self.plan=self.release.plan
+            self.release_load=dict(status="REGISTERED",code=self.release.release_id)
+            self.native=startup(EXT.parent,self.path.parent,self.release)
+            self.env=dict(self.env,code=self.release.signature,runtime=self.native.get("runtime_signature"))
+        except ReleaseBlocked as error:
+            self.release=None
+            self.plan=[]
+            self.release_load=dict(status="BLOCKED",code=error.code,details=error.details)
+            self.native=dict(ready=False,status=error.code)
+
     def bind_full_inputs(self, full_inputs):
         from full_study_release import ReleaseBlocked
         need(not self.busy(), "VKR_BUSY")
@@ -199,6 +216,9 @@ class Study:
         return self.worker is not None and self.worker.is_alive()
 
     def allowed(self):
+        if self.selected:
+            return bool(self.release and self.native and self.native["ready"] and self.release.approved
+                        and self.plan and self.plan==self.release.manifest["queue"])
         if self.audit is not None and not self.audit.ready():
             return False
         if self.native is not None and not self.native["ready"]:
@@ -211,7 +231,28 @@ class Study:
         return check_release(self.rows, self.plan, self.release)
 
     def admission_status(self, allowed, qualified, state):
-        """Explain the existing gate without granting or changing admission."""
+        if self.selected:
+            from full_study_release import SCOPE
+            methods=list(self.release.methods) if self.release else []
+            reason=self.native["status"]
+            text="Запустите исследование. Передайте первый ZIP после получения метрик подбора."
+            if not allowed:
+                text="Передайте ZIP с диагностикой проверки. Код " + reason
+            elif state=="DONE":
+                text="Выпуск завершён. Передайте ZIP для проверки результатов."
+            elif state in ("RUNNING","STOPPING","PAUSING"):
+                text="Дождитесь сохранения операции. Для перерыва нажмите «Пауза»."
+            elif state!="READY":
+                text="Продолжите исследование после проверки сохранённых операций."
+            return dict(schema=1,goal="FULL_SCIENTIFIC_STUDY",
+                scope=dict(methods=SCOPE["methods"],blocks=SCOPE["blocks"],combinations=SCOPE["cells"],operations=len(self.target)),
+                gate=dict(required=len(methods),qualified=qualified,launch_allowed=allowed),
+                release=dict(methods=methods,loader=self.release_load,block=self.release.protocol["block"] if self.release else None),
+                protocol=dict(status=self.release_load["status"]),component_evidence=self.component_evidence,
+                data=dict(state=reason),blockers=[] if allowed else [dict(code=reason,owner="student",message=text)],
+                next_action=dict(actor="owner" if state=="DONE" and allowed else "student",code=reason,text=text),
+                phases=[dict(phase=k,operations=sum(j[0]==k for j in self.plan)) for k in dict.fromkeys(j[0] for j in self.plan)])
+
         keys = {tuple(job[1:]) for job in self.plan if job[0] == "test"}
         blocks = {key[:2] for key in keys}
         methods = {key[2] for key in keys}
@@ -314,6 +355,8 @@ class Study:
                         or state == "DONE" and (n != len(self.plan) or not last or last[0] != "DONE") or
                         db.execute("SELECT completed FROM progress WHERE id=?", (rid,)).fetchone() != (n,)):
                     allowed, error = False, "VKR_INVALID_PROGRESS"
+                if self.selected and self.release and db.execute("SELECT signature FROM run WHERE id=?",(rid,)).fetchone() != (digest([self.env,self.release.signature,self.plan]),):
+                    allowed,error=False,"VKR_ENVIRONMENT_CHANGED"
                 if allowed and state == "DONE":
                     try:
                         self.verify(db, rid)
@@ -326,12 +369,16 @@ class Study:
                         for j in self.plan if j[0] == "test" and j[3] == r["method"])
                 for r in self.rows
             )
+            if self.selected:
+                qualified=len(self.release.methods) if allowed else 0
             return dict(
+                validation_metrics=sum(j[0]=="validation" for j in self.plan[:n]),
+                final_metrics=any(j[0]=="test" for j in self.plan[:n]),
                 id=rid,
                 state=state if allowed else "BLOCKED",
                 qualified=qualified,
                 reviewed_release=bool(self.release and self.release.approved),
-                pending=sum(r["admission"] != "QUALIFIED" for r in self.rows),
+                pending=len(self.rows)-qualified,
                 done=n,
                 total=len(self.plan),
                 active=self.active,
@@ -339,7 +386,7 @@ class Study:
                 session_seconds=self.session_seconds,
                 error=error,
                 native=self.native,
-                release_id=getattr(self.release, "signature", None),
+                release_id=getattr(self.release, "release_id", getattr(self.release,"signature",None)),
                 protocol_sha256=getattr(self.release, "protocol_sha256", None),
                 plan_sha256=digest(self.plan),
                 next_phase=self.plan[n][0] if n < len(self.plan) else None,
@@ -368,7 +415,7 @@ class Study:
                 return s
             if not self.allowed():
                 raise Rejected(
-                    "Запуск ВКР закрыт до научного допуска всех 122 методов и проверки всех 538 сочетаний"
+                    "Запуск закрыт до проверки выпуска и входов на этом компьютере"
                 )
             if self.busy():
                 raise Rejected("ВКР уже выполняется")
@@ -415,6 +462,12 @@ class Study:
                 db.execute("UPDATE run SET state='RUNNING' WHERE id=?", (rid,))
             else:
                 raise Rejected("Недопустимый переход ВКР")
+            if self.selected:
+                record=dict(study_id=rid,release_id=self.release.release_id,commit=self.native["commit"],
+                            protocol_sha256=self.release.protocol_sha256,artifacts="private/"+rid,
+                            versions=self.env,release_sha256=self.release.signature)
+                db.execute("INSERT INTO events VALUES(?,?,?,?,?)",(rid,now(),s["done"],"RELEASE",encode(record)))
+                print("RELEASE",encode(record),flush=True)
             db.execute("INSERT INTO events VALUES(?,?,?,?,?)", (rid, now(), s["done"], op, signature))
             db.execute("INSERT INTO events VALUES(?,?,?,?,?)",(rid,now(),s["done"],"SESSION_SECONDS",str(hours*3600)))
         self.session_seconds=hours*3600
@@ -494,7 +547,10 @@ class Study:
                     state = self.action
                     break
                 job = self.plan[pos]
-                self.active = " · ".join(job)
+                self.active = " · ".join(map(str,job))
+                if self.selected:
+                    with self.db() as db:
+                        db.execute("INSERT INTO events VALUES(?,?,?,?,?)",(rid,now(),pos,"OPERATION_STARTED",encode(job)))
                 print("THESIS", now(), rid, pos, self.active, flush=True)
                 try:
                     handler = getattr(self.release, "execute_interruptible", None)
@@ -570,6 +626,9 @@ class Study:
                                     (s["id"],)).fetchall()
                 z.writestr("events.json", encode(events))
             z.writestr("queue.json", encode(self.plan))
+            if self.selected:
+                z.writestr("environment.json",encode(self.env))
+                z.writestr("target_queue.json",encode(self.target))
             if self.audit is not None:
                 z.writestr("local_inputs.json", self.audit.export())
             if self.full_inputs is not None:
@@ -599,6 +658,15 @@ class Study:
             body = result.get("body", {})
             if job[0] == "freeze" and body:
                 archive.writestr("freeze.json", encode(body))
+            if self.selected and job[0]=="validation":
+                for metric,value in body["metrics"].items():
+                    writer.writerow([*job[1:4],body["config"],body["seed"],"validation/"+metric,value])
+            if self.selected and job[0]=="test":
+                analyses.append(dict(key=job[1:],analysis=body))
+                for run in body["repeats"]:
+                    for metric,value in run["metrics"].items():
+                        writer.writerow([*job[1:],run["method"],run["config"],run["seed"],"final/"+metric,value])
+                continue
             if job[0] == "test":
                 runs=body.get("repeats", [])
                 if "metrics" in body:

@@ -221,6 +221,15 @@ def setup():
                     "STATUS=" + ("PASS" if rc == 0 else "ERROR"),
                     "EXIT=" + str(rc),
                 )
+    if rc:
+        archive=dest/(label+".zip")
+        with zipfile.ZipFile(archive,"x",zipfile.ZIP_DEFLATED) as out:
+            lines=(dest/label).read_text(encoding="utf-8").splitlines()
+            safe=[s for s in lines if s.startswith(("TASK=","END=","RELEASE_PREFLIGHT ","THESIS","RELEASE ","LIBRARY_ERROR","VERIFIED ","LAUNCH "))]
+            out.writestr("boot.log","\n".join(safe))
+            out.writestr("failure.json",json.dumps(dict(exit=rc,errors=[s.partition(":")[0] for s in lines
+                if s.partition(":")[0].isidentifier() and "Error:" in s])))
+        print("SEND_ARCHIVE=logs/"+archive.name)
     return rc
 
 

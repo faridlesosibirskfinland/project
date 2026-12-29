@@ -439,3 +439,42 @@ def load_reviewed_release(root, state, plan, full_inputs):
         raise
     except (OSError, ValueError, TypeError, KeyError, RuntimeError, ImportError) as error:
         raise ReleaseBlocked("SCIENTIFIC_RELEASE_INVALID", {"error_type": type(error).__name__}) from error
+
+
+def verify_selected(root, manifest):
+    from full_study_approval import SELECTED_PATH, SELECTED_SHA256
+
+    require(
+        json.loads(source(root, dict(path=SELECTED_PATH, sha256=SELECTED_SHA256))) == manifest,
+        "SELECTED_MANIFEST_CHANGED",
+    )
+    for record in [manifest["protocol"], *manifest["evidence"], *manifest["code"]]:
+        source(root, record)
+
+
+def load_selected(root, state, target):
+    from full_study_approval import SELECTED_PATH, SELECTED_SHA256
+    from full_study_executor import SelectedExecutor, selected_plan, EVIDENCE_KINDS
+
+    try:
+        manifest = json.loads(source(root, dict(path=SELECTED_PATH, sha256=SELECTED_SHA256)))
+        verify_selected(root, manifest)
+        protocol = json.loads(source(root, manifest["protocol"]))
+        keys = [[*protocol["block"], m] for m in protocol["methods"]]
+        require(
+            protocol["status"] == "REGISTERED"
+            and keys
+            and keys == manifest["cells"]
+            and protocol["block"] == ["R01", "ML1"]
+            and protocol["target_sha256"] == digest(target)
+            and all(["test", *k] in target for k in keys)
+            and manifest["queue"] == selected_plan(protocol)
+            and manifest["release_id"] == protocol["release_id"]
+            and set(manifest["checks"]) == EVIDENCE_KINDS,
+            "SELECTED_SCOPE",
+        )
+        return SelectedExecutor(root, state, manifest, protocol, SELECTED_SHA256)
+    except ReleaseBlocked:
+        raise
+    except (OSError, ValueError, TypeError, KeyError, ImportError, RuntimeError) as exc:
+        raise ReleaseBlocked("SELECTED_RELEASE_INVALID", dict(error_type=type(exc).__name__)) from exc

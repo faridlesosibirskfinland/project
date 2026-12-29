@@ -53,19 +53,15 @@ def main():
             nonlocal real, study, audit, full, pilot
             super().__init__(path)
             real = Real(ROOT, path, jobs, versions)
-            study = Study(path,real.scope,real.version)
+            from full_study_approval import SELECTED_SHA256
+            directory=path/"studies"/(SELECTED_SHA256 or "blocked")[:16]
+            directory.mkdir(parents=True,exist_ok=True)
+            study = Study(directory,real.scope,real.version)
+            study.lease=path/"study.lock"
             audit = Preflight(ROOT,path,study.plan)
             full=FullInputs(ROOT,path,study.plan)
-            study.bind_full_inputs(full)
+            study.bind_selected()
             pilot = Pilot(ROOT, path)
-            if os.name == "nt":
-                from native_start import startup
-                study.native = startup(ROOT)
-                study.audit = audit
-                audit.check_local()
-                if not full.ready() and full.local_available():
-                    full.command("start", full.snapshot()["id"], local_only=True)
-
         def close(self):
             failures = []
             try:
@@ -93,6 +89,8 @@ def main():
             if self.headers.get("Host") != host:
                 return self.send({"error": "Локальный доступ"}, 403)
             rid = parse_qs(url.query).get("id", [None])[0]
+            if self.command=="POST" and p!="/api/thesis":
+                raise Rejected("Доступна только очередь зарегистрированного выпуска")
             if self.command == "POST":
                 if p in ("/api/real","/api/thesis","/api/pilot"):
                     if (

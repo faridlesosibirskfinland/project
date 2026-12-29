@@ -1,0 +1,3 @@
+TASK=start29_guard START=2026-12-29T04:58:28+00:00 LOG=logs/start29_guard_20261229_045828_fTcAB6.log
+{'mode': 'landlock-8', 'peak_bytes': 68337664, 'denied': 1, 'numpy': '2.2.6', 'scipy': '1.15.3'}
+END=2026-12-29T04:58:28+00:00 STATUS=PASS EXIT=0

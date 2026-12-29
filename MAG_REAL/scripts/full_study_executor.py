@@ -1,9 +1,7 @@
 """Production study dispatch with cell-specific grids and reviewed evidence.
 
 This module supplies no scientific defaults and grants no method qualification.
-The existing Study gate still requires all 122 QUALIFIED method records. A
-candidate can describe missing integrations, but cannot execute before a reviewed
-complete package is supplied. CTR input materializers and model-only components
+The legacy all-plan executor and selected releases use distinct approvals. CTR input materializers and model-only components
 do not satisfy the scientific block contract by themselves.
 """
 from __future__ import annotations
@@ -498,3 +496,275 @@ class FullStudyExecutor(Execution):
         result = dict(job=deepcopy(job), run=rid, body=deepcopy(body), sha=digest(body))
         need(self.validate(job, result), "FULL_STUDY_OUTPUT")
         return result
+
+
+def selected_plan(protocol):
+    task, profile = protocol["block"]
+    methods = protocol["methods"]
+    return (
+        [["split", task, profile]]
+        + [["validation", task, profile, m, c, 17] for m, s in methods.items() for c in s["candidate_order"]]
+        + [["freeze"]]
+        + [["predict", task, profile, m, seed] for m, s in methods.items() for seed in s["final_seeds"]]
+        + [["test", task, profile], ["report"]]
+    )
+
+
+class SelectedExecutor:
+    """Registered R01 subset. Keep design, committed predictions and evaluator separate."""
+
+    def __init__(self, root, state, manifest, protocol, signature):
+        self.root, self.state = root, state
+        self.manifest, self.protocol, self.signature = manifest, protocol, signature
+        self.protocol_sha256 = manifest["protocol"]["sha256"]
+        self.release_id = protocol["release_id"]
+        self.plan = selected_plan(protocol)
+        self.archive = root / "data/mag_verified_cache/ML1.zip"
+        self.native = None
+        self.methods = protocol["methods"]
+        self.cell_grids = {(*protocol["block"], m): s["effective"] for m, s in self.methods.items()}
+        self.binding = digest([manifest, protocol, self.plan])
+        self.cached = None
+
+    @property
+    def approved(self):
+        from full_study_approval import SELECTED_SHA256
+        from boot import sha
+
+        return (
+            self.signature == SELECTED_SHA256
+            and self.binding == digest([self.manifest, self.protocol, self.plan])
+            and self.native is not None
+            and self.native.get("ready") is True
+            and self.native["release"] == self.signature
+            and self.archive.resolve() == self.archive
+            and self.archive.is_file()
+            and sha(self.archive) == self.protocol["source"]["sha256"]
+        )
+
+    def _history(self, stop):
+        import release_metrics as metrics
+
+        if self.cached is None:
+            self.cached = metrics.read_rows(self.root, self.protocol["pins"]["final_training"], stop)
+        return self.cached
+
+    def _view(self, final, stop):
+        import release_metrics as metrics
+
+        cut = self.protocol["windows"]["final_cut" if final else "validation_cut"]
+        if getattr(self, "current", {}).get("cut") != cut:
+            self.current = metrics.view(self._history(stop), cut)
+        return self.current
+
+    def _private(self, rid, job):
+        need(re.fullmatch("[0-9a-f]{32}", rid), "INVALID_STUDY_ID")
+        path = self.state / "private" / rid / (str(self.plan.index(job)) + ".json")
+        need(path.resolve() == path, "PRIVATE_PATH")
+        return path
+
+    def validate(self, job, result):
+        from boot import sha
+
+        if not (
+            job in self.plan
+            and result["job"] == job
+            and result["release"] == self.signature
+            and result["sha"] == digest(result["body"])
+            and result["operation"] == self._operation(job, result["body"])
+        ):
+            return False
+        if job[0] in ("predict", "validation"):
+            path = self._private(result["run"], job)
+            return path.is_file() and sha(path) == result["body"]["artifact_sha256"]
+        return True
+
+    def _operation(self, job, body):
+        return digest(
+            [self.signature, job, body.get("config"), body.get("params"), self.protocol["pins"]["binding"]]
+        )
+
+    def _barrier(self, rid, job, previous):
+        from boot import read, sha
+        from full_study_release import verify_selected
+
+        need(
+            self.approved and len(previous) < len(self.plan) and job == self.plan[len(previous)],
+            "UNREGISTERED_OPERATION",
+        )
+        verify_selected(self.root, self.manifest)
+        need(sha(self.root / "SHA256SUMS") == self.native["manifest_sha256"], "VERSION_CHANGED")
+        dbpath = self.state / "thesis.sqlite3"
+        with closing(sqlite3.connect(dbpath.as_uri() + "?mode=ro", uri=True)) as db:
+            need(
+                db.execute("select state from run where id=?", (rid,)).fetchone() == ("RUNNING",),
+                "INACTIVE_STUDY",
+            )
+            rows = db.execute(
+                "select pos,payload,checksum from results where id=? order by pos", (rid,)
+            ).fetchall()
+        need(len(rows) == len(previous), "MISSING_COMMIT")
+        for i, (pos, payload, checksum) in enumerate(rows):
+            prev = previous[i]
+            need(
+                i == pos
+                and digest([rid, i, self.plan[i], payload]) == checksum
+                and prev == json.loads(payload)
+                and prev["run"] == rid
+                and self.validate(self.plan[i], prev),
+                "UNVERIFIED_COMMIT",
+            )
+            if prev["job"] == ["freeze"]:
+                path = self.state / "seals" / digest([rid, self.signature]) / "freeze.json"
+                need(
+                    path.resolve() == path and read(path) == prev["body"] == self._freeze(previous[:i]),
+                    "UNVERIFIED_FREEZE",
+                )
+
+    def _freeze(self, previous):
+        selected = {}
+        for m, s in self.methods.items():
+            trials = [v["body"] for v in previous if v["job"][0] == "validation" and v["job"][3] == m]
+            need(
+                [t["config"] for t in trials] == s["candidate_order"]
+                and all(t["coverage"] == trials[0]["coverage"] for t in trials),
+                "INCOMPLETE_TRIALS",
+            )
+            selected[m] = max(trials, key=lambda t: t["metrics"]["nDCG@10"])["config"]
+        return dict(selected=selected, validation_sha256=digest(previous), protocol=self.protocol_sha256)
+
+    def _fit(self, rid, job, previous, stop):
+        from boot import read, sha
+        from final_evaluator import seal
+        from release_runtime import run_worker
+        import release_metrics as metrics
+
+        self._barrier(rid, job, previous)
+        need(job[0] in ("validation", "predict"), "UNREGISTERED_FIT")
+        final = job[0] == "predict"
+        view = self._view(final, stop)
+        method, seed = job[3], job[-1]
+        config = previous[self.plan.index(["freeze"])]["body"]["selected"][method] if final else job[4]
+        params = self.methods[method]["effective"][config]
+        private = self._private(rid, job)
+        pins = self.protocol["pins"]
+        deny = [
+            self.archive,
+            self.state / "thesis.sqlite3",
+            self.root / pins["truth"]["path"],
+            self.root / pins["final_training"]["path"],
+        ]
+        deny.extend(
+            self._private(rid, v["job"]) for v in previous if v["job"][0] in ("validation", "predict")
+        )
+        worker = run_worker(self.state, deny, stop, method=method, params=params, seed=seed, view=view)
+        ranks = worker.pop("ranks")
+        metrics.check_ranks(view, ranks)
+        seal(private, ranks)
+        body = dict(
+            config=config,
+            params=params,
+            method=method,
+            seed=seed,
+            worker=worker,
+            artifact=str(private.relative_to(self.state).as_posix()),
+            artifact_sha256=sha(private),
+        )
+        if not final:
+            past = self._history(stop)
+            labels, body["coverage"] = metrics.targets(
+                view,
+                past[past[:, 0] >= view["cut"]],
+                self.protocol["windows"]["validation_end"],
+                self.protocol["source"]["validation"],
+            )
+            body["metrics"], _ = metrics.evaluate(view, read(private), labels)
+        return body
+
+    def _test(self, rid, previous, stop):
+        from boot import read
+        from final_evaluator import seal
+        import release_metrics as metrics
+        from collections import defaultdict
+
+        self._barrier(rid, ["test", *self.protocol["block"]], previous)
+        predictions = [v for v in previous if v["job"][0] == "predict"]
+        need(
+            [v["job"] for v in predictions] == [j for j in self.plan if j[0] == "predict"],
+            "PREDICTION_BARRIER",
+        )
+        seal(self.state / "private" / rid / "predictions.json", [v["sha"] for v in predictions])
+        view = self._view(True, stop)
+        truth = metrics.read_rows(self.root, self.protocol["pins"]["truth"], stop)
+        labels, coverage = metrics.targets(
+            view, truth, self.protocol["windows"]["final_end"], self.protocol["source"]["test"]
+        )
+        units = defaultdict(list)
+        repeats = []
+        for value in predictions:
+            job, b = value["job"], value["body"]
+            need(self.validate(job, value), "PREDICTION_CHANGED")
+            scores, ndcg = metrics.evaluate(view, read(self._private(rid, job)), labels)
+            units[b["method"]].append(ndcg)
+            repeats.append(dict(method=b["method"], config=b["config"], seed=b["seed"], metrics=scores))
+        means = {
+            m: {
+                k: sum(r["metrics"][k] for r in repeats if r["method"] == m) / len(units[m])
+                for k in self.protocol["metrics"]
+            }
+            for m in self.methods
+        }
+        return dict(
+            means=means,
+            repeats=repeats,
+            coverage=coverage,
+            comparisons=metrics.contrasts(units, self.protocol["analysis"], stop),
+            result_type="INDEPENDENT_FINAL",
+        )
+
+    def execute_interruptible(self, rid, job, previous, stop):
+        import time
+        from release_runtime import resources
+        from r01_sources import prepare
+
+        start = time.monotonic()
+        if job[0] not in ("validation", "predict", "test"):
+            self._barrier(rid, job, previous)
+        resources(self.state, True)
+        phase = job[0]
+        if phase == "split":
+
+            def guard():
+                if time.monotonic() - guard.last > 1:
+                    resources(self.state)
+                    guard.last = time.monotonic()
+                return stop()
+
+            guard.last = start
+            p = self.protocol
+            pins = prepare(self.root, "ML1", p["source"], p["windows"], guard)
+            need(pins == p["pins"], "SPLIT_PIN_MISMATCH")
+            body = dict(counts=pins["counts"], inputs=pins["binding"], source=p["source"]["sha256"])
+        elif phase in ("validation", "predict"):
+            body = self._fit(rid, job, previous, stop)
+        elif phase == "freeze":
+            body = self._freeze(previous)
+        elif phase == "test":
+            body = self._test(rid, previous, stop)
+        else:
+            body = dict(
+                previous[-1]["body"],
+                limitations=self.protocol["limitations"],
+                citation=self.protocol["citation"],
+                protocol_sha256=self.protocol_sha256,
+            )
+        resources(self.state)
+        return dict(
+            run=rid,
+            job=job,
+            release=self.signature,
+            body=body,
+            sha=digest(body),
+            operation=self._operation(job, body),
+            seconds=time.monotonic() - start,
+        )

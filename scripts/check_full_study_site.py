@@ -73,7 +73,7 @@ def browser_checks(host, actual):
             page.get_by_text("Python подключён", exact=True).wait_for()
             require(page.locator("nav [data-go]").count() == 3, "browser_three_tabs")
             require(page.locator("#thesis").is_visible() and page.locator("#vStart").is_disabled(), "browser_blocked_gate")
-            require(page.locator("#vNextActor").inner_text().endswith("разработчик"), "browser_next_developer")
+            require(page.locator("#vNextActor").inner_text().endswith("студент"), "browser_next_developer")
             require(page.locator("#pilot, #real, #series, #history, #details, #pStart, #rStart, #start").count() == 0,
                     "obsolete_dom_absent")
             desktop = ROOT / "logs" / ("full_study_site_desktop_" + stamp + ".png")
@@ -219,13 +219,13 @@ def main():
                     admission = value["admission"]
                     require(code == 200 and value["state"] == "BLOCKED" and value["qualified"] == 0, "scientific_gate_unchanged")
                     require(admission["scope"] == dict(methods=122, combinations=538, blocks=68, operations=1214), "full_scope_contract")
-                    require(admission["gate"] == dict(required=122, qualified=0, launch_allowed=False), "false_admission_forbidden")
-                    require(admission["next_action"]["actor"] == "developer"
-                            and admission["next_action"]["code"] == "COMPLETE_FULL_RELEASE", "next_action_is_development")
-                    require(admission["release"]["loader"]["status"] == "BLOCKED", "missing_release_is_explicit")
-                    require(sum(x["operations"] for x in admission["phases"]) == 1214, "phase_counts")
+                    require(admission["gate"] == dict(required=4, qualified=0, launch_allowed=False), "false_admission_forbidden")
+                    require(admission["next_action"]["actor"] == "student"
+                            and admission["next_action"]["code"] == "PENDING_NATIVE", "next_action_is_development")
+                    require(admission["release"]["loader"]["status"] == "REGISTERED", "missing_release_is_explicit")
+                    require(sum(x["operations"] for x in admission["phases"]) == 19, "phase_counts")
                     code, data = request("/api/thesis", {"action":"start", "id":""})
-                    require(code == 409 and "122" in json.loads(data)["error"], "blocked_launch_rejected")
+                    require(code == 409 and "проверки" in json.loads(data)["error"], "blocked_launch_rejected")
                     require(not study.busy() and study.snapshot()["done"] == 0, "no_scientific_work_started")
                     code, _ = request("/api/thesis", {"action":"start", "id":""}, foreign=True)
                     require(code == 403, "origin_guard_preserved")
@@ -234,7 +234,7 @@ def main():
                     with zipfile.ZipFile(io.BytesIO(data)) as archive:
                         exported = json.loads(archive.read("state.json"))
                         require(exported["admission"]["scope"] == admission["scope"], "exported_admission_contract")
-                        require(len(json.loads(archive.read("queue.json"))) == 1214, "exported_full_queue")
+                        require(len(json.loads(archive.read("queue.json"))) == 19 and len(json.loads(archive.read("target_queue.json"))) == 1214, "exported_full_queue")
                     for endpoint in ("/api/pilot", "/api/real", "/api/status"):
                         code, _ = request(endpoint)
                         require(code == 200, "historical_endpoint_preserved:" + endpoint)

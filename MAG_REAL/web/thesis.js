@@ -4,9 +4,9 @@
   const sections = ['thesis', 'datasets', 'instructions'];
   let state = null, busy = false, connected = false;
   const runningStates = ['RUNNING', 'STOPPING', 'PAUSING'];
-  const labels = {READY:'Готово к запуску', BLOCKED:'Требуется научный выпуск', RUNNING:'Исследование выполняется',
+  const labels = {READY:'Готово к запуску', BLOCKED:'Запуск закрыт', RUNNING:'Исследование выполняется',
     PAUSING:'Сохранение перед паузой', PAUSED:'Исследование на паузе', STOPPING:'Сохранение перед остановкой',
-    STOPPED:'Исследование остановлено', INTERRUPTED:'Требуется продолжение', ERROR:'Ошибка исследования', DONE:'Исследование завершено'};
+    STOPPED:'Исследование остановлено', INTERRUPTED:'Требуется продолжение', ERROR:'Ошибка исследования', DONE:'Выпуск завершён'};
   function navigate(to) {
     if (!sections.includes(to)) return;
     sections.forEach(id => { document.getElementById(id).hidden = id !== to; });
@@ -43,16 +43,21 @@
     el('Title').textContent = labels[s.state] || s.state;
     el('State').textContent = s.state === 'BLOCKED' ? 'Подготовка выпуска' : labels[s.state] || s.state;
     el('State').dataset.ready = String(permitted); el('StatusCard').dataset.ready = String(permitted);
-    el('Why').textContent = permitted ? (s.state === 'DONE' ? 'Все операции полной научной очереди завершены. Результаты требуют итоговой проверки.' :
-      'Научный допуск подтверждён для всего состава. Параметры и порядок научных операций зафиксированы.') :
-      'Полное исследование ещё не допущено к запуску. Текущее необходимое действие указано ниже.';
+    const methods = admission.release?.methods || [];
+    const release = s.release_id || 'Выпуск не загружен';
+    el('Why').textContent = [release, 'R01', 'ML1 · MovieLens 1M', methods.join(', ')].join(' · ');
+    el('Metrics').textContent = 'Проверено конфигураций на валидации — ' + (s.validation_metrics || 0) +
+      (s.final_metrics ? '. Итоговые метрики и интервалы доступны в ZIP.' : '. Итоговых метрик пока нет.');
+    el('ReleaseData').textContent = 'MovieLens 1M · 1 000 209 оценок · ' + (s.native?.status || 'Ожидание проверки');
+    el('Deferred').textContent = 'Вне выпуска — ' + (scope.combinations - methods.length) +
+      ' сочетаний. Для них продолжаются разработка, регистрация протоколов и проверка данных. Подробности в project/SCIENTIFIC_MATRIX.json.';
     const who = {developer:'Следующее действие · разработчик', student:'Следующее действие · студент', owner:'Следующее действие · владелец'};
     el('NextActor').textContent = who[admission.next_action.actor] || 'Следующее действие';
     el('NextAction').textContent = admission.next_action.text; el('InstructionNow').textContent = admission.next_action.text;
-    el('Progress').max = scope.operations; el('Progress').value = s.done;
-    el('ProgressText').textContent = s.done + ' / ' + scope.operations;
-    el('Qualification').textContent = 'Научный допуск: ' + admission.gate.qualified + ' / ' + admission.gate.required + '. Для запуска нужен весь состав одновременно.';
-    const phase = {split:'Подготовка', validation:'Выбор параметров', freeze:'Фиксация', test:'Итоговая оценка', analysis:'Анализ', report:'Отчёт'};
+    el('Progress').max = s.total; el('Progress').value = s.done;
+    el('ProgressText').textContent = s.done + ' / ' + s.total;
+    el('Qualification').textContent = 'Допуск на этом компьютере — ' + admission.gate.qualified + ' / ' + admission.gate.required + ' методов выпуска.';
+    const phase = {split:'Подготовка', validation:'Выбор параметров', freeze:'Фиксация', predict:'Обучение и сохранение прогнозов', test:'Независимая оценка', analysis:'Анализ', report:'Отчёт'};
     const current = s.active ? s.active.split(' · ').slice(1).join(' · ') : '';
     el('Active').textContent = s.error || (s.pause_reason === 'SESSION_LIMIT' && 'Сеанс завершён по времени. Сохранена серия ' + s.id + '. Для следующего сеанса нажмите «Продолжить исследование».') || (s.id ? [phase[s.next_phase], current, 'Серия ' + s.id].filter(Boolean).join(' · ') : 'Научная серия ещё не запущена.');
     el('Blockers').replaceChildren();

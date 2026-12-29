@@ -1,0 +1,24 @@
+TASK=start29_clean START=2026-12-29T05:21:54+00:00 LOG=logs/start29_clean_20261229_052154_zTep7c.log
+c510c48fb88ca34081b3c0e498fc58404db08e3c
+PURPOSE: assembled full-study HTTP, real controller startup, historical evidence and strict admission
+MANIFEST: VERIFIED
+STARTUP_SUBSTITUTIONS: torch metadata/thread setter; native booster metadata
+LINE_ENDINGS_RESTORED 0
+LIBS {'numpy': '2.2.6', 'scipy': '1.15.3', 'torch': 'startup-only-stub', 'startup_booster': 'startup-only-stub', 'pyarrow': '20.0.0'}
+PASS: actual Study startup accepts current code while marking historical component evidence
+PASS: one scientific interface; no pilot/demo/technical navigation or scripts
+PASS: admission/export/full scope and legacy read endpoints preserved; no model starts
+BOUNDARY: actual main/route/controller constructors; startup metadata stubs; no browser, Windows runtime, data download or training
+STATUS: PASS_FULL_STUDY_SITE
+PURPOSE: delivered full-study JavaScript in minimal DOM; all API replies are explicit fixtures
+PASS: exact three tabs, full scope, blocked state and read-only navigation
+PASS: qualification count alone does not unlock; authorized scientific lifecycle preserves run id
+PASS: input commands use their existing ids; conflicting operations are disabled
+PASS: HTTP refusal preserves connected indicator but disables all commands until a fresh snapshot
+PASS: offline/recovery and unknown API schema fail closed
+BOUNDARY: minimal DOM, no Chromium rendering, Windows runtime, data download or model execution
+STATUS: PASS_FULL_STUDY_UI
+PASS in-memory fixture only, no Windows receipt. BOOT and start event alone insufficient. Committed split distinguished from quality, tamper rejected.
+PASS synthetic ledger only: validation, first-candidate tie, freeze, all seeds, paired summaries, report
+PASS local fast-forward, shipped hashes, intact A1, site, UI and synthetic receipt. No native run.
+END=2026-12-29T05:21:56+00:00 STATUS=PASS EXIT=0

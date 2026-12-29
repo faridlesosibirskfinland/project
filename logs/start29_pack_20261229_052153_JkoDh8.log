@@ -1,0 +1,31 @@
+TASK=start29_pack START=2026-12-29T05:21:53+00:00 LOG=logs/start29_pack_20261229_052153_JkoDh8.log
+1 file reformatted
+original.json 79
+extension.json 163
+SHA256SUMS 683
+Updated 22 helper pins
+original.json 79
+extension.json 163
+SHA256SUMS 683
+ SHA256SUMS                                        |   9 +-
+ logs/start29_audit_20261229_051839_hgQzIk.log     |  12 +
+ logs/start29_next_push_20261229_051650_LNxlxJ.log |  49 ++++
+ logs/start29_receipt_20261229_051809_dm16UM.log   |   4 +
+ logs/start29_tables_20261229_052117_NPHf8o.log    |   5 +
+ project/CURRENT_STATE.md                          |   4 +
+ project/README_PROJECT_HISTORY.md                 |   5 +
+ project/RUN_FULL_STUDY_RU.md                      |  10 +
+ scripts/check_a1_delivery.py                      |  39 +++
+ scripts/check_a1_receipt.py                       | 186 ++++++++++++++
+ scripts/verify_a1_receipt.py                      | 284 ++++++++++++++++++++++
+ 11 files changed, 604 insertions(+), 3 deletions(-)
+[main c510c48] Verify incoming A1 evidence against the published protocol, operations and metric tables
+ 11 files changed, 604 insertions(+), 3 deletions(-)
+ create mode 100644 logs/start29_audit_20261229_051839_hgQzIk.log
+ create mode 100644 logs/start29_next_push_20261229_051650_LNxlxJ.log
+ create mode 100644 logs/start29_receipt_20261229_051809_dm16UM.log
+ create mode 100644 logs/start29_tables_20261229_052117_NPHf8o.log
+ create mode 100644 scripts/check_a1_delivery.py
+ create mode 100644 scripts/check_a1_receipt.py
+ create mode 100644 scripts/verify_a1_receipt.py
+END=2026-12-29T05:21:53+00:00 STATUS=PASS EXIT=0

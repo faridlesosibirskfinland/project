@@ -89,3 +89,36 @@ class Catalog:
                 return [[u, list(items)] for u, items in predictions], cost
             need(not timing, "R01_TIMING")
             return [[q[0], rank(q)] for q in queries], None
+
+    def replay(self, method, params, seed, queries, binding, *, clock):
+        """One fit for identical R01/R23 inputs. Return a single ranking and a linked cost record.
+
+        The trusted coordinator supplies the frozen common queries and checks the
+        target window separately. No validation or final labels enter this call.
+        """
+        need(method in SHARED and callable(clock), "SHARED_SCORER")
+        need(
+            binding == digest([self.identity, queries]) and queries == self.queries([q[0] for q in queries]),
+            "QUERY_BINDING",
+        )
+        identity = digest([binding, method, params, seed])
+        with self.score(method, params, seed) as rank:
+            predictions, cost = timed_catalog(queries, digest(queries), rank, self.stop, clock=clock)
+            # Check the untimed scoring path against the timed one on the same fit.
+            for query, (user, items) in zip(queries, predictions, strict=True):
+                need(user == query[0] and tuple(rank(query)) == items, "R23_R01_MISMATCH")
+        need(
+            identity == digest([binding, method, params, seed])
+            and binding == digest([self.identity, queries]),
+            "REPLAY_MUTATION",
+        )
+        rows = [[u, list(items)] for u, items in predictions]
+        return rows, dict(
+            cost,
+            method=method,
+            seed=seed,
+            fit_sha256=identity,
+            predictions_sha256=digest(rows),
+            binding=binding,
+            independent_replication=False,
+        )

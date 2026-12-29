@@ -76,3 +76,32 @@ with tempfile.TemporaryDirectory() as work:
                 profile,
                 "target-only popularity/BPR, CoNet exact blocked top10, common ASIN, negatives, boundary",
             )
+            from r17_ranking import align_predictions
+
+            streams = {"BPR-MF": [], "MostPopular": [], "CoNet": []}
+            for q in groups.values():
+                if q.population == "target_negative_only":
+                    continue
+                streams["MostPopular"].append((q.user, pop(q)))
+                streams["CoNet"].append((q.user, conet_top(m, q, batch=4, max_bytes=2**20, stop=go)))
+                if q.population == "warm":
+                    streams["BPR-MF"].append((q.user, bpr(q)))
+
+            def align(data):
+                return {q.user: rows for q, rows in align_predictions(db, data, stop=go)}
+
+            result = align(streams)
+            assert result.keys() == groups.keys()
+            assert set(result[warm.user]) == set(streams)
+            assert set(result[cold.user]) == {"MostPopular", "CoNet"}
+            assert result[negative.user] == {}
+            for invalid in [[], streams["BPR-MF"][::-1], streams["BPR-MF"] + [(cold.user, pop(cold))]]:
+                reject(lambda: align({**streams, "BPR-MF": invalid}))
+            for bad in ([warm.seen[0]] + bpr(warm)[:9], [0] * 10, [2**32] + bpr(warm)[:9]):
+                corrupt = [(u, bad if u == warm.user else v) for u, v in streams["CoNet"]]
+                reject(lambda: align(dict(streams, CoNet=corrupt)))
+            print(
+                "PASS",
+                profile,
+                "stream alignment on observed history only, warm triples, cold pairs, negative-only coverage",
+            )

@@ -14218,7 +14218,7 @@
    "contract": null,
    "files": {
     "MAG_REAL/scripts/r17_inputs.py": "c5c9aee41e1bdf8beef8dd38dbe16ddf9cae289a87f5d637616be5bcd2d2bb9e",
-    "MAG_REAL/scripts/r17_ranking.py": "756ce6057db1a708163c5144c32557c2b679c0a1f660dcccde5015a27b0ace7e",
+    "MAG_REAL/scripts/r17_ranking.py": "1ad75157c35cf745c23eaa21aaa802b93f37daef2da1878b58a4cf862071db6e",
     "MAG_REAL/scripts/ranking_core.py": "fb38d8fa00483d1017fd47ac5667db468c78feb07c5bf89ed0e9aae87a8f597e",
     "checked/scripts/core.py": "2ea4ebc5dd6f8fc720022c193e10717231414bce8ebbdaab0c86c16fb9a4ce8b"
    },
@@ -14241,7 +14241,7 @@
     "MAG_REAL/scripts/conet_core.py": "eb5327f73d719afd6606b39364071e9b9576ecb7276a331de52b28b14ab577d4",
     "MAG_REAL/scripts/conet_schedule.py": "747b9050d664d8e69f797aeedcf8e022aa8b320684ee7e1db15da589d096bcb8",
     "MAG_REAL/scripts/r17_inputs.py": "c5c9aee41e1bdf8beef8dd38dbe16ddf9cae289a87f5d637616be5bcd2d2bb9e",
-    "MAG_REAL/scripts/r17_ranking.py": "756ce6057db1a708163c5144c32557c2b679c0a1f660dcccde5015a27b0ace7e",
+    "MAG_REAL/scripts/r17_ranking.py": "1ad75157c35cf745c23eaa21aaa802b93f37daef2da1878b58a4cf862071db6e",
     "checked/scripts/neural.py": "fbd68cbd3b48b29aec4d17d99d804fb5d02b35178af30e14e0732dee79f65018"
    },
    "historical": "checked/scripts/neural.py#L189",
@@ -14261,7 +14261,7 @@
    "contract": null,
    "files": {
     "MAG_REAL/scripts/r17_inputs.py": "c5c9aee41e1bdf8beef8dd38dbe16ddf9cae289a87f5d637616be5bcd2d2bb9e",
-    "MAG_REAL/scripts/r17_ranking.py": "756ce6057db1a708163c5144c32557c2b679c0a1f660dcccde5015a27b0ace7e",
+    "MAG_REAL/scripts/r17_ranking.py": "1ad75157c35cf745c23eaa21aaa802b93f37daef2da1878b58a4cf862071db6e",
     "MAG_REAL/scripts/ranking_core.py": "fb38d8fa00483d1017fd47ac5667db468c78feb07c5bf89ed0e9aae87a8f597e",
     "checked/scripts/core.py": "2ea4ebc5dd6f8fc720022c193e10717231414bce8ebbdaab0c86c16fb9a4ce8b"
    },
@@ -14312,7 +14312,7 @@
   "historical/R23/BPR-MF": {
    "contract": null,
    "files": {
-    "MAG_REAL/scripts/catalog_queries.py": "9912c06859afa3a74fd920c0985e2188ddf7ccff6f97b09613380b9a614718ee",
+    "MAG_REAL/scripts/catalog_queries.py": "7b454280b20481245c3682b512fedf3188fe239b5f1f97e6447d2e23a173cbf7",
     "MAG_REAL/scripts/query_contracts.py": "301b5a2a3dc86efe30041b94b7ac24d7688dd53258d8d5a51cf1bb72667fe84f",
     "checked/scripts/core.py": "2ea4ebc5dd6f8fc720022c193e10717231414bce8ebbdaab0c86c16fb9a4ce8b"
    },
@@ -14333,7 +14333,7 @@
   "historical/R23/EASE": {
    "contract": null,
    "files": {
-    "MAG_REAL/scripts/catalog_queries.py": "9912c06859afa3a74fd920c0985e2188ddf7ccff6f97b09613380b9a614718ee",
+    "MAG_REAL/scripts/catalog_queries.py": "7b454280b20481245c3682b512fedf3188fe239b5f1f97e6447d2e23a173cbf7",
     "MAG_REAL/scripts/query_contracts.py": "301b5a2a3dc86efe30041b94b7ac24d7688dd53258d8d5a51cf1bb72667fe84f",
     "checked/scripts/core.py": "2ea4ebc5dd6f8fc720022c193e10717231414bce8ebbdaab0c86c16fb9a4ce8b"
    },
@@ -14354,7 +14354,7 @@
   "historical/R23/ItemKNN": {
    "contract": null,
    "files": {
-    "MAG_REAL/scripts/catalog_queries.py": "9912c06859afa3a74fd920c0985e2188ddf7ccff6f97b09613380b9a614718ee",
+    "MAG_REAL/scripts/catalog_queries.py": "7b454280b20481245c3682b512fedf3188fe239b5f1f97e6447d2e23a173cbf7",
     "MAG_REAL/scripts/query_contracts.py": "301b5a2a3dc86efe30041b94b7ac24d7688dd53258d8d5a51cf1bb72667fe84f",
     "checked/scripts/core.py": "2ea4ebc5dd6f8fc720022c193e10717231414bce8ebbdaab0c86c16fb9a4ce8b"
    },
@@ -14375,7 +14375,7 @@
   "historical/R23/LightGCN": {
    "contract": null,
    "files": {
-    "MAG_REAL/scripts/catalog_queries.py": "9912c06859afa3a74fd920c0985e2188ddf7ccff6f97b09613380b9a614718ee",
+    "MAG_REAL/scripts/catalog_queries.py": "7b454280b20481245c3682b512fedf3188fe239b5f1f97e6447d2e23a173cbf7",
     "MAG_REAL/scripts/query_contracts.py": "301b5a2a3dc86efe30041b94b7ac24d7688dd53258d8d5a51cf1bb72667fe84f",
     "checked/scripts/neural.py": "fbd68cbd3b48b29aec4d17d99d804fb5d02b35178af30e14e0732dee79f65018"
    },
@@ -14386,7 +14386,7 @@
   "historical/R23/MostPopular": {
    "contract": null,
    "files": {
-    "MAG_REAL/scripts/catalog_queries.py": "9912c06859afa3a74fd920c0985e2188ddf7ccff6f97b09613380b9a614718ee",
+    "MAG_REAL/scripts/catalog_queries.py": "7b454280b20481245c3682b512fedf3188fe239b5f1f97e6447d2e23a173cbf7",
     "MAG_REAL/scripts/query_contracts.py": "301b5a2a3dc86efe30041b94b7ac24d7688dd53258d8d5a51cf1bb72667fe84f",
     "checked/scripts/core.py": "2ea4ebc5dd6f8fc720022c193e10717231414bce8ebbdaab0c86c16fb9a4ce8b"
    },
@@ -14397,7 +14397,7 @@
   "historical/R23/MultiVAE": {
    "contract": null,
    "files": {
-    "MAG_REAL/scripts/catalog_queries.py": "9912c06859afa3a74fd920c0985e2188ddf7ccff6f97b09613380b9a614718ee",
+    "MAG_REAL/scripts/catalog_queries.py": "7b454280b20481245c3682b512fedf3188fe239b5f1f97e6447d2e23a173cbf7",
     "MAG_REAL/scripts/query_contracts.py": "301b5a2a3dc86efe30041b94b7ac24d7688dd53258d8d5a51cf1bb72667fe84f",
     "checked/scripts/neural.py": "fbd68cbd3b48b29aec4d17d99d804fb5d02b35178af30e14e0732dee79f65018"
    },
@@ -14428,7 +14428,7 @@
   "historical/R23/iALS": {
    "contract": null,
    "files": {
-    "MAG_REAL/scripts/catalog_queries.py": "9912c06859afa3a74fd920c0985e2188ddf7ccff6f97b09613380b9a614718ee",
+    "MAG_REAL/scripts/catalog_queries.py": "7b454280b20481245c3682b512fedf3188fe239b5f1f97e6447d2e23a173cbf7",
     "MAG_REAL/scripts/query_contracts.py": "301b5a2a3dc86efe30041b94b7ac24d7688dd53258d8d5a51cf1bb72667fe84f",
     "checked/scripts/core.py": "2ea4ebc5dd6f8fc720022c193e10717231414bce8ebbdaab0c86c16fb9a4ce8b"
    },
@@ -14694,7 +14694,7 @@
    ],
    "files": {
     "MAG_REAL/scripts/boot.py": "fd812152deecae6c85423be49bea9a15504b0b5c00085fd70246224f090cb5e9",
-    "MAG_REAL/scripts/catalog_queries.py": "9912c06859afa3a74fd920c0985e2188ddf7ccff6f97b09613380b9a614718ee",
+    "MAG_REAL/scripts/catalog_queries.py": "7b454280b20481245c3682b512fedf3188fe239b5f1f97e6447d2e23a173cbf7",
     "MAG_REAL/scripts/executor_core.py": "25996d6dc8f8d0eeeb63664ffa0ac937821582d9aa92f76ed208ffe290e3b1a9",
     "MAG_REAL/scripts/final_evaluator.py": "2e16169b67847146eb8e9f2c85324d4151040bfe9133dbfddddc5646442692a5",
     "MAG_REAL/scripts/r01_adapters.py": "ac2e47969da641dc5bbc6fade92142b308817500e150e4e8a343db0a1fdf0003",
@@ -14722,7 +14722,7 @@
     "steps"
    ],
    "files": {
-    "MAG_REAL/scripts/catalog_queries.py": "9912c06859afa3a74fd920c0985e2188ddf7ccff6f97b09613380b9a614718ee",
+    "MAG_REAL/scripts/catalog_queries.py": "7b454280b20481245c3682b512fedf3188fe239b5f1f97e6447d2e23a173cbf7",
     "MAG_REAL/scripts/executor_core.py": "25996d6dc8f8d0eeeb63664ffa0ac937821582d9aa92f76ed208ffe290e3b1a9",
     "MAG_REAL/scripts/final_evaluator.py": "2e16169b67847146eb8e9f2c85324d4151040bfe9133dbfddddc5646442692a5",
     "MAG_REAL/scripts/r01_block.py": "b3da4125bc6b1b45c54ea399a42dce720ac2df38ad09d9c22a843b02460bed1b",
@@ -14801,7 +14801,7 @@
     "steps"
    ],
    "files": {
-    "MAG_REAL/scripts/catalog_queries.py": "9912c06859afa3a74fd920c0985e2188ddf7ccff6f97b09613380b9a614718ee",
+    "MAG_REAL/scripts/catalog_queries.py": "7b454280b20481245c3682b512fedf3188fe239b5f1f97e6447d2e23a173cbf7",
     "MAG_REAL/scripts/ease_disk.py": "76ed65e8d024fb2a76a010f48d4483d9af3baaf522604fec15413b5bc6f35a61",
     "MAG_REAL/scripts/executor_core.py": "25996d6dc8f8d0eeeb63664ffa0ac937821582d9aa92f76ed208ffe290e3b1a9",
     "MAG_REAL/scripts/final_evaluator.py": "2e16169b67847146eb8e9f2c85324d4151040bfe9133dbfddddc5646442692a5",
@@ -14883,7 +14883,7 @@
     "steps"
    ],
    "files": {
-    "MAG_REAL/scripts/catalog_queries.py": "9912c06859afa3a74fd920c0985e2188ddf7ccff6f97b09613380b9a614718ee",
+    "MAG_REAL/scripts/catalog_queries.py": "7b454280b20481245c3682b512fedf3188fe239b5f1f97e6447d2e23a173cbf7",
     "MAG_REAL/scripts/executor_core.py": "25996d6dc8f8d0eeeb63664ffa0ac937821582d9aa92f76ed208ffe290e3b1a9",
     "MAG_REAL/scripts/final_evaluator.py": "2e16169b67847146eb8e9f2c85324d4151040bfe9133dbfddddc5646442692a5",
     "MAG_REAL/scripts/r01_block.py": "b3da4125bc6b1b45c54ea399a42dce720ac2df38ad09d9c22a843b02460bed1b",
@@ -14909,7 +14909,7 @@
    ],
    "files": {
     "MAG_REAL/scripts/boot.py": "fd812152deecae6c85423be49bea9a15504b0b5c00085fd70246224f090cb5e9",
-    "MAG_REAL/scripts/catalog_queries.py": "9912c06859afa3a74fd920c0985e2188ddf7ccff6f97b09613380b9a614718ee",
+    "MAG_REAL/scripts/catalog_queries.py": "7b454280b20481245c3682b512fedf3188fe239b5f1f97e6447d2e23a173cbf7",
     "MAG_REAL/scripts/executor_core.py": "25996d6dc8f8d0eeeb63664ffa0ac937821582d9aa92f76ed208ffe290e3b1a9",
     "MAG_REAL/scripts/final_evaluator.py": "2e16169b67847146eb8e9f2c85324d4151040bfe9133dbfddddc5646442692a5",
     "MAG_REAL/scripts/r01_adapters.py": "ac2e47969da641dc5bbc6fade92142b308817500e150e4e8a343db0a1fdf0003",
@@ -15003,7 +15003,7 @@
     "threads"
    ],
    "files": {
-    "MAG_REAL/scripts/catalog_queries.py": "9912c06859afa3a74fd920c0985e2188ddf7ccff6f97b09613380b9a614718ee",
+    "MAG_REAL/scripts/catalog_queries.py": "7b454280b20481245c3682b512fedf3188fe239b5f1f97e6447d2e23a173cbf7",
     "MAG_REAL/scripts/executor_core.py": "25996d6dc8f8d0eeeb63664ffa0ac937821582d9aa92f76ed208ffe290e3b1a9",
     "MAG_REAL/scripts/final_evaluator.py": "2e16169b67847146eb8e9f2c85324d4151040bfe9133dbfddddc5646442692a5",
     "MAG_REAL/scripts/r01_adapters.py": "ac2e47969da641dc5bbc6fade92142b308817500e150e4e8a343db0a1fdf0003",
@@ -15031,7 +15031,7 @@
     "steps"
    ],
    "files": {
-    "MAG_REAL/scripts/catalog_queries.py": "9912c06859afa3a74fd920c0985e2188ddf7ccff6f97b09613380b9a614718ee",
+    "MAG_REAL/scripts/catalog_queries.py": "7b454280b20481245c3682b512fedf3188fe239b5f1f97e6447d2e23a173cbf7",
     "MAG_REAL/scripts/executor_core.py": "25996d6dc8f8d0eeeb63664ffa0ac937821582d9aa92f76ed208ffe290e3b1a9",
     "MAG_REAL/scripts/final_evaluator.py": "2e16169b67847146eb8e9f2c85324d4151040bfe9133dbfddddc5646442692a5",
     "MAG_REAL/scripts/r01_block.py": "b3da4125bc6b1b45c54ea399a42dce720ac2df38ad09d9c22a843b02460bed1b",
@@ -15110,7 +15110,7 @@
     "weight_init"
    ],
    "files": {
-    "MAG_REAL/scripts/catalog_queries.py": "9912c06859afa3a74fd920c0985e2188ddf7ccff6f97b09613380b9a614718ee",
+    "MAG_REAL/scripts/catalog_queries.py": "7b454280b20481245c3682b512fedf3188fe239b5f1f97e6447d2e23a173cbf7",
     "MAG_REAL/scripts/executor_core.py": "25996d6dc8f8d0eeeb63664ffa0ac937821582d9aa92f76ed208ffe290e3b1a9",
     "MAG_REAL/scripts/final_evaluator.py": "2e16169b67847146eb8e9f2c85324d4151040bfe9133dbfddddc5646442692a5",
     "MAG_REAL/scripts/r01_adapters.py": "ac2e47969da641dc5bbc6fade92142b308817500e150e4e8a343db0a1fdf0003",
@@ -15217,7 +15217,7 @@
    ],
    "files": {
     "MAG_REAL/scripts/boot.py": "fd812152deecae6c85423be49bea9a15504b0b5c00085fd70246224f090cb5e9",
-    "MAG_REAL/scripts/catalog_queries.py": "9912c06859afa3a74fd920c0985e2188ddf7ccff6f97b09613380b9a614718ee",
+    "MAG_REAL/scripts/catalog_queries.py": "7b454280b20481245c3682b512fedf3188fe239b5f1f97e6447d2e23a173cbf7",
     "MAG_REAL/scripts/executor_core.py": "25996d6dc8f8d0eeeb63664ffa0ac937821582d9aa92f76ed208ffe290e3b1a9",
     "MAG_REAL/scripts/final_evaluator.py": "2e16169b67847146eb8e9f2c85324d4151040bfe9133dbfddddc5646442692a5",
     "MAG_REAL/scripts/r01_adapters.py": "ac2e47969da641dc5bbc6fade92142b308817500e150e4e8a343db0a1fdf0003",
@@ -15245,7 +15245,7 @@
     "steps"
    ],
    "files": {
-    "MAG_REAL/scripts/catalog_queries.py": "9912c06859afa3a74fd920c0985e2188ddf7ccff6f97b09613380b9a614718ee",
+    "MAG_REAL/scripts/catalog_queries.py": "7b454280b20481245c3682b512fedf3188fe239b5f1f97e6447d2e23a173cbf7",
     "MAG_REAL/scripts/executor_core.py": "25996d6dc8f8d0eeeb63664ffa0ac937821582d9aa92f76ed208ffe290e3b1a9",
     "MAG_REAL/scripts/final_evaluator.py": "2e16169b67847146eb8e9f2c85324d4151040bfe9133dbfddddc5646442692a5",
     "MAG_REAL/scripts/r01_block.py": "b3da4125bc6b1b45c54ea399a42dce720ac2df38ad09d9c22a843b02460bed1b",
@@ -15270,7 +15270,7 @@
    ],
    "files": {
     "MAG_REAL/scripts/boot.py": "fd812152deecae6c85423be49bea9a15504b0b5c00085fd70246224f090cb5e9",
-    "MAG_REAL/scripts/catalog_queries.py": "9912c06859afa3a74fd920c0985e2188ddf7ccff6f97b09613380b9a614718ee",
+    "MAG_REAL/scripts/catalog_queries.py": "7b454280b20481245c3682b512fedf3188fe239b5f1f97e6447d2e23a173cbf7",
     "MAG_REAL/scripts/executor_core.py": "25996d6dc8f8d0eeeb63664ffa0ac937821582d9aa92f76ed208ffe290e3b1a9",
     "MAG_REAL/scripts/final_evaluator.py": "2e16169b67847146eb8e9f2c85324d4151040bfe9133dbfddddc5646442692a5",
     "MAG_REAL/scripts/r01_adapters.py": "ac2e47969da641dc5bbc6fade92142b308817500e150e4e8a343db0a1fdf0003",
@@ -15290,7 +15290,7 @@
   "r01-v1/Random": {
    "contract": [],
    "files": {
-    "MAG_REAL/scripts/catalog_queries.py": "9912c06859afa3a74fd920c0985e2188ddf7ccff6f97b09613380b9a614718ee",
+    "MAG_REAL/scripts/catalog_queries.py": "7b454280b20481245c3682b512fedf3188fe239b5f1f97e6447d2e23a173cbf7",
     "MAG_REAL/scripts/executor_core.py": "25996d6dc8f8d0eeeb63664ffa0ac937821582d9aa92f76ed208ffe290e3b1a9",
     "MAG_REAL/scripts/final_evaluator.py": "2e16169b67847146eb8e9f2c85324d4151040bfe9133dbfddddc5646442692a5",
     "MAG_REAL/scripts/r01_adapters.py": "ac2e47969da641dc5bbc6fade92142b308817500e150e4e8a343db0a1fdf0003",
@@ -15357,7 +15357,7 @@
     "timestamp_rule"
    ],
    "files": {
-    "MAG_REAL/scripts/catalog_queries.py": "9912c06859afa3a74fd920c0985e2188ddf7ccff6f97b09613380b9a614718ee",
+    "MAG_REAL/scripts/catalog_queries.py": "7b454280b20481245c3682b512fedf3188fe239b5f1f97e6447d2e23a173cbf7",
     "MAG_REAL/scripts/executor_core.py": "25996d6dc8f8d0eeeb63664ffa0ac937821582d9aa92f76ed208ffe290e3b1a9",
     "MAG_REAL/scripts/final_evaluator.py": "2e16169b67847146eb8e9f2c85324d4151040bfe9133dbfddddc5646442692a5",
     "MAG_REAL/scripts/r01_adapters.py": "ac2e47969da641dc5bbc6fade92142b308817500e150e4e8a343db0a1fdf0003",
@@ -15515,7 +15515,7 @@
     "steps"
    ],
    "files": {
-    "MAG_REAL/scripts/catalog_queries.py": "9912c06859afa3a74fd920c0985e2188ddf7ccff6f97b09613380b9a614718ee",
+    "MAG_REAL/scripts/catalog_queries.py": "7b454280b20481245c3682b512fedf3188fe239b5f1f97e6447d2e23a173cbf7",
     "MAG_REAL/scripts/executor_core.py": "25996d6dc8f8d0eeeb63664ffa0ac937821582d9aa92f76ed208ffe290e3b1a9",
     "MAG_REAL/scripts/final_evaluator.py": "2e16169b67847146eb8e9f2c85324d4151040bfe9133dbfddddc5646442692a5",
     "MAG_REAL/scripts/r01_block.py": "b3da4125bc6b1b45c54ea399a42dce720ac2df38ad09d9c22a843b02460bed1b",
@@ -15542,7 +15542,7 @@
     "steps"
    ],
    "files": {
-    "MAG_REAL/scripts/catalog_queries.py": "9912c06859afa3a74fd920c0985e2188ddf7ccff6f97b09613380b9a614718ee",
+    "MAG_REAL/scripts/catalog_queries.py": "7b454280b20481245c3682b512fedf3188fe239b5f1f97e6447d2e23a173cbf7",
     "MAG_REAL/scripts/executor_core.py": "25996d6dc8f8d0eeeb63664ffa0ac937821582d9aa92f76ed208ffe290e3b1a9",
     "MAG_REAL/scripts/final_evaluator.py": "2e16169b67847146eb8e9f2c85324d4151040bfe9133dbfddddc5646442692a5",
     "MAG_REAL/scripts/r01_block.py": "b3da4125bc6b1b45c54ea399a42dce720ac2df38ad09d9c22a843b02460bed1b",

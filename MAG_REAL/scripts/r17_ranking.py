@@ -103,3 +103,42 @@ def conet_top(model, query, *, batch, max_bytes, stop):
         best.extend((float(scores[j]), int(ids[j])) for j in top(scores, hidden, 10))
         best = sorted(best, key=lambda v: (-v[0], v[1]))[:10]
     return [i for _, i in best]
+
+
+def align_predictions(db, streams, *, stop):
+    """Match independently produced target rankings to the complete past-only query axis.
+
+    Each method supplies an ordered iterator of (uid, top10). BPR is warm-only.
+    The caller must exhaust this stream before accepting any output. No future
+    labels or source rows are provided to the target-only controls.
+    """
+    required = {"MostPopular", "BPR-MF", "CoNet"}
+    need(set(streams) == required, "R17_STREAMS")
+    sources = {m: iter(streams[m]) for m in sorted(required)}
+    size = db.execute("SELECT COUNT(*) FROM catalogs WHERE domain='b'").fetchone()[0]
+    for q in queries(db, stop):
+        if q.population == "target_negative_only":
+            yield q, {}
+            continue
+        scores = {}
+        for m, source in sources.items():
+            if m == "BPR-MF" and q.population == "target_cold":
+                continue
+            row = next(source, None)
+            need(
+                isinstance(row, (tuple, list)) and len(row) == 2 and type(row[0]) is int and row[0] == q.user,
+                "R17_UNPAIRED_USER",
+            )
+            ids = row[1]
+            need(
+                isinstance(ids, (tuple, list))
+                and len(ids) == min(10, size - len(q.seen))
+                and all(type(v) is int and 0 <= v < size for v in ids)
+                and len(set(ids)) == len(ids)
+                and not set(ids).intersection(q.seen),
+                "R17_INVALID_TOP",
+            )
+            scores[m] = tuple(ids)
+        yield q, scores
+    end = object()
+    need(all(next(iterator, end) is end for iterator in sources.values()), "R17_UNEXPECTED_USER")

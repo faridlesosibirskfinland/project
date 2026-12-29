@@ -1,0 +1,5 @@
+TASK=fix203_boot START=2026-12-29T05:53:11+00:00 LOG=logs/fix203_boot_20261229_055311_gEzn4p.log
+1 file reformatted
+Wine CMD negative control, expected refusal after verification. exit 1
+PASS unmodified START_MAG.cmd, START_REAL.cmd, boot.verify and boot ZIP on incomplete environment. No Windows native result.
+END=2026-12-29T05:53:22+00:00 STATUS=PASS EXIT=0

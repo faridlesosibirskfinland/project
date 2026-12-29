@@ -1,0 +1,25 @@
+TASK=fix203_transfer START=2026-12-29T05:52:34+00:00 LOG=logs/fix203_transfer_20261229_055234_QUyq2o.log
+2 files reformatted
+PASS rejection R17_NO_BPR_COLD
+PASS rejection R17_POPULATION
+PASS rejection R17_PREDICT_MEMORY
+PASS CD target-only popularity/BPR, CoNet exact blocked top10, common ASIN, negatives, boundary
+PASS rejection R17_UNPAIRED_USER
+PASS rejection R17_UNPAIRED_USER
+PASS rejection R17_UNEXPECTED_USER
+PASS rejection R17_INVALID_TOP
+PASS rejection R17_INVALID_TOP
+PASS rejection R17_INVALID_TOP
+PASS CD stream alignment on observed history only, warm triples, cold pairs, negative-only coverage
+PASS rejection R17_NO_BPR_COLD
+PASS rejection R17_POPULATION
+PASS rejection R17_PREDICT_MEMORY
+PASS DC target-only popularity/BPR, CoNet exact blocked top10, common ASIN, negatives, boundary
+PASS rejection R17_UNPAIRED_USER
+PASS rejection R17_UNPAIRED_USER
+PASS rejection R17_UNEXPECTED_USER
+PASS rejection R17_INVALID_TOP
+PASS rejection R17_INVALID_TOP
+PASS rejection R17_INVALID_TOP
+PASS DC stream alignment on observed history only, warm triples, cold pairs, negative-only coverage
+END=2026-12-29T05:52:35+00:00 STATUS=PASS EXIT=0

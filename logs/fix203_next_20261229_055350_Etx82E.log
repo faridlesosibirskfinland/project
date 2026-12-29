@@ -1,0 +1,58 @@
+TASK=fix203_next START=2026-12-29T05:53:50+00:00 LOG=logs/fix203_next_20261229_055350_Etx82E.log
+1 file reformatted
+cd22c44a2c5317b429cf5075bba80ea139b0f8a24d28aec00295d9145a6f874d 1214 68 538
+Counter({None: 336, 'r01-v1': 130, 'r02-v1': 32, 'x05-v1': 18, 'r11-v1': 12, 'r21-v1': 6, 'x07-v1': 4}) Counter({'PENDING': 538})
+Selected 4 deferred 534 target 538
+original.json 79
+extension.json 165
+SHA256SUMS 689
+Updated 22 helper pins
+original.json 79
+extension.json 165
+SHA256SUMS 689
+ MAG_REAL/scripts/catalog_queries.py | 33 +++++++++++++++++++++++
+ MAG_REAL/scripts/extension.json     |  4 +--
+ MAG_REAL/scripts/r17_ranking.py     | 39 ++++++++++++++++++++++++++++
+ README.md                           |  2 +-
+ SHA256SUMS                          | 26 ++++++++++---------
+ project/CURRENT_STATE.md            |  9 +++++++
+ project/FULL_STUDY_MATRIX.json      | 50 +++++++++++++++++------------------
+ project/README_PROJECT_HISTORY.md   |  9 +++++++
+ project/SCIENTIFIC_MATRIX.json      | 52 ++++++++++++++++++-------------------
+ project/TODO.md                     |  9 +++++++
+ scripts/check_transfer_ranking.py   | 29 +++++++++++++++++++++
+ scripts/selected_matrix.py          | 13 ++++++++--
+ scripts/student_update_research.py  |  2 +-
+ 13 files changed, 208 insertions(+), 69 deletions(-)
+[main 66d7420] Share one fit across aligned R01/R23 rankings and check ordered R17 cohorts
+ 20 files changed, 422 insertions(+), 69 deletions(-)
+ create mode 100644 logs/fix203_boot_20261229_055311_gEzn4p.log
+ create mode 100644 logs/fix203_delivery_20261229_055046_4X5MrQ.log
+ create mode 100644 logs/fix203_publish_20261229_055055_VzY62J.log
+ create mode 100644 logs/fix203_replay_20261229_055155_2mYo4k.log
+ create mode 100644 logs/fix203_transfer_20261229_055234_QUyq2o.log
+ create mode 100644 scripts/check_shared_replay.py
+ create mode 100644 scripts/check_win203_boot.py
+66d7420fb4e8b14be6696c8f28ab66fb8bff62c1
+PURPOSE: assembled full-study HTTP, real controller startup, historical evidence and strict admission
+MANIFEST: VERIFIED
+STARTUP_SUBSTITUTIONS: torch metadata/thread setter; native booster metadata
+LINE_ENDINGS_RESTORED 0
+LIBS {'numpy': '2.2.6', 'scipy': '1.15.3', 'torch': 'startup-only-stub', 'startup_booster': 'startup-only-stub', 'pyarrow': '20.0.0'}
+PASS: actual Study startup accepts current code while marking historical component evidence
+PASS: one scientific interface; no pilot/demo/technical navigation or scripts
+PASS: admission/export/full scope and legacy read endpoints preserved; no model starts
+BOUNDARY: actual main/route/controller constructors; startup metadata stubs; no browser, Windows runtime, data download or training
+STATUS: PASS_FULL_STUDY_SITE
+PURPOSE: delivered full-study JavaScript in minimal DOM; all API replies are explicit fixtures
+PASS: exact three tabs, full scope, blocked state and read-only navigation
+PASS: qualification count alone does not unlock; authorized scientific lifecycle preserves run id
+PASS: input commands use their existing ids; conflicting operations are disabled
+PASS: HTTP refusal preserves connected indicator but disables all commands until a fresh snapshot
+PASS: offline/recovery and unknown API schema fail closed
+BOUNDARY: minimal DOM, no Chromium rendering, Windows runtime, data download or model execution
+STATUS: PASS_FULL_STUDY_UI
+PASS in-memory fixture only, no Windows receipt. BOOT and start event alone insufficient. Committed split distinguished from quality, tamper rejected.
+PASS synthetic ledger only: validation, first-candidate tie, freeze, all seeds, paired summaries, report
+PASS local fast-forward, shipped hashes, intact A1, site, UI and synthetic receipt. No native run.
+END=2026-12-29T05:53:57+00:00 STATUS=PASS EXIT=0

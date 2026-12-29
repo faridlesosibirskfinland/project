@@ -1,0 +1,505 @@
+{
+  "status": "A1_EXECUTION_COMPLETE",
+  "audit_verified": true,
+  "owner_acceptance": "PENDING_OWNER_REVIEW",
+  "archive_sha256": "901cd8d8d8f3a198c863ffb4857a7eff192faf663c4e2a92f8fdfbbbcd5ad08f",
+  "local_original": "logs/private/901cd8d8d8f3a198c863ffb4857a7eff192faf663c4e2a92f8fdfbbbcd5ad08f.zip",
+  "crc_entries": 56,
+  "verification": {
+    "study_id": "b1aea65fbbf245b99ac62522546333ba",
+    "state": "DONE",
+    "commit": "1507056034cd48f1948fb1993e1843e59c9f9012",
+    "committed": 19,
+    "run": "STARTED",
+    "result_type": "INDEPENDENT_FINAL",
+    "status": "CONSISTENT_REQUIRES_OWNER_REVIEW",
+    "owner_accepted": false
+  },
+  "release_id": "MAG-A1-R01-ML1-20261229",
+  "technical_sha256": "9b78ad52eaf1b4a46eb2fdfefa864183e9f72a2029713e6ce37e367d0cefa0be",
+  "protocol_sha256": "ff30d9d4c9efd5b9f8cfa02f5555a2d6838e53bbcf5c69236e43dadf5165ef41",
+  "native_status": "PASS_NATIVE_RELEASE",
+  "isolation": "appcontainer-no-capabilities",
+  "cells": [
+    [
+      "R01",
+      "ML1",
+      "MostPopular"
+    ],
+    [
+      "R01",
+      "ML1",
+      "ItemKNN"
+    ],
+    [
+      "R01",
+      "ML1",
+      "iALS"
+    ],
+    [
+      "R01",
+      "ML1",
+      "EASE"
+    ]
+  ],
+  "counts": [
+    996825,
+    1833,
+    1551
+  ],
+  "validation_coverage": {
+    "catalog": 3706,
+    "eligible_targets": 1038,
+    "eligible_users": 111,
+    "events": 1833,
+    "excluded": {
+      "no_positive_history": 0,
+      "nonpositive": 795,
+      "outside_catalog": 0,
+      "seen": 0
+    },
+    "query_sha256": "3f02fbd970569333764717002a707419080aeffc26594ae9191efb6e43d85ffd",
+    "train_users": 6038
+  },
+  "validation_operations": 7,
+  "final_predictions": 8,
+  "metrics_csv": [
+    [
+      "task",
+      "profile",
+      "method",
+      "config",
+      "seed",
+      "metric",
+      "value"
+    ],
+    [
+      "R01",
+      "ML1",
+      "MostPopular",
+      "fixed",
+      "17",
+      "validation/Recall@10",
+      "0.051076783795464306"
+    ],
+    [
+      "R01",
+      "ML1",
+      "MostPopular",
+      "fixed",
+      "17",
+      "validation/nDCG@10",
+      "0.05520448184588417"
+    ],
+    [
+      "R01",
+      "ML1",
+      "ItemKNN",
+      "primary",
+      "17",
+      "validation/Recall@10",
+      "0.07431744462415328"
+    ],
+    [
+      "R01",
+      "ML1",
+      "ItemKNN",
+      "primary",
+      "17",
+      "validation/nDCG@10",
+      "0.07482238612522508"
+    ],
+    [
+      "R01",
+      "ML1",
+      "ItemKNN",
+      "second",
+      "17",
+      "validation/Recall@10",
+      "0.07281301976446529"
+    ],
+    [
+      "R01",
+      "ML1",
+      "ItemKNN",
+      "second",
+      "17",
+      "validation/nDCG@10",
+      "0.07974861893134734"
+    ],
+    [
+      "R01",
+      "ML1",
+      "iALS",
+      "primary",
+      "17",
+      "validation/Recall@10",
+      "0.046461148275294024"
+    ],
+    [
+      "R01",
+      "ML1",
+      "iALS",
+      "primary",
+      "17",
+      "validation/nDCG@10",
+      "0.039741896592247375"
+    ],
+    [
+      "R01",
+      "ML1",
+      "iALS",
+      "second",
+      "17",
+      "validation/Recall@10",
+      "0.0319712627327769"
+    ],
+    [
+      "R01",
+      "ML1",
+      "iALS",
+      "second",
+      "17",
+      "validation/nDCG@10",
+      "0.036269513158907564"
+    ],
+    [
+      "R01",
+      "ML1",
+      "EASE",
+      "primary",
+      "17",
+      "validation/Recall@10",
+      "0.05778964362174148"
+    ],
+    [
+      "R01",
+      "ML1",
+      "EASE",
+      "primary",
+      "17",
+      "validation/nDCG@10",
+      "0.07572132856342159"
+    ],
+    [
+      "R01",
+      "ML1",
+      "EASE",
+      "second",
+      "17",
+      "validation/Recall@10",
+      "0.06948017875556793"
+    ],
+    [
+      "R01",
+      "ML1",
+      "EASE",
+      "second",
+      "17",
+      "validation/nDCG@10",
+      "0.07621021188098434"
+    ],
+    [
+      "R01",
+      "ML1",
+      "MostPopular",
+      "fixed",
+      "17",
+      "final/Recall@10",
+      "0.025921820359998748"
+    ],
+    [
+      "R01",
+      "ML1",
+      "MostPopular",
+      "fixed",
+      "17",
+      "final/nDCG@10",
+      "0.059861926472501326"
+    ],
+    [
+      "R01",
+      "ML1",
+      "ItemKNN",
+      "second",
+      "17",
+      "final/Recall@10",
+      "0.04401461599017512"
+    ],
+    [
+      "R01",
+      "ML1",
+      "ItemKNN",
+      "second",
+      "17",
+      "final/nDCG@10",
+      "0.06905778227755477"
+    ],
+    [
+      "R01",
+      "ML1",
+      "iALS",
+      "primary",
+      "17",
+      "final/Recall@10",
+      "0.05453548201858347"
+    ],
+    [
+      "R01",
+      "ML1",
+      "iALS",
+      "primary",
+      "17",
+      "final/nDCG@10",
+      "0.059159785613187965"
+    ],
+    [
+      "R01",
+      "ML1",
+      "iALS",
+      "primary",
+      "29",
+      "final/Recall@10",
+      "0.04561275058353355"
+    ],
+    [
+      "R01",
+      "ML1",
+      "iALS",
+      "primary",
+      "29",
+      "final/nDCG@10",
+      "0.058407504540472076"
+    ],
+    [
+      "R01",
+      "ML1",
+      "iALS",
+      "primary",
+      "43",
+      "final/Recall@10",
+      "0.01972029680715926"
+    ],
+    [
+      "R01",
+      "ML1",
+      "iALS",
+      "primary",
+      "43",
+      "final/nDCG@10",
+      "0.039821158104149344"
+    ],
+    [
+      "R01",
+      "ML1",
+      "iALS",
+      "primary",
+      "61",
+      "final/Recall@10",
+      "0.030282785567829602"
+    ],
+    [
+      "R01",
+      "ML1",
+      "iALS",
+      "primary",
+      "61",
+      "final/nDCG@10",
+      "0.05187926422105343"
+    ],
+    [
+      "R01",
+      "ML1",
+      "iALS",
+      "primary",
+      "89",
+      "final/Recall@10",
+      "0.017807632984232893"
+    ],
+    [
+      "R01",
+      "ML1",
+      "iALS",
+      "primary",
+      "89",
+      "final/nDCG@10",
+      "0.0387228470426009"
+    ],
+    [
+      "R01",
+      "ML1",
+      "EASE",
+      "second",
+      "17",
+      "final/Recall@10",
+      "0.05712519026244222"
+    ],
+    [
+      "R01",
+      "ML1",
+      "EASE",
+      "second",
+      "17",
+      "final/nDCG@10",
+      "0.07154806542881598"
+    ]
+  ],
+  "freeze": {
+    "protocol": "ff30d9d4c9efd5b9f8cfa02f5555a2d6838e53bbcf5c69236e43dadf5165ef41",
+    "selected": {
+      "EASE": "second",
+      "ItemKNN": "second",
+      "MostPopular": "fixed",
+      "iALS": "primary"
+    },
+    "validation_sha256": "3c0c1d4bb272b4faed35af40a3f9cecff84f92f4b386874116e1d23355872bdc"
+  },
+  "report": {
+    "citation": "Harper & Konstan (2015), The MovieLens Datasets: History and Context, doi:10.1145/2827872. GroupLens, research only, no redistribution.",
+    "comparisons": {
+      "EASE": {
+        "difference": 0.011686138956314655,
+        "interval": [
+          -0.03548844482367134,
+          0.0563037657212572
+        ],
+        "n": 85
+      },
+      "ItemKNN": {
+        "difference": 0.009195855805053447,
+        "interval": [
+          -0.03364177763744236,
+          0.04821575100903147
+        ],
+        "n": 85
+      },
+      "iALS": {
+        "difference": -0.010263814568208579,
+        "interval": [
+          -0.0571115695253845,
+          0.02708765483198987
+        ],
+        "n": 85
+      }
+    },
+    "coverage": {
+      "catalog": 3706,
+      "eligible_targets": 836,
+      "eligible_users": 85,
+      "events": 1551,
+      "excluded": {
+        "no_positive_history": 0,
+        "nonpositive": 715,
+        "outside_catalog": 0,
+        "seen": 0
+      },
+      "query_sha256": "3736c4f1b3681ba8540e4059f3f4824ac113b6d9410bb0c7d32bd9f008ae9205",
+      "train_users": 6038
+    },
+    "limitations": "Conditional on limited candidate grids and seeds. Only 85 final users. No general ranking or convergence claim. Later additions on disclosed targets exploratory.",
+    "means": {
+      "EASE": {
+        "Recall@10": 0.05712519026244222,
+        "nDCG@10": 0.07154806542881598
+      },
+      "ItemKNN": {
+        "Recall@10": 0.04401461599017512,
+        "nDCG@10": 0.06905778227755477
+      },
+      "MostPopular": {
+        "Recall@10": 0.025921820359998748,
+        "nDCG@10": 0.059861926472501326
+      },
+      "iALS": {
+        "Recall@10": 0.03359178959226776,
+        "nDCG@10": 0.04959811190429274
+      }
+    },
+    "protocol_sha256": "ff30d9d4c9efd5b9f8cfa02f5555a2d6838e53bbcf5c69236e43dadf5165ef41",
+    "repeats": [
+      {
+        "config": "fixed",
+        "method": "MostPopular",
+        "metrics": {
+          "Recall@10": 0.025921820359998748,
+          "nDCG@10": 0.059861926472501326
+        },
+        "seed": 17
+      },
+      {
+        "config": "second",
+        "method": "ItemKNN",
+        "metrics": {
+          "Recall@10": 0.04401461599017512,
+          "nDCG@10": 0.06905778227755477
+        },
+        "seed": 17
+      },
+      {
+        "config": "primary",
+        "method": "iALS",
+        "metrics": {
+          "Recall@10": 0.05453548201858347,
+          "nDCG@10": 0.059159785613187965
+        },
+        "seed": 17
+      },
+      {
+        "config": "primary",
+        "method": "iALS",
+        "metrics": {
+          "Recall@10": 0.04561275058353355,
+          "nDCG@10": 0.058407504540472076
+        },
+        "seed": 29
+      },
+      {
+        "config": "primary",
+        "method": "iALS",
+        "metrics": {
+          "Recall@10": 0.01972029680715926,
+          "nDCG@10": 0.039821158104149344
+        },
+        "seed": 43
+      },
+      {
+        "config": "primary",
+        "method": "iALS",
+        "metrics": {
+          "Recall@10": 0.030282785567829602,
+          "nDCG@10": 0.05187926422105343
+        },
+        "seed": 61
+      },
+      {
+        "config": "primary",
+        "method": "iALS",
+        "metrics": {
+          "Recall@10": 0.017807632984232893,
+          "nDCG@10": 0.0387228470426009
+        },
+        "seed": 89
+      },
+      {
+        "config": "second",
+        "method": "EASE",
+        "metrics": {
+          "Recall@10": 0.05712519026244222,
+          "nDCG@10": 0.07154806542881598
+        },
+        "seed": 17
+      }
+    ],
+    "result_type": "INDEPENDENT_FINAL"
+  },
+  "ials_ndcg_sample_sd": 0.009850061802446967,
+  "intervals_include_zero": true,
+  "timing": {
+    "start": "2026-12-29T12:53:09+07:00",
+    "end": "2026-12-29T13:15:06+07:00",
+    "elapsed_seconds": 1317.0,
+    "sum_operation_seconds": 1316.8494314,
+    "max_worker_peak_bytes": 552239104
+  },
+  "limits": "Archive consistency only. Private predictions and truth absent. No unit-level or bootstrap recomputation. Intervals neither establish superiority nor equivalence. Later ML1 additions exploratory."
+}

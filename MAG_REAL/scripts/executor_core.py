@@ -317,6 +317,7 @@ def predict_catalog(path, events, cut, method, params, k, stop, *, max_bytes=Non
             k,
             hashlib.sha256(
                 Path(__file__).with_name("ranking_core.py").read_bytes()
+                + Path(__file__).with_name("ease_disk.py").read_bytes()
                 + Path(__file__).read_bytes()
                 + Path(__file__).with_name("r01_event_store.py").read_bytes()
                 + extra
@@ -362,7 +363,8 @@ def predict_catalog(path, events, cut, method, params, k, stop, *, max_bytes=Non
             ctx = contextlib.nullcontext(native_fit(method, x, stop=stop,
                 context=dict(events=events, users=users, items=items, cut=cut), **params))
         else:
-            ctx = contextlib.nullcontext(fit(method, x, stop=stop, **params))
+            model = fit(method, x, stop=stop, **params)
+            ctx = contextlib.closing(model) if hasattr(model, "close") else contextlib.nullcontext(model)
         with ctx as score:
             for i in range(n, len(users)):
                 if stop():

@@ -1,0 +1,123 @@
+"""Blocked EASE, float64. Disk-backed Cholesky and inverse panels, no pruning."""
+
+from contextlib import closing
+import math
+import shutil
+import tempfile
+
+import numpy as np
+from scipy.linalg import solve_triangular, cholesky
+from boot import need
+
+
+def layout(items, nnz, users, budget):
+    # Sparse input copies, CSC columns, scratch in CSR products and two tall
+    # panels plus triangular solve, reorder and indexing workspaces.
+    fixed = 64 * (nnz + users + items + 2)
+    width = min(512, items, (budget - fixed) // (128 * items))
+    need(width > 0, "EASE_MEMORY")
+    count = (items + width - 1) // width
+    factor = count * (count + 1) // 2 * width**2 * 8
+    weights = items**2 * 8
+    return dict(
+        width=width,
+        workspace=fixed + 128 * items * width,
+        disk=factor + weights,
+        previous=40 * items**2,
+        weights=weights,
+    )
+
+
+def check(stop):
+    if stop():
+        raise InterruptedError()
+
+
+class Scores:
+    def __init__(self, x, weights, stop):
+        self.x, self.weights, self.stop = x, weights, stop
+
+    def close(self):
+        self.weights.close()
+
+    def __call__(self, user):
+        m = self.x.shape[1]
+        scores = np.zeros(m)
+        for item in self.x.indices[self.x.indptr[user] : self.x.indptr[user + 1]]:
+            check(self.stop)
+            self.weights.seek(int(item) * 8 * m)
+            row = np.fromfile(self.weights, dtype=np.float64, count=m)
+            need(row.size == m, "EASE_WEIGHTS_TRUNCATED")
+            scores += row
+        return scores
+
+
+def fit(x, reg, budget, stop):
+    n, m = x.shape
+    spec = layout(m, x.nnz, n, budget)
+    width = spec["width"]
+    ranges = [slice(i, min(i + width, m)) for i in range(0, m, width)]
+    blocks = len(ranges)
+    need(math.isfinite(reg) and reg > 0, "EASE_REG")
+    check(stop)
+    need(shutil.disk_usage(tempfile.gettempdir()).free >= spec["disk"], "EASE_DISK")
+    out = tempfile.TemporaryFile()
+    try:
+        with closing(tempfile.TemporaryFile()) as factor:
+
+            def tile(i, j, value=None):
+                pos = (i * (i + 1) // 2 + j) * width**2 * 8
+                factor.seek(pos)
+                if value is not None:
+                    np.ascontiguousarray(value).tofile(factor)
+                    return
+                shape = tuple(ranges[t].stop - ranges[t].start for t in (i, j))
+                return np.fromfile(factor, dtype=np.float64, count=math.prod(shape)).reshape(shape)
+
+            columns = x.tocsc()
+            for i, rows in enumerate(ranges):
+                left = columns[:, rows].T
+                for j in range(i + 1):
+                    check(stop)
+                    gram = (left @ columns[:, ranges[j]]).toarray()
+                    for k in range(j):
+                        check(stop)
+                        gram -= tile(i, k) @ tile(j, k).T
+                    if i == j:
+                        gram.flat[:: gram.shape[0] + 1] += reg
+                        part = cholesky(gram, lower=True)
+                    else:
+                        part = solve_triangular(tile(j, j), gram.T, lower=True).T
+                    tile(i, j, part)
+            del columns
+            # A=L L^T. Solve A P[:,J]=I[:,J] with both triangular sweeps.
+            for j, cols in enumerate(ranges):
+                size = cols.stop - cols.start
+                panel = np.zeros((m, size))
+                panel[cols] = np.eye(size)
+                for i in range(j, blocks):
+                    rows = ranges[i]
+                    for k in range(j, i):
+                        check(stop)
+                        panel[rows] -= tile(i, k) @ panel[ranges[k]]
+                    panel[rows] = solve_triangular(tile(i, i), panel[rows], lower=True)
+                for i in reversed(range(blocks)):
+                    check(stop)
+                    rows = ranges[i]
+                    for k in range(i + 1, blocks):
+                        check(stop)
+                        panel[rows] -= tile(k, i).T @ panel[ranges[k]]
+                    panel[rows] = solve_triangular(tile(i, i), panel[rows], lower=True, trans="T")
+                diagonal = np.diag(panel[cols]).copy()
+                need(np.isfinite(panel).all() and (diagonal > 0).all(), "EASE_INVERSE")
+                panel /= -diagonal
+                np.fill_diagonal(panel[cols], 0)
+                for start, row in enumerate(panel):
+                    out.seek((start * m + cols.start) * 8)
+                    out.write(row.tobytes())
+        out.flush()
+        need(out.seek(0, 2) == spec["weights"], "EASE_WEIGHTS_TRUNCATED")
+        return Scores(x, out, stop)
+    except BaseException:
+        out.close()
+        raise

@@ -1,0 +1,257 @@
+{
+  "status": "REGISTERED",
+  "release_id": "MAG-A2-R01-OR-20261229",
+  "block": [
+    "R01",
+    "OR"
+  ],
+  "dataset": "Online Retail II",
+  "source": {
+    "sha256": "572e36277c2390fbfde10664750731e0a86f55e33470d91919085f0408e67bfb",
+    "rows": 802632,
+    "end": 1323435001,
+    "validation": {
+      "pairs": 46411,
+      "active_positive": 1444,
+      "cold_users": 199,
+      "outside_catalog": 1582,
+      "repeats": 16409,
+      "eligible": 1147
+    },
+    "test": {
+      "pairs": 54884,
+      "active_positive": 1647,
+      "cold_users": 161,
+      "outside_catalog": 557,
+      "repeats": 22750,
+      "eligible": 1348
+    }
+  },
+  "source_url": "https://archive.ics.uci.edu/static/public/502/online+retail+ii.zip",
+  "xlsx_sha256": "bcbe73b35f5b7babf197fb0cb983a11f5d9ff929078d4aa53d171b1f2df2e980",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "citation": "Chen, D. (2012). Online Retail II. UCI Machine Learning Repository. https://doi.org/10.24432/C5CG6D. CC BY 4.0. Filtered purchases and binary interaction matrices.",
+  "coverage": {
+    "validation": {
+      "train_users": 5492,
+      "catalog": 4530,
+      "events": 51495,
+      "pairs": 46411,
+      "eligible_users": 1147,
+      "eligible_targets": 22155,
+      "excluded": {
+        "no_history": 6406,
+        "outside": 1441,
+        "seen": 16409
+      }
+    },
+    "test": {
+      "train_users": 5691,
+      "catalog": 4596,
+      "events": 65328,
+      "pairs": 54884,
+      "eligible_users": 1348,
+      "eligible_targets": 26670,
+      "excluded": {
+        "no_history": 4940,
+        "outside": 524,
+        "seen": 22750
+      }
+    }
+  },
+  "pins": {
+    "binding": "c97705605e71bbc548391ade4beb7f04a5469fb4a19ca6e5bbb359c8c0368605",
+    "counts": [
+      685809,
+      51495,
+      65328
+    ],
+    "expected_truth_sha": "cb6d0055d26fc7711da6cef5643f63e6559b4bf5b75be447c9cb05db6f787f08",
+    "final_training": {
+      "path": "data/r01_prepared/c97705605e71bbc548391ade4beb7f04a5469fb4a19ca6e5bbb359c8c0368605/past.jsonl",
+      "rows": 737304,
+      "sha256": "08a3b37458178be79175a23dd8f538d390dcec8a4ac7f200ec5c2509ddd86e15"
+    },
+    "truth": {
+      "path": "data/r01_prepared/c97705605e71bbc548391ade4beb7f04a5469fb4a19ca6e5bbb359c8c0368605/truth.jsonl",
+      "rows": 65328,
+      "sha256": "a674531c3e91715cb8fae92db64c2c39ebb2b167655eed5a68f9351254e5ed4b"
+    },
+    "validation_events": {
+      "path": "data/r01_prepared/c97705605e71bbc548391ade4beb7f04a5469fb4a19ca6e5bbb359c8c0368605/past.jsonl",
+      "rows": 737304,
+      "sha256": "08a3b37458178be79175a23dd8f538d390dcec8a4ac7f200ec5c2509ddd86e15"
+    }
+  },
+  "target_sha256": "cd22c44a2c5317b429cf5075bba80ea139b0f8a24d28aec00295d9145a6f874d",
+  "decision": "2482edc0467c1791deb1684e3f52c80929207d5e7b5bd75a222bb3c6792dab38",
+  "windows": {
+    "validation_cut": 1318251001,
+    "validation_end": 1320843001,
+    "final_cut": 1320843001,
+    "final_end": 1323435001
+  },
+  "unit": "Excel 1900 local wall time as recorded, round((serial-25569)*86400), [cut,end). Train strictly before cut.",
+  "history": "Both sheets, numeric invoice, known positive integer customer, stock code starting with a digit, quantity and price positive. One binary edge per distinct past customer and stock code. No retroactive cancellation.",
+  "queries": "Rank all customers with history over the full historical catalog. Exclude all seen items. Exact string IDs in ascending order for ties. Distinct new positive pairs in the window, users with at least one such target only.",
+  "methods": {
+    "MostPopular": {
+      "candidate_order": [
+        "fixed"
+      ],
+      "effective": {
+        "fixed": {}
+      },
+      "final_seeds": [
+        17
+      ],
+      "grid_sha256": "f2f57f1fa0425f41fe46d659f5fc3d4e7d82c5d804990bd12f69db825ca495b8"
+    },
+    "ItemKNN": {
+      "candidate_order": [
+        "primary",
+        "second"
+      ],
+      "effective": {
+        "primary": {
+          "k": 50
+        },
+        "second": {
+          "k": 100
+        }
+      },
+      "final_seeds": [
+        17
+      ],
+      "grid_sha256": "0d3fe5a3634f644b8c645254ce06c641f7b4a36811b3c6f86066f9b019ecb192"
+    },
+    "iALS": {
+      "candidate_order": [
+        "primary",
+        "second"
+      ],
+      "effective": {
+        "primary": {
+          "rank": 64,
+          "steps": 30,
+          "reg": 0.1,
+          "alpha": 40.0
+        },
+        "second": {
+          "rank": 128,
+          "steps": 30,
+          "reg": 0.1,
+          "alpha": 40.0
+        }
+      },
+      "final_seeds": [
+        17,
+        29,
+        43,
+        61,
+        89
+      ],
+      "grid_sha256": "33b73ea8efc4c7741b2c0123c9c938067d54168e08a734db062dfa3a8eb18df6"
+    },
+    "EASE": {
+      "candidate_order": [
+        "primary",
+        "second"
+      ],
+      "effective": {
+        "primary": {
+          "reg": 100.0
+        },
+        "second": {
+          "reg": 500.0
+        }
+      },
+      "final_seeds": [
+        17
+      ],
+      "grid_sha256": "c7b84fb9230904f5232de8b029728d1f1b1e2935a333016a35f90ab15d3a9446"
+    },
+    "UserKNN": {
+      "candidate_order": [
+        "primary",
+        "second"
+      ],
+      "effective": {
+        "primary": {
+          "k": 50
+        },
+        "second": {
+          "k": 100
+        }
+      },
+      "final_seeds": [
+        17
+      ],
+      "grid_sha256": "0d3fe5a3634f644b8c645254ce06c641f7b4a36811b3c6f86066f9b019ecb192"
+    },
+    "PureSVD": {
+      "candidate_order": [
+        "primary",
+        "second"
+      ],
+      "effective": {
+        "primary": {
+          "rank": 64
+        },
+        "second": {
+          "rank": 128
+        }
+      },
+      "final_seeds": [
+        17,
+        29,
+        43,
+        61,
+        89
+      ],
+      "grid_sha256": "33b73ea8efc4c7741b2c0123c9c938067d54168e08a734db062dfa3a8eb18df6"
+    }
+  },
+  "selection": "max macro nDCG@10, first registered tie, all trials required, seed 17",
+  "algorithms": {
+    "MostPopular": "positive user counts",
+    "ItemKNN": "item cosine top k per target, no self, sum over positives",
+    "EASE": "exact ridge, zero diagonal, float64 solve",
+    "iALS": "binary confidence 1+alpha*x, PCG64 normal(0,0.1) items, user then item SPD solves, fixed 30 sweeps, no convergence claim",
+    "UserKNN": "binary user cosine, k nearest other users by similarity then canonical ID, sum similarity of buyers",
+    "PureSVD": "unscaled binary matrix, SciPy svds ARPACK with seeded normal starting vector, rank-r right subspace projection"
+  },
+  "metrics": [
+    "nDCG@10",
+    "Recall@10"
+  ],
+  "analysis": {
+    "baseline": "MostPopular",
+    "contrasts": [
+      "ItemKNN",
+      "iALS",
+      "EASE"
+    ],
+    "alpha": 0.0033333333333333335,
+    "draws": 100000,
+    "seed": 17
+  },
+  "inference": "mean seeds within user, paired user bootstrap, linear percentile two-sided Bonferroni 0.05/15",
+  "exploratory": [
+    "UserKNN",
+    "PureSVD"
+  ],
+  "limitations": "Conditional on candidate grids and seeds. 1348 eligible final customers. Repeated purchases excluded. No convergence or general superiority claim. UserKNN and PureSVD exploratory. Later OR comparisons exploratory.",
+  "resources": {
+    "cpu": true,
+    "threads": 1,
+    "concurrent_fits": 1,
+    "session_hours_max": 12,
+    "checked_bytes": 8589934592,
+    "disk_reserve_gib": 4,
+    "ram_available_gib": 3,
+    "on_interrupt": "repeat incomplete operation"
+  },
+  "isolation": "Windows AppContainer, no capabilities, one process Job Object, deny private reads and writes before fit"
+}

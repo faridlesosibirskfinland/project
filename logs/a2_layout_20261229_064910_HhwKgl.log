@@ -1,0 +1,41 @@
+TASK=a2_layout START=2026-12-29T06:49:10+00:00 LOG=logs/a2_layout_20261229_064910_HhwKgl.log
+PURPOSE=layout
++ git add MAG_REAL/web/thesis.html scripts/check_full_study_site.py
++ git commit -m 'Wrap student instructions and verify all three mobile views'
+[main d6aea8e] Wrap student instructions and verify all three mobile views
+ 2 files changed, 6 insertions(+), 1 deletion(-)
++ sha256sum MAG_REAL/science/A2.json MAG_REAL/science/A2_protocol.json
+508e6a661997fe9380379cee7ab7324e10d7a93d6d1fc47819d67b87395c3b3c  MAG_REAL/science/A2.json
+879daea86c18a54771902dd24b9fac4e587447fb3c3c43f4d5f4a4f2bfef8f7f  MAG_REAL/science/A2_protocol.json
++ mv -n MAG_REAL/science/A2.json logs/private/A2-unpublished-508e6a66.json
++ .venv/bin/python -B scripts/register_a2.py logs/a2_prepublish_20261229_064810_Uzwing.log logs/a2_source_20261229_063650_1xQqqC.log
+MAG-A2-R01-OR-20261229 879daea86c18a54771902dd24b9fac4e587447fb3c3c43f4d5f4a4f2bfef8f7f 2fe5d3e1507fa80587df46d8d0ed499a31cd03f0c880590096043b48e278af2a [['R01', 'OR', 'MostPopular'], ['R01', 'OR', 'ItemKNN'], ['R01', 'OR', 'iALS'], ['R01', 'OR', 'EASE'], ['R01', 'OR', 'UserKNN'], ['R01', 'OR', 'PureSVD']] 29
++ p=.venv/bin/python
++ .venv/bin/python -B scripts/build_manifest.py
+original.json 79
+extension.json 170
+SHA256SUMS 698
++ .venv/bin/python -B scripts/refresh_study_pins.py
+Updated 22 helper pins
++ .venv/bin/python -B scripts/build_manifest.py
+original.json 79
+extension.json 170
+SHA256SUMS 698
++ sha256sum --quiet -c SHA256SUMS
++ git diff --check
++ PYTHONPATH=/tmp/mag-a2-pw-20261229
++ MAG_CHROMIUM=/tmp/mag-a2-pw-20261229/chromium
++ .venv/bin/python -B scripts/check_full_study_site.py --browser
+PURPOSE: assembled full-study HTTP, real controller startup, historical evidence and strict admission
+MANIFEST: VERIFIED
+STARTUP_SUBSTITUTIONS: torch metadata/thread setter; native booster metadata
+LINE_ENDINGS_RESTORED 0
+LIBS {'numpy': '2.2.6', 'scipy': '1.15.3', 'torch': 'startup-only-stub', 'startup_booster': 'startup-only-stub', 'pyarrow': '20.0.0'}
+PASS: actual Study startup accepts current code while marking historical component evidence
+PASS: one scientific interface; no pilot/demo/technical navigation or scripts
+PASS: admission/export/full scope and legacy read endpoints preserved; no model starts
+PASS: Chromium DOM/navigation/mobile; explicit fixture start/pause/resume/stop; denied gate and offline recovery
+BROWSER_SCREENSHOTS: logs/full_study_site_desktop_20261229T064913Z_cfa3ea7a.png logs/full_study_site_mobile_20261229T064913Z_cfa3ea7a.png
+BOUNDARY: actual main/route/controller constructors; startup metadata stubs; no native Windows runtime, data download or training
+STATUS: PASS_FULL_STUDY_SITE
+END=2026-12-29T06:49:16+00:00 STATUS=PASS EXIT=0

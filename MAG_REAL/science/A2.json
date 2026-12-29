@@ -1,0 +1,394 @@
+{
+  "release_id": "MAG-A2-R01-OR-20261229",
+  "source_commit": "d6aea8e279703f3f06bfd0223884a6d880fe356e",
+  "protocol": {
+    "path": "MAG_REAL/science/A2_protocol.json",
+    "sha256": "879daea86c18a54771902dd24b9fac4e587447fb3c3c43f4d5f4a4f2bfef8f7f"
+  },
+  "cells": [
+    [
+      "R01",
+      "OR",
+      "MostPopular"
+    ],
+    [
+      "R01",
+      "OR",
+      "ItemKNN"
+    ],
+    [
+      "R01",
+      "OR",
+      "iALS"
+    ],
+    [
+      "R01",
+      "OR",
+      "EASE"
+    ],
+    [
+      "R01",
+      "OR",
+      "UserKNN"
+    ],
+    [
+      "R01",
+      "OR",
+      "PureSVD"
+    ]
+  ],
+  "queue": [
+    [
+      "split",
+      "R01",
+      "OR"
+    ],
+    [
+      "validation",
+      "R01",
+      "OR",
+      "MostPopular",
+      "fixed",
+      17
+    ],
+    [
+      "validation",
+      "R01",
+      "OR",
+      "ItemKNN",
+      "primary",
+      17
+    ],
+    [
+      "validation",
+      "R01",
+      "OR",
+      "ItemKNN",
+      "second",
+      17
+    ],
+    [
+      "validation",
+      "R01",
+      "OR",
+      "iALS",
+      "primary",
+      17
+    ],
+    [
+      "validation",
+      "R01",
+      "OR",
+      "iALS",
+      "second",
+      17
+    ],
+    [
+      "validation",
+      "R01",
+      "OR",
+      "EASE",
+      "primary",
+      17
+    ],
+    [
+      "validation",
+      "R01",
+      "OR",
+      "EASE",
+      "second",
+      17
+    ],
+    [
+      "validation",
+      "R01",
+      "OR",
+      "UserKNN",
+      "primary",
+      17
+    ],
+    [
+      "validation",
+      "R01",
+      "OR",
+      "UserKNN",
+      "second",
+      17
+    ],
+    [
+      "validation",
+      "R01",
+      "OR",
+      "PureSVD",
+      "primary",
+      17
+    ],
+    [
+      "validation",
+      "R01",
+      "OR",
+      "PureSVD",
+      "second",
+      17
+    ],
+    [
+      "freeze"
+    ],
+    [
+      "predict",
+      "R01",
+      "OR",
+      "MostPopular",
+      17
+    ],
+    [
+      "predict",
+      "R01",
+      "OR",
+      "ItemKNN",
+      17
+    ],
+    [
+      "predict",
+      "R01",
+      "OR",
+      "iALS",
+      17
+    ],
+    [
+      "predict",
+      "R01",
+      "OR",
+      "iALS",
+      29
+    ],
+    [
+      "predict",
+      "R01",
+      "OR",
+      "iALS",
+      43
+    ],
+    [
+      "predict",
+      "R01",
+      "OR",
+      "iALS",
+      61
+    ],
+    [
+      "predict",
+      "R01",
+      "OR",
+      "iALS",
+      89
+    ],
+    [
+      "predict",
+      "R01",
+      "OR",
+      "EASE",
+      17
+    ],
+    [
+      "predict",
+      "R01",
+      "OR",
+      "UserKNN",
+      17
+    ],
+    [
+      "predict",
+      "R01",
+      "OR",
+      "PureSVD",
+      17
+    ],
+    [
+      "predict",
+      "R01",
+      "OR",
+      "PureSVD",
+      29
+    ],
+    [
+      "predict",
+      "R01",
+      "OR",
+      "PureSVD",
+      43
+    ],
+    [
+      "predict",
+      "R01",
+      "OR",
+      "PureSVD",
+      61
+    ],
+    [
+      "predict",
+      "R01",
+      "OR",
+      "PureSVD",
+      89
+    ],
+    [
+      "test",
+      "R01",
+      "OR"
+    ],
+    [
+      "report"
+    ]
+  ],
+  "code": [
+    {
+      "path": "MAG_REAL/scripts/full_study_release.py",
+      "sha256": "2d042af77b60e1a0d335e03321df7e223a67da4f562f115313c8d5f81ba749be"
+    },
+    {
+      "path": "MAG_REAL/scripts/full_study_executor.py",
+      "sha256": "d8f7150aed3a1040bd9164ed4e243ffdf1925885f17b88c82de1dd3d5aef331d"
+    },
+    {
+      "path": "MAG_REAL/scripts/release_worker.py",
+      "sha256": "b9a7fe82a0bcb2298646e4b386e398cdc2f7b6afeea0db6b6685b43676e8d3fa"
+    },
+    {
+      "path": "MAG_REAL/scripts/release_metrics.py",
+      "sha256": "9685558ab0dcb2ef1fd275fcfe7fa76577397fb67bb089f0bb6940e1d10269ee"
+    },
+    {
+      "path": "MAG_REAL/scripts/release_runtime.py",
+      "sha256": "e27a9a82467e6e4548088c04fc599ca73036d992bf693d58179fb0367194f7f7"
+    },
+    {
+      "path": "MAG_REAL/scripts/r01_sources.py",
+      "sha256": "f2511982c3f9cbd84b91b11047fc9a8be7d92a3a9c7b9dbb89fcbdaa31df4ac0"
+    },
+    {
+      "path": "MAG_REAL/scripts/ranking_core.py",
+      "sha256": "fb38d8fa00483d1017fd47ac5667db468c78feb07c5bf89ed0e9aae87a8f597e"
+    },
+    {
+      "path": "MAG_REAL/scripts/worker_guard.py",
+      "sha256": "cf1fd78c3a8463c510fd2c905b4b3eda121cdea59616f42f0e2df57a9db39761"
+    },
+    {
+      "path": "MAG_REAL/scripts/windows_isolation.py",
+      "sha256": "b2405438ef51a4ed7d01122faa9d2659a46d2ca9b904289d0e3bcb6864ed4636"
+    },
+    {
+      "path": "MAG_REAL/scripts/study_metrics.py",
+      "sha256": "13513a21931e16084ef3c5d5beb3fb356bfd0873f6f2298daf5189eeb9b0152a"
+    },
+    {
+      "path": "MAG_REAL/scripts/thesis.py",
+      "sha256": "f10dbe52ca00d6a7e11c9af4d113110d4e426eb910993aef2a2119c4acd43e53"
+    },
+    {
+      "path": "MAG_REAL/scripts/final_evaluator.py",
+      "sha256": "2e16169b67847146eb8e9f2c85324d4151040bfe9133dbfddddc5646442692a5"
+    },
+    {
+      "path": "MAG_REAL/scripts/boot.py",
+      "sha256": "fd812152deecae6c85423be49bea9a15504b0b5c00085fd70246224f090cb5e9"
+    },
+    {
+      "path": "MAG_REAL/scripts/ctr_full_block.py",
+      "sha256": "e4bad24371cd371c5d3779ce4cb1b2debfa5dae65b827725a7748cd11cccb43b"
+    },
+    {
+      "path": "MAG_REAL/scripts/webapp.py",
+      "sha256": "44ddc2ac077b43323a0625bbb66f18ad26bb27bb5454c4b75735d00f818322fe"
+    },
+    {
+      "path": "MAG_REAL/scripts/wheels.json",
+      "sha256": "1d52ed91f9eacca910759e43a87d874dec04a3088576f5e34a91163eaced27bf"
+    },
+    {
+      "path": "scripts/check_r01_windows.py",
+      "sha256": "b7a28f8071fc09481328cf6007189e9fb6932705b9163b00cc30e0cca172d2c1"
+    },
+    {
+      "path": "scripts/check_q10_windows.py",
+      "sha256": "7a6c06d92917d39efec1df40e8d478f6724ae06d609673220ffc965e6ce3fca6"
+    },
+    {
+      "path": "scripts/fetch_data.py",
+      "sha256": "7f505cb58d1ac0e8b2512fa23eb5d170894f386ac7d1160a7b3a5ff892fef0e2"
+    },
+    {
+      "path": "project/START_DECISIONS_20261229.md",
+      "sha256": "2482edc0467c1791deb1684e3f52c80929207d5e7b5bd75a222bb3c6792dab38"
+    },
+    {
+      "path": "project/STUDY_PROPOSAL_ORIGINAL.json",
+      "sha256": "01cb452591ab96c42b6975388ca4dec1ef86c53b83fc75dbc7a1adea632eeb1f"
+    },
+    {
+      "path": "checked/scope.json",
+      "sha256": "370725f8f1aff533059bd266c85c6953fb65583f3a76e9edcb67755e8a765868"
+    },
+    {
+      "path": "MAG_REAL/scripts/native_diagnostics.py",
+      "sha256": "d032b5eeff83e6896317511f9e00d0a4ef2e0809489f5afb4a4be4a71710db17"
+    },
+    {
+      "path": "MAG_REAL/scripts/retail_metrics.py",
+      "sha256": "bad0448f52bcd2f4bec942ef3d5619db0343c2f4055badf1bb06f52e7fa2b4d8"
+    },
+    {
+      "path": "MAG_REAL/scripts/completed_release.py",
+      "sha256": "153acd66bb5e0ad2493221299a18ffff79e40145a2a328b1ce14bdd713c0bee8"
+    },
+    {
+      "path": "checked/inputs.json",
+      "sha256": "41a09fa5a83f3debf197d8bdeb55da3c73e67a8ed987d113a0885f010af3dbd2"
+    },
+    {
+      "path": "MAG_REAL/science/A1_completed.json",
+      "sha256": "5b85dc14551baaaf8f404955582dbd2d9ec39790731530fdb640340fc084620a"
+    },
+    {
+      "path": "MAG_REAL/web/thesis.js",
+      "sha256": "2a150ab5aaae405c03843abaf4936ba1011d21ba1f53007d3810fa8b207078b0"
+    },
+    {
+      "path": "MAG_REAL/web/thesis.html",
+      "sha256": "77dbb1c6616cb5411161448fe6cbc7a0defcf19be6564a858cfb9ebf5b7b4d30"
+    }
+  ],
+  "checks": [
+    "budget",
+    "implementation",
+    "isolation",
+    "leakage",
+    "license",
+    "metrics",
+    "protocol",
+    "recovery",
+    "reference",
+    "source",
+    "split"
+  ],
+  "evidence": [
+    {
+      "path": "logs/a2_prepublish_20261229_064810_Uzwing.log",
+      "sha256": "fda7722eded36e789fc750cc27d25b7ec1db878e413e016dafa32cae3888a8bb"
+    },
+    {
+      "path": "logs/a2_source_20261229_063650_1xQqqC.log",
+      "sha256": "cde795f5c67147b3f4a2435dacc41fbd06465e41e3a52725e3dbdab5ded92553"
+    },
+    {
+      "path": "logs/close29_or_population_20261229_040234_poNk8f.log",
+      "sha256": "8cff8011511ce2cf9c0edd59a680a4944016c6dd75c61af9430b6090d3eb7260"
+    },
+    {
+      "path": "project/RELEASE_A2_REVIEW.md",
+      "sha256": "319bbfa2dcc7d9680fbdad66d401fab1980c9201af947ee56a355a81f9073b75"
+    }
+  ],
+  "native": "REQUIRED_BEFORE_START"
+}

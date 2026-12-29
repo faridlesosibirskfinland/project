@@ -1,0 +1,12 @@
+TASK=a2_baskets START=2026-12-29T06:55:58+00:00 LOG=logs/a2_baskets_20261229_065558_k3ErHE.log
+PURPOSE=baskets
++ files='MAG_REAL/scripts/r10_history.py MAG_REAL/scripts/r10_evaluation.py scripts/check_r10_history.py'
++ .venv/bin/ruff check --select I,C408 --fix --unsafe-fixes MAG_REAL/scripts/r10_history.py MAG_REAL/scripts/r10_evaluation.py scripts/check_r10_history.py
+Found 6 errors (6 fixed, 0 remaining).
++ .venv/bin/ruff format --line-length 110 MAG_REAL/scripts/r10_history.py MAG_REAL/scripts/r10_evaluation.py scripts/check_r10_history.py
+1 file reformatted, 2 files left unchanged
++ .venv/bin/ruff check MAG_REAL/scripts/r10_history.py MAG_REAL/scripts/r10_evaluation.py scripts/check_r10_history.py
+All checks passed!
++ .venv/bin/python -B scripts/check_r10_history.py
+PASS R10 MostPopular, PersonalFreq, LastBasket vs full sort. Repeats, new items, unknowns, duplicates, zero denominators, ties, binding, tamper, early truth, allocation guard. Synthetic controls only.
+END=2026-12-29T06:56:01+00:00 STATUS=PASS EXIT=0

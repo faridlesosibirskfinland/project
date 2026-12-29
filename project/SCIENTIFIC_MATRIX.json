@@ -568,10 +568,10 @@
   "evidence": "project/FULL_STUDY_MATRIX.json#r01-v1/EASE",
   "reason": "Регуляризация 15. Сверить независимые гребневые регрессии с исключением целевого столбца.",
   "owner": "developer",
-  "action": "Квалифицировать исполнителя, привязать входы и зарегистрировать протокол.",
-  "dependency": "exact solver, disk and RAM on student hardware",
+  "action": "Проверить место на временном томе, память и изолированное выполнение с полным каталогом.",
+  "dependency": "Exact disk EASE fixture passed. Need scratch capacity, OS isolation and full worker budget.",
   "release": null,
-  "log": "logs/start29_scope_20261229_045520_4JwmQZ.log"
+  "log": "logs/a2_disk_20261229_065200_W0Yneu.log"
  },
  {
   "block": "R01/ML20",
@@ -932,10 +932,10 @@
   "evidence": "project/FULL_STUDY_MATRIX.json#r01-v1/EASE",
   "reason": "Регуляризация 15. Сверить независимые гребневые регрессии с исключением целевого столбца.",
   "owner": "developer",
-  "action": "Квалифицировать исполнителя, привязать входы и зарегистрировать протокол.",
-  "dependency": "exact solver, disk and RAM on student hardware",
+  "action": "Проверить место на временном томе, память и изолированное выполнение с полным каталогом.",
+  "dependency": "Exact disk EASE fixture passed. Need scratch capacity, OS isolation and full worker budget.",
   "release": null,
-  "log": "logs/start29_scope_20261229_045520_4JwmQZ.log"
+  "log": "logs/a2_disk_20261229_065200_W0Yneu.log"
  },
  {
   "block": "R01/AB",
@@ -1660,10 +1660,10 @@
   "evidence": "project/FULL_STUDY_MATRIX.json#r01-v1/EASE",
   "reason": "Регуляризация 15. Сверить независимые гребневые регрессии с исключением целевого столбца.",
   "owner": "developer",
-  "action": "Квалифицировать исполнителя, привязать входы и зарегистрировать протокол.",
-  "dependency": "exact solver, disk and RAM on student hardware",
+  "action": "Проверить место на временном томе, память и изолированное выполнение с полным каталогом.",
+  "dependency": "Exact disk EASE fixture passed. Need scratch capacity, OS isolation and full worker budget.",
   "release": null,
-  "log": "logs/start29_scope_20261229_045520_4JwmQZ.log"
+  "log": "logs/a2_disk_20261229_065200_W0Yneu.log"
  },
  {
   "block": "R01/GO",
@@ -4163,13 +4163,13 @@
   "profile": "OR",
   "method": "MostPopular",
   "status": "DEFERRED",
-  "evidence": "project/FULL_STUDY_MATRIX.json#historical/MostPopular",
+  "evidence": "project/FULL_STUDY_MATRIX.json#historical/R10/MostPopular",
   "reason": "Разные счётчики для корзин, реплик и бинарных матриц. Сверить частоты только до границы. В холодном каталоге проверить долю ничьих.",
   "owner": "developer",
-  "action": "Подключить полный цикл обучения, прогноза и оценки для R10/OR.",
-  "dependency": "Разные счётчики для корзин, реплик и бинарных матриц. Сверить частоты только до границы. В холодном каталоге проверить долю ничьих.",
+  "action": "Проверить сбор полных заказов и маску, изоляцию и единый каталог до допуска R10.",
+  "dependency": "Absolute-time controls only. Register ties, priority, input isolation and order masks.",
   "release": null,
-  "log": "logs/start29_scope_20261229_045520_4JwmQZ.log"
+  "log": "logs/a2_baskets_20261229_065558_k3ErHE.log"
  },
  {
   "block": "R10/OR",
@@ -4177,13 +4177,13 @@
   "profile": "OR",
   "method": "PersonalFreq",
   "status": "DEFERRED",
-  "evidence": "project/FULL_STUDY_MATRIX.json#historical/PersonalFreq",
+  "evidence": "project/FULL_STUDY_MATRIX.json#historical/R10/PersonalFreq",
   "reason": "Счётчик по усечённым корзинам. Сверить полную историю и случаи повторных покупок.",
   "owner": "developer",
-  "action": "Подключить полный цикл обучения, прогноза и оценки для R10/OR.",
-  "dependency": "Счётчик по усечённым корзинам. Сверить полную историю и случаи повторных покупок.",
+  "action": "Проверить сбор полных заказов и маску, изоляцию и единый каталог до допуска R10.",
+  "dependency": "Absolute-time controls only. Register ties, priority, input isolation and order masks.",
   "release": null,
-  "log": "logs/start29_scope_20261229_045520_4JwmQZ.log"
+  "log": "logs/a2_baskets_20261229_065558_k3ErHE.log"
  },
  {
   "block": "R10/OR",
@@ -4191,13 +4191,13 @@
   "profile": "OR",
   "method": "LastBasket",
   "status": "DEFERRED",
-  "evidence": "project/FULL_STUDY_MATRIX.json#historical/LastBasket",
+  "evidence": "project/FULL_STUDY_MATRIX.json#historical/R10/LastBasket",
   "reason": "Убедиться, что возвращается последняя видимая корзина, а не целевая.",
   "owner": "developer",
-  "action": "Подключить полный цикл обучения, прогноза и оценки для R10/OR.",
-  "dependency": "Убедиться, что возвращается последняя видимая корзина, а не целевая.",
+  "action": "Проверить сбор полных заказов и маску, изоляцию и единый каталог до допуска R10.",
+  "dependency": "Absolute-time controls only. Register ties, priority, input isolation and order masks.",
   "release": null,
-  "log": "logs/start29_scope_20261229_045520_4JwmQZ.log"
+  "log": "logs/a2_baskets_20261229_065558_k3ErHE.log"
  },
  {
   "block": "R10/OR",
@@ -4205,7 +4205,7 @@
   "profile": "OR",
   "method": "ItemKNN",
   "status": "DEFERRED",
-  "evidence": "project/FULL_STUDY_MATRIX.json#historical/ItemKNN",
+  "evidence": "project/FULL_STUDY_MATRIX.json#historical/R10/ItemKNN",
   "reason": "Агрегация по исходящим соседям. Проверить направление отсечения top-k и отдельные ветви R09/R11.",
   "owner": "developer",
   "action": "Подключить полный цикл обучения, прогноза и оценки для R10/OR.",
@@ -4219,7 +4219,7 @@
   "profile": "OR",
   "method": "TIFU-KNN",
   "status": "DEFERRED",
-  "evidence": "project/FULL_STUDY_MATRIX.json#historical/TIFU-KNN",
+  "evidence": "project/FULL_STUDY_MATRIX.json#historical/R10/TIFU-KNN",
   "reason": "Фиксированные 4 группы по 3. Проверить временное затухание, неполные группы и нормировку.",
   "owner": "developer",
   "action": "Подключить полный цикл обучения, прогноза и оценки для R10/OR.",
@@ -4233,7 +4233,7 @@
   "profile": "OR",
   "method": "DREAM",
   "status": "DEFERRED",
-  "evidence": "project/FULL_STUDY_MATRIX.json#historical/DREAM",
+  "evidence": "project/FULL_STUDY_MATRIX.json#historical/R10/DREAM",
   "reason": "Проверить объединение товаров корзины и целевую потерю по переходам.",
   "owner": "developer",
   "action": "Подключить полный цикл обучения, прогноза и оценки для R10/OR.",
@@ -4247,13 +4247,13 @@
   "profile": "TF",
   "method": "MostPopular",
   "status": "DEFERRED",
-  "evidence": "project/FULL_STUDY_MATRIX.json#historical/MostPopular",
+  "evidence": "project/FULL_STUDY_MATRIX.json#historical/R10/MostPopular",
   "reason": "Разные счётчики для корзин, реплик и бинарных матриц. Сверить частоты только до границы. В холодном каталоге проверить долю ничьих.",
   "owner": "developer",
-  "action": "Подключить полный цикл обучения, прогноза и оценки для R10/TF.",
-  "dependency": "Разные счётчики для корзин, реплик и бинарных матриц. Сверить частоты только до границы. В холодном каталоге проверить долю ничьих.",
+  "action": "Проверить сбор полных заказов и маску, изоляцию и единый каталог до допуска R10.",
+  "dependency": "Absolute-time controls only. Register ties, priority, input isolation and order masks.",
   "release": null,
-  "log": "logs/start29_scope_20261229_045520_4JwmQZ.log"
+  "log": "logs/a2_baskets_20261229_065558_k3ErHE.log"
  },
  {
   "block": "R10/TF",
@@ -4261,13 +4261,13 @@
   "profile": "TF",
   "method": "PersonalFreq",
   "status": "DEFERRED",
-  "evidence": "project/FULL_STUDY_MATRIX.json#historical/PersonalFreq",
+  "evidence": "project/FULL_STUDY_MATRIX.json#historical/R10/PersonalFreq",
   "reason": "Счётчик по усечённым корзинам. Сверить полную историю и случаи повторных покупок.",
   "owner": "developer",
-  "action": "Подключить полный цикл обучения, прогноза и оценки для R10/TF.",
-  "dependency": "Счётчик по усечённым корзинам. Сверить полную историю и случаи повторных покупок.",
+  "action": "Проверить сбор полных заказов и маску, изоляцию и единый каталог до допуска R10.",
+  "dependency": "Absolute-time controls only. Register ties, priority, input isolation and order masks.",
   "release": null,
-  "log": "logs/start29_scope_20261229_045520_4JwmQZ.log"
+  "log": "logs/a2_baskets_20261229_065558_k3ErHE.log"
  },
  {
   "block": "R10/TF",
@@ -4275,13 +4275,13 @@
   "profile": "TF",
   "method": "LastBasket",
   "status": "DEFERRED",
-  "evidence": "project/FULL_STUDY_MATRIX.json#historical/LastBasket",
+  "evidence": "project/FULL_STUDY_MATRIX.json#historical/R10/LastBasket",
   "reason": "Убедиться, что возвращается последняя видимая корзина, а не целевая.",
   "owner": "developer",
-  "action": "Подключить полный цикл обучения, прогноза и оценки для R10/TF.",
-  "dependency": "Убедиться, что возвращается последняя видимая корзина, а не целевая.",
+  "action": "Проверить сбор полных заказов и маску, изоляцию и единый каталог до допуска R10.",
+  "dependency": "Absolute-time controls only. Register ties, priority, input isolation and order masks.",
   "release": null,
-  "log": "logs/start29_scope_20261229_045520_4JwmQZ.log"
+  "log": "logs/a2_baskets_20261229_065558_k3ErHE.log"
  },
  {
   "block": "R10/TF",
@@ -4289,7 +4289,7 @@
   "profile": "TF",
   "method": "ItemKNN",
   "status": "DEFERRED",
-  "evidence": "project/FULL_STUDY_MATRIX.json#historical/ItemKNN",
+  "evidence": "project/FULL_STUDY_MATRIX.json#historical/R10/ItemKNN",
   "reason": "Агрегация по исходящим соседям. Проверить направление отсечения top-k и отдельные ветви R09/R11.",
   "owner": "developer",
   "action": "Подключить полный цикл обучения, прогноза и оценки для R10/TF.",
@@ -4303,7 +4303,7 @@
   "profile": "TF",
   "method": "TIFU-KNN",
   "status": "DEFERRED",
-  "evidence": "project/FULL_STUDY_MATRIX.json#historical/TIFU-KNN",
+  "evidence": "project/FULL_STUDY_MATRIX.json#historical/R10/TIFU-KNN",
   "reason": "Фиксированные 4 группы по 3. Проверить временное затухание, неполные группы и нормировку.",
   "owner": "developer",
   "action": "Подключить полный цикл обучения, прогноза и оценки для R10/TF.",
@@ -4317,7 +4317,7 @@
   "profile": "TF",
   "method": "DREAM",
   "status": "DEFERRED",
-  "evidence": "project/FULL_STUDY_MATRIX.json#historical/DREAM",
+  "evidence": "project/FULL_STUDY_MATRIX.json#historical/R10/DREAM",
   "reason": "Проверить объединение товаров корзины и целевую потерю по переходам.",
   "owner": "developer",
   "action": "Подключить полный цикл обучения, прогноза и оценки для R10/TF.",
@@ -4331,13 +4331,13 @@
   "profile": "IC",
   "method": "MostPopular",
   "status": "DEFERRED",
-  "evidence": "project/FULL_STUDY_MATRIX.json#historical/MostPopular",
+  "evidence": "project/FULL_STUDY_MATRIX.json#historical/R10/MostPopular",
   "reason": "Разные счётчики для корзин, реплик и бинарных матриц. Сверить частоты только до границы. В холодном каталоге проверить долю ничьих.",
   "owner": "developer",
-  "action": "Подключить полный цикл обучения, прогноза и оценки для R10/IC.",
-  "dependency": "Разные счётчики для корзин, реплик и бинарных матриц. Сверить частоты только до границы. В холодном каталоге проверить долю ничьих.",
+  "action": "Проверить сбор полных заказов и маску, изоляцию и единый каталог до допуска R10.",
+  "dependency": "Relative order only. Separate chronology required before using absolute-time components.",
   "release": null,
-  "log": "logs/start29_scope_20261229_045520_4JwmQZ.log"
+  "log": "logs/a2_baskets_20261229_065558_k3ErHE.log"
  },
  {
   "block": "R10/IC",
@@ -4345,13 +4345,13 @@
   "profile": "IC",
   "method": "PersonalFreq",
   "status": "DEFERRED",
-  "evidence": "project/FULL_STUDY_MATRIX.json#historical/PersonalFreq",
+  "evidence": "project/FULL_STUDY_MATRIX.json#historical/R10/PersonalFreq",
   "reason": "Счётчик по усечённым корзинам. Сверить полную историю и случаи повторных покупок.",
   "owner": "developer",
-  "action": "Подключить полный цикл обучения, прогноза и оценки для R10/IC.",
-  "dependency": "Счётчик по усечённым корзинам. Сверить полную историю и случаи повторных покупок.",
+  "action": "Проверить сбор полных заказов и маску, изоляцию и единый каталог до допуска R10.",
+  "dependency": "Relative order only. Separate chronology required before using absolute-time components.",
   "release": null,
-  "log": "logs/start29_scope_20261229_045520_4JwmQZ.log"
+  "log": "logs/a2_baskets_20261229_065558_k3ErHE.log"
  },
  {
   "block": "R10/IC",
@@ -4359,13 +4359,13 @@
   "profile": "IC",
   "method": "LastBasket",
   "status": "DEFERRED",
-  "evidence": "project/FULL_STUDY_MATRIX.json#historical/LastBasket",
+  "evidence": "project/FULL_STUDY_MATRIX.json#historical/R10/LastBasket",
   "reason": "Убедиться, что возвращается последняя видимая корзина, а не целевая.",
   "owner": "developer",
-  "action": "Подключить полный цикл обучения, прогноза и оценки для R10/IC.",
-  "dependency": "Убедиться, что возвращается последняя видимая корзина, а не целевая.",
+  "action": "Проверить сбор полных заказов и маску, изоляцию и единый каталог до допуска R10.",
+  "dependency": "Relative order only. Separate chronology required before using absolute-time components.",
   "release": null,
-  "log": "logs/start29_scope_20261229_045520_4JwmQZ.log"
+  "log": "logs/a2_baskets_20261229_065558_k3ErHE.log"
  },
  {
   "block": "R10/IC",
@@ -4373,7 +4373,7 @@
   "profile": "IC",
   "method": "ItemKNN",
   "status": "DEFERRED",
-  "evidence": "project/FULL_STUDY_MATRIX.json#historical/ItemKNN",
+  "evidence": "project/FULL_STUDY_MATRIX.json#historical/R10/ItemKNN",
   "reason": "Агрегация по исходящим соседям. Проверить направление отсечения top-k и отдельные ветви R09/R11.",
   "owner": "developer",
   "action": "Подключить полный цикл обучения, прогноза и оценки для R10/IC.",
@@ -4387,7 +4387,7 @@
   "profile": "IC",
   "method": "TIFU-KNN",
   "status": "DEFERRED",
-  "evidence": "project/FULL_STUDY_MATRIX.json#historical/TIFU-KNN",
+  "evidence": "project/FULL_STUDY_MATRIX.json#historical/R10/TIFU-KNN",
   "reason": "Фиксированные 4 группы по 3. Проверить временное затухание, неполные группы и нормировку.",
   "owner": "developer",
   "action": "Подключить полный цикл обучения, прогноза и оценки для R10/IC.",
@@ -4401,7 +4401,7 @@
   "profile": "IC",
   "method": "DREAM",
   "status": "DEFERRED",
-  "evidence": "project/FULL_STUDY_MATRIX.json#historical/DREAM",
+  "evidence": "project/FULL_STUDY_MATRIX.json#historical/R10/DREAM",
   "reason": "Проверить объединение товаров корзины и целевую потерю по переходам.",
   "owner": "developer",
   "action": "Подключить полный цикл обучения, прогноза и оценки для R10/IC.",

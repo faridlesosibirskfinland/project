@@ -44,6 +44,12 @@ def main():
         log = "logs/start29_scope_20261229_045520_4JwmQZ.log"
         if t == "X05":
             log = "logs/start29_updates_20261229_051336_RSl3XY.log"
+        if t == "R10" and m in {"MostPopular", "PersonalFreq", "LastBasket"}:
+            log = "logs/a2_baskets_20261229_065558_k3ErHE.log"
+            dep = "Absolute-time controls only. Register ties, priority, input isolation and order masks."
+            if p == "IC":
+                dep = "Relative order only. Separate chronology required before using absolute-time components."
+            action = "Проверить сбор полных заказов и маску, изоляцию и единый каталог до допуска R10."
         if t == "R17" and m in ("MostPopular", "BPR-MF", "CoNet"):
             log = "logs/fix203_transfer_20261229_055234_QUyq2o.log"
         if (t == "R23" and m in ("MostPopular", "ItemKNN", "BPR-MF", "iALS", "EASE")) or (

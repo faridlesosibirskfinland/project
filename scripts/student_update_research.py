@@ -41,14 +41,14 @@ PINS = {
     'MAG_REAL/scripts/full_study_executor.py': 'd8f7150aed3a1040bd9164ed4e243ffdf1925885f17b88c82de1dd3d5aef331d',
     'MAG_REAL/scripts/full_study_release.py': '2d042af77b60e1a0d335e03321df7e223a67da4f562f115313c8d5f81ba749be',
     'MAG_REAL/scripts/full_study_approval.py': '9c581c15926305669870e1f101c45d5d04910781a0a404d7868d5fce9304cc46',
-    'MAG_REAL/scripts/executor_core.py': '25996d6dc8f8d0eeeb63664ffa0ac937821582d9aa92f76ed208ffe290e3b1a9',
+    'MAG_REAL/scripts/executor_core.py': '03aa9821e6c1c85c572aaa0957a208e5ca04d8c248349020136c77ca43051427',
     'MAG_REAL/scripts/r01_native_adapters.py': '7a2ff8869ab6e5ac56e9fbed7e875d0c7fb245447056cca0f6cb043af2252f4f',
     'MAG_REAL/scripts/r01_block.py': 'b3da4125bc6b1b45c54ea399a42dce720ac2df38ad09d9c22a843b02460bed1b',
     'MAG_REAL/scripts/thesis.py': 'f10dbe52ca00d6a7e11c9af4d113110d4e426eb910993aef2a2119c4acd43e53',
     'MAG_REAL/scripts/webapp.py': '44ddc2ac077b43323a0625bbb66f18ad26bb27bb5454c4b75735d00f818322fe',
     'MAG_REAL/web/thesis.html': '77dbb1c6616cb5411161448fe6cbc7a0defcf19be6564a858cfb9ebf5b7b4d30',
     'MAG_REAL/web/thesis.js': '2a150ab5aaae405c03843abaf4936ba1011d21ba1f53007d3810fa8b207078b0',
-    'MAG_REAL/scripts/extension.json': '123dda68736771beccb0509ec01624f97654506d0e5ebeb785e343c2055fdadb',
+    'MAG_REAL/scripts/extension.json': '3ae4f3298afa48924e196ae9f917a59b9e3084260dac0f0cbbb96eb943e706aa',
     'MAG_REAL/science/stage.json': 'fab0ebafcb86b3708640f3d6f68aa7fd2d8bfe53e06551aaa7d8c1330571d85a',
 }
 COMPLETED = {

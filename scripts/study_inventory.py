@@ -191,6 +191,8 @@ def build():
                 if m in ("LightGBM", "PriorCTR")
                 else "raw shards / SGD weights and shard position / predictions"
             )
+        elif t == "R10" and m in {"MostPopular", "PersonalFreq", "LastBasket"}:
+            files.extend(["MAG_REAL/scripts/r10_history.py", "MAG_REAL/scripts/r10_evaluation.py"])
         elif t == "R17" and m in {"BPR-MF", "MostPopular", "CoNet"}:
             files.extend(["MAG_REAL/scripts/r17_inputs.py", "MAG_REAL/scripts/r17_ranking.py"])
             if m == "CoNet":
@@ -231,7 +233,7 @@ def build():
         if factory and factory not in BLOCK_FACTORIES:
             raise ValueError("UNBOUND_FACTORY")
         impl = (
-            (factory or ("historical/" + t if t in ("R17", "R19", "R23", "X08") else "historical")) + "/" + m
+            (factory or ("historical/" + t if t in ("R10", "R17", "R19", "R23", "X08") else "historical")) + "/" + m
         )
         implementations[impl] = dict(
             files={f: sha(ROOT / f) for f in files},

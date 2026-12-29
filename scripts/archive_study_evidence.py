@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--full29", action="store_true", help="Only the 20261229 full-study session")
+    parser.add_argument("--close29", action="store_true", help="Only the approved design session")
     args = parser.parse_args()
     tracked = set(subprocess.check_output(["git", "ls-files", "logs"], cwd=ROOT, text=True).splitlines())
     previous = set()
@@ -35,6 +36,10 @@ def main():
     if args.full29:
         pattern = re.compile(r"(full29_[a-z0-9_]+|ease_layout_check|full_study_(executor|release)_controls|readiness)_20261229[T_].*")
         candidates = [p for p in candidates if pattern.fullmatch(p.name)]
+    if args.close29:
+        pattern = re.compile(r"(ease_layout_check|full_study_(executor|release)_controls|readiness)_20261229T(\d{6})Z_.*")
+        candidates = [p for p in candidates if p.name.startswith("close29_") or
+                      ((match := pattern.fullmatch(p.name)) and match[3] >= "032833")]
     if not candidates or sum(path.stat().st_size for path in candidates) > 20 * 2**20:
         raise RuntimeError("No new receipts or development evidence exceeds 20 MiB")
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ_") + uuid.uuid4().hex[:8]

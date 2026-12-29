@@ -1,4 +1,4 @@
-"""Read-only admission audit of shipped code. No network, training or real data access."""
+"""Read-only admission audit. Verify local archive hashes, never train or download."""
 
 from collections import Counter
 import json
@@ -46,7 +46,26 @@ def main():
         and state["plan_sha256"] == matrix["plan_sha256"],
         "RECHECK_READINESS",
     )
+    from mpd_contract import inspect_local
+
+    proposal = ROOT / "project/STUDY_PROPOSAL.json"
     receipt = dict(
+        methods_admitted=state["qualified"],
+        decision_sha256=sha(ROOT / "project/DECISIONS_20261229.md"),
+        design_sha256=sha(proposal),
+        ranking_sources_sha256=sha(ROOT / "project/RANKING_SOURCE_PINS.json"),
+        design_status=read(proposal)["status"],
+        operations=len(study.plan),
+        component_blocks=len(matrix["blocks"]) - len(unresolved),
+        mpd=inspect_local(ROOT),
+        local_verified_cache={
+            name: sha(path) == meta["sha"]
+            for name, meta in read(ROOT / "checked/inputs.json")["files"].items()
+            if (path := ROOT / "data/mag_verified_cache" / name).is_file() and not path.is_symlink()
+        },
+        official_overlap_kl="BLOCKED_PENDING_RESOLUTION",
+        resource_feasibility="UNVERIFIED",
+        independent_review="PENDING",
         utc=datetime.now(timezone.utc).isoformat(),
         scope=SCOPE,
         status="BLOCKED",

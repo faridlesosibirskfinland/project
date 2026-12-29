@@ -22,8 +22,16 @@ def freeze(name, x, a, r, temperature=0.01, alpha=0.3):
     validate(x, a, r)
     n = len(x)
     count = np.bincount(a, minlength=n)
+    return from_totals(name,x,count,np.bincount(a,weights=r,minlength=n),temperature=temperature,alpha=alpha)
+
+
+def from_totals(name,x,count,hits,*,temperature=0.01,alpha=0.3):
+    n=len(x)
+    need(x.ndim==2 and n>1 and np.isfinite(x).all() and count.shape==hits.shape==(n,)
+         and np.isfinite(hits).all() and (hits>=0).all() and (hits<=count).all()
+         and np.isfinite([temperature,alpha]).all(),"POLICY_TOTALS")
     need((count > 0).all() and temperature > 0 and alpha >= 0, "SUPPORT")
-    mean = np.bincount(a, weights=r, minlength=n) / count
+    mean = hits / count
     if name == "UniformPolicy":
         pi = np.ones(n) / n
     elif name == "SoftmaxPolicy":

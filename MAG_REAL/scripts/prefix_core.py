@@ -69,7 +69,7 @@ def baskets(task, orders, seed=431):
         for u, r in enumerate(y):
             # Mask positions using a seed independent of item ID order.
             ids = np.flatnonzero(r)
-            show = rng.permutation(ids)[: len(ids) // 2]
+            show = rng.permutation(ids)[len(ids) // 2 :] if len(ids) >= 2 else ids[:0]
             visible[u, show] = 1
             r[show] = 0
         active = visible.any(1)

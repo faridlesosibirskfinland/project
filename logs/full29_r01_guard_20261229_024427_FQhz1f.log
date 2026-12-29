@@ -1,0 +1,26 @@
+TASK=full29_r01_guard START=2026-12-29T02:44:27+00:00 LOG=logs/full29_r01_guard_20261229_024427_FQhz1f.log
++ .venv/bin/python -B scripts/check_r01_isolation.py -v
+test_isolated_fit_predict (__main__.Isolation.test_isolated_fit_predict) ... R01_RESTRICTED landlock-8 control validation:MostPopular
+R01_RESTRICTED landlock-8 control validation:ItemKNN
+R01_RESTRICTED landlock-8 control validation:EASE
+R01_RESTRICTED landlock-8 control prediction_set
+FAIL
+
+======================================================================
+FAIL: test_isolated_fit_predict (__main__.Isolation.test_isolated_fit_predict)
+----------------------------------------------------------------------
+RuntimeError: FULL_EVENT_CHANGED
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/t1/Documents/_PROECT/MAG_owner/scripts/check_r01_isolation.py", line 31, in test_isolated_fit_predict
+    with self.assertRaisesRegex(RuntimeError, "R01_LINKED_WORKSPACE"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "R01_LINKED_WORKSPACE" does not match "FULL_EVENT_CHANGED"
+
+----------------------------------------------------------------------
+Ran 1 test in 9.295s
+
+FAILED (failures=1)
+END=2026-12-29T02:44:38+00:00 STATUS=FAILED EXIT=1

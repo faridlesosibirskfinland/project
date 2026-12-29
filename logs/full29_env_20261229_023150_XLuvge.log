@@ -1,0 +1,16 @@
+TASK=full29_env START=2026-12-29T02:31:50+00:00 LOG=logs/full29_env_20261229_023150_XLuvge.log
++ uv venv --python 3.12 .venv
+Using CPython 3.12.13
+Creating virtual environment at: .venv
+Activate with: source .venv/bin/activate
++ uv pip install numpy==2.2.6 scipy==1.15.3
+Resolved 2 packages in 2.23s
+Downloading numpy (15.8MiB)
+Downloading scipy (35.6MiB)
+ Downloaded numpy
+ Downloaded scipy
+Prepared 2 packages in 8.24s
+Installed 2 packages in 23ms
+ + numpy==2.2.6
+ + scipy==1.15.3
+END=2026-12-29T02:32:01+00:00 STATUS=PASS EXIT=0

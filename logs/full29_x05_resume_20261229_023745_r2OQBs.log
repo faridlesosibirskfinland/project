@@ -1,0 +1,27 @@
+TASK=full29_x05_resume START=2026-12-29T02:37:45+00:00 LOG=logs/full29_x05_resume_20261229_023745_r2OQBs.log
++ .venv/bin/python -B scripts/check_ctr_study.py -v
+test_training (__main__.Checks.test_training) ... AV LR landlock-8
+AV FM landlock-8
+AV FFM landlock-8
+AV Wide&Deep landlock-8
+AV DeepFM landlock-8
+AV DCN-V2 landlock-8
+AV AutoInt landlock-8
+AV PriorCTR landlock-8
+AV LightGBM landlock-8
+CR LR landlock-8
+CR FM landlock-8
+CR FFM landlock-8
+CR Wide&Deep landlock-8
+CR DeepFM landlock-8
+CR DCN-V2 landlock-8
+CR AutoInt landlock-8
+CR PriorCTR landlock-8
+CR LightGBM landlock-8
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 92.962s
+
+OK
+END=2026-12-29T02:39:19+00:00 STATUS=PASS EXIT=0

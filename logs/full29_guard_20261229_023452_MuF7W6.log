@@ -1,0 +1,12 @@
+TASK=full29_guard START=2026-12-29T02:34:52+00:00 LOG=logs/full29_guard_20261229_023452_MuF7W6.log
++ export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
++ OMP_NUM_THREADS=1
++ MKL_NUM_THREADS=1
++ OPENBLAS_NUM_THREADS=1
++ printf '%s\n' '{"method":"FM","params":{"rank":2,"lr":0.1},"seed":17,"count":2,"sizes":[2],"numbers":1,"deny":["SHA256SUMS"]}' '{"action":"train","x":[[1,2],[0,2]],"y":[1,0]}' '{"action":"finish"}' '{"action":"predict","x":[[1,2]]}'
++ .venv/bin/python -I -B MAG_REAL/scripts/ctr_worker.py
+{"mode":"landlock-8"}
+{"seen":2}
+{"trained":2}
+{"scores":[0.506884753704071]}
+END=2026-12-29T02:34:58+00:00 STATUS=PASS EXIT=0

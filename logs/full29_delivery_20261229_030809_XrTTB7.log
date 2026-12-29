@@ -1,0 +1,84 @@
+TASK=full29_delivery START=2026-12-29T03:08:09+00:00 LOG=logs/full29_delivery_20261229_030809_XrTTB7.log
++ git add MAG_REAL/scripts/extension.json SHA256SUMS README.md project/CURRENT_STATE.md project/FULL_STUDY_DELIVERY_STATUS.md project/PROJECT_CONTEXT.md project/README_PROJECT_HISTORY.md project/RUN_FULL_STUDY_RU.md project/TODO.md project/FULL_STUDY_READINESS.md project/SCIENTIFIC_DECISIONS_REQUIRED.md project/FULL_STUDY_MATRIX.json project/STUDY_PROPOSAL.json scripts/archive_study_evidence.py scripts/build_manifest.py scripts/student_update_research.py scripts/check_study_readiness.py scripts/refresh_study_pins.py scripts/study_inventory.py scripts/study_proposal.py scripts/check_study_delivery.sh
++ git diff --cached --check
++ git commit -m 'Reconcile all 538 cells and ship verified readiness audit with design choices and operator instructions'
+[main dbacb46] Reconcile all 538 cells and ship verified readiness audit with design choices and operator instructions
+ 21 files changed, 18110 insertions(+), 161 deletions(-)
+ create mode 100644 project/FULL_STUDY_MATRIX.json
+ create mode 100644 project/FULL_STUDY_READINESS.md
+ create mode 100644 project/SCIENTIFIC_DECISIONS_REQUIRED.md
+ create mode 100644 project/STUDY_PROPOSAL.json
+ create mode 100644 scripts/check_study_delivery.sh
+ create mode 100644 scripts/check_study_readiness.py
+ create mode 100644 scripts/refresh_study_pins.py
+ create mode 100644 scripts/study_inventory.py
+ create mode 100644 scripts/study_proposal.py
++ git diff --name-status 471d555..HEAD
+A	MAG_REAL/scripts/ctr_study.py
+A	MAG_REAL/scripts/ctr_worker.py
+M	MAG_REAL/scripts/extension.json
+A	MAG_REAL/scripts/final_evaluator.py
+M	MAG_REAL/scripts/full_core.py
+M	MAG_REAL/scripts/full_study_executor.py
+M	MAG_REAL/scripts/full_study_release.py
+M	MAG_REAL/scripts/heldout.py
+A	MAG_REAL/scripts/native_start.py
+A	MAG_REAL/scripts/policy_evaluation.py
+M	MAG_REAL/scripts/preflight_core.py
+M	MAG_REAL/scripts/r01_native_adapters.py
+M	MAG_REAL/scripts/r01_registered_block.py
+A	MAG_REAL/scripts/r01_sources.py
+A	MAG_REAL/scripts/r01_worker.py
+A	MAG_REAL/scripts/r17_inputs.py
+M	MAG_REAL/scripts/thesis.py
+M	MAG_REAL/scripts/webapp.py
+A	MAG_REAL/scripts/worker_guard.py
+M	MAG_REAL/web/thesis.html
+M	MAG_REAL/web/thesis.js
+M	README.md
+M	SHA256SUMS
+M	project/CURRENT_STATE.md
+M	project/FULL_STUDY_DELIVERY_STATUS.md
+A	project/FULL_STUDY_MATRIX.json
+A	project/FULL_STUDY_READINESS.md
+M	project/PROJECT_CONTEXT.md
+M	project/README_PROJECT_HISTORY.md
+M	project/RUN_FULL_STUDY_RU.md
+A	project/SCIENTIFIC_DECISIONS_REQUIRED.md
+A	project/STUDY_PROPOSAL.json
+M	project/TODO.md
+M	scripts/archive_study_evidence.py
+M	scripts/build_manifest.py
+A	scripts/check_ctr_study.py
+A	scripts/check_final_evaluator.py
+A	scripts/check_policy_evaluation.py
+A	scripts/check_r01_isolation.py
+M	scripts/check_r01_native_adapters.py
+A	scripts/check_r17_inputs.py
+A	scripts/check_study_delivery.sh
+A	scripts/check_study_inputs.py
+A	scripts/check_study_readiness.py
+M	scripts/check_thesis.py
+A	scripts/refresh_study_pins.py
+M	scripts/student_update_research.py
+A	scripts/study_inventory.py
+A	scripts/study_proposal.py
++ git log --oneline 471d555..HEAD
+dbacb46 Reconcile all 538 cells and ship verified readiness audit with design choices and operator instructions
+5b579e1 Integrate local source and component checks into the Windows site startup
+479927a Connect restricted R01 and X05 execution, seal choices and guard queue recovery
+26c43db Validate shared R17 identities and replay independent policy evaluation episodes
++ .venv/bin/python -B -
+PASS all shipped paths committed, receipt bound to SHA256SUMS
++ git diff --exit-code HEAD
++ git status -sb
+## main...origin/main [ahead 4]
+?? TASK_CODEX_HIGH_FULL_STUDY_20261229.md
+?? UPDATE_MAG_Q10.cmd
+?? UPDATE_MAG_STUDY_45fc198.py
+?? UPDATE_MAG_STUDY_471d555.py
+?? UPDATE_MAG_STUDY_4948899.py
+?? UPDATE_MAG_STUDY_c0e3969.py
+?? UPDATE_MAG_STUDY_e210e36.py
+?? UPDATE_MAG_STUDY_e402f99.py
+END=2026-12-29T03:08:09+00:00 STATUS=PASS EXIT=0

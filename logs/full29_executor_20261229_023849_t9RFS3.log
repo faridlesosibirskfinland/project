@@ -1,0 +1,40 @@
+TASK=full29_executor START=2026-12-29T02:38:49+00:00 LOG=logs/full29_executor_20261229_023849_t9RFS3.log
++ export OPENBLAS_NUM_THREADS=1
++ OPENBLAS_NUM_THREADS=1
++ .venv/bin/python -B scripts/check_full_study_executor.py
+PURPOSE: full-study coordinator engineering controls; no scientific runs or qualification
+START_UTC: 2026-12-29T02:38:51.032915+00:00
+LOG: logs/full_study_executor_controls_20261229T023851Z_7814cc48.log
+test_candidate_cannot_launch_or_change_122_gate (__main__.FullStudyChecks.test_candidate_cannot_launch_or_change_122_gate) ... ok
+test_cell_grids_do_not_leak_between_profiles (__main__.FullStudyChecks.test_cell_grids_do_not_leak_between_profiles) ... ok
+test_changed_grid_protocol_or_code_blocks_dispatch (__main__.FullStudyChecks.test_changed_grid_protocol_or_code_blocks_dispatch) ... ok
+test_evidence_requires_actual_bytes_and_scientific_scope (__main__.FullStudyChecks.test_evidence_requires_actual_bytes_and_scientific_scope) ... ok
+test_global_freeze_reads_committed_real_study_schema_and_rejects_resealed_tamper (__main__.FullStudyChecks.test_global_freeze_reads_committed_real_study_schema_and_rejects_resealed_tamper) ... ok
+test_real_r01_factory_requires_explicit_settings_and_does_not_read_truth (__main__.FullStudyChecks.test_real_r01_factory_requires_explicit_settings_and_does_not_read_truth) ... ok
+test_registered_source_is_exhausted_without_prefix_or_implicit_rows (__main__.FullStudyChecks.test_registered_source_is_exhausted_without_prefix_or_implicit_rows) ... ok
+test_runtime_executable_replacement_is_blocked (__main__.FullStudyChecks.test_runtime_executable_replacement_is_blocked) ... ok
+test_scoped_verification_preserves_full_release_guard (__main__.FullStudyChecks.test_scoped_verification_preserves_full_release_guard) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 3.746s
+
+OK
+FINISH_UTC: 2026-12-29T02:38:54.778990+00:00 STATUS: PASS EXIT: 0
++ .venv/bin/python -B scripts/check_full_study_release.py
+PURPOSE: synthetic reviewed-release loader controls; no scientific data/model execution
+LIMIT: test-only registries/evidence do not establish OS isolation or method qualification
+START_UTC: 2026-12-29T02:38:56.074071+00:00
+LOG: logs/full_study_release_controls_20261229T023856Z_e66ea63d.log
+test_actual_study_binding_preserves_existing_state_and_reports_blocked (__main__.FullReleaseChecks.test_actual_study_binding_preserves_existing_state_and_reports_blocked) ... ok
+test_all_transitive_scientific_dependencies_are_mandatory (__main__.FullReleaseChecks.test_all_transitive_scientific_dependencies_are_mandatory) ... ok
+test_complete_static_control_registry_assembles_without_running_models (__main__.FullReleaseChecks.test_complete_static_control_registry_assembles_without_running_models) ... ok
+test_factory_runtime_errors_are_typed_loader_failures (__main__.FullReleaseChecks.test_factory_runtime_errors_are_typed_loader_failures) ... ok
+test_local_manifest_cannot_replace_missing_reviewed_anchor (__main__.FullReleaseChecks.test_local_manifest_cannot_replace_missing_reviewed_anchor) ... ok
+test_missing_bindings_code_drift_and_evidence_do_not_become_a_release (__main__.FullReleaseChecks.test_missing_bindings_code_drift_and_evidence_do_not_become_a_release) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 18.779s
+
+OK
+FINISH_UTC: 2026-12-29T02:39:14.854016+00:00 STATUS: PASS EXIT: 0
+END=2026-12-29T02:39:14+00:00 STATUS=PASS EXIT=0

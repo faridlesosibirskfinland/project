@@ -1,0 +1,93 @@
+TASK=full29_x05 START=2026-12-29T02:36:36+00:00 LOG=logs/full29_x05_20261229_023636_bpGcR2.log
++ .venv/bin/python -B scripts/check_ctr_study.py -v
+test_training (__main__.Checks.test_training) ... AV LR landlock-8
+AV FM landlock-8
+Traceback (most recent call last):
+  File "/home/t1/Documents/_PROECT/MAG_owner/MAG_REAL/scripts/ctr_worker.py", line 118, in <module>
+  File "/home/t1/Documents/_PROECT/MAG_owner/MAG_REAL/scripts/ctr_worker.py", line 56, in main
+  File "/home/t1/Documents/_PROECT/MAG_owner/.venv/lib/python3.12/site-packages/numpy/lib/_npyio_impl.py", line 468, in load
+  File "/home/t1/Documents/_PROECT/MAG_owner/.venv/lib/python3.12/site-packages/numpy/lib/_npyio_impl.py", line 188, in __init__
+  File "/home/t1/Documents/_PROECT/MAG_owner/.venv/lib/python3.12/site-packages/numpy/lib/_npyio_impl.py", line 103, in zipfile_factory
+  File "/home/t1/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/zipfile/__init__.py", line 1370, in __init__
+  File "/home/t1/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/zipfile/__init__.py", line 1475, in _RealGetContents
+  File "/home/t1/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/encodings/__init__.py", line 99, in search_function
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 1132, in get_code
+  File "<frozen importlib._bootstrap_external>", line 1190, in get_data
+PermissionError: [Errno 13] Permission denied: '/home/t1/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/encodings/cp437.py'
+
+  test_training (__main__.Checks.test_training) (method='FM', profile='AV') ... ERROR
+AV FFM landlock-8
+AV Wide&Deep landlock-8
+AV DeepFM landlock-8
+AV DCN-V2 landlock-8
+AV AutoInt landlock-8
+AV PriorCTR landlock-8
+AV LightGBM landlock-8
+CR LR landlock-8
+CR FM landlock-8
+Traceback (most recent call last):
+  File "/home/t1/Documents/_PROECT/MAG_owner/MAG_REAL/scripts/ctr_worker.py", line 118, in <module>
+  File "/home/t1/Documents/_PROECT/MAG_owner/MAG_REAL/scripts/ctr_worker.py", line 56, in main
+  File "/home/t1/Documents/_PROECT/MAG_owner/.venv/lib/python3.12/site-packages/numpy/lib/_npyio_impl.py", line 468, in load
+  File "/home/t1/Documents/_PROECT/MAG_owner/.venv/lib/python3.12/site-packages/numpy/lib/_npyio_impl.py", line 188, in __init__
+  File "/home/t1/Documents/_PROECT/MAG_owner/.venv/lib/python3.12/site-packages/numpy/lib/_npyio_impl.py", line 103, in zipfile_factory
+  File "/home/t1/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/zipfile/__init__.py", line 1370, in __init__
+  File "/home/t1/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/zipfile/__init__.py", line 1475, in _RealGetContents
+  File "/home/t1/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/encodings/__init__.py", line 99, in search_function
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 1132, in get_code
+  File "<frozen importlib._bootstrap_external>", line 1190, in get_data
+PermissionError: [Errno 13] Permission denied: '/home/t1/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/encodings/cp437.py'
+  test_training (__main__.Checks.test_training) (method='FM', profile='CR') ... ERROR
+CR FFM landlock-8
+CR Wide&Deep landlock-8
+CR DeepFM landlock-8
+CR DCN-V2 landlock-8
+CR AutoInt landlock-8
+CR PriorCTR landlock-8
+CR LightGBM landlock-8
+
+======================================================================
+ERROR: test_training (__main__.Checks.test_training) (method='FM', profile='AV')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/t1/Documents/_PROECT/MAG_owner/scripts/check_ctr_study.py", line 45, in test_training
+    _, again = block.predict("run", key, "trial", 17, split, None, stop)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/t1/Documents/_PROECT/MAG_owner/MAG_REAL/scripts/ctr_study.py", line 214, in predict
+    need(call(dict(action="restore", length=path.stat().st_size, seen=seen),
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/t1/Documents/_PROECT/MAG_owner/MAG_REAL/scripts/ctr_study.py", line 52, in call
+    need(line, "CTR_WORKER_EXIT")
+  File "/home/t1/Documents/_PROECT/MAG_owner/MAG_REAL/scripts/boot.py", line 30, in need
+    raise RuntimeError(message)
+RuntimeError: CTR_WORKER_EXIT
+
+======================================================================
+ERROR: test_training (__main__.Checks.test_training) (method='FM', profile='CR')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/t1/Documents/_PROECT/MAG_owner/scripts/check_ctr_study.py", line 45, in test_training
+    _, again = block.predict("run", key, "trial", 17, split, None, stop)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/t1/Documents/_PROECT/MAG_owner/MAG_REAL/scripts/ctr_study.py", line 214, in predict
+    need(call(dict(action="restore", length=path.stat().st_size, seen=seen),
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/t1/Documents/_PROECT/MAG_owner/MAG_REAL/scripts/ctr_study.py", line 52, in call
+    need(line, "CTR_WORKER_EXIT")
+  File "/home/t1/Documents/_PROECT/MAG_owner/MAG_REAL/scripts/boot.py", line 30, in need
+    raise RuntimeError(message)
+RuntimeError: CTR_WORKER_EXIT
+
+----------------------------------------------------------------------
+Ran 1 test in 87.882s
+
+FAILED (errors=2)
+END=2026-12-29T02:38:05+00:00 STATUS=FAILED EXIT=1

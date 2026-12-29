@@ -1,0 +1,91 @@
+{
+  "purpose": "EASE storage layout, exact scores, ridge oracle and request allocations",
+  "scope": "COMPONENT_ONLY_SYNTHETIC",
+  "scientific_admission": "UNCHANGED_PENDING",
+  "start_utc": "2026-12-29T02:43:22.683875+00:00",
+  "checks": {
+    "runtime": {
+      "python": "3.12.13",
+      "numpy": "2.2.6",
+      "scipy": "1.15.3",
+      "platform": "linux",
+      "threads_requested": 1
+    },
+    "implementation_sha256": {
+      "MAG_REAL/scripts/ranking_core.py": "fb38d8fa00483d1017fd47ac5667db468c78feb07c5bf89ed0e9aae87a8f597e",
+      "scripts/pilot_workload.py": "8b2c5dd5239e6935799b11286a5cb1da604af5b0a7fe93cb8b215106662e45c4"
+    },
+    "cases": [
+      {
+        "shape": [
+          32,
+          36
+        ],
+        "solver_layout_requested": "native",
+        "solver_C": false,
+        "solver_F": true,
+        "closure_C": true,
+        "weights_bitwise_equal": true,
+        "all_users_scores_and_top10_bitwise_equal": true,
+        "score_sha256": "3d4fbaf88a8263299ed44611280c26f07604ddade843c09c6dd59562d30987ca",
+        "independent_ridge_max_abs_error": 4.6629367034256575e-15
+      },
+      {
+        "shape": [
+          32,
+          36
+        ],
+        "solver_layout_requested": "F",
+        "solver_C": false,
+        "solver_F": true,
+        "closure_C": true,
+        "weights_bitwise_equal": true,
+        "all_users_scores_and_top10_bitwise_equal": true,
+        "score_sha256": "3d4fbaf88a8263299ed44611280c26f07604ddade843c09c6dd59562d30987ca",
+        "independent_ridge_max_abs_error": 4.6629367034256575e-15
+      },
+      {
+        "shape": [
+          32,
+          36
+        ],
+        "solver_layout_requested": "C",
+        "solver_C": true,
+        "solver_F": false,
+        "closure_C": true,
+        "weights_bitwise_equal": true,
+        "all_users_scores_and_top10_bitwise_equal": true,
+        "score_sha256": "3d4fbaf88a8263299ed44611280c26f07604ddade843c09c6dd59562d30987ca",
+        "independent_ridge_max_abs_error": 4.6629367034256575e-15
+      },
+      {
+        "shape": [
+          32,
+          512
+        ],
+        "solver_layout_requested": "F",
+        "solver_C": false,
+        "solver_F": true,
+        "closure_C": true,
+        "weights_bitwise_equal": true,
+        "all_users_scores_and_top10_bitwise_equal": true,
+        "score_sha256": "d9f0f1c803018432f4bc937181d9d73367919a601b367ae9f07bd29455633a95",
+        "independent_ridge_max_abs_error": null
+      }
+    ],
+    "allocation": {
+      "weights_bytes": 2097152,
+      "single_predict_traced_peak_bytes": {
+        "old_F": 2103036,
+        "fixed_C": 5516
+      },
+      "C_ravel_shares_memory": true,
+      "F_ravel_shares_memory": false,
+      "scope": "temporary allocations, not whole-process RSS"
+    },
+    "native_windows_acceptance": "PENDING"
+  },
+  "status": "PASS",
+  "finish_utc": "2026-12-29T02:43:23.512867+00:00",
+  "exit_code": 0
+}

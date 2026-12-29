@@ -1,0 +1,8 @@
+TASK=full29_conet_inputs START=2026-12-29T02:48:57+00:00 LOG=logs/full29_conet_inputs_20261229_024857_N5M2vI.log
++ .venv/bin/python -B scripts/check_r17_inputs.py
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.017s
+
+OK
+END=2026-12-29T02:48:58+00:00 STATUS=PASS EXIT=0

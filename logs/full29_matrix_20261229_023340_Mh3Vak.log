@@ -1,0 +1,14 @@
+TASK=full29_matrix START=2026-12-29T02:33:40+00:00 LOG=logs/full29_matrix_20261229_023340_Mh3Vak.log
++ .venv/bin/python -B scripts/study_inventory.py
+cd22c44a2c5317b429cf5075bba80ea139b0f8a24d28aec00295d9145a6f874d 1214 68 538
+Counter({None: 408, 'r01-v1': 130}) Counter({'PENDING': 538})
++ find logs -name 'r01_windows_*.json'
+logs/r01_windows_independent_review_20261228T082023Z_5479d1ce.json
+logs/r01_windows_20261228T082047Z_ba868100.json
+logs/native_r01_4948899_20261228/r01_windows_20261228T083429Z_ca92e44a.json
+logs/native_r01_e402f99_20261228/r01_windows_20261228T090601Z_ed61ce66.json
++ git ls-files '*.safetensors' '*.ckpt' '*.pth' '*.pt' '*spiece.model'
++ test -d data
++ echo NO_LOCAL_INPUTS
+NO_LOCAL_INPUTS
+END=2026-12-29T02:33:44+00:00 STATUS=PASS EXIT=0

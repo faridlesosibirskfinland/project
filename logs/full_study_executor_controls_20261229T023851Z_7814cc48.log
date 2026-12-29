@@ -1,0 +1,18 @@
+PURPOSE: full-study coordinator engineering controls; no scientific runs or qualification
+START_UTC: 2026-12-29T02:38:51.032915+00:00
+LOG: logs/full_study_executor_controls_20261229T023851Z_7814cc48.log
+test_candidate_cannot_launch_or_change_122_gate (__main__.FullStudyChecks.test_candidate_cannot_launch_or_change_122_gate) ... ok
+test_cell_grids_do_not_leak_between_profiles (__main__.FullStudyChecks.test_cell_grids_do_not_leak_between_profiles) ... ok
+test_changed_grid_protocol_or_code_blocks_dispatch (__main__.FullStudyChecks.test_changed_grid_protocol_or_code_blocks_dispatch) ... ok
+test_evidence_requires_actual_bytes_and_scientific_scope (__main__.FullStudyChecks.test_evidence_requires_actual_bytes_and_scientific_scope) ... ok
+test_global_freeze_reads_committed_real_study_schema_and_rejects_resealed_tamper (__main__.FullStudyChecks.test_global_freeze_reads_committed_real_study_schema_and_rejects_resealed_tamper) ... ok
+test_real_r01_factory_requires_explicit_settings_and_does_not_read_truth (__main__.FullStudyChecks.test_real_r01_factory_requires_explicit_settings_and_does_not_read_truth) ... ok
+test_registered_source_is_exhausted_without_prefix_or_implicit_rows (__main__.FullStudyChecks.test_registered_source_is_exhausted_without_prefix_or_implicit_rows) ... ok
+test_runtime_executable_replacement_is_blocked (__main__.FullStudyChecks.test_runtime_executable_replacement_is_blocked) ... ok
+test_scoped_verification_preserves_full_release_guard (__main__.FullStudyChecks.test_scoped_verification_preserves_full_release_guard) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 3.746s
+
+OK
+FINISH_UTC: 2026-12-29T02:38:54.778990+00:00 STATUS: PASS EXIT: 0

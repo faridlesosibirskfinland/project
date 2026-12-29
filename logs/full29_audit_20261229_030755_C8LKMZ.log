@@ -1,0 +1,15 @@
+TASK=full29_audit START=2026-12-29T03:07:55+00:00 LOG=logs/full29_audit_20261229_030755_C8LKMZ.log
++ .venv/bin/ruff check --select F,E9,B023,B904 MAG_REAL/scripts/ctr_study.py MAG_REAL/scripts/ctr_worker.py MAG_REAL/scripts/worker_guard.py MAG_REAL/scripts/final_evaluator.py MAG_REAL/scripts/native_start.py MAG_REAL/scripts/r01_sources.py MAG_REAL/scripts/r01_worker.py MAG_REAL/scripts/r17_inputs.py MAG_REAL/scripts/thesis.py scripts/check_ctr_study.py scripts/check_final_evaluator.py scripts/check_r01_isolation.py scripts/check_study_inputs.py scripts/check_r17_inputs.py scripts/study_inventory.py scripts/study_proposal.py scripts/refresh_study_pins.py scripts/archive_study_evidence.py scripts/check_study_readiness.py scripts/check_policy_evaluation.py MAG_REAL/scripts/policy_evaluation.py
+All checks passed!
++ .venv/bin/python -B -
+FULL_STUDY_READINESS local links verified
+SCIENTIFIC_DECISIONS_REQUIRED local links verified
+RUN_FULL_STUDY_RU local links verified
++ git diff --check 471d555
++ git remote get-url --push origin
+git@github.com:faridlesosibirskfinland/project.git
++ git fetch origin main
+From github.com:faridlesosibirskfinland/project
+ * branch            main       -> FETCH_HEAD
++ git merge-base --is-ancestor origin/main HEAD
+END=2026-12-29T03:07:59+00:00 STATUS=PASS EXIT=0

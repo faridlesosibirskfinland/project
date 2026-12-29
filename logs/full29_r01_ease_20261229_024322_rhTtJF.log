@@ -1,0 +1,46 @@
+TASK=full29_r01_ease START=2026-12-29T02:43:22+00:00 LOG=logs/full29_r01_ease_20261229_024322_rhTtJF.log
++ .venv/bin/python -B scripts/check_ease_layout.py
+PURPOSE: EASE storage layout, exact scores, ridge oracle and request allocations
+START_UTC: 2026-12-29T02:43:22.683875+00:00
+LOG: logs/ease_layout_check_20261229T024322Z_0c30a810.log
+LAYOUT_CASE: PASS {"all_users_scores_and_top10_bitwise_equal": true, "closure_C": true, "independent_ridge_max_abs_error": 4.6629367034256575e-15, "score_sha256": "3d4fbaf88a8263299ed44611280c26f07604ddade843c09c6dd59562d30987ca", "shape": [32, 36], "solver_C": false, "solver_F": true, "solver_layout_requested": "native", "weights_bitwise_equal": true}
+LAYOUT_CASE: PASS {"all_users_scores_and_top10_bitwise_equal": true, "closure_C": true, "independent_ridge_max_abs_error": 4.6629367034256575e-15, "score_sha256": "3d4fbaf88a8263299ed44611280c26f07604ddade843c09c6dd59562d30987ca", "shape": [32, 36], "solver_C": false, "solver_F": true, "solver_layout_requested": "F", "weights_bitwise_equal": true}
+LAYOUT_CASE: PASS {"all_users_scores_and_top10_bitwise_equal": true, "closure_C": true, "independent_ridge_max_abs_error": 4.6629367034256575e-15, "score_sha256": "3d4fbaf88a8263299ed44611280c26f07604ddade843c09c6dd59562d30987ca", "shape": [32, 36], "solver_C": true, "solver_F": false, "solver_layout_requested": "C", "weights_bitwise_equal": true}
+REQUEST_ALLOCATION: PASS {"C_ravel_shares_memory": true, "F_ravel_shares_memory": false, "scope": "temporary allocations, not whole-process RSS", "single_predict_traced_peak_bytes": {"fixed_C": 5516, "old_F": 2103036}, "weights_bytes": 2097152}
+FINISH_UTC: 2026-12-29T02:43:23.512867+00:00
+STATUS: PASS EXIT: 0
+SEND_LOG: logs/ease_layout_check_20261229T024322Z_0c30a810.log
+REPORT: logs/ease_layout_check_20261229T024322Z_0c30a810.json
++ .venv/bin/python -B scripts/check_r01_registered_storage.py
+test_backend_input_view_and_truth_cache_substitution_are_rejected (__main__.RegisteredStorage.test_backend_input_view_and_truth_cache_substitution_are_rejected) ... ok
+test_build_68_objects_and_factory_do_not_read_any_input (__main__.RegisteredStorage.test_build_68_objects_and_factory_do_not_read_any_input) ... ok
+test_changed_source_and_receipt_are_not_rebuilt (__main__.RegisteredStorage.test_changed_source_and_receipt_are_not_rebuilt) ... ok
+test_changed_source_cache_receipt_and_source_counts_fail_closed (__main__.RegisteredStorage.test_changed_source_cache_receipt_and_source_counts_fail_closed) ... ok
+test_constructor_hash_obeys_stop_and_reuses_committed_inputs (__main__.RegisteredStorage.test_constructor_hash_obeys_stop_and_reuses_committed_inputs) ... ok
+test_full_executor_runtime_references_stay_stable_and_budget_is_explicit (__main__.RegisteredStorage.test_full_executor_runtime_references_stay_stable_and_budget_is_explicit) ... ok
+test_full_structural_settings_and_pins_fail_before_io (__main__.RegisteredStorage.test_full_structural_settings_and_pins_fail_before_io) ... ok
+test_real_lifecycle_barrier_disk_rows_and_completed_reopen (__main__.RegisteredStorage.test_real_lifecycle_barrier_disk_rows_and_completed_reopen) ... ok
+test_registered_source_reader_retains_sha_count_and_stop_guards (__main__.RegisteredStorage.test_registered_source_reader_retains_sha_count_and_stop_guards) ... ok
+test_selected_package_metadata_is_eager_and_cannot_change_before_fit (__main__.RegisteredStorage.test_selected_package_metadata_is_eager_and_cannot_change_before_fit) ... ok
+test_source_change_after_reader_exhaustion_cannot_publish_cache_commit (__main__.RegisteredStorage.test_source_change_after_reader_exhaustion_cannot_publish_cache_commit) ... ok
+test_stop_and_commit_gap_restart_never_overwrite_cache (__main__.RegisteredStorage.test_stop_and_commit_gap_restart_never_overwrite_cache) ... ok
+test_validation_service_method_shadowing_is_rejected (__main__.RegisteredStorage.test_validation_service_method_shadowing_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 3.459s
+
+OK
+PURPOSE: lazy registered R01 factory, immutable EventRows cache and completed-result recovery
+BOUNDARY: synthetic fixtures; no scientific admission, full dataset, pilot or OS isolation
++ .venv/bin/python -B scripts/check_student_update_research.py --delivery scripts/student_update_research.py
+test_fast_forward_preserves_state_and_starts_only_after_checks (research_git_controls.StudentUpdateChecks.test_fast_forward_preserves_state_and_starts_only_after_checks) ... ok
+test_modified_published_pin_refuses_launch_after_safe_fast_forward (research_git_controls.StudentUpdateChecks.test_modified_published_pin_refuses_launch_after_safe_fast_forward) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.197s
+
+OK
+PASS: 22 actual installed file pins; all 37 native results retained; site update does not request training
+DELIVERY_SHA256: e1e42d68733ab863ebe78d2bb298b3f3ea18396d42ed7fa38a46ae63987dd595
+SCOPE: local fixture Git only; no external push, Windows launch or scientific run
+END=2026-12-29T02:43:30+00:00 STATUS=PASS EXIT=0

@@ -1,0 +1,143 @@
+TASK=full29_shipment START=2026-12-29T03:07:18+00:00 LOG=logs/full29_shipment_20261229_030718_6fkrjD.log
++ .venv/bin/python -B scripts/build_manifest.py
+original.json 79
+extension.json 140
+SHA256SUMS 628
++ .venv/bin/python -B scripts/refresh_study_pins.py
+Updated 22 helper pins
++ .venv/bin/python -B scripts/build_manifest.py
+original.json 79
+extension.json 140
+SHA256SUMS 628
++ .venv/bin/python -B scripts/check_study_readiness.py
+LINE_ENDINGS_RESTORED 0
+{"utc": "2026-12-29T03:07:21.535737+00:00", "scope": {"methods": 122, "cells": 538, "blocks": 68, "operations": 1214}, "status": "BLOCKED", "source_manifest": "1e418b0371d83920bdf985bdc32266070786b13a3aea5aefeeec25abe9c8e214", "plan_sha256": "cd22c44a2c5317b429cf5075bba80ea139b0f8a24d28aec00295d9145a6f874d", "release_anchor": null, "manifest_present": false, "loader": {"status": "BLOCKED", "code": "SCIENTIFIC_RELEASE_NOT_REVIEWED", "details": {"scope": {"methods": 122, "cells": 538, "blocks": 68, "operations": 1214}, "action": "COMPLETE_AND_REVIEW_FULL_SCIENTIFIC_RELEASE", "pilot_required": false}}, "protocol": {"status": "NOT_REGISTERED"}, "gate": {"required": 122, "qualified": 0, "launch_allowed": false}, "server_refused_start": true, "combinations_ready": 0, "blocks_ready": 0, "component_routes": {"r01-v1": 130, "missing": 390, "x05-v1": 18}, "missing_blocks": ["R02/LF", "R02/KA", "R02/KL", "R02/KY", "R03/ML1", "R03/ML20", "R04/AB", "R04/AS", "R04/AZ", "R05/ML100", "R05/ML1", "R06/ML1", "R06/ML20", "R07/ML1", "R07/AB", "R07/AS", "R07/AT", "R08/AB", "R08/AS", "R08/AT", "R09/YC", "R09/DG", "R10/OR", "R10/TF", "R10/IC", "R11/OR", "R11/TF", "R11/IC", "R12/NY", "R12/TK", "R12/GO", "R13/UR", "R14/KA", "R14/KL", "R14/KY", "R15/MB", "R15/MS", "R16/TM", "R17/CD", "R17/DC", "R18/WE", "R19/RD", "R20/MI", "R21/ML1", "R21/ML20", "R22/MP", "R23/ML1", "R23/ML20", "X01/ML100", "X01/ML1", "X01/ML20", "X02/CI", "X02/EP", "X03/DP", "X03/TR", "X04/YM", "X04/OT", "X06/CO", "X06/Y3", "X07/OB", "X08/KS"], "native_windows": "UNVERIFIED", "run": "NOT_STARTED", "local_data_directory": false, "methods_registry_sha256": "11e8e9c4eb4aee9367cdf7583829d9626db3f68204eea01f093d45d340e770f3", "wheels_sha256": "1d52ed91f9eacca910759e43a87d874dec04a3088576f5e34a91163eaced27bf", "matrix_sha256": "7b2495973db58862255986804659967cf6cd75e431ac407a42c2ef8064e9bd24"}
+RECEIPT=logs/readiness_20261229T030721Z_01c07244.json
++ bash -x scripts/check_study_delivery.sh
++ set -euo pipefail
++ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
++ OPENBLAS_NUM_THREADS=1
++ OMP_NUM_THREADS=1
++ MKL_NUM_THREADS=1
++ python_bin=.venv/bin/python
++ .venv/bin/python -B scripts/study_inventory.py --check
+cd22c44a2c5317b429cf5075bba80ea139b0f8a24d28aec00295d9145a6f874d 1214 68 538
+Counter({None: 390, 'r01-v1': 130, 'x05-v1': 18}) Counter({'PENDING': 538})
++ .venv/bin/python -B scripts/study_proposal.py --check
+DRAFT, NO REGISTRATION fb071ced03304f7b001d9a097d577460311791db6406562b0b63cf8a93bd8120 26 2
++ .venv/bin/python -B scripts/check_study_inputs.py
+INPUT_CHECK fe77187039534f9196cddb72bfb65d31 2026-12-29T03:07:25+00:00
+INPUT_END 2026-12-29T03:07:25+00:00 {'state': 'DONE', 'id': 'fe77187039534f9196cddb72bfb65d31', 'done': 1, 'total': 1, 'ok': 538, 'error': ''}
+INPUT_CHECK 74b747a926824979a384157ab09b044e 2026-12-29T03:07:25+00:00
+INPUT_END 2026-12-29T03:07:25+00:00 {'state': 'DONE', 'id': '74b747a926824979a384157ab09b044e', 'done': 1, 'total': 1, 'ok': 538, 'error': ''}
+INPUT_CHECK 92f327d919024ae98eb81d01fee17b9f 2026-12-29T03:07:25+00:00
+INPUT_END 2026-12-29T03:07:25+00:00 {'state': 'PARTIAL', 'id': '92f327d919024ae98eb81d01fee17b9f', 'done': 1, 'total': 1, 'ok': 0, 'error': ''}
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.090s
+
+OK
++ .venv/bin/python -B scripts/check_r17_inputs.py
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.021s
+
+OK
++ .venv/bin/python -B scripts/check_r01_isolation.py
+R01_RESTRICTED landlock-8 control validation:MostPopular
+R01_RESTRICTED landlock-8 control validation:ItemKNN
+R01_RESTRICTED landlock-8 control validation:EASE
+R01_RESTRICTED landlock-8 control prediction_set
+.
+----------------------------------------------------------------------
+Ran 1 test in 7.795s
+
+OK
++ .venv/bin/python -B scripts/check_thesis.py
+THESIS 2026-12-29T03:07:35+00:00 d0c45da8074f4b9d8e14e08c2011165c 0 split · R01 · AB
+THESIS_END 2026-12-29T03:07:35+00:00 d0c45da8074f4b9d8e14e08c2011165c PAUSED
+THESIS 2026-12-29T03:07:35+00:00 d0c45da8074f4b9d8e14e08c2011165c 1 split · R01 · GO
+THESIS_END 2026-12-29T03:07:35+00:00 d0c45da8074f4b9d8e14e08c2011165c STOPPED
+PASS 1214 planned operations, gate 0 and 121, no release, pause, reopen, resume, stop, corruption rejected; test markers only
+PASS deleted final step rejected
+THESIS 2026-12-29T03:07:35+00:00 a9b374356aa2445bb36fcb56323da3e5 0 split · R01 · AB
+THESIS_END 2026-12-29T03:07:35+00:00 a9b374356aa2445bb36fcb56323da3e5 STOPPED
+PASS mid-step cancellation and 1214 committed markers, same id
+PASS concurrent writer denied, tampered DONE and resealed result blocked, error ZIP retained
+THESIS 2026-12-29T03:07:36+00:00 701b1209fc2b4d4d87d8d439c6fce2f4 0 split · R01 · AB
+THESIS_END 2026-12-29T03:07:36+00:00 701b1209fc2b4d4d87d8d439c6fce2f4 PAUSED
+THESIS 2026-12-29T03:07:36+00:00 701b1209fc2b4d4d87d8d439c6fce2f4 0 split · R01 · AB
+THESIS_END 2026-12-29T03:07:36+00:00 701b1209fc2b4d4d87d8d439c6fce2f4 PAUSED
+PASS 12h cooperative pause, no incomplete result, fresh window on resume
++ .venv/bin/python -B scripts/check_full_study_executor.py
+PURPOSE: full-study coordinator engineering controls; no scientific runs or qualification
+START_UTC: 2026-12-29T03:07:36.677263+00:00
+LOG: logs/full_study_executor_controls_20261229T030736Z_e58c2a23.log
+test_candidate_cannot_launch_or_change_122_gate (__main__.FullStudyChecks.test_candidate_cannot_launch_or_change_122_gate) ... ok
+test_cell_grids_do_not_leak_between_profiles (__main__.FullStudyChecks.test_cell_grids_do_not_leak_between_profiles) ... ok
+test_changed_grid_protocol_or_code_blocks_dispatch (__main__.FullStudyChecks.test_changed_grid_protocol_or_code_blocks_dispatch) ... ok
+test_evidence_requires_actual_bytes_and_scientific_scope (__main__.FullStudyChecks.test_evidence_requires_actual_bytes_and_scientific_scope) ... ok
+test_global_freeze_reads_committed_real_study_schema_and_rejects_resealed_tamper (__main__.FullStudyChecks.test_global_freeze_reads_committed_real_study_schema_and_rejects_resealed_tamper) ... ok
+test_real_r01_factory_requires_explicit_settings_and_does_not_read_truth (__main__.FullStudyChecks.test_real_r01_factory_requires_explicit_settings_and_does_not_read_truth) ... ok
+test_registered_source_is_exhausted_without_prefix_or_implicit_rows (__main__.FullStudyChecks.test_registered_source_is_exhausted_without_prefix_or_implicit_rows) ... ok
+test_runtime_executable_replacement_is_blocked (__main__.FullStudyChecks.test_runtime_executable_replacement_is_blocked) ... ok
+test_scoped_verification_preserves_full_release_guard (__main__.FullStudyChecks.test_scoped_verification_preserves_full_release_guard) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 2.968s
+
+OK
+FINISH_UTC: 2026-12-29T03:07:39.645369+00:00 STATUS: PASS EXIT: 0
++ .venv/bin/python -B scripts/check_full_study_release.py
+PURPOSE: synthetic reviewed-release loader controls; no scientific data/model execution
+LIMIT: test-only registries/evidence do not establish OS isolation or method qualification
+START_UTC: 2026-12-29T03:07:40.099804+00:00
+LOG: logs/full_study_release_controls_20261229T030740Z_b62ed37e.log
+test_actual_study_binding_preserves_existing_state_and_reports_blocked (__main__.FullReleaseChecks.test_actual_study_binding_preserves_existing_state_and_reports_blocked) ... ok
+test_all_transitive_scientific_dependencies_are_mandatory (__main__.FullReleaseChecks.test_all_transitive_scientific_dependencies_are_mandatory) ... ok
+test_complete_static_control_registry_assembles_without_running_models (__main__.FullReleaseChecks.test_complete_static_control_registry_assembles_without_running_models) ... ok
+test_factory_runtime_errors_are_typed_loader_failures (__main__.FullReleaseChecks.test_factory_runtime_errors_are_typed_loader_failures) ... ok
+test_local_manifest_cannot_replace_missing_reviewed_anchor (__main__.FullReleaseChecks.test_local_manifest_cannot_replace_missing_reviewed_anchor) ... ok
+test_missing_bindings_code_drift_and_evidence_do_not_become_a_release (__main__.FullReleaseChecks.test_missing_bindings_code_drift_and_evidence_do_not_become_a_release) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 17.123s
+
+OK
+FINISH_UTC: 2026-12-29T03:07:57.223292+00:00 STATUS: PASS EXIT: 0
++ .venv/bin/python -B scripts/check_student_update_research.py --delivery scripts/student_update_research.py
+test_fast_forward_preserves_state_and_starts_only_after_checks (research_git_controls.StudentUpdateChecks.test_fast_forward_preserves_state_and_starts_only_after_checks) ... ok
+test_modified_published_pin_refuses_launch_after_safe_fast_forward (research_git_controls.StudentUpdateChecks.test_modified_published_pin_refuses_launch_after_safe_fast_forward) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.677s
+
+OK
+PASS: 22 actual installed file pins; all 37 native results retained; site update does not request training
+DELIVERY_SHA256: b8d6967c566e3858a38f1193e0e1c0a44956d50936ce88a7caf952444395eb5a
+SCOPE: local fixture Git only; no external push, Windows launch or scientific run
++ node scripts/check_full_study_ui.cjs
+PURPOSE: delivered full-study JavaScript in minimal DOM; all API replies are explicit fixtures
+PASS: exact three tabs, full scope, blocked state and read-only navigation
+PASS: qualification count alone does not unlock; authorized scientific lifecycle preserves run id
+PASS: input commands use their existing ids; conflicting operations are disabled
+PASS: HTTP refusal preserves connected indicator but disables all commands until a fresh snapshot
+PASS: offline/recovery and unknown API schema fail closed
+BOUNDARY: minimal DOM, no Chromium rendering, Windows runtime, data download or model execution
+STATUS: PASS_FULL_STUDY_UI
++ .venv/bin/python -B scripts/check_full_study_site.py
+PURPOSE: assembled full-study HTTP, real controller startup, historical evidence and strict admission
+MANIFEST: VERIFIED
+STARTUP_SUBSTITUTIONS: torch metadata/thread setter; native booster metadata
+LINE_ENDINGS_RESTORED 0
+LIBS {'numpy': '2.2.6', 'scipy': '1.15.3', 'torch': 'startup-only-stub', 'startup_booster': 'startup-only-stub', 'pyarrow': '20.0.0'}
+PASS: actual Study startup accepts current code while marking historical component evidence
+PASS: one scientific interface; no pilot/demo/technical navigation or scripts
+PASS: admission/export/full scope and legacy read endpoints preserved; no model starts
+BOUNDARY: actual main/route/controller constructors; startup metadata stubs; no browser, Windows runtime, data download or training
+STATUS: PASS_FULL_STUDY_SITE
++ sha256sum --quiet -c SHA256SUMS
++ git diff --check
++ echo 'PASS engineering integration only'
+PASS engineering integration only
+END=2026-12-29T03:08:00+00:00 STATUS=PASS EXIT=0

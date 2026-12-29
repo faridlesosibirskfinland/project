@@ -1,0 +1,32 @@
+TASK=full29_components START=2026-12-29T03:06:18+00:00 LOG=logs/full29_components_20261229_030618_I5Mn4H.log
++ git add MAG_REAL/scripts/policy_evaluation.py MAG_REAL/scripts/r17_inputs.py scripts/check_policy_evaluation.py scripts/check_r17_inputs.py
++ git diff --cached --check
++ git commit -m 'Validate shared R17 identities and replay independent policy evaluation episodes'
+[main 26c43db] Validate shared R17 identities and replay independent policy evaluation episodes
+ 4 files changed, 354 insertions(+)
+ create mode 100644 MAG_REAL/scripts/policy_evaluation.py
+ create mode 100644 MAG_REAL/scripts/r17_inputs.py
+ create mode 100644 scripts/check_policy_evaluation.py
+ create mode 100644 scripts/check_r17_inputs.py
++ git add MAG_REAL/scripts/ctr_worker.py MAG_REAL/scripts/ctr_study.py MAG_REAL/scripts/worker_guard.py MAG_REAL/scripts/heldout.py MAG_REAL/scripts/final_evaluator.py MAG_REAL/scripts/r01_worker.py MAG_REAL/scripts/r01_sources.py MAG_REAL/scripts/r01_native_adapters.py MAG_REAL/scripts/r01_registered_block.py MAG_REAL/scripts/full_study_executor.py MAG_REAL/scripts/full_study_release.py MAG_REAL/scripts/thesis.py scripts/check_ctr_study.py scripts/check_final_evaluator.py scripts/check_r01_native_adapters.py scripts/check_thesis.py scripts/check_r01_isolation.py
++ git diff --cached --check
++ git commit -m 'Connect restricted R01 and X05 execution, seal choices and guard queue recovery'
+[main 479927a] Connect restricted R01 and X05 execution, seal choices and guard queue recovery
+ 17 files changed, 1693 insertions(+), 54 deletions(-)
+ create mode 100644 MAG_REAL/scripts/ctr_study.py
+ create mode 100644 MAG_REAL/scripts/ctr_worker.py
+ create mode 100644 MAG_REAL/scripts/final_evaluator.py
+ create mode 100644 MAG_REAL/scripts/r01_sources.py
+ create mode 100644 MAG_REAL/scripts/r01_worker.py
+ create mode 100644 MAG_REAL/scripts/worker_guard.py
+ create mode 100644 scripts/check_ctr_study.py
+ create mode 100644 scripts/check_final_evaluator.py
+ create mode 100644 scripts/check_r01_isolation.py
++ git add MAG_REAL/scripts/native_start.py MAG_REAL/scripts/full_core.py MAG_REAL/scripts/preflight_core.py MAG_REAL/scripts/webapp.py MAG_REAL/web/thesis.js MAG_REAL/web/thesis.html scripts/check_study_inputs.py
++ git diff --cached --check
++ git commit -m 'Integrate local source and component checks into the Windows site startup'
+[main 5b579e1] Integrate local source and component checks into the Windows site startup
+ 7 files changed, 342 insertions(+), 7 deletions(-)
+ create mode 100644 MAG_REAL/scripts/native_start.py
+ create mode 100644 scripts/check_study_inputs.py
+END=2026-12-29T03:06:18+00:00 STATUS=PASS EXIT=0

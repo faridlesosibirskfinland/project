@@ -1,0 +1,19 @@
+TASK=full29_local START=2026-12-29T03:06:00+00:00 LOG=logs/full29_local_20261229_030600_wptWky.log
++ .venv/bin/python -B scripts/check_study_inputs.py
+INPUT_CHECK e46dd461562d41baade0bf370e919ecf 2026-12-29T03:06:01+00:00
+INPUT_END 2026-12-29T03:06:01+00:00 {'state': 'DONE', 'id': 'e46dd461562d41baade0bf370e919ecf', 'done': 1, 'total': 1, 'ok': 538, 'error': ''}
+INPUT_CHECK c675aa60e7f44d1d8d2493c96b5647c0 2026-12-29T03:06:01+00:00
+INPUT_END 2026-12-29T03:06:01+00:00 {'state': 'DONE', 'id': 'c675aa60e7f44d1d8d2493c96b5647c0', 'done': 1, 'total': 1, 'ok': 538, 'error': ''}
+INPUT_CHECK 1e66f3abb15a416fbc61113f985c1163 2026-12-29T03:06:01+00:00
+INPUT_END 2026-12-29T03:06:01+00:00 {'state': 'PARTIAL', 'id': '1e66f3abb15a416fbc61113f985c1163', 'done': 1, 'total': 1, 'ok': 0, 'error': ''}
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.080s
+
+OK
++ .venv/bin/python -B scripts/study_inventory.py --check
+cd22c44a2c5317b429cf5075bba80ea139b0f8a24d28aec00295d9145a6f874d 1214 68 538
+Counter({None: 390, 'r01-v1': 130, 'x05-v1': 18}) Counter({'PENDING': 538})
++ .venv/bin/python -B scripts/study_proposal.py --check
+DRAFT, NO REGISTRATION fb071ced03304f7b001d9a097d577460311791db6406562b0b63cf8a93bd8120 26 2
+END=2026-12-29T03:06:04+00:00 STATUS=PASS EXIT=0

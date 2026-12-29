@@ -1,0 +1,36 @@
+TASK=full29_deadline START=2026-12-29T03:00:04+00:00 LOG=logs/full29_deadline_20261229_030004_G6q4xJ.log
++ .venv/bin/python -B scripts/check_thesis.py
+THESIS 2026-12-29T03:00:04+00:00 2f7a046ee35c46dc947f5fc47c1cf8cc 0 split · R01 · AB
+THESIS_END 2026-12-29T03:00:04+00:00 2f7a046ee35c46dc947f5fc47c1cf8cc PAUSED
+THESIS 2026-12-29T03:00:04+00:00 2f7a046ee35c46dc947f5fc47c1cf8cc 1 split · R01 · GO
+THESIS_END 2026-12-29T03:00:04+00:00 2f7a046ee35c46dc947f5fc47c1cf8cc STOPPED
+PASS 1214 planned operations, gate 0 and 121, no release, pause, reopen, resume, stop, corruption rejected; test markers only
+PASS deleted final step rejected
+THESIS 2026-12-29T03:00:04+00:00 42b9af25b6da438093ce5378ef03aaa8 0 split · R01 · AB
+THESIS_END 2026-12-29T03:00:04+00:00 42b9af25b6da438093ce5378ef03aaa8 STOPPED
+PASS mid-step cancellation and 1214 committed markers, same id
+PASS concurrent writer denied, tampered DONE and resealed result blocked, error ZIP retained
+THESIS 2026-12-29T03:00:05+00:00 ea2d09cacf6541a091852f8c0e1b59bc 0 split · R01 · AB
+THESIS_END 2026-12-29T03:00:05+00:00 ea2d09cacf6541a091852f8c0e1b59bc PAUSED
+THESIS 2026-12-29T03:00:05+00:00 ea2d09cacf6541a091852f8c0e1b59bc 0 split · R01 · AB
+THESIS_END 2026-12-29T03:00:05+00:00 ea2d09cacf6541a091852f8c0e1b59bc PAUSED
+PASS 12h cooperative pause, no incomplete result, fresh window on resume
++ node scripts/check_full_study_ui.cjs
+PURPOSE: delivered full-study JavaScript in minimal DOM; all API replies are explicit fixtures
+PASS: exact three tabs, full scope, blocked state and read-only navigation
+PASS: qualification count alone does not unlock; authorized scientific lifecycle preserves run id
+PASS: input commands use their existing ids; conflicting operations are disabled
+PASS: HTTP refusal preserves connected indicator but disables all commands until a fresh snapshot
+PASS: offline/recovery and unknown API schema fail closed
+BOUNDARY: minimal DOM, no Chromium rendering, Windows runtime, data download or model execution
+STATUS: PASS_FULL_STUDY_UI
++ grep -E '^(PREPARED_TARGET:|VERIFIED_REMOTE_MAIN:|STATUS:)' logs/github_update_20261229T021545Z_d257651b.log
+PREPARED_TARGET: 471d55568662c4f861832af223e42ed1f42d6774
+VERIFIED_REMOTE_MAIN: 471d55568662c4f861832af223e42ed1f42d6774
+STATUS: PASS EXIT: 0
++ .venv/bin/python -B scripts/study_inventory.py --check
+cd22c44a2c5317b429cf5075bba80ea139b0f8a24d28aec00295d9145a6f874d 1214 68 538
+Counter({None: 390, 'r01-v1': 130, 'x05-v1': 18}) Counter({'PENDING': 538})
++ .venv/bin/python -B scripts/study_proposal.py --check
+DRAFT, NO REGISTRATION fb071ced03304f7b001d9a097d577460311791db6406562b0b63cf8a93bd8120 26 2
+END=2026-12-29T03:00:09+00:00 STATUS=PASS EXIT=0

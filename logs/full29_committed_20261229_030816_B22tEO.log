@@ -1,0 +1,11 @@
+TASK=full29_committed START=2026-12-29T03:08:16+00:00 LOG=logs/full29_committed_20261229_030816_B22tEO.log
++ git archive --format=tar HEAD
++ .venv/bin/python -B -c $'\nimport hashlib,tarfile\npins={line[66:]:line[:64] for line in open("SHA256SUMS").read().splitlines()}\nwith tarfile.open(fileobj=__import__("sys").stdin.buffer,mode="r|") as t:\n    for m in t:\n        if m.name in pins:\n            assert m.isfile() and hashlib.file_digest(t.extractfile(m),"sha256").hexdigest()==pins.pop(m.name),m.name\nassert not pins, list(pins)[:10]\nprint("PASS release bytes in Git tree")\n'
+PASS release bytes in Git tree
++ git remote get-url origin
+git@github.com:faridlesosibirskfinland/project.git
++ git rev-parse HEAD
+dbacb46e9d136749d2bae73890789ac2865bd906
++ git ls-remote --exit-code origin refs/heads/main
+471d55568662c4f861832af223e42ed1f42d6774	refs/heads/main
+END=2026-12-29T03:08:20+00:00 STATUS=PASS EXIT=0

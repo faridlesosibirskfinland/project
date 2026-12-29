@@ -1,0 +1,158 @@
+TASK=full29_review START=2026-12-29T02:49:37+00:00 LOG=logs/full29_review_20261229_024936_L44vxX.log
++ uv pip install ruff
+Resolved 1 package in 2.39s
+Downloading ruff (10.2MiB)
+ Downloaded ruff
+Prepared 1 package in 2.08s
+Installed 1 package in 4ms
+ + ruff==0.17.8
++ .venv/bin/ruff check --select F,E9,B023,B904 MAG_REAL/scripts/ctr_study.py MAG_REAL/scripts/ctr_worker.py MAG_REAL/scripts/worker_guard.py MAG_REAL/scripts/final_evaluator.py MAG_REAL/scripts/native_start.py MAG_REAL/scripts/r01_sources.py MAG_REAL/scripts/r01_worker.py MAG_REAL/scripts/r17_inputs.py MAG_REAL/scripts/thesis.py scripts/check_ctr_study.py scripts/check_final_evaluator.py scripts/check_r01_isolation.py scripts/check_study_inputs.py scripts/check_r17_inputs.py scripts/study_inventory.py scripts/study_proposal.py scripts/refresh_study_pins.py
+F401 [*] `encodings.cp437` imported but unused
+ --> MAG_REAL/scripts/ctr_worker.py:3:8
+  |
+1 | """Pipe-only X05 training and inference. No paths accepted for model/data I/O."""
+2 | import io
+3 | import encodings.cp437  # zipfile needs this codec when restoring NumPy weights after lockdown
+  |        ^^^^^^^^^^^^^^^
+4 | import json
+5 | from pathlib import Path
+  |
+help: Remove unused import: `encodings.cp437`
+  |
+2 | import io
+  - import encodings.cp437  # zipfile needs this codec when restoring NumPy weights after lockdown
+3 | import json
+  |
+
+B023 Function definition does not bind loop variable `domain`
+  --> MAG_REAL/scripts/r17_inputs.py:41:35
+   |
+39 |                         need(user and item and 0 < float(rating) <= 5 and int(stamp) > 0, "R17_ROW")
+40 |                         if int(stamp) < cut:
+41 |                             yield domain, user, item, float(rating), int(stamp)
+   |                                   ^^^^^^
+42 |                 db.executemany("INSERT INTO events VALUES(?,?,?,?,?)", records())
+43 |             need(_file_sha(path, stop) == pins[name]["sha"], "R17_SOURCE_CHANGED")
+   |
+
+F401 [*] `pathlib.Path` imported but unused
+ --> MAG_REAL/scripts/thesis.py:5:21
+  |
+3 | import contextlib, csv, hashlib, io, json, re, sqlite3, threading, uuid, zipfile
+4 | from ctr_full_block import _lock
+5 | from pathlib import Path
+  |                     ^^^^
+6 | from boot import EXT, read, sha, now, need
+7 | from store import Rejected
+  |
+help: Remove unused import: `pathlib.Path`
+  |
+4 | from ctr_full_block import _lock
+  - from pathlib import Path
+5 | from boot import EXT, read, sha, now, need
+  |
+
+F401 [*] `ctr_study.read` imported but unused
+ --> scripts/check_ctr_study.py:8:52
+  |
+6 | import unittest
+7 | from check_ctr_full_block import fixtures, archive, full_rows
+8 | from ctr_study import CTRStudy, PARAMETERS, score, read, worker
+  |                                                    ^^^^
+9 | from thesis import digest
+  |
+help: Remove unused import
+  |
+7 | from check_ctr_full_block import fixtures, archive, full_rows
+  - from ctr_study import CTRStudy, PARAMETERS, score, read, worker
+8 + from ctr_study import CTRStudy, PARAMETERS, score
+9 | from thesis import digest
+  |
+
+F401 [*] `ctr_study.worker` imported but unused
+ --> scripts/check_ctr_study.py:8:58
+  |
+6 | import unittest
+7 | from check_ctr_full_block import fixtures, archive, full_rows
+8 | from ctr_study import CTRStudy, PARAMETERS, score, read, worker
+  |                                                          ^^^^^^
+9 | from thesis import digest
+  |
+help: Remove unused import
+  |
+7 | from check_ctr_full_block import fixtures, archive, full_rows
+  - from ctr_study import CTRStudy, PARAMETERS, score, read, worker
+8 + from ctr_study import CTRStudy, PARAMETERS, score
+9 | from thesis import digest
+  |
+
+F401 [*] `check_r01_registered_storage.TRUTH` imported but unused
+ --> scripts/check_r01_isolation.py:2:75
+  |
+1 | """Integration with existing registered R01 storage controls. Linux only."""
+2 | from check_r01_registered_storage import RegisteredStorage, GO, outcomes, TRUTH
+  |                                                                           ^^^^^
+3 | from check_r01_block import validate
+4 | from r01_worker import run
+  |
+help: Remove unused import: `check_r01_registered_storage.TRUTH`
+  |
+1 | """Integration with existing registered R01 storage controls. Linux only."""
+  - from check_r01_registered_storage import RegisteredStorage, GO, outcomes, TRUTH
+2 + from check_r01_registered_storage import RegisteredStorage, GO, outcomes
+3 | from check_r01_block import validate
+  |
+
+F401 [*] `pathlib.Path` imported but unused
+ --> scripts/check_r01_isolation.py:6:21
+  |
+4 | from r01_worker import run
+5 | from unittest.mock import patch
+6 | from pathlib import Path
+  |                     ^^^^
+7 | import unittest
+  |
+help: Remove unused import: `pathlib.Path`
+  |
+5 | from unittest.mock import patch
+  - from pathlib import Path
+6 | import unittest
+  |
+
+F401 [*] `json` imported but unused
+ --> scripts/check_study_inputs.py:4:8
+  |
+2 | import gzip
+3 | import io
+4 | import json
+  |        ^^^^
+5 | from pathlib import Path
+6 | import sys
+  |
+help: Remove unused import: `json`
+  |
+3 | import io
+  - import json
+4 | from pathlib import Path
+  |
+
+F401 [*] `pathlib.Path` imported but unused
+ --> scripts/study_proposal.py:3:21
+  |
+1 | """Generate reviewable proposals, never a registration or release anchor."""
+2 | from copy import deepcopy
+3 | from pathlib import Path
+  |                     ^^^^
+4 | import json
+5 | from study_inventory import ROOT, SCIENCE, CODE, read, compile_plan, digest
+  |
+help: Remove unused import: `pathlib.Path`
+  |
+2 | from copy import deepcopy
+  - from pathlib import Path
+3 | import json
+  |
+
+Found 9 errors.
+[*] 8 fixable with `--fix`.
+END=2026-12-29T02:49:41+00:00 STATUS=FAILED EXIT=1

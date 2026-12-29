@@ -1,0 +1,10 @@
+TASK=full29_policy START=2026-12-29T02:52:20+00:00 LOG=logs/full29_policy_20261229_025220_SvGhGc.log
++ .venv/bin/ruff format --line-length 110 MAG_REAL/scripts/policy_evaluation.py scripts/check_policy_evaluation.py
+2 files reformatted
++ .venv/bin/python -B scripts/check_policy_evaluation.py
+.
+----------------------------------------------------------------------
+Ran 1 test in 5.729s
+
+OK
+END=2026-12-29T02:52:33+00:00 STATUS=PASS EXIT=0

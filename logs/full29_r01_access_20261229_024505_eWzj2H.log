@@ -1,0 +1,13 @@
+TASK=full29_r01_access START=2026-12-29T02:45:05+00:00 LOG=logs/full29_r01_access_20261229_024505_eWzj2H.log
++ .venv/bin/python -B scripts/check_r01_isolation.py -v
+test_isolated_fit_predict (__main__.Isolation.test_isolated_fit_predict) ... R01_RESTRICTED landlock-8 control validation:MostPopular
+R01_RESTRICTED landlock-8 control validation:ItemKNN
+R01_RESTRICTED landlock-8 control validation:EASE
+R01_RESTRICTED landlock-8 control prediction_set
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 12.118s
+
+OK
+END=2026-12-29T02:45:19+00:00 STATUS=PASS EXIT=0

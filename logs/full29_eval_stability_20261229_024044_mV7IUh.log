@@ -1,0 +1,18 @@
+TASK=full29_eval_stability START=2026-12-29T02:40:44+00:00 LOG=logs/full29_eval_stability_20261229_024044_mV7IUh.log
++ .venv/bin/python -B scripts/check_final_evaluator.py -v
+test_barrier (__main__.Checks.test_barrier) ... Evaluating LR
+Evaluating FM
+Evaluating FFM
+Evaluating Wide&Deep
+Evaluating DeepFM
+Evaluating DCN-V2
+Evaluating AutoInt
+Evaluating PriorCTR
+Evaluating LightGBM
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 71.959s
+
+OK
+END=2026-12-29T02:41:58+00:00 STATUS=PASS EXIT=0

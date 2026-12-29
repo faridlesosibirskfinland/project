@@ -1,0 +1,11 @@
+TASK=full29_site_env START=2026-12-29T02:40:26+00:00 LOG=logs/full29_site_env_20261229_024026_iQIBHf.log
++ uv pip install pyarrow==20.0.0 openpyxl==3.1.5
+Resolved 3 packages in 2.04s
+Downloading pyarrow (40.3MiB)
+ Downloaded pyarrow
+Prepared 3 packages in 7.10s
+Installed 3 packages in 16ms
+ + et-xmlfile==2.0.0
+ + openpyxl==3.1.5
+ + pyarrow==20.0.0
+END=2026-12-29T02:40:35+00:00 STATUS=PASS EXIT=0

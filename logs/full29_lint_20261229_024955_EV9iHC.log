@@ -1,0 +1,6 @@
+TASK=full29_lint START=2026-12-29T02:49:56+00:00 LOG=logs/full29_lint_20261229_024955_EV9iHC.log
++ .venv/bin/ruff check --select F,E9,B023,B904 --fix MAG_REAL/scripts/ctr_study.py MAG_REAL/scripts/ctr_worker.py MAG_REAL/scripts/worker_guard.py MAG_REAL/scripts/final_evaluator.py MAG_REAL/scripts/native_start.py MAG_REAL/scripts/r01_sources.py MAG_REAL/scripts/r01_worker.py MAG_REAL/scripts/r17_inputs.py MAG_REAL/scripts/thesis.py scripts/check_ctr_study.py scripts/check_final_evaluator.py scripts/check_r01_isolation.py scripts/check_study_inputs.py scripts/check_r17_inputs.py scripts/study_inventory.py scripts/study_proposal.py scripts/refresh_study_pins.py
+Found 7 errors (7 fixed, 0 remaining).
++ .venv/bin/ruff format --line-length 110 MAG_REAL/scripts/ctr_study.py MAG_REAL/scripts/ctr_worker.py MAG_REAL/scripts/worker_guard.py MAG_REAL/scripts/final_evaluator.py MAG_REAL/scripts/native_start.py MAG_REAL/scripts/r01_sources.py MAG_REAL/scripts/r01_worker.py MAG_REAL/scripts/r17_inputs.py scripts/check_ctr_study.py scripts/check_final_evaluator.py scripts/check_r01_isolation.py scripts/check_study_inputs.py scripts/check_r17_inputs.py scripts/study_inventory.py scripts/study_proposal.py scripts/refresh_study_pins.py
+16 files reformatted
+END=2026-12-29T02:49:56+00:00 STATUS=PASS EXIT=0

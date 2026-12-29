@@ -1,0 +1,54 @@
+TASK=full29_base START=2026-12-29T02:31:13+00:00 LOG=logs/full29_base_20261229_023113_zg1aUx.log
++ pwd
+/home/t1/Documents/_PROECT/MAG_owner
++ git remote -v
+origin	git@github.com:faridlesosibirskfinland/project.git (fetch)
+origin	git@github.com:faridlesosibirskfinland/project.git (push)
++ git branch --show-current
+main
++ git rev-parse HEAD
+471d55568662c4f861832af223e42ed1f42d6774
++ git status -sb
+## main...origin/main
+?? TASK_CODEX_HIGH_FULL_STUDY_20261229.md
+?? UPDATE_MAG_Q10.cmd
+?? UPDATE_MAG_STUDY_45fc198.py
+?? UPDATE_MAG_STUDY_471d555.py
+?? UPDATE_MAG_STUDY_4948899.py
+?? UPDATE_MAG_STUDY_c0e3969.py
+?? UPDATE_MAG_STUDY_e210e36.py
+?? UPDATE_MAG_STUDY_e402f99.py
++ git merge-base --is-ancestor 471d555 HEAD
++ git log -3 --oneline
+471d555 Complete R01 RecBole contracts and scoped Windows delivery
+7252cff Record verified owner handoff e402f99 and Windows retry route
+e402f99 Fix explicit SQLite closure in Windows R01 acceptance test
++ find logs -iname '*library*' -o -iname '*471d*' -o -iname '*student_update*'
++ tail -25
+logs/r01_library_diffrec_schema_delta_20261228_122042_zLaygd.log
+logs/r01_library_integration_complete_runtime_20261228_122004_nHg91c.log
+logs/r01_library_preflight_delta_20261228_122106_kO44he.log
+logs/r01_library_release_pins_20261228_122106_jSw497.log
+logs/r01_library_probe_dependencies_20261228_121229_rVPUTR.log
+logs/student_update_independent_review_20261228T043309Z_e07df97a.json
+logs/r01_library_dynamic_delta_20261228_121811_t7Fa5c.log
+logs/integrate_r01_library_wheels_20261228.py
+logs/r01_library_component_result_20261228T091951Z_4d294e99.json
+logs/student_update_controls_20261228_073001_KqQ0Iw.log
+logs/r01_library_windows_profile_20261228_122322_z1wjct.log
+logs/check_r01_library_optional_imports_20261228.py
+logs/r01_library_component_result_20261228T092210Z_2068e271.json
+logs/r01_library_final_independent_review_20261228_122529_wKtOVa.log
+logs/r01_library_integration_runtime_20261228_121919_wilmmZ.log
+logs/r01_library_manifest_20261228_122856_2wliDD.log
+logs/r01_library_student_pins_20261228_122919_avZGqC.log
+logs/r01_library_remote_base_20261228_123107_9GUlfu.log
+logs/capture_student_update_review_20261228_c9d1a462.py
+logs/refresh_r01_library_student_pins_20261228.py
+logs/r01_library_contract_control_20261228_121646_B2NYl3.log
+logs/student_update_independent_review_20261228_073309_I40NSX.log
+logs/library_research_delivery_20261228_83d8490c.json
+logs/r01_library_component_record_final_20261228_122210_mHnxnS.log
+logs/student_update_final_guard_20261228_073229_a6s5Ds.log
++ git fetch origin
+END=2026-12-29T02:31:17+00:00 STATUS=PASS EXIT=0

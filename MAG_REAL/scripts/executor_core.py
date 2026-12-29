@@ -12,7 +12,10 @@ def fit(method, x, *, stop=lambda: False, max_bytes=512 * 2**20, **params):
     """Select disk EASE only in the study. Keep the archived pilot code byte-identical."""
     if method == "EASE" and 40 * x.shape[1] ** 2 > max_bytes:
         from scipy import sparse
-        from ease_disk import fit as blocked_ease
+        from ease_disk import fit as blocked_ease, requirements, check_disk
+        if sparse.issparse(x):
+            spec = requirements(*x.shape, int(x.nnz), max_bytes)
+            check_disk(spec["disk"])
         matrix = sparse.csr_matrix(x, dtype=np.float64, copy=True)
         matrix.sort_indices()
         need(matrix.has_canonical_format and matrix.nnz and (matrix.data == 1).all()

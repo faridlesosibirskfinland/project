@@ -10,6 +10,13 @@ from scipy.linalg import solve_triangular, cholesky
 from boot import need
 
 
+RESERVE = 4 * 2**30
+
+
+def check_disk(required):
+    need(shutil.disk_usage(tempfile.gettempdir()).free >= required + RESERVE, "EASE_DISK")
+
+
 def layout(items, nnz, users, budget):
     # Sparse input copies, CSC columns, scratch in CSR products and two tall
     # panels plus triangular solve, reorder and indexing workspaces.
@@ -25,6 +32,20 @@ def layout(items, nnz, users, budget):
         disk=factor + weights,
         previous=40 * items**2,
         weights=weights,
+    )
+
+
+def requirements(users, items, nnz, budget):
+    """Plan a disk solve before copying the input or transposing a wide matrix."""
+    need(all(type(v) is int and v > 0 for v in (users, items, nnz, budget)), "EASE_SHAPE")
+    need(nnz <= users * items and budget <= 8 * 2**30, "EASE_SHAPE")
+    size, other = sorted((users, items))
+    spec = layout(size, nnz, other, budget)
+    return dict(
+        spec,
+        axis="users" if users < items else "items",
+        dense_bytes=40 * items**2,
+        free_required=spec["disk"] + RESERVE,
     )
 
 
@@ -88,7 +109,7 @@ def solve(x, reg, budget, stop, *, original=None):
     blocks = len(ranges)
     need(math.isfinite(reg) and reg > 0, "EASE_REG")
     check(stop)
-    need(shutil.disk_usage(tempfile.gettempdir()).free >= spec["disk"], "EASE_DISK")
+    check_disk(spec["disk"])
     out = tempfile.TemporaryFile()
     try:
         with closing(tempfile.TemporaryFile()) as factor:
@@ -104,6 +125,8 @@ def solve(x, reg, budget, stop, *, original=None):
 
             columns = x.tocsc()
             for i, rows in enumerate(ranges):
+                # Reserve the remaining triangular tiles and all future weights.
+                check_disk(spec["disk"] - (i * (i + 1) // 2) * width**2 * 8)
                 left = columns[:, rows].T
                 for j in range(i + 1):
                     check(stop)
@@ -124,6 +147,9 @@ def solve(x, reg, budget, stop, *, original=None):
             # A=L L^T. Solve A P[:,J]=I[:,J] with both triangular sweeps.
             for j, cols in enumerate(ranges):
                 size = cols.stop - cols.start
+                # A partially written row-major file may be sparse. Reserve space
+                # for the next panel even if the apparent file length is already m².
+                check_disk(8 * m * size)
                 panel = np.zeros((m, size))
                 panel[cols] = np.eye(size)
                 for i in range(j, blocks):
@@ -154,9 +180,12 @@ def solve(x, reg, budget, stop, *, original=None):
                 panel /= -diagonal
                 np.fill_diagonal(panel[cols], 0)
                 for start, row in enumerate(panel):
+                    if start % 256 == 0:
+                        check(stop)
                     out.seek((start * m + cols.start) * 8)
                     out.write(row.tobytes())
         out.flush()
+        check_disk(0)
         need(out.seek(0, 2) == spec["weights"], "EASE_WEIGHTS_TRUNCATED")
         if original is not None:
             need(np.isfinite(residual).all() and (residual > 0).all(), "EASE_DUAL_DIAGONAL")

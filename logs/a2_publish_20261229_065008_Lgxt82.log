@@ -1,0 +1,21 @@
+TASK=a2_publish START=2026-12-29T06:50:08+00:00 LOG=logs/a2_publish_20261229_065008_Lgxt82.log
+PURPOSE=publish
++ git fetch origin main
+From github.com:faridlesosibirskfinland/project
+ * branch            main       -> FETCH_HEAD
++ git merge-base --is-ancestor origin/main HEAD
++ git push origin HEAD:main
+To github.com:faridlesosibirskfinland/project.git
+   f88bb3f..4fc4b68  HEAD -> main
+++ git rev-parse HEAD
++ l=4fc4b68fffc3f34b131300bb30433debdf226114
+++ git ls-remote origin refs/heads/main
+++ cut -f1
++ r=4fc4b68fffc3f34b131300bb30433debdf226114
++ echo LOCAL_HEAD=4fc4b68fffc3f34b131300bb30433debdf226114 VERIFIED_REMOTE_MAIN=4fc4b68fffc3f34b131300bb30433debdf226114
+LOCAL_HEAD=4fc4b68fffc3f34b131300bb30433debdf226114 VERIFIED_REMOTE_MAIN=4fc4b68fffc3f34b131300bb30433debdf226114
++ test 4fc4b68fffc3f34b131300bb30433debdf226114 = 4fc4b68fffc3f34b131300bb30433debdf226114
++ sha256sum MAG_REAL/science/A2.json MAG_REAL/science/A2_protocol.json
+2fe5d3e1507fa80587df46d8d0ed499a31cd03f0c880590096043b48e278af2a  MAG_REAL/science/A2.json
+879daea86c18a54771902dd24b9fac4e587447fb3c3c43f4d5f4a4f2bfef8f7f  MAG_REAL/science/A2_protocol.json
+END=2026-12-29T06:50:19+00:00 STATUS=PASS EXIT=0

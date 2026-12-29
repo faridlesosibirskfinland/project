@@ -1,0 +1,49 @@
+TASK=a2_delivery START=2026-12-29T06:49:56+00:00 LOG=logs/a2_delivery_20261229_064956_3ibq09.log
+PURPOSE=delivery
++ p=.venv/bin/python
++ .venv/bin/python -B scripts/build_manifest.py
+original.json 79
+extension.json 170
+SHA256SUMS 698
++ .venv/bin/python -B scripts/refresh_study_pins.py
+Updated 22 helper pins
++ .venv/bin/python -B scripts/build_manifest.py
+original.json 79
+extension.json 170
+SHA256SUMS 698
++ sha256sum --quiet -c SHA256SUMS
++ git diff --check
++ git add -u -- MAG_REAL README.md project SHA256SUMS scripts
++ git add MAG_REAL/science/A2.json MAG_REAL/science/A2_protocol.json
++ git add -f logs/a2_layout_20261229_064910_HhwKgl.log
++ git diff --cached --check
++ git commit -m 'Register A2 R01/OR with six cells and 29 operations and publish student instructions'
+[main 4fc4b68] Register A2 R01/OR with six cells and 29 operations and publish student instructions
+ 17 files changed, 923 insertions(+), 154 deletions(-)
+ create mode 100644 MAG_REAL/science/A2.json
+ create mode 100644 MAG_REAL/science/A2_protocol.json
+ create mode 100644 logs/a2_layout_20261229_064910_HhwKgl.log
++ .venv/bin/python -B scripts/check_a1_delivery.py
+4fc4b68fffc3f34b131300bb30433debdf226114
+PURPOSE: assembled full-study HTTP, real controller startup, historical evidence and strict admission
+MANIFEST: VERIFIED
+STARTUP_SUBSTITUTIONS: torch metadata/thread setter; native booster metadata
+LINE_ENDINGS_RESTORED 0
+LIBS {'numpy': '2.2.6', 'scipy': '1.15.3', 'torch': 'startup-only-stub', 'startup_booster': 'startup-only-stub', 'pyarrow': '20.0.0'}
+PASS: actual Study startup accepts current code while marking historical component evidence
+PASS: one scientific interface; no pilot/demo/technical navigation or scripts
+PASS: admission/export/full scope and legacy read endpoints preserved; no model starts
+BOUNDARY: actual main/route/controller constructors; startup metadata stubs; no native Windows runtime, data download or training
+STATUS: PASS_FULL_STUDY_SITE
+PURPOSE: delivered full-study JavaScript in minimal DOM; all API replies are explicit fixtures
+PASS: exact three tabs, full scope, blocked state and read-only navigation
+PASS: qualification count alone does not unlock; authorized scientific lifecycle preserves run id
+PASS: input commands use their existing ids; conflicting operations are disabled
+PASS: HTTP refusal preserves connected indicator but disables all commands until a fresh snapshot
+PASS: offline/recovery and unknown API schema fail closed
+BOUNDARY: minimal DOM, no Chromium rendering, Windows runtime, data download or model execution
+STATUS: PASS_FULL_STUDY_UI
+PASS in-memory fixture only, no Windows receipt. BOOT and start event alone insufficient. Committed split distinguished from quality, tamper rejected.
+PASS synthetic ledger only: validation, first-candidate tie, freeze, all seeds, paired summaries, report
+PASS local fast-forward, shipped hashes, intact A1, site, UI and synthetic receipt. No native run.
+END=2026-12-29T06:49:59+00:00 STATUS=PASS EXIT=0

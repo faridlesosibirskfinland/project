@@ -70,6 +70,10 @@ def main():
         ):
             log = "logs/fix203_replay_20261229_055155_2mYo4k.log"
             dep = "Shared prediction control only. Register selection, target and isolation before use."
+        if t == "R01" and p in ("ML20","AB","GO") and m == "EASE":
+            log = "logs/a2_disk_20261229_065200_W0Yneu.log"
+            dep = "Exact disk EASE fixture passed. Need scratch capacity, OS isolation and full worker budget."
+            action = "Проверить место на временном томе, память и изолированное выполнение с полным каталогом."
         if active:
             owner, action, dep = (
                 "student",

@@ -38,17 +38,17 @@ PINS = {
     'MAG_REAL/science/windows.json': 'ea67f6b2de0eecbe78395cb973e56533d1826b36f30cced243d6add1acc1959b',
     'checked/inputs.json': '41a09fa5a83f3debf197d8bdeb55da3c73e67a8ed987d113a0885f010af3dbd2',
     'START_MAG.cmd': '99eeeb6030b9301daf2c57c0c19640782d97ba638047895a4d88fbfd662e995c',
-    'MAG_REAL/scripts/full_study_executor.py': 'a92c12db74e7befe977160d3797dd2d0a409bd178ae9f91ef246349f54229789',
-    'MAG_REAL/scripts/full_study_release.py': 'c5d7e21662f8867b346dcde876d06cbc4b8d3ff250c0bcea34f1c0558a360fa2',
+    'MAG_REAL/scripts/full_study_executor.py': 'bf63c1bbce610ea2a1de3c44f4daab177f51327180e3a52c12c0f9346ed4483c',
+    'MAG_REAL/scripts/full_study_release.py': '85dc3ca1a81c28e3365e4b6b99d5dd906d8ac6a8ee7fe122605f260d83799ec4',
     'MAG_REAL/scripts/full_study_approval.py': 'a76884e36a04f9ca0faaa2c589a5a3a84ef7e339313562aa819c9bf689a38a1b',
     'MAG_REAL/scripts/executor_core.py': '1f89c0cea253f02e21dacd2ad3c351e7d3fdc7c73a78b30ce065b6909d8ff3cc',
-    'MAG_REAL/scripts/r01_native_adapters.py': 'dc33a19eab6bc6e640292ecb610eec47bb77ef1b9534618f4af046fa4c312b23',
+    'MAG_REAL/scripts/r01_native_adapters.py': '7a2ff8869ab6e5ac56e9fbed7e875d0c7fb245447056cca0f6cb043af2252f4f',
     'MAG_REAL/scripts/r01_block.py': 'bf6de957c0d57dffc658a4f7b787cfe7ee96747e2a6bd4f0aa6e9f57bb8c82bf',
-    'MAG_REAL/scripts/thesis.py': '4c50cc5c46243e56a2d08f90934366a6328111897f29a5b0d475c06c384982ed',
-    'MAG_REAL/scripts/webapp.py': 'b2bc9b2ed27b59f84f02ad6726017507bca36fae89130646d8a0860a9416fb56',
-    'MAG_REAL/web/thesis.html': '32a75adb422c6d081ecb99146a1c7bd8da0d860f75377abcad5e158c9bede19e',
-    'MAG_REAL/web/thesis.js': '2880793371a95f8c29f96f140510df8e108a8c23c0f2e4cad321b4ae13279486',
-    'MAG_REAL/scripts/extension.json': 'c203829b668c8afae26a765c18464a1e0a51ad08868d669ae8dd2c6aef19c296',
+    'MAG_REAL/scripts/thesis.py': '9f6ec6b359cd6bd2430dfce5b91d54a0f56b81b7dfcda0d295ed66e46d556c27',
+    'MAG_REAL/scripts/webapp.py': '4fa466d3b0d34ac8ee18b057ebe4e0d070ac670bd082048fedd84f7b2821687b',
+    'MAG_REAL/web/thesis.html': 'd8a896bcbe08e602221ad730831cc13b37904ddfd02f3a29c56bd3e95362c92f',
+    'MAG_REAL/web/thesis.js': '0e69e5bc698f90bbedc41cfd4cda9fac8fa7b81b4213096003f3fced62a6bf0a',
+    'MAG_REAL/scripts/extension.json': '343f57e668ffa4e62d7836aa43a2c8a2ebd969f5abffd072ccdf6ba1a260ccd6',
     'MAG_REAL/science/stage.json': 'fab0ebafcb86b3708640f3d6f68aa7fd2d8bfe53e06551aaa7d8c1330571d85a',
 }
 COMPLETED = {
@@ -326,7 +326,7 @@ def update_and_open(root, emit, receipt):
     launch_mag(root)
     receipt["start_mag_launch_requested"] = True
     emit("START_MAG_LAUNCH_REQUESTED: open Research and read the full-study status; no pilot or training was started")
-    emit("NEXT_ACTION: after the site opens, run CHECK_R01_LIBRARY.cmd and send the ZIP printed as SEND_ARCHIVE")
+    emit("NEXT_ACTION: open Research and export the state ZIP after automatic checks")
 
 
 def main():

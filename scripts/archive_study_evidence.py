@@ -6,6 +6,8 @@ are eligible; data, environment files and nested worker directories are excluded
 Existing logs are read without changes. The archive is created with a unique name.
 """
 from datetime import datetime, timezone
+import argparse
+import re
 import hashlib
 import json
 from pathlib import Path
@@ -17,6 +19,9 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--full29", action="store_true", help="Only the 20261229 full-study session")
+    args = parser.parse_args()
     tracked = set(subprocess.check_output(["git", "ls-files", "logs"], cwd=ROOT, text=True).splitlines())
     previous = set()
     for relative in tracked:
@@ -27,6 +32,9 @@ def main():
                         if path.is_file() and not path.is_symlink() and path.suffix in {".log", ".json"}
                         and path.relative_to(ROOT).as_posix() not in tracked and path.name not in previous
                         and not path.name.startswith("study_evidence_archive_"))
+    if args.full29:
+        pattern = re.compile(r"(full29_[a-z0-9_]+|ease_layout_check|full_study_(executor|release)_controls|readiness)_20261229[T_].*")
+        candidates = [p for p in candidates if pattern.fullmatch(p.name)]
     if not candidates or sum(path.stat().st_size for path in candidates) > 20 * 2**20:
         raise RuntimeError("No new receipts or development evidence exceeds 20 MiB")
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ_") + uuid.uuid4().hex[:8]

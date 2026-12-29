@@ -1,0 +1,114 @@
+TASK=close29_shipment START=2026-12-29T04:15:22+00:00 LOG=logs/close29_shipment_20261229_041522_bxvx5w.log
++ git fetch origin main
+From github.com:faridlesosibirskfinland/project
+ * branch            main       -> FETCH_HEAD
++ git merge-base --is-ancestor origin/main HEAD
++ git merge-base --is-ancestor FETCH_HEAD HEAD
+++ git remote get-url --push origin
++ test git@github.com:faridlesosibirskfinland/project.git = git@github.com:faridlesosibirskfinland/project.git
++ git rev-parse HEAD origin/main
+3213ffd809b6a72bc0f69d1c43c51a1c477c680f
+c62b0e126963be30eabbdbc902262dea9960d572
++ git log --oneline c62b0e1..HEAD
+3213ffd Publish study evidence boundaries, admission audit, updated instructions and manifests
+549930a Bind full ranking source hashes for eight blocks and reject unresolved KGAT overlap
+3c71dc1 Record owner decisions, validate release settings and connect six task families to the controller
+6de7ca1 Train and gate pinned KuaiSim responses, bind independent scenarios and verify dialogue and timing contracts
+b360f7c Use dual disk EASE when smaller, preserve archived ranking code and audit real masks and overlap
+cb88131 Apply selectable one-to-twelve hour sessions to the research queue and resume path
+5e6a2c8 Stage Windows workers in disposable AppContainers, stream large freezes and guard MPD inputs
+1e1b7c6 Implement basket completion, genre reranking and logged policy estimators with isolated training
+d3f92c0 Add static ranking masks, auditable denominators and paired inference, and resumable CoNet passes
+0fee1e4 Compute large EASE solutions with disk-backed Cholesky panels and check against ridge regression
++ git diff --name-status c62b0e1..HEAD
+M	MAG_REAL/scripts/bandit_core.py
+A	MAG_REAL/scripts/basket_worker.py
+A	MAG_REAL/scripts/conet_schedule.py
+M	MAG_REAL/scripts/ctr_study.py
+A	MAG_REAL/scripts/decision_guard.py
+A	MAG_REAL/scripts/ease_disk.py
+M	MAG_REAL/scripts/executor_core.py
+M	MAG_REAL/scripts/extension.json
+M	MAG_REAL/scripts/final_evaluator.py
+M	MAG_REAL/scripts/full_core.py
+M	MAG_REAL/scripts/full_study_executor.py
+M	MAG_REAL/scripts/full_study_release.py
+A	MAG_REAL/scripts/mpd_contract.py
+M	MAG_REAL/scripts/native_start.py
+M	MAG_REAL/scripts/outcome_core.py
+A	MAG_REAL/scripts/policy_worker.py
+M	MAG_REAL/scripts/prefix_core.py
+A	MAG_REAL/scripts/query_contracts.py
+M	MAG_REAL/scripts/r01_block.py
+M	MAG_REAL/scripts/r01_library_contract.py
+M	MAG_REAL/scripts/r01_registered_block.py
+M	MAG_REAL/scripts/r01_sources.py
+M	MAG_REAL/scripts/r01_sql_metrics.py
+M	MAG_REAL/scripts/r01_worker.py
+A	MAG_REAL/scripts/r02_sources.py
+A	MAG_REAL/scripts/r11_study.py
+A	MAG_REAL/scripts/r21_study.py
+A	MAG_REAL/scripts/rerank_worker.py
+A	MAG_REAL/scripts/study_masks.py
+M	MAG_REAL/scripts/study_metrics.py
+M	MAG_REAL/scripts/thesis.py
+M	MAG_REAL/scripts/validation_core.py
+A	MAG_REAL/scripts/windows_isolation.py
+M	MAG_REAL/scripts/worker_guard.py
+A	MAG_REAL/scripts/x07_study.py
+A	MAG_REAL/scripts/x08_response.py
+M	MAG_REAL/web/thesis.html
+M	MAG_REAL/web/thesis.js
+M	README.md
+M	SHA256SUMS
+M	project/CURRENT_STATE.md
+A	project/DECISIONS_20261229.md
+M	project/FULL_STUDY_DELIVERY_STATUS.md
+M	project/FULL_STUDY_MATRIX.json
+M	project/FULL_STUDY_READINESS.md
+M	project/PROJECT_CONTEXT.md
+A	project/RANKING_SOURCE_PINS.json
+M	project/README_PROJECT_HISTORY.md
+M	project/RUN_FULL_STUDY_RU.md
+M	project/STUDY_PROPOSAL.json
+A	project/STUDY_PROPOSAL_ORIGINAL.json
+M	project/TODO.md
+A	scripts/approved_design.py
+M	scripts/archive_study_evidence.py
+M	scripts/build_manifest.py
+A	scripts/check_basket_study.py
+A	scripts/check_conet_schedule.py
+A	scripts/check_disk_ease.py
+M	scripts/check_full_study_ui.cjs
+A	scripts/check_kuai_response.py
+A	scripts/check_library_sandbox.py
+A	scripts/check_mpd_contract.py
+A	scripts/check_owner_decisions.py
+A	scripts/check_policy_study.py
+A	scripts/check_query_contracts.py
+M	scripts/check_r01_sql_metrics.py
+M	scripts/check_r01_windows.py
+A	scripts/check_ranking_sources.py
+A	scripts/check_rerank_study.py
+A	scripts/check_source_population.py
+A	scripts/check_static_study.py
+M	scripts/check_study_delivery.sh
+M	scripts/check_study_readiness.py
+M	scripts/check_thesis.py
+M	scripts/student_update_research.py
+M	scripts/study_inventory.py
+M	scripts/study_proposal.py
+A	scripts/transfer_population.py
++ git diff --check c62b0e1..HEAD
++ sha256sum --quiet -c SHA256SUMS
+++ git diff --name-only c62b0e1 -- MAG_REAL/scripts scripts
+++ grep '\.py$'
++ .venv/bin/ruff check --select F,E9,B023,B904 MAG_REAL/scripts/bandit_core.py MAG_REAL/scripts/basket_worker.py MAG_REAL/scripts/conet_schedule.py MAG_REAL/scripts/ctr_study.py MAG_REAL/scripts/decision_guard.py MAG_REAL/scripts/ease_disk.py MAG_REAL/scripts/executor_core.py MAG_REAL/scripts/final_evaluator.py MAG_REAL/scripts/full_core.py MAG_REAL/scripts/full_study_executor.py MAG_REAL/scripts/full_study_release.py MAG_REAL/scripts/mpd_contract.py MAG_REAL/scripts/native_start.py MAG_REAL/scripts/outcome_core.py MAG_REAL/scripts/policy_worker.py MAG_REAL/scripts/prefix_core.py MAG_REAL/scripts/query_contracts.py MAG_REAL/scripts/r01_block.py MAG_REAL/scripts/r01_library_contract.py MAG_REAL/scripts/r01_registered_block.py MAG_REAL/scripts/r01_sources.py MAG_REAL/scripts/r01_sql_metrics.py MAG_REAL/scripts/r01_worker.py MAG_REAL/scripts/r02_sources.py MAG_REAL/scripts/r11_study.py MAG_REAL/scripts/r21_study.py MAG_REAL/scripts/rerank_worker.py MAG_REAL/scripts/study_masks.py MAG_REAL/scripts/study_metrics.py MAG_REAL/scripts/thesis.py MAG_REAL/scripts/validation_core.py MAG_REAL/scripts/windows_isolation.py MAG_REAL/scripts/worker_guard.py MAG_REAL/scripts/x07_study.py MAG_REAL/scripts/x08_response.py scripts/approved_design.py scripts/archive_study_evidence.py scripts/build_manifest.py scripts/check_basket_study.py scripts/check_conet_schedule.py scripts/check_disk_ease.py scripts/check_kuai_response.py scripts/check_library_sandbox.py scripts/check_mpd_contract.py scripts/check_owner_decisions.py scripts/check_policy_study.py scripts/check_query_contracts.py scripts/check_r01_sql_metrics.py scripts/check_r01_windows.py scripts/check_ranking_sources.py scripts/check_rerank_study.py scripts/check_source_population.py scripts/check_static_study.py scripts/check_study_readiness.py scripts/check_thesis.py scripts/student_update_research.py scripts/study_inventory.py scripts/study_proposal.py scripts/transfer_population.py --output-format concise
+All checks passed!
++ .venv/bin/python -B -
+RECEIPT logs/readiness_20261229T041500Z_51753989.json 6e0133648e49e28e35010f81a0be07ba46b0902c2cbdd8af5bbda809877b4eec
+DESIGN_SHA256 d395593b52fafd02647681f9df826ab273feca0013f3aa1bd58c1e1b18697671
+SHIPMENT_MANIFEST 17c5930e050879048525385a2735ac6bebe04e34245d28dbd292e501b138585f
+STATUS BLOCKED SCIENTIFIC_RELEASE_NOT_REVIEWED 0/122 0/538 0/68 NOT_STARTED
+PASS source manifest in git archive, 8 local public archive pins, no science or pilot run
+END=2026-12-29T04:15:26+00:00 STATUS=PASS EXIT=0

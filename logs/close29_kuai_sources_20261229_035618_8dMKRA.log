@@ -1,0 +1,7 @@
+TASK=close29_kuai_sources START=2026-12-29T03:56:18+00:00 LOG=logs/close29_kuai_sources_20261229_035618_8dMKRA.log
++ .venv/bin/python -B -
+/tmp/mag_kuai_ciroug2l
+general.py.src 5ea533cb192aba1aa5c7f2adbb8e0977148786e1689a14f32365ef949c8e7266
+components.py.src 5154eee45f9ca081a984d904a5ffd3206e1ab35b46605e6b744a2c06cc54763a
+KRMBUserResponse.py.src f3866bb3bac8eebb814ea40963dc914103dcc6838afdcd01aedf3870c7d09ddd
+END=2026-12-29T03:56:20+00:00 STATUS=PASS EXIT=0

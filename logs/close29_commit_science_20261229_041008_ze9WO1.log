@@ -1,0 +1,56 @@
+TASK=close29_commit_science START=2026-12-29T04:10:08+00:00 LOG=logs/close29_commit_science_20261229_041008_ze9WO1.log
++ git add MAG_REAL/scripts/ease_disk.py MAG_REAL/scripts/executor_core.py MAG_REAL/scripts/ranking_core.py MAG_REAL/scripts/r01_sql_metrics.py MAG_REAL/scripts/r02_sources.py scripts/check_disk_ease.py scripts/check_static_study.py scripts/check_source_population.py scripts/transfer_population.py
++ git diff --cached --check
++ git commit -m 'Use dual disk EASE when smaller, preserve archived ranking code and audit real masks and overlap'
+[main b360f7c] Use dual disk EASE when smaller, preserve archived ranking code and audit real masks and overlap
+ 9 files changed, 277 insertions(+), 12 deletions(-)
+ create mode 100644 scripts/check_source_population.py
+ create mode 100644 scripts/transfer_population.py
++ git add MAG_REAL/scripts/x08_response.py MAG_REAL/scripts/query_contracts.py scripts/check_query_contracts.py scripts/check_kuai_response.py scripts/check_library_sandbox.py
++ git diff --cached --check
++ git commit -m 'Train and gate pinned KuaiSim responses, bind independent scenarios and verify dialogue and timing contracts'
+[main 6de7ca1] Train and gate pinned KuaiSim responses, bind independent scenarios and verify dialogue and timing contracts
+ 5 files changed, 646 insertions(+)
+ create mode 100644 MAG_REAL/scripts/query_contracts.py
+ create mode 100644 MAG_REAL/scripts/x08_response.py
+ create mode 100644 scripts/check_kuai_response.py
+ create mode 100644 scripts/check_library_sandbox.py
+ create mode 100644 scripts/check_query_contracts.py
++ git add MAG_REAL/scripts/decision_guard.py MAG_REAL/scripts/final_evaluator.py MAG_REAL/scripts/full_study_executor.py MAG_REAL/scripts/full_study_release.py MAG_REAL/scripts/full_core.py MAG_REAL/web/thesis.html scripts/approved_design.py scripts/study_inventory.py scripts/study_proposal.py scripts/check_owner_decisions.py scripts/check_thesis.py project/DECISIONS_20261229.md project/STUDY_PROPOSAL.json project/STUDY_PROPOSAL_ORIGINAL.json project/FULL_STUDY_MATRIX.json
++ git diff --cached --check
++ git commit -m 'Record owner decisions, validate release settings and connect six task families to the controller'
+[main 3c71dc1] Record owner decisions, validate release settings and connect six task families to the controller
+ 15 files changed, 15248 insertions(+), 911 deletions(-)
+ create mode 100644 MAG_REAL/scripts/decision_guard.py
+ create mode 100644 project/DECISIONS_20261229.md
+ create mode 100644 project/STUDY_PROPOSAL_ORIGINAL.json
+ create mode 100644 scripts/approved_design.py
+ create mode 100644 scripts/check_owner_decisions.py
++ git diff --exit-code c62b0e1 -- MAG_REAL/scripts/ranking_core.py scripts/pilot_code_compat.json scripts/pilot_queue.py
++ git status -sb
+## main...origin/main [ahead 8]
+ M MAG_REAL/scripts/extension.json
+ M README.md
+ M SHA256SUMS
+ M project/CURRENT_STATE.md
+ M project/FULL_STUDY_DELIVERY_STATUS.md
+ M project/FULL_STUDY_READINESS.md
+ M project/PROJECT_CONTEXT.md
+ M project/README_PROJECT_HISTORY.md
+ M project/RUN_FULL_STUDY_RU.md
+ M project/TODO.md
+ M scripts/archive_study_evidence.py
+ M scripts/build_manifest.py
+ M scripts/check_study_delivery.sh
+ M scripts/check_study_readiness.py
+ M scripts/student_update_research.py
+?? TASK_CODEX_HIGH_CLOSE_FULL_STUDY_20261229.md
+?? TASK_CODEX_HIGH_FULL_STUDY_20261229.md
+?? UPDATE_MAG_Q10.cmd
+?? UPDATE_MAG_STUDY_45fc198.py
+?? UPDATE_MAG_STUDY_471d555.py
+?? UPDATE_MAG_STUDY_4948899.py
+?? UPDATE_MAG_STUDY_c0e3969.py
+?? UPDATE_MAG_STUDY_e210e36.py
+?? UPDATE_MAG_STUDY_e402f99.py
+END=2026-12-29T04:10:09+00:00 STATUS=PASS EXIT=0

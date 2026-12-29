@@ -1,0 +1,6 @@
+TASK=study_evidence_archive_close29 START=2026-12-29T04:15:34+00:00 LOG=logs/study_evidence_archive_close29_20261229_041534_MJFgNT.log
+ARCHIVE: logs/study_session_evidence_20261229T041534Z_0dabba2f.zip
+FILES: 61
+SHA256: ce28ee940dac62aca7f5ae466744dd687aaf6e51bfd07fddf292c1c847ccdc29
+SOURCE_LOGS: preserved; no raw data or nested directories archived
+END=2026-12-29T04:15:34+00:00 STATUS=PASS EXIT=0

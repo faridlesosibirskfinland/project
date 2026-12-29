@@ -1,0 +1,18 @@
+TASK=close29_upstream START=2026-12-29T04:09:47+00:00 LOG=logs/close29_upstream_20261229_040947_r7VydP.log
++ .venv/bin/python -B -
+P5 jeykigung/P5 1fa28ba7bb3946da94677013cc88e392cfc760ca
+VERIFIED src/modeling_p5.py d8438c1ca4f39b95f7daed5465a77486ffb52ea061be1632f00f0a56d326afcd
+VERIFIED src/all_amazon_templates.py bd9c6b27a64268d1c10fedd13dc8b3ecacd436f227c79e77b15dbb220f4f7066
+VERIFIED snap/CHECKPOINTS.md 33f379efdf80987a11044c92ee0d268ff8067751fd6d3cf356970793330267f2
+Github detected code license (not weights, graphs or data) MIT
+KBRD THUDM/KBRD 9c6374d9906dc88a33ca7a8d6bbd8f4a1b55892b
+VERIFIED parlai/agents/kbrd/modules.py a5bb88c2ff3290322a9c3c15dbb1f0e1671b816f5cbdd9a87a36e050131684d3
+VERIFIED README.md 3255b62575755cb9742b6e4b44bd53970e7f7f478e65ba306d9a1c8108e24bd1
+Github detected code license (not weights, graphs or data) MIT
+KGSF Lancelot39/KGSF a10c02cf31dd70d55e972c9ad046df16886f88e1
+VERIFIED model.py d3391de2082f942cfad536c219cd864ed19d69390351f88d8cc9193356c04246
+VERIFIED dataset.py 49fd58d7370d68d91b2b3b97fcc31936e0cdf5ed7b00876a51cb043793ce66d3
+Github detected code license (not weights, graphs or data) UNVERIFIED
+TIGER {'paper': 'https://arxiv.org/abs/2305.05065', 'status': 'NO_QUALIFIED_ADAPTER'}
+DISTRIBUTION_RIGHTS: NOT INFERRED; no weights requested
+END=2026-12-29T04:09:55+00:00 STATUS=PASS EXIT=0

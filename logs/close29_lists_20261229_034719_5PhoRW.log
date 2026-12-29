@@ -1,0 +1,14 @@
+TASK=close29_lists START=2026-12-29T03:47:19+00:00 LOG=logs/close29_lists_20261229_034719_5PhoRW.log
++ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
++ OPENBLAS_NUM_THREADS=1
++ OMP_NUM_THREADS=1
++ .venv/bin/python -B scripts/check_rerank_study.py
+.PASS OriginalOrder full denominators, five eligible users and shared ItemKNN
+PASS MMR full denominators, five eligible users and shared ItemKNN
+PASS LongTail-xQuAD full denominators, five eligible users and shared ItemKNN
+.
+----------------------------------------------------------------------
+Ran 2 tests in 3.523s
+
+OK
+END=2026-12-29T03:47:25+00:00 STATUS=PASS EXIT=0

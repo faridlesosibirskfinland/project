@@ -1,0 +1,54 @@
+TASK=close29_ranking START=2026-12-29T03:34:11+00:00 LOG=logs/close29_ranking_20261229_033411_W6tyrM.log
++ export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1
++ OPENBLAS_NUM_THREADS=1
++ MKL_NUM_THREADS=1
++ OMP_NUM_THREADS=1
++ .venv/bin/python -B scripts/check_r01_block.py
+PURPOSE: synthetic R01Block numerical, barrier, binding and recovery controls
+test_boolean_readers_and_failed_candidate (__main__.R01BlockChecks.test_boolean_readers_and_failed_candidate) ... ok
+test_explicit_settings_and_windows (__main__.R01BlockChecks.test_explicit_settings_and_windows) ... ok
+test_first_truth_must_match_predeclared_hash (__main__.R01BlockChecks.test_first_truth_must_match_predeclared_hash) ... ok
+test_freeze_selection_hashes_and_coverage (__main__.R01BlockChecks.test_freeze_selection_hashes_and_coverage) ... ok
+test_interruption_and_prediction_recovery (__main__.R01BlockChecks.test_interruption_and_prediction_recovery) ... ok
+test_numeric_full_block_and_barrier (__main__.R01BlockChecks.test_numeric_full_block_and_barrier) ... ok
+test_sealed_prediction_corruption_never_retrains (__main__.R01BlockChecks.test_sealed_prediction_corruption_never_retrains) ... ok
+test_timeout_receipts_and_no_successful_selection (__main__.R01BlockChecks.test_timeout_receipts_and_no_successful_selection) ... ok
+test_truth_window_change_and_stop (__main__.R01BlockChecks.test_truth_window_change_and_stop) ... ok
+test_validation_checkpoint_corruption_stops_block (__main__.R01BlockChecks.test_validation_checkpoint_corruption_stops_block) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.632s
+
+OK
++ .venv/bin/python -B scripts/check_r01_registered_storage.py
+test_backend_input_view_and_truth_cache_substitution_are_rejected (__main__.RegisteredStorage.test_backend_input_view_and_truth_cache_substitution_are_rejected) ... ok
+test_build_68_objects_and_factory_do_not_read_any_input (__main__.RegisteredStorage.test_build_68_objects_and_factory_do_not_read_any_input) ... ok
+test_changed_source_and_receipt_are_not_rebuilt (__main__.RegisteredStorage.test_changed_source_and_receipt_are_not_rebuilt) ... ok
+test_changed_source_cache_receipt_and_source_counts_fail_closed (__main__.RegisteredStorage.test_changed_source_cache_receipt_and_source_counts_fail_closed) ... ok
+test_constructor_hash_obeys_stop_and_reuses_committed_inputs (__main__.RegisteredStorage.test_constructor_hash_obeys_stop_and_reuses_committed_inputs) ... ok
+test_full_executor_runtime_references_stay_stable_and_budget_is_explicit (__main__.RegisteredStorage.test_full_executor_runtime_references_stay_stable_and_budget_is_explicit) ... ok
+test_full_structural_settings_and_pins_fail_before_io (__main__.RegisteredStorage.test_full_structural_settings_and_pins_fail_before_io) ... ok
+test_real_lifecycle_barrier_disk_rows_and_completed_reopen (__main__.RegisteredStorage.test_real_lifecycle_barrier_disk_rows_and_completed_reopen) ... ok
+test_registered_source_reader_retains_sha_count_and_stop_guards (__main__.RegisteredStorage.test_registered_source_reader_retains_sha_count_and_stop_guards) ... ok
+test_selected_package_metadata_is_eager_and_cannot_change_before_fit (__main__.RegisteredStorage.test_selected_package_metadata_is_eager_and_cannot_change_before_fit) ... ok
+test_source_change_after_reader_exhaustion_cannot_publish_cache_commit (__main__.RegisteredStorage.test_source_change_after_reader_exhaustion_cannot_publish_cache_commit) ... ok
+test_stop_and_commit_gap_restart_never_overwrite_cache (__main__.RegisteredStorage.test_stop_and_commit_gap_restart_never_overwrite_cache) ... ok
+test_validation_service_method_shadowing_is_rejected (__main__.RegisteredStorage.test_validation_service_method_shadowing_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 3.592s
+
+OK
+PURPOSE: lazy registered R01 factory, immutable EventRows cache and completed-result recovery
+BOUNDARY: synthetic fixtures; no scientific admission, full dataset, pilot or OS isolation
++ .venv/bin/python -B scripts/check_r01_isolation.py
+R01_RESTRICTED landlock-8 control validation:MostPopular
+R01_RESTRICTED landlock-8 control validation:ItemKNN
+R01_RESTRICTED landlock-8 control validation:EASE
+R01_RESTRICTED landlock-8 control prediction_set
+.
+----------------------------------------------------------------------
+Ran 1 test in 7.064s
+
+OK
+END=2026-12-29T03:34:27+00:00 STATUS=PASS EXIT=0

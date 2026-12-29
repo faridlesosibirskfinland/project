@@ -1,0 +1,41 @@
+TASK=close29_static START=2026-12-29T03:34:59+00:00 LOG=logs/close29_static_20261229_033459_2owjyl.log
++ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
++ OPENBLAS_NUM_THREADS=1
++ OMP_NUM_THREADS=1
++ MKL_NUM_THREADS=1
++ .venv/bin/python -B scripts/check_static_study.py
+test_fit (__main__.Static.test_fit) ... R01_RESTRICTED landlock-8 run validation:MostPopular
+R01_RESTRICTED landlock-8 run validation:ItemKNN
+R01_RESTRICTED landlock-8 run validation:BPR-MF
+R01_RESTRICTED landlock-8 run validation:iALS
+R01_RESTRICTED landlock-8 run validation:EASE
+R01_RESTRICTED landlock-8 run validation:RP3β
+Error in cpuinfo: failed to parse processor information from /proc/cpuinfo
+R01_RESTRICTED landlock-8 run validation:MultiVAE
+Error in cpuinfo: failed to parse processor information from /proc/cpuinfo
+R01_RESTRICTED landlock-8 run validation:LightGCN
+ERROR
+test_masks (__main__.Static.test_masks) ... ok
+test_partitions (__main__.Static.test_partitions) ... ok
+
+======================================================================
+ERROR: test_fit (__main__.Static.test_fit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/t1/Documents/_PROECT/MAG_owner/scripts/check_static_study.py", line 120, in test_fit
+    outputs=[ev.evaluate("run",[*key,m],"trial",digest(frozen),go) for m in methods]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/t1/Documents/_PROECT/MAG_owner/MAG_REAL/scripts/final_evaluator.py", line 81, in evaluate
+    predictions = restricted_r01(block, rid, stop, frozen=frozen)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/t1/Documents/_PROECT/MAG_owner/MAG_REAL/scripts/r01_worker.py", line 77, in run
+    need(process.returncode == 0, "R01_WORKER_EXIT")
+  File "/home/t1/Documents/_PROECT/MAG_owner/MAG_REAL/scripts/boot.py", line 30, in need
+    raise RuntimeError(message)
+RuntimeError: R01_WORKER_EXIT
+
+----------------------------------------------------------------------
+Ran 3 tests in 88.441s
+
+FAILED (errors=1)
+END=2026-12-29T03:36:29+00:00 STATUS=FAILED EXIT=1

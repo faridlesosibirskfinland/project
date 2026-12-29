@@ -1,0 +1,20 @@
+TASK=close29_policies START=2026-12-29T03:44:22+00:00 LOG=logs/close29_policies_20261229_034422_rojqRI.log
++ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
++ OPENBLAS_NUM_THREADS=1
++ OMP_NUM_THREADS=1
++ .venv/bin/python -B scripts/check_policy_study.py
+.
+----------------------------------------------------------------------
+Ran 1 test in 14.145s
+
+OK
+PASS UniformPolicy IPW, SNIPW, DR, ESS, interval
+PASS GreedyPolicy IPW, SNIPW, DR, ESS, interval
+PASS SoftmaxPolicy IPW, SNIPW, DR, ESS, interval
+PASS LinUCB IPW, SNIPW, DR, ESS, interval
++ .venv/bin/python -B scripts/study_proposal.py
+DESIGN APPROVED, REGISTRATION INCOMPLETE 84a3bfb8d5c2a4d865b81cf7735ba21d964a224f8d8d72433034882917e2454d 26 2
++ .venv/bin/python -B scripts/study_inventory.py
+cd22c44a2c5317b429cf5075bba80ea139b0f8a24d28aec00295d9145a6f874d 1214 68 538
+Counter({None: 342, 'r01-v1': 130, 'r02-v1': 32, 'x05-v1': 18, 'r11-v1': 12, 'x07-v1': 4}) Counter({'PENDING': 538})
+END=2026-12-29T03:44:41+00:00 STATUS=PASS EXIT=0

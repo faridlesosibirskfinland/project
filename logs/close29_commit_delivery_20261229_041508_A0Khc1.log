@@ -1,0 +1,27 @@
+TASK=close29_commit_delivery START=2026-12-29T04:15:08+00:00 LOG=logs/close29_commit_delivery_20261229_041508_A0Khc1.log
++ git add MAG_REAL/scripts/decision_guard.py MAG_REAL/scripts/full_study_release.py project/RANKING_SOURCE_PINS.json project/STUDY_PROPOSAL.json scripts/approved_design.py scripts/check_ranking_sources.py
++ git diff --cached --check
++ git commit -m 'Bind full ranking source hashes for eight blocks and reject unresolved KGAT overlap'
+[main 549930a] Bind full ranking source hashes for eight blocks and reject unresolved KGAT overlap
+ 6 files changed, 353 insertions(+), 1 deletion(-)
+ create mode 100644 project/RANKING_SOURCE_PINS.json
+ create mode 100644 scripts/check_ranking_sources.py
++ git add README.md project/CURRENT_STATE.md project/FULL_STUDY_DELIVERY_STATUS.md project/FULL_STUDY_READINESS.md project/PROJECT_CONTEXT.md project/README_PROJECT_HISTORY.md project/RUN_FULL_STUDY_RU.md project/TODO.md scripts/archive_study_evidence.py scripts/build_manifest.py scripts/check_study_readiness.py scripts/student_update_research.py scripts/check_study_delivery.sh MAG_REAL/scripts/extension.json SHA256SUMS
++ git diff --cached --check
++ git commit -m 'Publish study evidence boundaries, admission audit, updated instructions and manifests'
+[main 3213ffd] Publish study evidence boundaries, admission audit, updated instructions and manifests
+ 15 files changed, 236 insertions(+), 122 deletions(-)
++ git diff --exit-code
++ git diff --check c62b0e1..HEAD
++ git status -sb
+## main...origin/main [ahead 10]
+?? TASK_CODEX_HIGH_CLOSE_FULL_STUDY_20261229.md
+?? TASK_CODEX_HIGH_FULL_STUDY_20261229.md
+?? UPDATE_MAG_Q10.cmd
+?? UPDATE_MAG_STUDY_45fc198.py
+?? UPDATE_MAG_STUDY_471d555.py
+?? UPDATE_MAG_STUDY_4948899.py
+?? UPDATE_MAG_STUDY_c0e3969.py
+?? UPDATE_MAG_STUDY_e210e36.py
+?? UPDATE_MAG_STUDY_e402f99.py
+END=2026-12-29T04:15:09+00:00 STATUS=PASS EXIT=0

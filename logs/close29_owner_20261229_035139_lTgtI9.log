@@ -1,0 +1,17 @@
+TASK=close29_owner START=2026-12-29T03:51:39+00:00 LOG=logs/close29_owner_20261229_035139_lTgtI9.log
++ .venv/bin/python -B scripts/study_proposal.py
+DESIGN APPROVED, REGISTRATION INCOMPLETE 84a3bfb8d5c2a4d865b81cf7735ba21d964a224f8d8d72433034882917e2454d 26 2
++ .venv/bin/python -B scripts/check_owner_decisions.py
+test_inference (__main__.Checks.test_inference) ... ok
+test_owner (__main__.Checks.test_owner) ... ok
+test_tables (__main__.Checks.test_tables) ... ok
+test_windows_staging (__main__.Checks.test_windows_staging) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.107s
+
+OK
+PASS 100000 user draws, seed averaging, Bonferroni, missing pair rejected
+PASS original 824 calls R01/X05, AV hour, RecVAE, DiffRec, changed design rejected
+PASS Windows staging paths on Linux; NT token and ACL not exercised
+END=2026-12-29T03:51:42+00:00 STATUS=PASS EXIT=0

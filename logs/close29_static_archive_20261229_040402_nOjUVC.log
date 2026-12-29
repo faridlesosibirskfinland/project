@@ -1,0 +1,10 @@
+TASK=close29_static_archive START=2026-12-29T04:04:02+00:00 LOG=logs/close29_static_archive_20261229_040402_nOjUVC.log
++ .venv/bin/python -B -
+LF [74267, 9283, 9284] 4e7c80002c636db99ac0d670a2dbebb84c2791d5e2434c7f1d08f1525109f8c1 2b8295c1eca6592816416001266ce5487126b2b7db7f49bb860fc44ae4f453ec
+KA [580012, 72502, 193920] 5042bc27c46f419ba16861f847d43ea11d86e87fd2844c4cc23ce112eb06d3a3 1ebe3edb5da78316c8b9f0f33c70a1de302f51225e2855db4049cbbb97d9f8c0
+Traceback (most recent call last):
+  File "<stdin>", line 6, in <module>
+  File "/home/t1/Documents/_PROECT/MAG_owner/MAG_REAL/scripts/r02_sources.py", line 82, in prepare
+    db.execute("INSERT INTO links VALUES (?,?,?)", (u, i, part))
+sqlite3.IntegrityError: UNIQUE constraint failed: links.u, links.i
+END=2026-12-29T04:04:17+00:00 STATUS=FAILED EXIT=1

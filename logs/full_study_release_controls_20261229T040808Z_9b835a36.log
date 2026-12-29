@@ -1,0 +1,16 @@
+PURPOSE: synthetic reviewed-release loader controls; no scientific data/model execution
+LIMIT: test-only registries/evidence do not establish OS isolation or method qualification
+START_UTC: 2026-12-29T04:08:08.986535+00:00
+LOG: logs/full_study_release_controls_20261229T040808Z_9b835a36.log
+test_actual_study_binding_preserves_existing_state_and_reports_blocked (__main__.FullReleaseChecks.test_actual_study_binding_preserves_existing_state_and_reports_blocked) ... ok
+test_all_transitive_scientific_dependencies_are_mandatory (__main__.FullReleaseChecks.test_all_transitive_scientific_dependencies_are_mandatory) ... ok
+test_complete_static_control_registry_assembles_without_running_models (__main__.FullReleaseChecks.test_complete_static_control_registry_assembles_without_running_models) ... ok
+test_factory_runtime_errors_are_typed_loader_failures (__main__.FullReleaseChecks.test_factory_runtime_errors_are_typed_loader_failures) ... ok
+test_local_manifest_cannot_replace_missing_reviewed_anchor (__main__.FullReleaseChecks.test_local_manifest_cannot_replace_missing_reviewed_anchor) ... ok
+test_missing_bindings_code_drift_and_evidence_do_not_become_a_release (__main__.FullReleaseChecks.test_missing_bindings_code_drift_and_evidence_do_not_become_a_release) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 14.933s
+
+OK
+FINISH_UTC: 2026-12-29T04:08:23.919477+00:00 STATUS: PASS EXIT: 0

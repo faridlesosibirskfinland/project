@@ -1,0 +1,14 @@
+TASK=close29_query START=2026-12-29T03:59:16+00:00 LOG=logs/close29_query_20261229_035916_aHJPoN.log
++ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
++ OPENBLAS_NUM_THREADS=1
++ OMP_NUM_THREADS=1
++ .venv/bin/python -B scripts/check_query_contracts.py
+PASS first new titles, repeated, ambiguous and unknown IDs; likes separate
+PASS R23 logical clock, identical queries, seen rejection
+PASS X08 disjoint training/selection/final seeds, 1000 starts each evaluation
++ .venv/bin/python -B scripts/check_kuai_response.py /tmp/mag_kuai_ciroug2l
+PASS pinned KRMBUserResponse, global ties, held-out ECE/Brier, flipped calibration denied
+PASS DDPG replay and actor identical across restart at 8 and terminal at 50
++ .venv/bin/python -B scripts/check_online_ddpg.py
+DDPG FIXTURE_ONLY 72 steps 12 episodes stop 31 replay exact. X08 not qualified.
+END=2026-12-29T03:59:37+00:00 STATUS=PASS EXIT=0

@@ -1,0 +1,38 @@
+TASK=close29_coverage START=2026-12-29T03:54:19+00:00 LOG=logs/close29_coverage_20261229_035419_ulTnle.log
++ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
++ OMP_NUM_THREADS=1
++ OPENBLAS_NUM_THREADS=1
++ for t in sql_metrics disk_integration
++ .venv/bin/python -B scripts/check_r01_sql_metrics.py
+test_budget_and_file_backed_bounded_sql_work (__main__.SQLMetrics.test_budget_and_file_backed_bounded_sql_work) ... ok
+test_cancellation_entry_sql_and_prediction_stream_cleanup (__main__.SQLMetrics.test_cancellation_entry_sql_and_prediction_stream_cleanup) ... ok
+test_canonical_integer_and_unicode_id_order_without_real_cast (__main__.SQLMetrics.test_canonical_integer_and_unicode_id_order_without_real_cast) ... ok
+test_corruption_rejected_before_publication_and_at_context_exit (__main__.SQLMetrics.test_corruption_rejected_before_publication_and_at_context_exit) ... ok
+test_denominators (__main__.SQLMetrics.test_denominators) ... ok
+test_empty_eligibility_views_and_id_type_mismatch (__main__.SQLMetrics.test_empty_eligibility_views_and_id_type_mismatch) ... ok
+test_exact_metrics_collect_duplicates_and_negative_only_catalog (__main__.SQLMetrics.test_exact_metrics_collect_duplicates_and_negative_only_catalog) ... ok
+test_same_database_window_filters_and_exact_integer_timestamps (__main__.SQLMetrics.test_same_database_window_filters_and_exact_integer_timestamps) ... ok
+test_user_exactness_and_catalog_validation_including_excluded_users (__main__.SQLMetrics.test_user_exactness_and_catalog_validation_including_excluded_users) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 2.338s
+
+OK
+PURPOSE: bounded SQL R01 metric parity, canonical IDs, cancellation and integrity controls
+BOUNDARY: synthetic fixtures only; no scientific qualification or full study
++ for t in sql_metrics disk_integration
++ .venv/bin/python -B scripts/check_r01_disk_integration.py
+test_accepted_truth_cache_cannot_be_substituted_between_outcomes (__main__.DiskIntegration.test_accepted_truth_cache_cannot_be_substituted_between_outcomes) ... ok
+test_completed_validation_refuses_changed_backing_source (__main__.DiskIntegration.test_completed_validation_refuses_changed_backing_source) ... ok
+test_existing_design_rejects_replaced_inputs_and_validation_settings (__main__.DiskIntegration.test_existing_design_rejects_replaced_inputs_and_validation_settings) ... ok
+test_full_block_has_identical_values_and_never_materializes_event_iterator (__main__.DiskIntegration.test_full_block_has_identical_values_and_never_materializes_event_iterator) ... ok
+test_predictions_continue_and_completed_cache_never_rebuilds_catalog (__main__.DiskIntegration.test_predictions_continue_and_completed_cache_never_rebuilds_catalog) ... ok
+test_read_cancellation_is_independent_of_sealed_fit_denial (__main__.DiskIntegration.test_read_cancellation_is_independent_of_sealed_fit_denial) ... ok
+test_resource_limits_mixed_storage_and_changed_source_fail_closed (__main__.DiskIntegration.test_resource_limits_mixed_storage_and_changed_source_fail_closed) ... ok
+test_temporal_route_observes_full_order_duplicate_and_negative_contacts (__main__.DiskIntegration.test_temporal_route_observes_full_order_duplicate_and_negative_contacts) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 4.680s
+
+OK
+END=2026-12-29T03:54:28+00:00 STATUS=PASS EXIT=0

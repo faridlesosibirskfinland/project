@@ -1,0 +1,15 @@
+TASK=close29_audit START=2026-12-29T04:10:20+00:00 LOG=logs/close29_audit_20261229_041020_FBNJIa.log
++ git diff --check c62b0e1
++ sha256sum --quiet -c SHA256SUMS
++ git ls-files -z -- data
++ wc -c
+0
+++ git diff --name-only c62b0e1 -- MAG_REAL/scripts scripts
+++ grep '\.py$'
++ .venv/bin/ruff check --select F,E9,B023,B904 MAG_REAL/scripts/bandit_core.py MAG_REAL/scripts/basket_worker.py MAG_REAL/scripts/conet_schedule.py MAG_REAL/scripts/ctr_study.py MAG_REAL/scripts/decision_guard.py MAG_REAL/scripts/ease_disk.py MAG_REAL/scripts/executor_core.py MAG_REAL/scripts/final_evaluator.py MAG_REAL/scripts/full_core.py MAG_REAL/scripts/full_study_executor.py MAG_REAL/scripts/full_study_release.py MAG_REAL/scripts/mpd_contract.py MAG_REAL/scripts/native_start.py MAG_REAL/scripts/outcome_core.py MAG_REAL/scripts/policy_worker.py MAG_REAL/scripts/prefix_core.py MAG_REAL/scripts/query_contracts.py MAG_REAL/scripts/r01_block.py MAG_REAL/scripts/r01_library_contract.py MAG_REAL/scripts/r01_registered_block.py MAG_REAL/scripts/r01_sources.py MAG_REAL/scripts/r01_sql_metrics.py MAG_REAL/scripts/r01_worker.py MAG_REAL/scripts/r02_sources.py MAG_REAL/scripts/r11_study.py MAG_REAL/scripts/r21_study.py MAG_REAL/scripts/rerank_worker.py MAG_REAL/scripts/study_masks.py MAG_REAL/scripts/study_metrics.py MAG_REAL/scripts/thesis.py MAG_REAL/scripts/validation_core.py MAG_REAL/scripts/windows_isolation.py MAG_REAL/scripts/worker_guard.py MAG_REAL/scripts/x07_study.py MAG_REAL/scripts/x08_response.py scripts/approved_design.py scripts/archive_study_evidence.py scripts/build_manifest.py scripts/check_basket_study.py scripts/check_conet_schedule.py scripts/check_disk_ease.py scripts/check_kuai_response.py scripts/check_library_sandbox.py scripts/check_mpd_contract.py scripts/check_owner_decisions.py scripts/check_policy_study.py scripts/check_query_contracts.py scripts/check_r01_sql_metrics.py scripts/check_r01_windows.py scripts/check_rerank_study.py scripts/check_source_population.py scripts/check_static_study.py scripts/check_study_readiness.py scripts/check_thesis.py scripts/student_update_research.py scripts/study_inventory.py scripts/study_proposal.py scripts/transfer_population.py --output-format concise
+All checks passed!
++ .venv/bin/python -B -
+Counter({'MODEL_CONTRACT_REQUIRED': 346, 'CANDIDATES_ONLY': 192})
+Counter({(None, 'PENDING'): 336, ('r01-v1', 'PENDING'): 130, ('r02-v1', 'PENDING'): 32, ('x05-v1', 'PENDING'): 18, ('r11-v1', 'PENDING'): 12, ('r21-v1', 'PENDING'): 6, ('x07-v1', 'PENDING'): 4})
+PASS report links, matrix file hashes, 122 methods, agreement on 538 identities
+END=2026-12-29T04:10:20+00:00 STATUS=PASS EXIT=0

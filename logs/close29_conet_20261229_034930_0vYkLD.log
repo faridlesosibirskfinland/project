@@ -1,0 +1,14 @@
+TASK=close29_conet START=2026-12-29T03:49:30+00:00 LOG=logs/close29_conet_20261229_034930_0vYkLD.log
++ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
++ OPENBLAS_NUM_THREADS=1
++ OMP_NUM_THREADS=1
++ .venv/bin/python -B scripts/check_conet_schedule.py
+Traceback (most recent call last):
+  File "/home/t1/Documents/_PROECT/MAG_owner/scripts/check_conet_schedule.py", line 9, in <module>
+    from conet_schedule import observed,fit,populations
+  File "/home/t1/Documents/_PROECT/MAG_owner/MAG_REAL/scripts/conet_schedule.py", line 10, in <module>
+    from thesis import digest
+  File "/home/t1/Documents/_PROECT/MAG_owner/MAG_REAL/scripts/thesis.py", line 7, in <module>
+    from store import Rejected
+ModuleNotFoundError: No module named 'store'
+END=2026-12-29T03:49:30+00:00 STATUS=FAILED EXIT=1

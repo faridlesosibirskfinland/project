@@ -1,0 +1,28 @@
+TASK=close29_static_stream START=2026-12-29T03:36:37+00:00 LOG=logs/close29_static_stream_20261229_033637_MuLIBN.log
++ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
++ OPENBLAS_NUM_THREADS=1
++ OMP_NUM_THREADS=1
++ MKL_NUM_THREADS=1
++ .venv/bin/python -B scripts/check_static_study.py
+test_fit (__main__.Static.test_fit) ... R01_RESTRICTED landlock-8 run validation:MostPopular
+R01_RESTRICTED landlock-8 run validation:ItemKNN
+R01_RESTRICTED landlock-8 run validation:BPR-MF
+R01_RESTRICTED landlock-8 run validation:iALS
+R01_RESTRICTED landlock-8 run validation:EASE
+R01_RESTRICTED landlock-8 run validation:RP3β
+Error in cpuinfo: failed to parse processor information from /proc/cpuinfo
+R01_RESTRICTED landlock-8 run validation:MultiVAE
+Error in cpuinfo: failed to parse processor information from /proc/cpuinfo
+R01_RESTRICTED landlock-8 run validation:LightGCN
+Error in cpuinfo: failed to parse processor information from /proc/cpuinfo
+R01_RESTRICTED landlock-8 run prediction_set
+ok
+test_masks (__main__.Static.test_masks) ... ok
+test_partitions (__main__.Static.test_partitions) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 34.954s
+
+OK
+PASS R02/LF real methods, fixture inputs and other queue dependencies ['MostPopular', 'ItemKNN', 'BPR-MF', 'iALS', 'EASE', 'RP3β', 'MultiVAE', 'LightGCN']
+END=2026-12-29T03:37:14+00:00 STATUS=PASS EXIT=0

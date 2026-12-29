@@ -1,0 +1,92 @@
+TASK=close29_final_sources START=2026-12-29T04:14:27+00:00 LOG=logs/close29_final_sources_20261229_041427_zXE9Zc.log
++ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
++ OPENBLAS_NUM_THREADS=1
++ OMP_NUM_THREADS=1
++ for script in study_inventory study_proposal build_manifest refresh_study_pins build_manifest
++ .venv/bin/python -B scripts/study_inventory.py
+cd22c44a2c5317b429cf5075bba80ea139b0f8a24d28aec00295d9145a6f874d 1214 68 538
+Counter({None: 336, 'r01-v1': 130, 'r02-v1': 32, 'x05-v1': 18, 'r11-v1': 12, 'r21-v1': 6, 'x07-v1': 4}) Counter({'PENDING': 538})
++ for script in study_inventory study_proposal build_manifest refresh_study_pins build_manifest
++ .venv/bin/python -B scripts/study_proposal.py
+DESIGN APPROVED, REGISTRATION INCOMPLETE 162ad3b35208290725d48293de6cc089a8b68d529aad2c25e037d92d0a52ac00 26 2
++ for script in study_inventory study_proposal build_manifest refresh_study_pins build_manifest
++ .venv/bin/python -B scripts/build_manifest.py
+original.json 79
+extension.json 155
+SHA256SUMS 661
++ for script in study_inventory study_proposal build_manifest refresh_study_pins build_manifest
++ .venv/bin/python -B scripts/refresh_study_pins.py
+Updated 22 helper pins
++ for script in study_inventory study_proposal build_manifest refresh_study_pins build_manifest
++ .venv/bin/python -B scripts/build_manifest.py
+original.json 79
+extension.json 155
+SHA256SUMS 661
++ .venv/bin/python -B scripts/check_ranking_sources.py --local
+R01 AB 2023070 26 a10856a73269c843ce36ccf2fbfd73e18fcf95a5c38b7f423d1accec813d8149
+R01 GO 6442892 26 93ce1fa0dbc67cb87c028e674e22eb9e01c340f080d386663aee601b1c991c10
+R01 ML1 1000209 26 cc7a8b215090f33cb7783fe9452d1212c7efd7b7e171c11a5bb57601059be807
+R01 ML20 20000263 26 a9df4a0f50314b01077b810415cd39771be3102b856729b870d1c97ecc62f0c1
+R01 OR 802632 26 c97705605e71bbc548391ade4beb7f04a5469fb4a19ca6e5bbb359c8c0368605
+R02 KA 846434 8 13e2ee85bcdefcaad4d99ed524ab52ac51d5290ce1e64066de11a40eb5ad91d8
+R02 KY 1183610 8 200c122b847788bfb2fdfee0857d76e8a4184426e61ad603ee5b5c1e4158bc49
+R02 LF 92834 8 df490953b34cf5d2aae093d258e73adecf83c8409d2ef0ffcc968655ad4f84d7
+PASS 8 constructors, 154 method keys, tamper and KL rejected, verify local archives = True 52e9f05f06d53a8ee3c493b8c5d80386c4e003fecdd55d0bec4d2c119981bbb7
++ .venv/bin/python -B scripts/check_owner_decisions.py
+test_inference (__main__.Checks.test_inference) ... ok
+test_owner (__main__.Checks.test_owner) ... ok
+test_tables (__main__.Checks.test_tables) ... ok
+test_windows_staging (__main__.Checks.test_windows_staging) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.122s
+
+OK
+PASS 100000 user draws, seed averaging, Bonferroni, missing pair rejected
+PASS original 824 calls R01/X05, AV hour, RecVAE, DiffRec, changed design rejected
+PASS Windows staging paths on Linux; NT token and ACL not exercised
++ .venv/bin/python -B scripts/check_full_study_release.py
+PURPOSE: synthetic reviewed-release loader controls; no scientific data/model execution
+LIMIT: test-only registries/evidence do not establish OS isolation or method qualification
+START_UTC: 2026-12-29T04:14:37.044976+00:00
+LOG: logs/full_study_release_controls_20261229T041437Z_67bbdbee.log
+test_actual_study_binding_preserves_existing_state_and_reports_blocked (__main__.FullReleaseChecks.test_actual_study_binding_preserves_existing_state_and_reports_blocked) ... ok
+test_all_transitive_scientific_dependencies_are_mandatory (__main__.FullReleaseChecks.test_all_transitive_scientific_dependencies_are_mandatory) ... ok
+test_complete_static_control_registry_assembles_without_running_models (__main__.FullReleaseChecks.test_complete_static_control_registry_assembles_without_running_models) ... ok
+test_factory_runtime_errors_are_typed_loader_failures (__main__.FullReleaseChecks.test_factory_runtime_errors_are_typed_loader_failures) ... ok
+test_local_manifest_cannot_replace_missing_reviewed_anchor (__main__.FullReleaseChecks.test_local_manifest_cannot_replace_missing_reviewed_anchor) ... ok
+test_missing_bindings_code_drift_and_evidence_do_not_become_a_release (__main__.FullReleaseChecks.test_missing_bindings_code_drift_and_evidence_do_not_become_a_release) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 17.724s
+
+OK
+FINISH_UTC: 2026-12-29T04:14:54.769539+00:00 STATUS: PASS EXIT: 0
++ .venv/bin/python -B scripts/check_student_update_research.py --delivery scripts/student_update_research.py
+test_fast_forward_preserves_state_and_starts_only_after_checks (research_git_controls.StudentUpdateChecks.test_fast_forward_preserves_state_and_starts_only_after_checks) ... ok
+test_modified_published_pin_refuses_launch_after_safe_fast_forward (research_git_controls.StudentUpdateChecks.test_modified_published_pin_refuses_launch_after_safe_fast_forward) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.149s
+
+OK
+PASS: 22 actual installed file pins; all 37 native results retained; site update does not request training
+DELIVERY_SHA256: cbc4af3bda52d26fdb1cb088b66c28d02f9988612970d3c5165087ace12243ed
+SCOPE: local fixture Git only; no external push, Windows launch or scientific run
++ .venv/bin/python -B scripts/check_full_study_site.py
+PURPOSE: assembled full-study HTTP, real controller startup, historical evidence and strict admission
+MANIFEST: VERIFIED
+STARTUP_SUBSTITUTIONS: torch metadata/thread setter; native booster metadata
+LINE_ENDINGS_RESTORED 0
+LIBS {'numpy': '2.2.6', 'scipy': '1.15.3', 'torch': 'startup-only-stub', 'startup_booster': 'startup-only-stub', 'pyarrow': '20.0.0'}
+PASS: actual Study startup accepts current code while marking historical component evidence
+PASS: one scientific interface; no pilot/demo/technical navigation or scripts
+PASS: admission/export/full scope and legacy read endpoints preserved; no model starts
+BOUNDARY: actual main/route/controller constructors; startup metadata stubs; no browser, Windows runtime, data download or training
+STATUS: PASS_FULL_STUDY_SITE
++ .venv/bin/python -B scripts/check_study_readiness.py
+LINE_ENDINGS_RESTORED 0
+{"methods_admitted": 0, "decision_sha256": "3c7436b8cdcfb3375e45179da268a068eb73ef33377cea0df0da820289e7619f", "design_sha256": "d395593b52fafd02647681f9df826ab273feca0013f3aa1bd58c1e1b18697671", "ranking_sources_sha256": "52e9f05f06d53a8ee3c493b8c5d80386c4e003fecdd55d0bec4d2c119981bbb7", "design_status": "DESIGN_APPROVED_INCOMPLETE", "operations": 1214, "component_blocks": 17, "mpd": {"training_archive_present": false, "query_status": "MISSING", "lawful_access": "UNVERIFIED", "hidden_evaluator": "UNVERIFIED"}, "local_verified_cache": {"ML1.zip": true, "ML20.zip": true, "OR.zip": true, "GO.gz": true, "LF.zip": true, "KG.zip": true, "AB.csv": true, "AS.csv": true}, "official_overlap_kl": "BLOCKED_PENDING_RESOLUTION", "resource_feasibility": "UNVERIFIED", "independent_review": "PENDING", "utc": "2026-12-29T04:15:00.309807+00:00", "scope": {"methods": 122, "cells": 538, "blocks": 68, "operations": 1214}, "status": "BLOCKED", "source_manifest": "17c5930e050879048525385a2735ac6bebe04e34245d28dbd292e501b138585f", "plan_sha256": "cd22c44a2c5317b429cf5075bba80ea139b0f8a24d28aec00295d9145a6f874d", "release_anchor": null, "manifest_present": false, "loader": {"status": "BLOCKED", "code": "SCIENTIFIC_RELEASE_NOT_REVIEWED", "details": {"scope": {"methods": 122, "cells": 538, "blocks": 68, "operations": 1214}, "action": "COMPLETE_AND_REVIEW_FULL_SCIENTIFIC_RELEASE", "pilot_required": false}}, "protocol": {"status": "NOT_REGISTERED"}, "gate": {"required": 122, "qualified": 0, "launch_allowed": false}, "server_refused_start": true, "combinations_ready": 0, "blocks_ready": 0, "component_routes": {"r01-v1": 130, "r02-v1": 32, "missing": 336, "r11-v1": 12, "r21-v1": 6, "x05-v1": 18, "x07-v1": 4}, "missing_blocks": ["R03/ML1", "R03/ML20", "R04/AB", "R04/AS", "R04/AZ", "R05/ML100", "R05/ML1", "R06/ML1", "R06/ML20", "R07/ML1", "R07/AB", "R07/AS", "R07/AT", "R08/AB", "R08/AS", "R08/AT", "R09/YC", "R09/DG", "R10/OR", "R10/TF", "R10/IC", "R12/NY", "R12/TK", "R12/GO", "R13/UR", "R14/KA", "R14/KL", "R14/KY", "R15/MB", "R15/MS", "R16/TM", "R17/CD", "R17/DC", "R18/WE", "R19/RD", "R20/MI", "R22/MP", "R23/ML1", "R23/ML20", "X01/ML100", "X01/ML1", "X01/ML20", "X02/CI", "X02/EP", "X03/DP", "X03/TR", "X04/YM", "X04/OT", "X06/CO", "X06/Y3", "X08/KS"], "native_windows": "UNVERIFIED", "run": "NOT_STARTED", "local_data_directory": true, "methods_registry_sha256": "11e8e9c4eb4aee9367cdf7583829d9626db3f68204eea01f093d45d340e770f3", "wheels_sha256": "1d52ed91f9eacca910759e43a87d874dec04a3088576f5e34a91163eaced27bf", "matrix_sha256": "2eb147d91621840962a4e5aa3b402c7e6e26b2ac276ed57ad187de3e4e38afb4"}
+RECEIPT=logs/readiness_20261229T041500Z_51753989.json
++ sha256sum --quiet -c SHA256SUMS
+END=2026-12-29T04:15:00+00:00 STATUS=PASS EXIT=0

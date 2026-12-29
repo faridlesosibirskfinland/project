@@ -1,0 +1,16 @@
+TASK=close29_recbole START=2026-12-29T03:29:35+00:00 LOG=logs/close29_recbole_20261229_032935_MwPWTz.log
++ .venv/bin/python -B -
+{'name': 'recbole-1.2.1-py3-none-any.whl', 'url': 'https://files.pythonhosted.org/packages/ab/fe/7d606cb7cd2b166a36b100cb9435d21014ceee16c192d972deb0976967a8/recbole-1.2.1-py3-none-any.whl', 'size': 2130151, 'sha256': '9c9948202011f37eb0a7c6768129313f00d6403ad221ec940d5e2d5d5f33a407'}
+recvae
+        self.beta = config["beta"]
+        self.gamma = config["gamma"]
+        if self.gamma:
+            kl_weight = self.gamma * norm
+            kl_weight = self.beta
+            .mul(kl_weight)
+diffrec
+        self.sampling_steps = config["sampling_steps"]
+        assert self.sampling_steps <= self.steps, "Too much steps in inference."
+        steps = self.sampling_steps
+        scores = self.p_sample(x_start)
+END=2026-12-29T03:29:37+00:00 STATUS=PASS EXIT=0

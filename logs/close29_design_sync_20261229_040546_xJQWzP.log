@@ -1,0 +1,25 @@
+TASK=close29_design_sync START=2026-12-29T04:05:46+00:00 LOG=logs/close29_design_sync_20261229_040546_xJQWzP.log
++ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
++ OPENBLAS_NUM_THREADS=1
++ OMP_NUM_THREADS=1
++ for script in study_inventory study_proposal build_manifest refresh_study_pins build_manifest
++ .venv/bin/python -B scripts/study_inventory.py
+cd22c44a2c5317b429cf5075bba80ea139b0f8a24d28aec00295d9145a6f874d 1214 68 538
+Counter({None: 336, 'r01-v1': 130, 'r02-v1': 32, 'x05-v1': 18, 'r11-v1': 12, 'r21-v1': 6, 'x07-v1': 4}) Counter({'PENDING': 538})
++ for script in study_inventory study_proposal build_manifest refresh_study_pins build_manifest
++ .venv/bin/python -B scripts/study_proposal.py
+DESIGN APPROVED, REGISTRATION INCOMPLETE f6ffaf54ad13875afa23afd1b2a346311dd46004d8e7db77d1db4ca9d05872b0 26 2
++ for script in study_inventory study_proposal build_manifest refresh_study_pins build_manifest
++ .venv/bin/python -B scripts/build_manifest.py
+original.json 79
+extension.json 155
+SHA256SUMS 659
++ for script in study_inventory study_proposal build_manifest refresh_study_pins build_manifest
++ .venv/bin/python -B scripts/refresh_study_pins.py
+Updated 22 helper pins
++ for script in study_inventory study_proposal build_manifest refresh_study_pins build_manifest
++ .venv/bin/python -B scripts/build_manifest.py
+original.json 79
+extension.json 155
+SHA256SUMS 659
+END=2026-12-29T04:05:52+00:00 STATUS=PASS EXIT=0

@@ -1,0 +1,5 @@
+TASK=close29_kuai START=2026-12-29T03:57:53+00:00 LOG=logs/close29_kuai_20261229_035753_mSzUkD.log
++ .venv/bin/python -B scripts/check_kuai_response.py /tmp/mag_kuai_ciroug2l
+PASS pinned KRMBUserResponse, global ties, held-out ECE/Brier, flipped calibration denied
+PASS DDPG replay and actor identical across restart at 8 and terminal at 50
+END=2026-12-29T03:58:02+00:00 STATUS=PASS EXIT=0

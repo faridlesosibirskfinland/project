@@ -1,0 +1,46 @@
+TASK=close29_commit_core START=2026-12-29T03:58:13+00:00 LOG=logs/close29_commit_core_20261229_035813_lUVGt1.log
++ git add MAG_REAL/scripts/ease_disk.py MAG_REAL/scripts/ranking_core.py MAG_REAL/scripts/executor_core.py scripts/check_disk_ease.py
++ git diff --cached --check
++ git commit -m 'Compute large EASE solutions with disk-backed Cholesky panels and check against ridge regression'
+[main 0fee1e4] Compute large EASE solutions with disk-backed Cholesky panels and check against ridge regression
+ 4 files changed, 194 insertions(+), 2 deletions(-)
+ create mode 100644 MAG_REAL/scripts/ease_disk.py
+ create mode 100644 scripts/check_disk_ease.py
++ git add MAG_REAL/scripts/r02_sources.py MAG_REAL/scripts/study_masks.py MAG_REAL/scripts/r01_block.py MAG_REAL/scripts/r01_sources.py MAG_REAL/scripts/r01_registered_block.py MAG_REAL/scripts/validation_core.py MAG_REAL/scripts/r01_sql_metrics.py MAG_REAL/scripts/study_metrics.py MAG_REAL/scripts/outcome_core.py MAG_REAL/scripts/conet_schedule.py MAG_REAL/scripts/r01_library_contract.py scripts/check_conet_schedule.py scripts/check_static_study.py scripts/check_r01_sql_metrics.py
++ git diff --cached --check
++ git commit -m 'Add static ranking masks, auditable denominators and paired inference, and resumable CoNet passes'
+[main d3f92c0] Add static ranking masks, auditable denominators and paired inference, and resumable CoNet passes
+ 14 files changed, 727 insertions(+), 31 deletions(-)
+ create mode 100644 MAG_REAL/scripts/conet_schedule.py
+ create mode 100644 MAG_REAL/scripts/r02_sources.py
+ create mode 100644 MAG_REAL/scripts/study_masks.py
+ create mode 100644 scripts/check_conet_schedule.py
+ create mode 100644 scripts/check_static_study.py
++ git add MAG_REAL/scripts/r11_study.py MAG_REAL/scripts/basket_worker.py MAG_REAL/scripts/prefix_core.py MAG_REAL/scripts/bandit_core.py MAG_REAL/scripts/policy_worker.py MAG_REAL/scripts/x07_study.py MAG_REAL/scripts/r21_study.py MAG_REAL/scripts/rerank_worker.py scripts/check_basket_study.py scripts/check_policy_study.py scripts/check_rerank_study.py
++ git diff --cached --check
++ git commit -m 'Implement basket completion, genre reranking and logged policy estimators with isolated training'
+[main 1e1b7c6] Implement basket completion, genre reranking and logged policy estimators with isolated training
+ 11 files changed, 1463 insertions(+), 2 deletions(-)
+ create mode 100644 MAG_REAL/scripts/basket_worker.py
+ create mode 100644 MAG_REAL/scripts/policy_worker.py
+ create mode 100644 MAG_REAL/scripts/r11_study.py
+ create mode 100644 MAG_REAL/scripts/r21_study.py
+ create mode 100644 MAG_REAL/scripts/rerank_worker.py
+ create mode 100644 MAG_REAL/scripts/x07_study.py
+ create mode 100644 scripts/check_basket_study.py
+ create mode 100644 scripts/check_policy_study.py
+ create mode 100644 scripts/check_rerank_study.py
++ git add MAG_REAL/scripts/mpd_contract.py MAG_REAL/scripts/full_core.py MAG_REAL/scripts/ctr_study.py MAG_REAL/scripts/r01_worker.py MAG_REAL/scripts/worker_guard.py MAG_REAL/scripts/windows_isolation.py MAG_REAL/scripts/native_start.py scripts/check_r01_windows.py scripts/check_mpd_contract.py
++ git diff --cached --check
++ git commit -m 'Stage Windows workers in disposable AppContainers, stream large freezes and guard MPD inputs'
+[main 5e6a2c8] Stage Windows workers in disposable AppContainers, stream large freezes and guard MPD inputs
+ 9 files changed, 473 insertions(+), 94 deletions(-)
+ create mode 100644 MAG_REAL/scripts/mpd_contract.py
+ create mode 100644 MAG_REAL/scripts/windows_isolation.py
+ create mode 100644 scripts/check_mpd_contract.py
++ git add MAG_REAL/scripts/thesis.py MAG_REAL/web/thesis.js MAG_REAL/web/thesis.html scripts/check_full_study_ui.cjs scripts/check_thesis.py
++ git diff --cached --check
++ git commit -m 'Apply selectable one-to-twelve hour sessions to the research queue and resume path'
+[main cb88131] Apply selectable one-to-twelve hour sessions to the research queue and resume path
+ 5 files changed, 36 insertions(+), 15 deletions(-)
+END=2026-12-29T03:58:13+00:00 STATUS=PASS EXIT=0

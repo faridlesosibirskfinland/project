@@ -1,0 +1,97 @@
+TASK=close29_contracts START=2026-12-29T03:55:20+00:00 LOG=logs/close29_contracts_20261229_035520_e8nJY8.log
++ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
++ OPENBLAS_NUM_THREADS=1
++ OMP_NUM_THREADS=1
++ MKL_NUM_THREADS=1
++ for t in mpd_contract owner_decisions static_study disk_ease basket_study policy_study rerank_study conet_schedule
++ .venv/bin/python -B scripts/check_mpd_contract.py
+test_strata (__main__.Checks.test_strata) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.004s
+
+OK
++ for t in mpd_contract owner_decisions static_study disk_ease basket_study policy_study rerank_study conet_schedule
++ .venv/bin/python -B scripts/check_owner_decisions.py
+test_inference (__main__.Checks.test_inference) ... ok
+test_owner (__main__.Checks.test_owner) ... ok
+test_tables (__main__.Checks.test_tables) ... ok
+test_windows_staging (__main__.Checks.test_windows_staging) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.127s
+
+OK
+PASS 100000 user draws, seed averaging, Bonferroni, missing pair rejected
+PASS original 824 calls R01/X05, AV hour, RecVAE, DiffRec, changed design rejected
+PASS Windows staging paths on Linux; NT token and ACL not exercised
++ for t in mpd_contract owner_decisions static_study disk_ease basket_study policy_study rerank_study conet_schedule
++ .venv/bin/python -B scripts/check_static_study.py
+test_fit (__main__.Static.test_fit) ... R01_RESTRICTED landlock-8 run validation:MostPopular
+R01_RESTRICTED landlock-8 run validation:ItemKNN
+R01_RESTRICTED landlock-8 run validation:BPR-MF
+R01_RESTRICTED landlock-8 run validation:iALS
+R01_RESTRICTED landlock-8 run validation:EASE
+R01_RESTRICTED landlock-8 run validation:RP3β
+Error in cpuinfo: failed to parse processor information from /proc/cpuinfo
+R01_RESTRICTED landlock-8 run validation:MultiVAE
+Error in cpuinfo: failed to parse processor information from /proc/cpuinfo
+R01_RESTRICTED landlock-8 run validation:LightGCN
+Error in cpuinfo: failed to parse processor information from /proc/cpuinfo
+R01_RESTRICTED landlock-8 run prediction_set
+ok
+test_masks (__main__.Static.test_masks) ... ok
+test_partitions (__main__.Static.test_partitions) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 38.955s
+
+OK
+PASS R02/LF real methods, fixture inputs and other queue dependencies ['MostPopular', 'ItemKNN', 'BPR-MF', 'iALS', 'EASE', 'RP3β', 'MultiVAE', 'LightGCN']
++ for t in mpd_contract owner_decisions static_study disk_ease basket_study policy_study rerank_study conet_schedule
++ .venv/bin/python -B scripts/check_disk_ease.py
+PASS disk EASE ridge 0.25 max absolute error 5.551115123125783e-16
+PASS disk EASE ridge 100.0 max absolute error 5.551115123125783e-17
+PASS disk EASE ridge 500.0 max absolute error 2.0816681711721685e-17
+PASS cancellation, resource limits and cleanup
+Illustration only, NOT observed catalog {'width': 512, 'workspace': 3078317312, 'disk': 9066984992, 'previous': 29763571360, 'weights': 5952714272}
++ for t in mpd_contract owner_decisions static_study disk_ease basket_study policy_study rerank_study conet_schedule
++ .venv/bin/python -B scripts/check_basket_study.py
+test_ic (__main__.Baskets.test_ic) ... ok
+test_numeric (__main__.Baskets.test_numeric) ... ok
+test_tf (__main__.Baskets.test_tf) ... PASS R11 MostPopular
+PASS R11 CoVisit
+PASS R11 Apriori-Lift
+PASS R11 ItemKNN
+ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 2.562s
+
+OK
++ for t in mpd_contract owner_decisions static_study disk_ease basket_study policy_study rerank_study conet_schedule
++ .venv/bin/python -B scripts/check_policy_study.py
+.
+----------------------------------------------------------------------
+Ran 1 test in 14.550s
+
+OK
+PASS UniformPolicy IPW, SNIPW, DR, ESS, interval
+PASS GreedyPolicy IPW, SNIPW, DR, ESS, interval
+PASS SoftmaxPolicy IPW, SNIPW, DR, ESS, interval
+PASS LinUCB IPW, SNIPW, DR, ESS, interval
++ for t in mpd_contract owner_decisions static_study disk_ease basket_study policy_study rerank_study conet_schedule
++ .venv/bin/python -B scripts/check_rerank_study.py
+.PASS OriginalOrder full denominators, five eligible users and shared ItemKNN
+PASS MMR full denominators, five eligible users and shared ItemKNN
+PASS LongTail-xQuAD full denominators, five eligible users and shared ItemKNN
+.
+----------------------------------------------------------------------
+Ran 2 tests in 3.862s
+
+OK
++ for t in mpd_contract owner_decisions static_study disk_ease basket_study policy_study rerank_study conet_schedule
++ .venv/bin/python -B scripts/check_conet_schedule.py
+PASS CD joint and residual, 3 epochs, interrupted Adam replay 21
+PASS DC joint and residual, 3 epochs, interrupted Adam replay 21
+END=2026-12-29T03:56:31+00:00 STATUS=PASS EXIT=0

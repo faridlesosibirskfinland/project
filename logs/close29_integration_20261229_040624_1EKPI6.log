@@ -1,0 +1,244 @@
+TASK=close29_integration START=2026-12-29T04:06:24+00:00 LOG=logs/close29_integration_20261229_040624_1EKPI6.log
++ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
++ OPENBLAS_NUM_THREADS=1
++ OMP_NUM_THREADS=1
++ for script in study_inventory study_proposal build_manifest refresh_study_pins build_manifest
++ .venv/bin/python -B scripts/study_inventory.py
+cd22c44a2c5317b429cf5075bba80ea139b0f8a24d28aec00295d9145a6f874d 1214 68 538
+Counter({None: 336, 'r01-v1': 130, 'r02-v1': 32, 'x05-v1': 18, 'r11-v1': 12, 'r21-v1': 6, 'x07-v1': 4}) Counter({'PENDING': 538})
++ for script in study_inventory study_proposal build_manifest refresh_study_pins build_manifest
++ .venv/bin/python -B scripts/study_proposal.py
+DESIGN APPROVED, REGISTRATION INCOMPLETE f6ffaf54ad13875afa23afd1b2a346311dd46004d8e7db77d1db4ca9d05872b0 26 2
++ for script in study_inventory study_proposal build_manifest refresh_study_pins build_manifest
++ .venv/bin/python -B scripts/build_manifest.py
+original.json 79
+extension.json 155
+SHA256SUMS 659
++ for script in study_inventory study_proposal build_manifest refresh_study_pins build_manifest
++ .venv/bin/python -B scripts/refresh_study_pins.py
+Updated 22 helper pins
++ for script in study_inventory study_proposal build_manifest refresh_study_pins build_manifest
++ .venv/bin/python -B scripts/build_manifest.py
+original.json 79
+extension.json 155
+SHA256SUMS 659
++ bash -x scripts/check_study_delivery.sh
++ set -euo pipefail
++ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
++ OPENBLAS_NUM_THREADS=1
++ OMP_NUM_THREADS=1
++ MKL_NUM_THREADS=1
++ python_bin=.venv/bin/python
++ .venv/bin/python -B scripts/study_inventory.py --check
+cd22c44a2c5317b429cf5075bba80ea139b0f8a24d28aec00295d9145a6f874d 1214 68 538
+Counter({None: 336, 'r01-v1': 130, 'r02-v1': 32, 'x05-v1': 18, 'r11-v1': 12, 'r21-v1': 6, 'x07-v1': 4}) Counter({'PENDING': 538})
++ .venv/bin/python -B scripts/study_proposal.py --check
+DESIGN APPROVED, REGISTRATION INCOMPLETE f6ffaf54ad13875afa23afd1b2a346311dd46004d8e7db77d1db4ca9d05872b0 26 2
++ for control in owner_decisions mpd_contract query_contracts r01_sql_metrics disk_ease static_study basket_study policy_study rerank_study conet_schedule
++ .venv/bin/python -B scripts/check_owner_decisions.py
+test_inference (__main__.Checks.test_inference) ... ok
+test_owner (__main__.Checks.test_owner) ... ok
+test_tables (__main__.Checks.test_tables) ... ok
+test_windows_staging (__main__.Checks.test_windows_staging) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.166s
+
+OK
+PASS 100000 user draws, seed averaging, Bonferroni, missing pair rejected
+PASS original 824 calls R01/X05, AV hour, RecVAE, DiffRec, changed design rejected
+PASS Windows staging paths on Linux; NT token and ACL not exercised
++ for control in owner_decisions mpd_contract query_contracts r01_sql_metrics disk_ease static_study basket_study policy_study rerank_study conet_schedule
++ .venv/bin/python -B scripts/check_mpd_contract.py
+test_strata (__main__.Checks.test_strata) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.006s
+
+OK
++ for control in owner_decisions mpd_contract query_contracts r01_sql_metrics disk_ease static_study basket_study policy_study rerank_study conet_schedule
++ .venv/bin/python -B scripts/check_query_contracts.py
+PASS first new titles, repeated, ambiguous and unknown IDs; likes separate
+PASS R23 logical clock, identical queries, seen rejection
+PASS X08 disjoint training/selection/final seeds, 1000 starts each evaluation
++ for control in owner_decisions mpd_contract query_contracts r01_sql_metrics disk_ease static_study basket_study policy_study rerank_study conet_schedule
++ .venv/bin/python -B scripts/check_r01_sql_metrics.py
+test_budget_and_file_backed_bounded_sql_work (__main__.SQLMetrics.test_budget_and_file_backed_bounded_sql_work) ... ok
+test_cancellation_entry_sql_and_prediction_stream_cleanup (__main__.SQLMetrics.test_cancellation_entry_sql_and_prediction_stream_cleanup) ... ok
+test_canonical_integer_and_unicode_id_order_without_real_cast (__main__.SQLMetrics.test_canonical_integer_and_unicode_id_order_without_real_cast) ... ok
+test_corruption_rejected_before_publication_and_at_context_exit (__main__.SQLMetrics.test_corruption_rejected_before_publication_and_at_context_exit) ... ok
+test_denominators (__main__.SQLMetrics.test_denominators) ... ok
+test_empty_eligibility_views_and_id_type_mismatch (__main__.SQLMetrics.test_empty_eligibility_views_and_id_type_mismatch) ... ok
+test_exact_metrics_collect_duplicates_and_negative_only_catalog (__main__.SQLMetrics.test_exact_metrics_collect_duplicates_and_negative_only_catalog) ... ok
+test_same_database_window_filters_and_exact_integer_timestamps (__main__.SQLMetrics.test_same_database_window_filters_and_exact_integer_timestamps) ... ok
+test_user_exactness_and_catalog_validation_including_excluded_users (__main__.SQLMetrics.test_user_exactness_and_catalog_validation_including_excluded_users) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 2.795s
+
+OK
+PURPOSE: bounded SQL R01 metric parity, canonical IDs, cancellation and integrity controls
+BOUNDARY: synthetic fixtures only; no scientific qualification or full study
++ for control in owner_decisions mpd_contract query_contracts r01_sql_metrics disk_ease static_study basket_study policy_study rerank_study conet_schedule
++ .venv/bin/python -B scripts/check_disk_ease.py
+PASS disk EASE ridge 0.25 max absolute error 4.440892098500626e-16
+PASS disk EASE ridge 100.0 max absolute error 4.440892098500626e-16
+PASS disk EASE ridge 500.0 max absolute error 5.84601811404184e-16
+PASS direct and dual formulas including partial panels
+PASS cancellation, resource limits and cleanup
+Illustration only, NOT observed catalog {'width': 512, 'workspace': 3078317312, 'disk': 9066984992, 'previous': 29763571360, 'weights': 5952714272}
++ for control in owner_decisions mpd_contract query_contracts r01_sql_metrics disk_ease static_study basket_study policy_study rerank_study conet_schedule
++ .venv/bin/python -B scripts/check_static_study.py
+test_fit (__main__.Static.test_fit) ... R01_RESTRICTED landlock-8 run validation:MostPopular
+R01_RESTRICTED landlock-8 run validation:ItemKNN
+R01_RESTRICTED landlock-8 run validation:BPR-MF
+R01_RESTRICTED landlock-8 run validation:iALS
+R01_RESTRICTED landlock-8 run validation:EASE
+R01_RESTRICTED landlock-8 run validation:RP3β
+Error in cpuinfo: failed to parse processor information from /proc/cpuinfo
+R01_RESTRICTED landlock-8 run validation:MultiVAE
+Error in cpuinfo: failed to parse processor information from /proc/cpuinfo
+R01_RESTRICTED landlock-8 run validation:LightGCN
+Error in cpuinfo: failed to parse processor information from /proc/cpuinfo
+R01_RESTRICTED landlock-8 run prediction_set
+ok
+test_masks (__main__.Static.test_masks) ... ok
+test_partitions (__main__.Static.test_partitions) ... ok
+test_repeated_kl (__main__.Static.test_repeated_kl) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 39.321s
+
+OK
+PASS R02/LF real methods, fixture inputs and other queue dependencies ['MostPopular', 'ItemKNN', 'BPR-MF', 'iALS', 'EASE', 'RP3β', 'MultiVAE', 'LightGCN']
++ for control in owner_decisions mpd_contract query_contracts r01_sql_metrics disk_ease static_study basket_study policy_study rerank_study conet_schedule
++ .venv/bin/python -B scripts/check_basket_study.py
+test_ic (__main__.Baskets.test_ic) ... ok
+test_numeric (__main__.Baskets.test_numeric) ... ok
+test_tf (__main__.Baskets.test_tf) ... PASS R11 MostPopular
+PASS R11 CoVisit
+PASS R11 Apriori-Lift
+PASS R11 ItemKNN
+ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 2.651s
+
+OK
++ for control in owner_decisions mpd_contract query_contracts r01_sql_metrics disk_ease static_study basket_study policy_study rerank_study conet_schedule
++ .venv/bin/python -B scripts/check_policy_study.py
+.
+----------------------------------------------------------------------
+Ran 1 test in 14.934s
+
+OK
+PASS UniformPolicy IPW, SNIPW, DR, ESS, interval
+PASS GreedyPolicy IPW, SNIPW, DR, ESS, interval
+PASS SoftmaxPolicy IPW, SNIPW, DR, ESS, interval
+PASS LinUCB IPW, SNIPW, DR, ESS, interval
++ for control in owner_decisions mpd_contract query_contracts r01_sql_metrics disk_ease static_study basket_study policy_study rerank_study conet_schedule
++ .venv/bin/python -B scripts/check_rerank_study.py
+.PASS OriginalOrder full denominators, five eligible users and shared ItemKNN
+PASS MMR full denominators, five eligible users and shared ItemKNN
+PASS LongTail-xQuAD full denominators, five eligible users and shared ItemKNN
+.
+----------------------------------------------------------------------
+Ran 2 tests in 3.551s
+
+OK
++ for control in owner_decisions mpd_contract query_contracts r01_sql_metrics disk_ease static_study basket_study policy_study rerank_study conet_schedule
++ .venv/bin/python -B scripts/check_conet_schedule.py
+PASS CD joint and residual, 3 epochs, interrupted Adam replay 21
+PASS DC joint and residual, 3 epochs, interrupted Adam replay 21
++ .venv/bin/python -B scripts/check_study_inputs.py
+INPUT_CHECK 672d8fede64747e9a6c227f07045e20b 2026-12-29T04:07:55+00:00
+INPUT_END 2026-12-29T04:07:55+00:00 {'state': 'DONE', 'id': '672d8fede64747e9a6c227f07045e20b', 'done': 1, 'total': 1, 'ok': 538, 'error': ''}
+INPUT_CHECK 348fce2c46d048a89b1cd2c7d1f81be9 2026-12-29T04:07:55+00:00
+INPUT_END 2026-12-29T04:07:55+00:00 {'state': 'DONE', 'id': '348fce2c46d048a89b1cd2c7d1f81be9', 'done': 1, 'total': 1, 'ok': 538, 'error': ''}
+INPUT_CHECK 3b755f44c174417285af1d6ef7dcc75b 2026-12-29T04:07:55+00:00
+INPUT_END 2026-12-29T04:07:55+00:00 {'state': 'PARTIAL', 'id': '3b755f44c174417285af1d6ef7dcc75b', 'done': 1, 'total': 1, 'ok': 0, 'error': ''}
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.061s
+
+OK
++ .venv/bin/python -B scripts/check_r17_inputs.py
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.017s
+
+OK
++ .venv/bin/python -B scripts/check_r01_isolation.py
+R01_RESTRICTED landlock-8 control validation:MostPopular
+R01_RESTRICTED landlock-8 control validation:ItemKNN
+R01_RESTRICTED landlock-8 control validation:EASE
+R01_RESTRICTED landlock-8 control prediction_set
+.
+----------------------------------------------------------------------
+Ran 1 test in 7.273s
+
+OK
++ .venv/bin/python -B scripts/check_thesis.py
+THESIS 2026-12-29T04:08:04+00:00 fb770af8cb874f1fa16f9d2bc11a48b8 0 split · R01 · AB
+THESIS_END 2026-12-29T04:08:04+00:00 fb770af8cb874f1fa16f9d2bc11a48b8 PAUSED
+THESIS 2026-12-29T04:08:04+00:00 fb770af8cb874f1fa16f9d2bc11a48b8 1 split · R01 · GO
+THESIS_END 2026-12-29T04:08:04+00:00 fb770af8cb874f1fa16f9d2bc11a48b8 STOPPED
+PASS 1214 planned operations, gate 0 and 121, no release, pause, reopen, resume, stop, corruption rejected; test markers only
+PASS deleted final step rejected
+THESIS 2026-12-29T04:08:04+00:00 4058e67f7d1046beae7264a16575d6fd 0 split · R01 · AB
+THESIS_END 2026-12-29T04:08:04+00:00 4058e67f7d1046beae7264a16575d6fd STOPPED
+PASS mid-step cancellation and 1214 committed markers, same id
+PASS concurrent writer denied, tampered DONE and resealed result blocked, error ZIP retained
+THESIS 2026-12-29T04:08:05+00:00 b5372dedf3ff4023a11bbb1c259203ae 0 split · R01 · AB
+THESIS_END 2026-12-29T04:08:05+00:00 b5372dedf3ff4023a11bbb1c259203ae PAUSED
+THESIS 2026-12-29T04:08:05+00:00 b5372dedf3ff4023a11bbb1c259203ae 0 split · R01 · AB
+THESIS_END 2026-12-29T04:08:05+00:00 b5372dedf3ff4023a11bbb1c259203ae PAUSED
+PASS 12h cooperative pause, no incomplete result, fresh window on resume
++ .venv/bin/python -B scripts/check_full_study_executor.py
+PURPOSE: full-study coordinator engineering controls; no scientific runs or qualification
+START_UTC: 2026-12-29T04:08:05.828545+00:00
+LOG: logs/full_study_executor_controls_20261229T040805Z_eb3cafbb.log
+test_candidate_cannot_launch_or_change_122_gate (__main__.FullStudyChecks.test_candidate_cannot_launch_or_change_122_gate) ... ok
+test_cell_grids_do_not_leak_between_profiles (__main__.FullStudyChecks.test_cell_grids_do_not_leak_between_profiles) ... ok
+test_changed_grid_protocol_or_code_blocks_dispatch (__main__.FullStudyChecks.test_changed_grid_protocol_or_code_blocks_dispatch) ... ok
+test_evidence_requires_actual_bytes_and_scientific_scope (__main__.FullStudyChecks.test_evidence_requires_actual_bytes_and_scientific_scope) ... ok
+test_global_freeze_reads_committed_real_study_schema_and_rejects_resealed_tamper (__main__.FullStudyChecks.test_global_freeze_reads_committed_real_study_schema_and_rejects_resealed_tamper) ... ok
+test_real_r01_factory_requires_explicit_settings_and_does_not_read_truth (__main__.FullStudyChecks.test_real_r01_factory_requires_explicit_settings_and_does_not_read_truth) ... ok
+test_registered_source_is_exhausted_without_prefix_or_implicit_rows (__main__.FullStudyChecks.test_registered_source_is_exhausted_without_prefix_or_implicit_rows) ... ok
+test_runtime_executable_replacement_is_blocked (__main__.FullStudyChecks.test_runtime_executable_replacement_is_blocked) ... ok
+test_scoped_verification_preserves_full_release_guard (__main__.FullStudyChecks.test_scoped_verification_preserves_full_release_guard) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 2.742s
+
+OK
+FINISH_UTC: 2026-12-29T04:08:08.571200+00:00 STATUS: PASS EXIT: 0
++ .venv/bin/python -B scripts/check_full_study_release.py
+PURPOSE: synthetic reviewed-release loader controls; no scientific data/model execution
+LIMIT: test-only registries/evidence do not establish OS isolation or method qualification
+START_UTC: 2026-12-29T04:08:08.986535+00:00
+LOG: logs/full_study_release_controls_20261229T040808Z_9b835a36.log
+test_actual_study_binding_preserves_existing_state_and_reports_blocked (__main__.FullReleaseChecks.test_actual_study_binding_preserves_existing_state_and_reports_blocked) ... ok
+test_all_transitive_scientific_dependencies_are_mandatory (__main__.FullReleaseChecks.test_all_transitive_scientific_dependencies_are_mandatory) ... ok
+test_complete_static_control_registry_assembles_without_running_models (__main__.FullReleaseChecks.test_complete_static_control_registry_assembles_without_running_models) ... ok
+test_factory_runtime_errors_are_typed_loader_failures (__main__.FullReleaseChecks.test_factory_runtime_errors_are_typed_loader_failures) ... ok
+test_local_manifest_cannot_replace_missing_reviewed_anchor (__main__.FullReleaseChecks.test_local_manifest_cannot_replace_missing_reviewed_anchor) ... ok
+test_missing_bindings_code_drift_and_evidence_do_not_become_a_release (__main__.FullReleaseChecks.test_missing_bindings_code_drift_and_evidence_do_not_become_a_release) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 14.933s
+
+OK
+FINISH_UTC: 2026-12-29T04:08:23.919477+00:00 STATUS: PASS EXIT: 0
++ .venv/bin/python -B scripts/check_student_update_research.py --delivery scripts/student_update_research.py
+Traceback (most recent call last):
+  File "/home/t1/Documents/_PROECT/MAG_owner/scripts/check_student_update_research.py", line 54, in <module>
+    main()
+  File "/home/t1/Documents/_PROECT/MAG_owner/scripts/check_student_update_research.py", line 28, in main
+    helper.verify_installed(ROOT)
+  File "/home/t1/Documents/_PROECT/MAG_owner/scripts/student_update_research.py", line 268, in verify_installed
+    need(code_compatibility == expected, "EASE_CODE_COMPATIBILITY_MISMATCH")
+  File "/home/t1/Documents/_PROECT/MAG_owner/scripts/student_update_research.py", line 101, in need
+    raise Blocked(reason)
+student_research_under_test.Blocked: EASE_CODE_COMPATIBILITY_MISMATCH
+END=2026-12-29T04:08:24+00:00 STATUS=FAILED EXIT=1

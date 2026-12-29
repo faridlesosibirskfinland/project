@@ -1,0 +1,6 @@
+TASK=close29_kg_duplicates START=2026-12-29T04:04:24+00:00 LOG=logs/close29_kg_duplicates_20261229_040424_G4k26y.log
++ .venv/bin/python -B -
+KA Counter({0: 652514, 2: 193920}) unique 652514 193920 intersection 0
+KL Counter({0: 2418427, 2: 616336}) unique 1289003 423635 intersection 169782
+KY Counter({0: 930032, 2: 253578}) unique 930032 253578 intersection 0
+END=2026-12-29T04:04:32+00:00 STATUS=PASS EXIT=0

@@ -1,0 +1,10 @@
+TASK=close29_dual START=2026-12-29T04:02:56+00:00 LOG=logs/close29_dual_20261229_040256_JzBBzD.log
++ OPENBLAS_NUM_THREADS=1
++ .venv/bin/python -B scripts/check_disk_ease.py
+PASS disk EASE ridge 0.25 max absolute error 4.440892098500626e-16
+PASS disk EASE ridge 100.0 max absolute error 4.440892098500626e-16
+PASS disk EASE ridge 500.0 max absolute error 5.84601811404184e-16
+PASS direct and dual formulas including partial panels
+PASS cancellation, resource limits and cleanup
+Illustration only, NOT observed catalog {'width': 512, 'workspace': 3078317312, 'disk': 9066984992, 'previous': 29763571360, 'weights': 5952714272}
+END=2026-12-29T04:02:57+00:00 STATUS=PASS EXIT=0

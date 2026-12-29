@@ -1,0 +1,5 @@
+TASK=close29_kg_input START=2026-12-29T04:03:21+00:00 LOG=logs/close29_kg_input_20261229_040321_SBZSOU.log
++ .venv/bin/python -B -
+https://codeload.github.com/xiangwang1223/knowledge_graph_attention_network/zip/refs/heads/master
+KG.zip 104360564 0a77eb29661565822d9097d633f8bdac651c0bd0a2e4dd614416d5e2a6be06cd
+END=2026-12-29T04:03:38+00:00 STATUS=PASS EXIT=0

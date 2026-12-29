@@ -1,0 +1,14 @@
+TASK=close29_conet_replay START=2026-12-29T03:49:35+00:00 LOG=logs/close29_conet_replay_20261229_034935_s3ViTj.log
++ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
++ OPENBLAS_NUM_THREADS=1
++ OMP_NUM_THREADS=1
++ .venv/bin/python -B scripts/check_conet_schedule.py
+PASS CD joint and residual, 3 epochs, interrupted Adam replay 21
+PASS DC joint and residual, 3 epochs, interrupted Adam replay 21
++ .venv/bin/python -B scripts/check_r17_inputs.py
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.018s
+
+OK
+END=2026-12-29T03:49:36+00:00 STATUS=PASS EXIT=0

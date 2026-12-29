@@ -1,0 +1,44 @@
+TASK=close29_base START=2026-12-29T03:28:33+00:00 LOG=logs/close29_base_20261229_032833_2yklL8.log
++ pwd
+/home/t1/Documents/_PROECT/MAG_owner
++ git status -sb
+## main...origin/main
+?? TASK_CODEX_HIGH_CLOSE_FULL_STUDY_20261229.md
+?? TASK_CODEX_HIGH_FULL_STUDY_20261229.md
+?? UPDATE_MAG_Q10.cmd
+?? UPDATE_MAG_STUDY_45fc198.py
+?? UPDATE_MAG_STUDY_471d555.py
+?? UPDATE_MAG_STUDY_4948899.py
+?? UPDATE_MAG_STUDY_c0e3969.py
+?? UPDATE_MAG_STUDY_e210e36.py
+?? UPDATE_MAG_STUDY_e402f99.py
++ git remote -v
+origin	git@github.com:faridlesosibirskfinland/project.git (fetch)
+origin	git@github.com:faridlesosibirskfinland/project.git (push)
++ git rev-parse HEAD
+c62b0e126963be30eabbdbc902262dea9960d572
++ sha256sum TASK_CODEX_HIGH_CLOSE_FULL_STUDY_20261229.md TASK_CODEX_HIGH_FULL_STUDY_20261229.md project/SCIENTIFIC_DECISIONS_REQUIRED.md project/STUDY_PROPOSAL.json
+34576e4c989e42688c4ac8aff878b6d4e434e9c80a34eee5156081a246ba7c0c  TASK_CODEX_HIGH_CLOSE_FULL_STUDY_20261229.md
+01229d4cbfc7f735b177a73aa0acd550cc22575cf5ab39f0c81f2596e79377fa  TASK_CODEX_HIGH_FULL_STUDY_20261229.md
+70f40dfaff3b2f827ae4b6c3edf23abba824a89300abf061ac65201b383aca5e  project/SCIENTIFIC_DECISIONS_REQUIRED.md
+01cb452591ab96c42b6975388ca4dec1ef86c53b83fc75dbc7a1adea632eeb1f  project/STUDY_PROPOSAL.json
++ find . -name AGENTS.md -o -name 'r01_windows_*.json'
+./logs/r01_windows_independent_review_20261228T082023Z_5479d1ce.json
+./logs/r01_windows_20261228T082047Z_ba868100.json
+./logs/native_r01_4948899_20261228/r01_windows_20261228T083429Z_ca92e44a.json
+./logs/native_r01_e402f99_20261228/r01_windows_20261228T090601Z_ed61ce66.json
+./project/AGENTS.md
+./MAG_Handoff/reference/AGENTS.md
++ git fetch origin main
+From github.com:faridlesosibirskfinland/project
+ * branch            main       -> FETCH_HEAD
++ git ls-remote --exit-code origin refs/heads/main
+c62b0e126963be30eabbdbc902262dea9960d572	refs/heads/main
++ git merge-base --is-ancestor origin/main HEAD
++ .venv/bin/python -B scripts/study_inventory.py --check
+cd22c44a2c5317b429cf5075bba80ea139b0f8a24d28aec00295d9145a6f874d 1214 68 538
+Counter({None: 390, 'r01-v1': 130, 'x05-v1': 18}) Counter({'PENDING': 538})
++ .venv/bin/python -B scripts/study_proposal.py --check
+DRAFT, NO REGISTRATION fb071ced03304f7b001d9a097d577460311791db6406562b0b63cf8a93bd8120 26 2
++ sha256sum -c --quiet SHA256SUMS
+END=2026-12-29T03:28:44+00:00 STATUS=PASS EXIT=0

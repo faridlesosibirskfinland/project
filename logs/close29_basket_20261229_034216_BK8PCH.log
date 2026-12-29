@@ -1,0 +1,19 @@
+TASK=close29_basket START=2026-12-29T03:42:16+00:00 LOG=logs/close29_basket_20261229_034216_BK8PCH.log
++ export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1
++ OPENBLAS_NUM_THREADS=1
++ MKL_NUM_THREADS=1
++ OMP_NUM_THREADS=1
++ .venv/bin/python -B scripts/check_basket_study.py
+test_ic (__main__.Baskets.test_ic) ... ok
+test_numeric (__main__.Baskets.test_numeric) ... ok
+test_tf (__main__.Baskets.test_tf) ... PASS R11 MostPopular
+PASS R11 CoVisit
+PASS R11 Apriori-Lift
+PASS R11 ItemKNN
+ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 2.571s
+
+OK
+END=2026-12-29T03:42:20+00:00 STATUS=PASS EXIT=0

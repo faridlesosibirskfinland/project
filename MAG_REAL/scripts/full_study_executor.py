@@ -519,7 +519,7 @@ class SelectedExecutor:
         self.protocol_sha256 = manifest["protocol"]["sha256"]
         self.release_id = protocol["release_id"]
         self.plan = selected_plan(protocol)
-        self.archive = root / "data/mag_verified_cache/ML1.zip"
+        self.archive = root / "data/mag_verified_cache/OR.zip"
         self.native = None
         self.methods = protocol["methods"]
         self.cell_grids = {(*protocol["block"], m): s["effective"] for m, s in self.methods.items()}
@@ -544,14 +544,14 @@ class SelectedExecutor:
         )
 
     def _history(self, stop):
-        import release_metrics as metrics
+        import retail_metrics as metrics
 
         if self.cached is None:
             self.cached = metrics.read_rows(self.root, self.protocol["pins"]["final_training"], stop)
         return self.cached
 
     def _view(self, final, stop):
-        import release_metrics as metrics
+        import retail_metrics as metrics
 
         cut = self.protocol["windows"]["final_cut" if final else "validation_cut"]
         if getattr(self, "current", {}).get("cut") != cut:
@@ -637,7 +637,7 @@ class SelectedExecutor:
         from boot import read, sha
         from final_evaluator import seal
         from release_runtime import run_worker
-        import release_metrics as metrics
+        import retail_metrics as metrics
 
         self._barrier(rid, job, previous)
         need(job[0] in ("validation", "predict"), "UNREGISTERED_FIT")
@@ -676,7 +676,7 @@ class SelectedExecutor:
                 view,
                 past[past[:, 0] >= view["cut"]],
                 self.protocol["windows"]["validation_end"],
-                self.protocol["source"]["validation"],
+                self.protocol["coverage"]["validation"],
             )
             body["metrics"], _ = metrics.evaluate(view, read(private), labels)
         return body
@@ -684,7 +684,7 @@ class SelectedExecutor:
     def _test(self, rid, previous, stop):
         from boot import read
         from final_evaluator import seal
-        import release_metrics as metrics
+        import retail_metrics as metrics
         from collections import defaultdict
 
         self._barrier(rid, ["test", *self.protocol["block"]], previous)
@@ -697,7 +697,7 @@ class SelectedExecutor:
         view = self._view(True, stop)
         truth = metrics.read_rows(self.root, self.protocol["pins"]["truth"], stop)
         labels, coverage = metrics.targets(
-            view, truth, self.protocol["windows"]["final_end"], self.protocol["source"]["test"]
+            view, truth, self.protocol["windows"]["final_end"], self.protocol["coverage"]["test"]
         )
         units = defaultdict(list)
         repeats = []
@@ -742,7 +742,7 @@ class SelectedExecutor:
 
             guard.last = start
             p = self.protocol
-            pins = prepare(self.root, "ML1", p["source"], p["windows"], guard)
+            pins = prepare(self.root, "OR", p["source"], p["windows"], guard)
             need(pins == p["pins"], "SPLIT_PIN_MISMATCH")
             body = dict(counts=pins["counts"], inputs=pins["binding"], source=p["source"]["sha256"])
         elif phase in ("validation", "predict"):

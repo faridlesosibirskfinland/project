@@ -2,16 +2,17 @@
 
 import io, json, zipfile, sys, subprocess
 from types import SimpleNamespace
-from verify_a1_receipt import digest, sha, SCIENCE, TECH, commit_pin, inspect
+from verify_a1_receipt import digest, sha, SCIENCE, commit_pin, inspect
 
 sys.path.insert(0, str(SCIENCE.parent / "scripts"))
 sys.path.insert(1, str(SCIENCE.parents[1] / "MAG_Handoff/app"))
 from thesis import Study
 
-A1 = subprocess.check_output(["git", "rev-parse", "origin/main"], cwd=SCIENCE, text=True).strip()
+TECH = "A2.json"
+commit = subprocess.check_output(["git", "rev-parse", "origin/main"], cwd=SCIENCE, text=True).strip()
 raw = (SCIENCE / TECH).read_bytes()
 manifest = json.loads(raw)
-protocol = (SCIENCE / "A1_protocol.json").read_bytes()
+protocol = (SCIENCE / "A2_protocol.json").read_bytes()
 p = json.loads(protocol)
 queue = manifest["queue"]
 rid = "a" * 32
@@ -21,8 +22,8 @@ native = dict(
     status="PASS_NATIVE_RELEASE",
     release=sha(raw),
     source=p["source"]["sha256"],
-    commit=A1,
-    manifest_sha256=commit_pin(A1, TECH),
+    commit=commit,
+    manifest_sha256=commit_pin(commit, TECH),
     run_id="b" * 32,
     release_id=p["release_id"],
     protocol_sha256=sha(protocol),
@@ -54,7 +55,7 @@ def sample(bad_csv=False):
         )
         archive.writestr(TECH, raw)
         archive.writestr("native_diagnostics.json", json.dumps(dict(native=native, failures=[])))
-        archive.writestr("A1_protocol.json", protocol)
+        archive.writestr("A2_protocol.json", protocol)
         for key, value in (
             ("state", s),
             ("events", events),
@@ -80,7 +81,7 @@ events.append(
                 release_id=p["release_id"],
                 protocol_sha256=sha(protocol),
                 release_sha256=sha(raw),
-                commit=A1,
+                commit=commit,
                 native=native,
                 native_run_id=native["run_id"],
                 native_sha256=digest(native),
@@ -137,21 +138,24 @@ for pos, job in enumerate(queue[1:], 1):
         if phase == "validation":
             data.update(
                 metrics=metrics,
-                coverage=dict(eligible_users=111, eligible_targets=1038, catalog=3706, train_users=6038),
+                coverage=dict(p["coverage"]["validation"], query_sha256=digest("validation")),
             )
     elif phase == "freeze":
         data = dict(selected=selected, protocol=sha(protocol), validation_sha256=digest(rows))
     elif phase == "test":
         data = dict(
             result_type="INDEPENDENT_FINAL",
-            coverage=dict(eligible_users=85, eligible_targets=836, catalog=3706, train_users=6038),
+            coverage=dict(p["coverage"]["test"], query_sha256=digest("test")),
             repeats=[
                 dict(method=j[3], config=selected[j[3]], seed=j[-1], metrics=metrics)
                 for j in queue
                 if j[0] == "predict"
             ],
             means={m: metrics for m in selected},
-            comparisons={m: dict(n=85, difference=0, interval=[0, 0]) for m in p["analysis"]["contrasts"]},
+            comparisons={
+                m: dict(n=p["coverage"]["test"]["eligible_users"], difference=0, interval=[0, 0])
+                for m in p["analysis"]["contrasts"]
+            },
         )
     elif phase == "report":
         data = dict(

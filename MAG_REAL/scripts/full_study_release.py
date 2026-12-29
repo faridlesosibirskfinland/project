@@ -465,7 +465,7 @@ def load_selected(root, state, target):
             protocol["status"] == "REGISTERED"
             and keys
             and keys == manifest["cells"]
-            and protocol["block"] == ["R01", "ML1"]
+            and protocol["block"] == ["R01", "OR"]
             and protocol["target_sha256"] == digest(target)
             and all(["test", *k] in target for k in keys)
             and manifest["queue"] == selected_plan(protocol)

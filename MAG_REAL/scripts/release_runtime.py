@@ -171,17 +171,27 @@ def _source(root, release):
     need(archive.resolve() == archive, "ARCHIVE_PATH")
     archive.parent.mkdir(parents=True, exist_ok=True)
     if not archive.exists():
+        registry = read(root / "checked/inputs.json")
+        registry["repack"].pop("OR.zip", None)  # Only the registered exact archive is eligible.
         fetch_data.resolve(
-            "ML1.zip",
-            read(root / "checked/inputs.json"),
+            "OR.zip",
+            registry,
             archive.parent,
             [root / "mag8/cache", root.parent / "data/mag_verified_cache"],
             True,
             None,
         )
-    need(archive.resolve() == archive and sha(archive) == release.protocol["source"]["sha256"], "ML1_ARCHIVE")
+    need(archive.resolve() == archive and sha(archive) == release.protocol["source"]["sha256"], "OR_ARCHIVE")
     with zipfile.ZipFile(archive) as z:
-        need(b"USAGE LICENSE" in z.read("ml-1m/README"), "ML1_LICENSE")
+        need(
+            z.namelist() == ["online_retail_II.xlsx"] and release.protocol["license"] == "CC BY 4.0",
+            "OR_LICENSE_OR_MEMBER",
+        )
+        with z.open("online_retail_II.xlsx") as book:
+            need(
+                hashlib.file_digest(book, "sha256").hexdigest() == release.protocol["xlsx_sha256"],
+                "OR_WORKBOOK",
+            )
     return sha(archive)
 
 
@@ -211,10 +221,10 @@ def startup(root, state, release, environment):
         )
         with step("resources", "disk_memory"):
             result.update(resources(state, True))
-        with step("source", "verify_ML1"):
+        with step("source", "verify_OR"):
             result.update(
                 source=_source(root, release),
-                license="GroupLens research only / attribution / no redistribution",
+                license=release.protocol["license"],
             )
         with step("isolation", "private_probes"), temporary(dir=state) as temp:
             deny = [Path(temp) / name for name in ("derived", "truth", "results", "cache")]

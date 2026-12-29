@@ -1,4 +1,4 @@
-"""Simulate a student's fast-forward from the blocked A1 tree in a disposable local clone."""
+"""Simulate a student's fast-forward from the completed A1 tree in a disposable local clone."""
 
 from pathlib import Path
 import subprocess
@@ -15,10 +15,26 @@ with tempfile.TemporaryDirectory() as work:
     def run(*cmd):
         subprocess.run(cmd, check=True, cwd=clone)
 
-    run("git", "switch", "--quiet", "-c", "blocked-a1", "26f998a")
+    student = "1507056034cd48f1948fb1993e1843e59c9f9012"
+    run("git", "switch", "--quiet", "-c", "completed-a1", student)
+    old = clone / "MAG_Handoff/state/studies/9b78ad52eaf1b4a4/thesis.sqlite3"
+    old.parent.mkdir(parents=True, exist_ok=True)
+    old.write_bytes(b"fixture untouched")
     run("git", "pull", "--quiet", "--ff-only", "origin", "main")
     run("git", "diff", "--exit-code", "origin/main", "HEAD")
     run("git", "rev-parse", "HEAD")
+    assert old.read_bytes() == b"fixture untouched"
+    run(
+        "git",
+        "diff",
+        "--exit-code",
+        student,
+        "HEAD",
+        "--",
+        "MAG_REAL/science/A1_win203.json",
+        "START_MAG.cmd",
+        "MAG_REAL/scripts/windows_isolation.py",
+    )
     run("sha256sum", "--quiet", "-c", "SHA256SUMS")
     run(
         "git",

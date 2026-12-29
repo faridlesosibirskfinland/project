@@ -1,0 +1,40 @@
+TASK=a2_ui START=2026-12-29T06:47:03+00:00 LOG=logs/a2_ui_20261229_064703_Gm6l8e.log
+PURPOSE=ui
++ p=.venv/bin/python
++ .venv/bin/ruff format --line-length 110 scripts/verify_a1_receipt.py scripts/check_a1_receipt.py scripts/check_a1_delivery.py scripts/selected_matrix.py
+4 files reformatted
++ node scripts/check_full_study_ui.cjs
+PURPOSE: delivered full-study JavaScript in minimal DOM; all API replies are explicit fixtures
+PASS: exact three tabs, full scope, blocked state and read-only navigation
+PASS: qualification count alone does not unlock; authorized scientific lifecycle preserves run id
+PASS: input commands use their existing ids; conflicting operations are disabled
+PASS: HTTP refusal preserves connected indicator but disables all commands until a fresh snapshot
+PASS: offline/recovery and unknown API schema fail closed
+BOUNDARY: minimal DOM, no Chromium rendering, Windows runtime, data download or model execution
+STATUS: PASS_FULL_STUDY_UI
++ .venv/bin/python -B scripts/verify_a1_receipt.py logs/private/901cd8d8d8f3a198c863ffb4857a7eff192faf663c4e2a92f8fdfbbbcd5ad08f.zip
+{"study_id": "b1aea65fbbf245b99ac62522546333ba", "state": "DONE", "commit": "1507056034cd48f1948fb1993e1843e59c9f9012", "committed": 19, "run": "STARTED", "result_type": "INDEPENDENT_FINAL", "status": "CONSISTENT_REQUIRES_OWNER_REVIEW", "owner_accepted": false}
++ git diff --check
++ git diff --exit-code 1507056 HEAD -- MAG_REAL/scripts/windows_isolation.py START_MAG.cmd
++ git ls-files logs/close29_or_population_20261229_040234_poNk8f.log
+logs/close29_or_population_20261229_040234_poNk8f.log
++ git status --short
++ grep -v '^??'
+ M MAG_REAL/scripts/completed_release.py
+ M MAG_REAL/scripts/full_study_executor.py
+ M MAG_REAL/scripts/full_study_release.py
+ M MAG_REAL/scripts/release_runtime.py
+ M MAG_REAL/scripts/release_worker.py
+ M MAG_REAL/scripts/thesis.py
+ M MAG_REAL/scripts/webapp.py
+ M MAG_REAL/web/thesis.html
+ M MAG_REAL/web/thesis.js
+ M scripts/build_manifest.py
+ M scripts/check_a1_delivery.py
+ M scripts/check_a1_receipt.py
+ M scripts/check_full_study_site.py
+ M scripts/check_full_study_ui.cjs
+ M scripts/check_selected.py
+ M scripts/selected_matrix.py
+ M scripts/verify_a1_receipt.py
+END=2026-12-29T06:47:03+00:00 STATUS=PASS EXIT=0

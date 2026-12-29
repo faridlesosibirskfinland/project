@@ -239,7 +239,7 @@ class Study:
             from full_study_release import SCOPE
             methods=list(self.release.methods) if self.release else []
             reason=self.native["status"]
-            text="Запустите исследование. Передайте ZIP после сохранения первой операции или при ошибке."
+            text="Запустите A2. Передайте ZIP после первых метрик подбора и после завершения или при ошибке."
             if not allowed:
                 reason=reason if not self.native["ready"] else "VERSION_OR_INPUT_CHANGED"
                 item=self.native.get("failure")
@@ -250,7 +250,7 @@ class Study:
             elif state=="ERROR":
                 text="Операция остановлена. Скачайте ZIP и передайте владельцу."
             elif state=="DONE":
-                text="Выпуск завершён. Передайте ZIP для проверки результатов."
+                text="A2 завершён. Передайте ZIP для проверки результатов."
             elif state in ("RUNNING","STOPPING","PAUSING"):
                 text="Дождитесь сохранения операции. Для перерыва нажмите «Пауза»."
             elif state!="READY":
@@ -389,7 +389,8 @@ class Study:
                 state=state if allowed else "BLOCKED",
                 qualified=qualified,
                 reviewed_release=bool(self.release and self.release.approved),
-                pending=len(self.rows)-qualified,
+                pending=len(self.rows)-len(self.release.methods) if self.selected and self.release else len(self.rows)-qualified,
+                pending_unit="methods_outside_release" if self.selected else "unqualified_methods",
                 done=n,
                 total=len(self.plan),
                 active=self.active,
@@ -653,6 +654,8 @@ class Study:
             zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z,
         ):
             for f in BASE.iterdir():
+                if self.selected and f.name.startswith("A1"):
+                    continue
                 if (
                     f.is_file()
                     and not f.is_symlink()

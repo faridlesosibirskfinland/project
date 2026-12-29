@@ -62,7 +62,7 @@ def browser_checks(host, actual):
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ_") + uuid.uuid4().hex[:8]
     with tempfile.TemporaryDirectory(prefix="study_browser_", dir=ROOT / "logs") as folder, \
             patch.dict(os.environ, {"TMPDIR":folder, "TMP":folder, "TEMP":folder}), sync_playwright() as pw:
-        browser = pw.chromium.launch(executable_path="/usr/bin/chromium", headless=True,
+        browser = pw.chromium.launch(executable_path=os.environ.get("MAG_CHROMIUM", "/usr/bin/chromium"), headless=True,
                                     args=["--no-sandbox"])
         try:
             page = browser.new_page(viewport={"width":1280, "height":1000}, device_scale_factor=1)
@@ -76,6 +76,10 @@ def browser_checks(host, actual):
             require(page.locator("#vNextActor").inner_text().endswith("студент"), "browser_next_developer")
             require(page.locator("#pilot, #real, #series, #history, #details, #pStart, #rStart, #start").count() == 0,
                     "obsolete_dom_absent")
+            require(page.locator("#vEdition").input_value() == "A2", "default_a2")
+            page.locator("#vEdition").select_option("A1")
+            require(page.locator("#vStart").is_hidden() and page.locator("#vMeans tr").count() == 4, "archive_read_only")
+            page.locator("#vEdition").select_option("A2")
             desktop = ROOT / "logs" / ("full_study_site_desktop_" + stamp + ".png")
             page.screenshot(path=str(desktop), full_page=True)
             page.locator('[data-go="datasets"]').click()
@@ -94,7 +98,7 @@ def browser_checks(host, actual):
             page.locator('[data-go="thesis"]').click()
             fixture = deepcopy(actual)
             fixture.update(state="READY", id="", error="", active="")
-            fixture["admission"]["gate"] = dict(required=122, qualified=122, launch_allowed=True)
+            fixture["admission"]["gate"] = dict(required=6, qualified=6, launch_allowed=True)
             fixture["admission"]["blockers"] = []
             fixture["admission"]["next_action"] = dict(actor="student", code="START_FULL_STUDY", text="Контроль интерфейса: полный допуск.")
             posted = []
@@ -219,23 +223,31 @@ def main():
                     admission = value["admission"]
                     require(code == 200 and value["state"] == "BLOCKED" and value["qualified"] == 0, "scientific_gate_unchanged")
                     require(admission["scope"] == dict(methods=122, combinations=538, blocks=68, operations=1214), "full_scope_contract")
-                    require(admission["gate"] == dict(required=4, qualified=0, launch_allowed=False), "false_admission_forbidden")
+                    require(admission["gate"] == dict(required=6, qualified=0, launch_allowed=False), "false_admission_forbidden")
                     require(admission["next_action"]["actor"] == "student"
                             and admission["next_action"]["code"] == "PENDING_NATIVE", "next_action_is_development")
                     require(admission["release"]["loader"]["status"] == "REGISTERED", "missing_release_is_explicit")
-                    require(sum(x["operations"] for x in admission["phases"]) == 19, "phase_counts")
+                    require(sum(x["operations"] for x in admission["phases"]) == 29, "phase_counts")
                     code, data = request("/api/thesis", {"action":"start", "id":""})
                     require(code == 409 and "проверки" in json.loads(data)["error"], "blocked_launch_rejected")
                     require(not study.busy() and study.snapshot()["done"] == 0, "no_scientific_work_started")
                     code, _ = request("/api/thesis", {"action":"start", "id":""}, foreign=True)
                     require(code == 403, "origin_guard_preserved")
+                    require(value["pending"] == 116 and len(value["a1"]) == 4, "method_counts")
+                    code, data = request("/api/a1.zip")
+                    with zipfile.ZipFile(io.BytesIO(data)) as archive:
+                        require(code == 200 and archive.testzip() is None and
+                            set(archive.namelist()) == {"A1_completed.json", "A1_protocol.json", "A1_win203.json", "A1.json", "report.json", "metrics.csv", "freeze.json"} and
+                            json.loads(archive.read("report.json"))["means"] == value["a1"] and
+                            len(archive.read("metrics.csv").splitlines()) == 31, "a1_summary")
                     code, data = request("/api/thesis.zip")
                     require(code == 200, "audit_export")
                     with zipfile.ZipFile(io.BytesIO(data)) as archive:
+                        require("A2.json" in archive.namelist() and not any(n.startswith("A1") for n in archive.namelist()), "separate_audits")
                         exported = json.loads(archive.read("state.json"))
                         require(len(set(archive.namelist()))==len(archive.namelist()) and json.loads(archive.read("native_diagnostics.json"))["native"] == exported["native"], "unique_native_diagnostics")
                         require(exported["admission"]["scope"] == admission["scope"], "exported_admission_contract")
-                        require(len(json.loads(archive.read("queue.json"))) == 19 and len(json.loads(archive.read("target_queue.json"))) == 1214, "exported_full_queue")
+                        require(len(json.loads(archive.read("queue.json"))) == 29 and len(json.loads(archive.read("target_queue.json"))) == 1214, "exported_full_queue")
                     for endpoint in ("/api/pilot", "/api/real", "/api/status"):
                         code, _ = request(endpoint)
                         require(code == 200, "historical_endpoint_preserved:" + endpoint)
@@ -249,7 +261,7 @@ def main():
                     worker.join(timeout=3)
                     require(not worker.is_alive(), "http_worker_shutdown")
                 store.close()
-    print("BOUNDARY: actual main/route/controller constructors; startup metadata stubs; no browser, Windows runtime, data download or training")
+    print("BOUNDARY: actual main/route/controller constructors; startup metadata stubs; no native Windows runtime, data download or training")
     print("STATUS: PASS_FULL_STUDY_SITE")
 
 

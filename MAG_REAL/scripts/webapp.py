@@ -42,6 +42,7 @@ def main():
     from queue_real import Real
 
     from thesis import Study
+    import completed_release
     from preflight_core import Preflight
     from full_core import FullInputs
     from pilot_control import Pilot
@@ -159,15 +160,17 @@ def main():
             if p == "/api/pilot.zip":
                 return self.send(pilot.export(rid), 200, "application/zip", "MAG_PILOT_" + (rid or "") + ".zip")
             if p == "/api/thesis":
-                return self.send(dict(study.snapshot(),audit=audit.snapshot(),full=full.snapshot()))
+                return self.send(dict(study.snapshot(),a1=completed_release.summary()["report"]["means"],audit=audit.snapshot(),full=full.snapshot()))
             if p=="/api/thesis-full.json":
                 return self.send(full.export().encode(),200,"application/json","MAG_FULL.json")
             if p=="/api/thesis-inputs.json":
                 return self.send(audit.export().encode(),200,"application/json","MAG_INPUTS.json")
             if p == "/api/thesis-methods":
                 return self.send(study.rows)
+            if p == "/api/a1.zip":
+                return self.send(completed_release.archive(),200,"application/zip","MAG_A1_RESULTS.zip")
             if p == "/api/thesis.zip":
-                return self.send(study.export(),200,"application/zip","MAG_VKR_AUDIT.zip")
+                return self.send(study.export(),200,"application/zip","MAG_A2_AUDIT.zip")
             if p == "/api/real.zip":
                 if not rid or not __import__("re").fullmatch("[a-f0-9]{16}", rid):
                     raise Rejected("Выберите серию.")

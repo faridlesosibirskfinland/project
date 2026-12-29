@@ -1,4 +1,4 @@
-"""Read-only A1 receipt consistency check. No extraction, label access or automatic acceptance."""
+"""Read-only A1/A2 receipt consistency check. No extraction, label access or automatic acceptance."""
 
 from pathlib import Path
 import csv, hashlib, io, json, math, re, subprocess, sys, zipfile
@@ -52,6 +52,13 @@ def quality(row):
 
 
 def coverage(row, expected):
+    if "eligible_targets" in expected:
+        check(
+            all(row[k] == v for k, v in expected.items())
+            and re.fullmatch("[a-f0-9]{64}", row["query_sha256"]),
+            "COVERAGE",
+        )
+        return
     check(
         row["eligible_users"] == expected["eligible"]
         and row["eligible_targets"] == expected["pairs"]
@@ -71,6 +78,8 @@ def inspect(path):
         )
         check(all(Path(name).name == name and "\\" not in name for name in names), "ZIP_PATH")
 
+        check(archive.testzip() is None, "CRC")
+
         def read(name):
             return json.loads(archive.read(name))
 
@@ -78,20 +87,23 @@ def inspect(path):
             return dict(status="BOOT_FAILED", run="NOT_CONFIRMED")
         if "export_error.json" in names:
             return dict(status="EXPORT_FAILED", run="NOT_CONFIRMED")
-        filename = TECH if TECH in names else "A1.json"
+        filename = "A2.json" if "A2.json" in names else TECH if TECH in names else "A1.json"
+        if filename == "A2.json":
+            check(not any(n.startswith("A1") for n in names), "MIXED_RELEASES")
         raw = (SCIENCE / filename).read_bytes()
         manifest = json.loads(raw)
         signature = sha(raw)
         protocol = manifest["protocol"]["sha256"]
+        protocol_file = Path(manifest["protocol"]["path"]).name
         check(
-            archive.read(filename) == raw and sha(archive.read("A1_protocol.json")) == protocol,
+            archive.read(filename) == raw and sha(archive.read(protocol_file)) == protocol,
             "RELEASE_CHANGED",
         )
-        p = read("A1_protocol.json")
+        p = read(protocol_file)
         s = read("state.json")
         rid = s["id"]
         native = s["native"]
-        if filename == TECH:
+        if filename in (TECH, "A2.json"):
             check(read("native_diagnostics.json")["native"] == native, "NATIVE_DIAGNOSTICS")
         if not rid:
             if not native["ready"]:
@@ -128,7 +140,7 @@ def inspect(path):
                 "TECHNICAL_BINDING",
             )
 
-        if filename == TECH:
+        if filename in (TECH, "A2.json"):
             technical(native)
         check(
             re.fullmatch("[0-9a-f]{32}", rid)
@@ -183,7 +195,7 @@ def inspect(path):
                     "RELEASE_EVENT",
                 )
                 commit_pin(event["commit"], filename)
-                if filename == TECH:
+                if filename in (TECH, "A2.json"):
                     check(
                         event["native_run_id"] == event["native"]["run_id"]
                         and event["native_sha256"] == digest(event["native"])
@@ -202,6 +214,7 @@ def inspect(path):
                 index += 1
                 started = False
         check(bound and index == len(results), "LEDGER")
+        check(len({row["operation"] for row in results}) == len(results), "DUPLICATE_OPERATION")
         trials = {}
         selected = {}
         stage = "NO_METRICS"
@@ -258,9 +271,14 @@ def inspect(path):
                     "FIT_CONTRACT",
                 )
                 if job[0] == "validation":
-                    coverage(b["coverage"], p["source"]["validation"])
+                    coverage(b["coverage"], p.get("coverage", p["source"])["validation"])
                     quality(b["metrics"])
                     append_scores("validation", b)
+                    if filename == "A2.json":
+                        check(
+                            all(q["coverage"] == b["coverage"] for group in trials.values() for q in group),
+                            "QUERY_DRIFT",
+                        )
                     trials.setdefault(method, []).append(b)
                     stage = "VALIDATION_ONLY"
             if job[0] == "freeze":
@@ -277,7 +295,7 @@ def inspect(path):
             if job[0] == "test":
                 check(b["result_type"] == "INDEPENDENT_FINAL", "TEST_TYPE")
                 analyses.append(dict(key=job[1:], analysis=b))
-                coverage(b["coverage"], p["source"]["test"])
+                coverage(b["coverage"], p.get("coverage", p["source"])["test"])
                 expected = [(j[3], selected[j[3]], j[-1]) for j in queue if j[0] == "predict"]
                 check(
                     [(r["method"], r["config"], r["seed"]) for r in b["repeats"]] == expected, "FINAL_SEEDS"
@@ -295,7 +313,9 @@ def inspect(path):
                     lo, hi = a["interval"]
                     diff = b["means"][m]["nDCG@10"] - b["means"]["MostPopular"]["nDCG@10"]
                     check(
-                        a["n"] == 85 and -1 <= lo <= hi <= 1 and abs(diff - a["difference"]) < 1e-12,
+                        a["n"] == p["source"]["test"]["eligible"]
+                        and -1 <= lo <= hi <= 1
+                        and abs(diff - a["difference"]) < 1e-12,
                         "PAIRED_RESULT",
                     )
                 stage = "INDEPENDENT_FINAL"

@@ -7,6 +7,7 @@ from full_study_approval import SELECTED_PATH
 
 def main():
     release = read(ROOT / SELECTED_PATH)
+    completed = read(ROOT / "MAG_REAL/science/A1_completed.json")
     matrix = build()
     assert json.loads(json.dumps(matrix)) == read(ROOT / "project/FULL_STUDY_MATRIX.json")
     entries = []
@@ -72,8 +73,8 @@ def main():
         if active:
             owner, action, dep = (
                 "student",
-                "Обновить A1 до win203.1. Вернуть ZIP после первой операции или ошибки.",
-                "Windows AppContainer, ML1, CPU, disk, RAM",
+                "Запустить A2. Вернуть ZIP с первыми метриками и итогом или при ошибке.",
+                "Windows AppContainer, OR, CPU, disk, RAM",
             )
         entries.append(
             dict(
@@ -81,11 +82,11 @@ def main():
                 task=t,
                 profile=p,
                 method=m,
-                status="FIX_AWAITING_NATIVE" if active else "DEFERRED",
+                status="PENDING_NATIVE" if active else "DEFERRED",
                 evidence=SELECTED_PATH
                 if active
                 else "project/FULL_STUDY_MATRIX.json#" + row["implementation"],
-                reason="26f998a BLOCKED WinError 203 before split, win203.1 pending native"
+                reason="A2 Windows native preflight and scientific receipt pending"
                 if active
                 else row["defect"],
                 owner=owner,
@@ -95,12 +96,28 @@ def main():
                 log=release["evidence"][0]["path"] if active else log,
             )
         )
-    count = sum(bool(e["release"]) for e in entries)
+        if key in completed["cells"]:
+            assert not active
+            entries[-1].update(
+                status=completed["status"],
+                release=completed["release_id"],
+                owner="owner",
+                action="Рассмотреть научную приёмку A1. Повторный запуск исключён.",
+                reason=None,
+                dependency=completed["owner_acceptance"],
+                evidence="MAG_REAL/science/A1_completed.json",
+                log="logs/a2_complete_20261229_063457_f1eyWp.log",
+            )
+    count = sum(e["release"] == release["release_id"] for e in entries)
+    done = sum(e["status"] == completed["status"] for e in entries)
+    assert done == 4
     assert count == len(release["cells"]) > 0 and len(entries) == 538
     (ROOT / "project/SCIENTIFIC_MATRIX.json").write_text(
         json.dumps(entries, ensure_ascii=False, indent=1) + "\n"
     )
-    print("Selected", count, "deferred", len(entries) - count, "target", len(entries))
+    print(
+        "Completed", done, "Selected", count, "deferred", len(entries) - count - done, "target", len(entries)
+    )
 
 
 if __name__ == "__main__":

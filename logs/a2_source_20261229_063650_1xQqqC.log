@@ -1,0 +1,10 @@
+TASK=a2_source START=2026-12-29T06:36:50+00:00 LOG=logs/a2_source_20261229_063650_1xQqqC.log
+PURPOSE=source
++ .venv/bin/ruff format --line-length 110 MAG_REAL/scripts/completed_release.py MAG_REAL/scripts/retail_metrics.py MAG_REAL/scripts/release_runtime.py scripts/register_a2.py scripts/check_a2_source.py
+5 files reformatted
++ .venv/bin/python -B scripts/check_a2_source.py
+validation users 5492 catalog 4530 binary edges 418835 EASE 820836000
+validation coverage {'train_users': 5492, 'catalog': 4530, 'eligible_users': 1147, 'eligible_targets': 22155, 'events': 51495, 'pairs': 46411, 'excluded': {'no_history': 6406, 'outside': 1441, 'seen': 16409}, 'query_sha256': 'b99b17924beed887066d227362e2bea2413ec67011ca53f90aa855b44a8159eb'}
+test users 5691 catalog 4596 binary edges 448837 EASE 844928640
+PASS OR SOURCE 572e36277c2390fbfde10664750731e0a86f55e33470d91919085f0408e67bfb [685809, 51495, 65328] No final targets, model, timing or metric calculation
+END=2026-12-29T06:36:57+00:00 STATUS=PASS EXIT=0

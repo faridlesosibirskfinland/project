@@ -6,7 +6,7 @@
   const runningStates = ['RUNNING', 'STOPPING', 'PAUSING'];
   const labels = {READY:'Готово к запуску', BLOCKED:'Запуск закрыт', RUNNING:'Исследование выполняется',
     PAUSING:'Сохранение перед паузой', PAUSED:'Исследование на паузе', STOPPING:'Сохранение перед остановкой',
-    STOPPED:'Исследование остановлено', INTERRUPTED:'Требуется продолжение', ERROR:'Ошибка исследования', DONE:'Выпуск завершён'};
+    STOPPED:'Исследование остановлено', INTERRUPTED:'Требуется продолжение', ERROR:'Ошибка исследования', DONE:'A2 завершён'};
   function navigate(to) {
     if (!sections.includes(to)) return;
     sections.forEach(id => { document.getElementById(id).hidden = id !== to; });
@@ -40,16 +40,34 @@
     }
     const scope = admission.scope, permitted = admission.gate.launch_allowed === true;
     [['Methods','methods'],['Combinations','combinations'],['Blocks','blocks'],['Operations','operations']].forEach(([id,key]) => {el(id).textContent = String(scope[key]);});
-    el('Title').textContent = labels[s.state] || s.state;
+    el('Title').textContent = s.state === 'DONE' ? labels.DONE : 'A2 · Online Retail II';
+    const archived = el('Edition').value === 'A1';
+    el('Archive').hidden = !archived;
+    el('StatusCard').hidden = archived;
+    const past = Object.entries(s.a1 || {});
+    const finished = s.state === 'DONE' && permitted ? admission.gate.required : 0;
+    el('Completed').textContent = 'A1 завершён · ' + past.length + '/4 сочетания · Всего завершено ' +
+      (past.length + finished) + ' / ' + scope.combinations + (finished ? ' с учётом локального A2' : '');
+    if (archived) {
+      el('Means').replaceChildren();
+      for (const [name, scores] of past) {
+        const row = document.createElement('tr');
+        for (const value of [name, scores['nDCG@10'].toFixed(6), scores['Recall@10'].toFixed(6)]) {
+          const cell = document.createElement(value === name ? 'th' : 'td');
+          cell.textContent = value; row.append(cell);
+        }
+        el('Means').append(row);
+      }
+    }
     el('State').textContent = s.state === 'BLOCKED' ? 'Подготовка выпуска' : labels[s.state] || s.state;
     el('State').dataset.ready = String(permitted); el('StatusCard').dataset.ready = String(permitted);
     const methods = admission.release?.methods || [];
     const release = s.release_id || 'Выпуск не загружен';
-    el('Why').textContent = [release, 'R01', 'ML1 · MovieLens 1M', methods.join(', ')].join(' · ');
+    el('Why').textContent = [release, 'R01', 'OR', methods.join(', ')].join(' · ');
     el('Metrics').textContent = 'Проверено конфигураций на валидации — ' + (s.validation_metrics || 0) +
       (s.final_metrics ? '. Итоговые метрики и интервалы доступны в ZIP.' : '. Итоговых метрик пока нет.');
-    el('ReleaseData').textContent = 'MovieLens 1M · 1 000 209 оценок · ' + (s.native?.status || 'Ожидание проверки');
-    el('Deferred').textContent = 'Вне выпуска — ' + (scope.combinations - methods.length) +
+    el('ReleaseData').textContent = 'A2 · Online Retail II · 802 632 покупки из двух таблиц · ' + (s.native?.status || 'Ожидание проверки');
+    el('Deferred').textContent = 'За пределами A1 и A2 остаётся ' + (scope.combinations - past.length - methods.length) +
       ' сочетаний. Для них продолжаются разработка, регистрация протоколов и проверка данных. Подробности в project/SCIENTIFIC_MATRIX.json.';
     const who = {developer:'Следующее действие · разработчик', student:'Следующее действие · студент', owner:'Следующее действие · владелец'};
     el('NextActor').textContent = who[admission.next_action.actor] || 'Следующее действие';
@@ -68,9 +86,9 @@
     const operationBusy = runningStates.includes(s.state);
     el('Hours').disabled = operationBusy || !permitted;
     el('Start').hidden = !!s.id;
-    el('Start').disabled = busy || !connected || !permitted || s.state !== 'READY' || auditBusy || fullBusy;
+    el('Start').disabled = archived || busy || !connected || !permitted || s.state !== 'READY' || auditBusy || fullBusy;
     el('Resume').hidden = !['STOPPED','PAUSED','INTERRUPTED','ERROR'].includes(s.state);
-    el('Resume').disabled = busy || !connected || !permitted || auditBusy || fullBusy;
+    el('Resume').disabled = archived || busy || !connected || !permitted || auditBusy || fullBusy;
     ['Pause','Stop'].forEach(id => {el(id).hidden = s.state !== 'RUNNING'; el(id).disabled = busy || !connected || s.state !== 'RUNNING';});
     const fullLabels = {IDLE:'Архивы в этом запуске ещё не проверены', RUNNING:'Подготовка входов', STOPPING:'Сохранение перед остановкой',
       STOPPED:'Подготовка остановлена', INTERRUPTED:'Подготовка была прервана', ERROR:'Ошибка подготовки', INVALID:'Сводка требует проверки', PARTIAL:'Есть входы, требующие проверки', DONE:'Архивы проверены'};
@@ -129,6 +147,7 @@
       if (state && !el(prefix + id).disabled) void refresh({[key]:id.toLowerCase(), id:state[key].id});
     }));
   }
+  el('Edition').addEventListener('change', () => {if (state) render(); void refresh();});
   el('Refresh').addEventListener('click', () => {void refresh();});
   navigate('thesis'); void refresh(); setInterval(() => {void refresh();}, 2500);
 })();

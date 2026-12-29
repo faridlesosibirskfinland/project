@@ -49,6 +49,8 @@ def predict(header, raw):
     fields = {
         "MostPopular": set(),
         "ItemKNN": {"k"},
+        "UserKNN": {"k"},
+        "PureSVD": {"rank"},
         "EASE": {"reg"},
         "iALS": {"reg", "alpha", "steps", "rank"},
     }

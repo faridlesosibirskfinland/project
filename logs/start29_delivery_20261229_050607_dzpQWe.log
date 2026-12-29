@@ -1,0 +1,64 @@
+TASK=start29_delivery START=2026-12-29T05:06:07+00:00 LOG=logs/start29_delivery_20261229_050607_dzpQWe.log
+Selected 4 deferred 534 target 538
+original.json 79
+extension.json 160
+SHA256SUMS 673
+Updated 22 helper pins
+original.json 79
+extension.json 160
+SHA256SUMS 673
+PURPOSE: assembled full-study HTTP, real controller startup, historical evidence and strict admission
+MANIFEST: VERIFIED
+STARTUP_SUBSTITUTIONS: torch metadata/thread setter; native booster metadata
+LINE_ENDINGS_RESTORED 0
+LIBS {'numpy': '2.2.6', 'scipy': '1.15.3', 'torch': 'startup-only-stub', 'startup_booster': 'startup-only-stub', 'pyarrow': '20.0.0'}
+PASS: actual Study startup accepts current code while marking historical component evidence
+PASS: one scientific interface; no pilot/demo/technical navigation or scripts
+PASS: admission/export/full scope and legacy read endpoints preserved; no model starts
+BOUNDARY: actual main/route/controller constructors; startup metadata stubs; no browser, Windows runtime, data download or training
+STATUS: PASS_FULL_STUDY_SITE
+THESIS 2026-12-29T05:06:11+00:00 2e559ea84a514f1e84e2bb366ce8129e 0 split · R01 · AB
+THESIS_END 2026-12-29T05:06:11+00:00 2e559ea84a514f1e84e2bb366ce8129e PAUSED
+THESIS 2026-12-29T05:06:11+00:00 2e559ea84a514f1e84e2bb366ce8129e 1 split · R01 · GO
+THESIS_END 2026-12-29T05:06:11+00:00 2e559ea84a514f1e84e2bb366ce8129e STOPPED
+PASS 1214 planned operations, gate 0 and 121, no release, pause, reopen, resume, stop, corruption rejected; test markers only
+PASS deleted final step rejected
+THESIS 2026-12-29T05:06:11+00:00 3209758a83d1486c869680b714a515c3 0 split · R01 · AB
+THESIS_END 2026-12-29T05:06:11+00:00 3209758a83d1486c869680b714a515c3 STOPPED
+PASS mid-step cancellation and 1214 committed markers, same id
+PASS concurrent writer denied, tampered DONE and resealed result blocked, error ZIP retained
+THESIS 2026-12-29T05:06:12+00:00 bb2184c06ff64481af8cae6dc15e8ace 0 split · R01 · AB
+THESIS_END 2026-12-29T05:06:12+00:00 bb2184c06ff64481af8cae6dc15e8ace PAUSED
+THESIS 2026-12-29T05:06:12+00:00 bb2184c06ff64481af8cae6dc15e8ace 0 split · R01 · AB
+THESIS_END 2026-12-29T05:06:12+00:00 bb2184c06ff64481af8cae6dc15e8ace PAUSED
+PASS 12h cooperative pause, no incomplete result, fresh window on resume
+ M MAG_REAL/scripts/extension.json
+ M MAG_REAL/scripts/full_study_approval.py
+ M README.md
+ M SHA256SUMS
+ M project/CURRENT_STATE.md
+ M project/FULL_STUDY_DELIVERY_STATUS.md
+ M project/FULL_STUDY_MATRIX.json
+ M project/FULL_STUDY_READINESS.md
+ M project/PROJECT_CONTEXT.md
+ M project/README_PROJECT_HISTORY.md
+ M project/RUN_FULL_STUDY_RU.md
+ M project/TODO.md
+ M scripts/build_manifest.py
+ M scripts/student_update_research.py
+?? MAG_REAL/science/A1.json
+?? MAG_REAL/science/A1_protocol.json
+?? TASK_CODEX_HIGH_CLOSE_FULL_STUDY_20261229.md
+?? TASK_CODEX_HIGH_FULL_STUDY_20261229.md
+?? TASK_CODEX_HIGH_START_RESEARCH_NOW_20261229.md
+?? UPDATE_MAG_Q10.cmd
+?? UPDATE_MAG_STUDY_45fc198.py
+?? UPDATE_MAG_STUDY_471d555.py
+?? UPDATE_MAG_STUDY_4948899.py
+?? UPDATE_MAG_STUDY_c0e3969.py
+?? UPDATE_MAG_STUDY_e210e36.py
+?? UPDATE_MAG_STUDY_e402f99.py
+?? project/SCIENTIFIC_BLOCKERS.md
+?? project/SCIENTIFIC_MATRIX.json
+?? scripts/selected_matrix.py
+END=2026-12-29T05:06:12+00:00 STATUS=PASS EXIT=0

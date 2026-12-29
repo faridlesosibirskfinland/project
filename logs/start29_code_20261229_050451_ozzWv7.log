@@ -1,0 +1,39 @@
+TASK=start29_code START=2026-12-29T05:04:51+00:00 LOG=logs/start29_code_20261229_050451_ozzWv7.log
+ MAG_REAL/scripts/boot.py                       |   9 +
+ MAG_REAL/scripts/full_study_approval.py        |   4 +
+ MAG_REAL/scripts/full_study_executor.py        | 276 ++++++++++++++++++++++++-
+ MAG_REAL/scripts/full_study_release.py         |  39 ++++
+ MAG_REAL/scripts/release_metrics.py            | 117 +++++++++++
+ MAG_REAL/scripts/release_runtime.py            | 144 +++++++++++++
+ MAG_REAL/scripts/release_worker.py             | 106 ++++++++++
+ MAG_REAL/scripts/thesis.py                     |  82 +++++++-
+ MAG_REAL/scripts/webapp.py                     |  18 +-
+ MAG_REAL/scripts/windows_isolation.py          |  10 +-
+ MAG_REAL/web/thesis.html                       |  18 +-
+ MAG_REAL/web/thesis.js                         |  23 ++-
+ logs/start29_format_20261229_050212_YrSeDU.log |   6 +
+ logs/start29_guard_20261229_045828_fTcAB6.log  |   3 +
+ logs/start29_scope_20261229_045520_4JwmQZ.log  |  13 ++
+ logs/start29_seed_20261229_050034_BQYWa6.log   |  30 +++
+ logs/start29_verify_20261229_050212_CF6yaV.log |  30 +++
+ project/RELEASE_A1_REVIEW.md                   |  18 ++
+ project/START_DECISIONS_20261229.md            |  63 ++++++
+ scripts/check_full_study_site.py               |  16 +-
+ scripts/check_selected.py                      | 193 +++++++++++++++++
+ scripts/register_selected.py                   | 157 ++++++++++++++
+ 22 files changed, 1328 insertions(+), 47 deletions(-)
+[main 3fe2c07] Run reviewed R01 cohorts with isolated past-only fits and sealed paired evaluation
+ 22 files changed, 1328 insertions(+), 47 deletions(-)
+ create mode 100644 MAG_REAL/scripts/release_metrics.py
+ create mode 100644 MAG_REAL/scripts/release_runtime.py
+ create mode 100644 MAG_REAL/scripts/release_worker.py
+ create mode 100644 logs/start29_format_20261229_050212_YrSeDU.log
+ create mode 100644 logs/start29_guard_20261229_045828_fTcAB6.log
+ create mode 100644 logs/start29_scope_20261229_045520_4JwmQZ.log
+ create mode 100644 logs/start29_seed_20261229_050034_BQYWa6.log
+ create mode 100644 logs/start29_verify_20261229_050212_CF6yaV.log
+ create mode 100644 project/RELEASE_A1_REVIEW.md
+ create mode 100644 project/START_DECISIONS_20261229.md
+ create mode 100644 scripts/check_selected.py
+ create mode 100644 scripts/register_selected.py
+END=2026-12-29T05:04:51+00:00 STATUS=PASS EXIT=0

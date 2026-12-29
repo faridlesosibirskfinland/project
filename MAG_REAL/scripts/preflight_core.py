@@ -139,6 +139,49 @@ class Preflight:
         s = path.stat()
         return [s.st_size, s.st_mtime_ns, s.st_ctime_ns, s.st_ino]
 
+    def ready(self):
+        with self.lock:
+            if self.busy() or self.record["state"] != "DONE":
+                return False
+            try:
+                files, groups = self.inventory()
+                if set(files) != set(self.record["files"]) or len(groups) != 538:
+                    return False
+                if self.record["cells"] != [dict(key=key, inputs_ok=True, blocked=[]) for key, _ in groups]:
+                    return False
+                for name, (size, expected, source) in files.items():
+                    item = self.record["files"][name]
+                    path = (self.root / name).with_name(item.get("actual", Path(name).name))
+                    if "actual" in item:
+                        if source != "REGISTERED" or item["source"] not in {
+                            "SHA256", "GZIP_UCSD_SHA256", "MEMBERS_SHA256"
+                        }:
+                            return False
+                        if path.name != Path(name).name and not (
+                            item["source"] == "MEMBERS_SHA256"
+                            and path.match("open_" + Path(name).stem + "_*.zip")
+                        ):
+                            return False
+                    elif (item["source"] != source or item["sha256"] != expected
+                          or size is not None and path.stat().st_size != size):
+                        return False
+                    if (item["status"] != "OK" or not expected or item["expected"] != expected
+                            or not re.fullmatch(r"[a-f0-9]{64}", item["sha256"])
+                            or path.is_symlink() or not path.resolve().is_relative_to(self.root.resolve())
+                            or self.stamp(path) != item["stamp"]):
+                        return False
+                return True
+            except (OSError, ValueError, TypeError, KeyError):
+                return False
+
+    def check_local(self):
+        if not self.ready():
+            with self.lock:
+                self.record.update(state="RUNNING", id=uuid.uuid4().hex, cells=[],
+                                   purpose="INPUT_INTEGRITY_ONLY", started=now(), error="")
+                self.stop.clear()
+            self.process()
+
     def process(self):
         state = "ERROR"
         d = self.record
@@ -210,11 +253,14 @@ class Preflight:
                         before = self.stamp(candidate)
                         mode = verified(candidate, meta, members)
                         if mode and before == self.stamp(candidate):
+                            with candidate.open("rb") as stream:
+                                actual_sha = hashlib.file_digest(stream, "sha256").hexdigest()
                             item = dict(
                                 source=mode,
                                 status="OK",
                                 stamp=before,
                                 actual=candidate.name,
+                                sha256=actual_sha,
                                 expected=pin,
                             )
                             break

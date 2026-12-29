@@ -58,6 +58,13 @@ def main():
             full=FullInputs(ROOT,path,study.plan)
             study.bind_full_inputs(full)
             pilot = Pilot(ROOT, path)
+            if os.name == "nt":
+                from native_start import startup
+                study.native = startup(ROOT)
+                study.audit = audit
+                audit.check_local()
+                if not full.ready() and full.local_available():
+                    full.command("start", full.snapshot()["id"], local_only=True)
 
         def close(self):
             failures = []

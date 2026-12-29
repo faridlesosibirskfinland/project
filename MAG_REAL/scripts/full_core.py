@@ -50,6 +50,7 @@ def acquire(root, meta, net, stop, progress):
             and existing.resolve().is_relative_to(root.resolve())
         ):
             return existing
+    need(net is not None, "LOCAL_SOURCE_MISSING")
     size = meta["size"]
     start = partial.stat().st_size if partial.exists() else 0
     need(start <= size, "PART_SIZE")
@@ -243,7 +244,7 @@ class FullInputs(Preflight):
                 error=d.get("error", ""),
             )
 
-    def command(self, op, rid):
+    def command(self, op, rid, *, local_only=False):
         with self.lock:
             if rid != self.record["id"]:
                 raise Rejected("Обновите страницу")
@@ -274,16 +275,16 @@ class FullInputs(Preflight):
                 raise Rejected("Недопустимая команда загрузки")
             self.stop.clear()
             self.save()
-            self.thread = threading.Thread(target=self.process)
+            self.thread = threading.Thread(target=self.process, kwargs={"local_only": local_only})
             self.thread.start()
             return self.snapshot()
 
-    def process(self):
+    def process(self, *, local_only=False):
         d = self.record
         status = "ERROR"
         print("FULL_START", d["id"], now(), flush=True)
         try:
-            net = Network(fetch_data, lambda *a: None)
+            net = None if local_only else Network(fetch_data, lambda *a: None)
             for p, meta in self.sources.items():
                 interrupted(self.stop.is_set)
 
@@ -358,6 +359,16 @@ class FullInputs(Preflight):
                 )
                 self.save()
                 print("FULL_END", now(), self.snapshot(), flush=True)
+
+    def local_available(self):
+        for profile, info in self.sources.items():
+            paths = [self.root / "data/full" / info["file"]]
+            if profile == "KS":
+                paths.append(self.root / "data/mag_verified_cache/KS.gz")
+            if not any(path.is_file() and not path.is_symlink() and
+                       path.resolve().is_relative_to(self.root.resolve()) for path in paths):
+                return False
+        return True
 
     def ready(self):
         with self.lock:

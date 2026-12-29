@@ -52,7 +52,35 @@ class Scores:
         return scores
 
 
+class DualScores:
+    """Woodbury identity. Disk holds Q = (X X^T + reg I)^-1 by column."""
+
+    def __init__(self, x, weights, stop, reg, diag):
+        self.x, self.weights, self.stop = x, weights, stop
+        self.scale = reg / diag
+
+    def close(self):
+        self.weights.close()
+
+    def __call__(self, user):
+        check(self.stop)
+        n = self.x.shape[0]
+        self.weights.seek(user * 8 * n)
+        column = np.fromfile(self.weights, dtype=np.float64, count=n)
+        need(column.size == n, "EASE_WEIGHTS_TRUNCATED")
+        # X P = Q X and diag(P) = (1 - diag(X^T Q X)) / reg.
+        scores = -(self.x.T @ column) * self.scale
+        scores[self.x.indices[self.x.indptr[user] : self.x.indptr[user + 1]]] += 1.0
+        return scores
+
+
 def fit(x, reg, budget, stop):
+    if x.shape[0] < x.shape[1]:
+        return solve(x.T.tocsr(), reg, budget, stop, original=x)
+    return solve(x, reg, budget, stop)
+
+
+def solve(x, reg, budget, stop, *, original=None):
     n, m = x.shape
     spec = layout(m, x.nnz, n, budget)
     width = spec["width"]
@@ -90,6 +118,9 @@ def fit(x, reg, budget, stop):
                         part = solve_triangular(tile(j, j), gram.T, lower=True).T
                     tile(i, j, part)
             del columns
+            if original is not None:
+                residual = np.ones(n)
+                by_item = original.tocsc()
             # A=L L^T. Solve A P[:,J]=I[:,J] with both triangular sweeps.
             for j, cols in enumerate(ranges):
                 size = cols.stop - cols.start
@@ -110,6 +141,16 @@ def fit(x, reg, budget, stop):
                     panel[rows] = solve_triangular(tile(i, i), panel[rows], lower=True, trans="T")
                 diagonal = np.diag(panel[cols]).copy()
                 need(np.isfinite(panel).all() and (diagonal > 0).all(), "EASE_INVERSE")
+                if original is not None:
+                    # Accumulate only nonzero entries of X in the diagonal.
+                    # Each column is contiguous on disk for per-user scoring.
+                    for offset, uid in enumerate(range(cols.start, cols.stop)):
+                        check(stop)
+                        col = np.ascontiguousarray(panel[:, offset])
+                        touched = original.indices[original.indptr[uid] : original.indptr[uid + 1]]
+                        residual[touched] -= by_item[:, touched].T @ col
+                        col.tofile(out)
+                    continue
                 panel /= -diagonal
                 np.fill_diagonal(panel[cols], 0)
                 for start, row in enumerate(panel):
@@ -117,6 +158,9 @@ def fit(x, reg, budget, stop):
                     out.write(row.tobytes())
         out.flush()
         need(out.seek(0, 2) == spec["weights"], "EASE_WEIGHTS_TRUNCATED")
+        if original is not None:
+            need(np.isfinite(residual).all() and (residual > 0).all(), "EASE_DUAL_DIAGONAL")
+            return DualScores(original, out, stop, reg, residual)
         return Scores(x, out, stop)
     except BaseException:
         out.close()

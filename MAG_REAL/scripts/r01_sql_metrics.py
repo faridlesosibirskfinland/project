@@ -157,7 +157,7 @@ def _paired(db, k, stop):
                             "WHERE p.user_key=? COLLATE EVENT_ID ORDER BY p.position", (token,))
         hits = 0
 
-        def gains():
+        def gains(cursor=cursor):
             nonlocal hits
             for (position,) in cursor:
                 _stop(stop)
@@ -166,7 +166,7 @@ def _paired(db, k, stop):
 
         dcg = math.fsum(gains())
 
-        def ideal_gains():
+        def ideal_gains(relevant=relevant):
             for position in range(min(k, relevant)):
                 _stop(stop)
                 yield 1 / math.log2(position + 2)

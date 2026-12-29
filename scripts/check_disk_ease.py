@@ -9,7 +9,8 @@ import numpy as np
 from scipy import sparse
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "MAG_REAL/scripts"))
-from ranking_core import fit
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "MAG_Handoff/app"))
+from executor_core import fit
 import ease_disk
 
 rng = np.random.default_rng(42)
@@ -28,6 +29,12 @@ for reg in (0.25, 100.0, 500.0):
             other.T @ other + reg * np.eye(other.shape[1]), other.T @ x[:, j]
         )
     with closing(fit("EASE", inputs, reg=reg, max_bytes=budget)) as score:
+        assert isinstance(score, ease_disk.DualScores)
+        assert score.weights.seek(0, 2) == 8 * len(x) ** 2
+        with closing(ease_disk.solve(inputs, reg, budget, lambda: False)) as direct:
+            np.testing.assert_allclose(
+                np.array([direct(u) for u in range(len(x))]), expected, atol=2e-13, rtol=1e-10
+            )
         observed = np.array([score(u) for u in range(len(x))])
         np.testing.assert_allclose(observed, expected, atol=2e-13, rtol=1e-10)
         print("PASS disk EASE ridge", reg, "max absolute error", abs(observed - expected).max())
@@ -40,7 +47,7 @@ for reg in (0.25, 100.0, 500.0):
             raise AssertionError("short weights accepted")
     assert score.weights.closed
 with tempfile.TemporaryDirectory() as tmp, patch.object(tempfile, "tempdir", tmp):
-    for limit in (9, 200):
+    for limit in (1, 9, 20):
         counter = iter(range(9999))
         try:
             fit(
@@ -61,5 +68,12 @@ with tempfile.TemporaryDirectory() as tmp, patch.object(tempfile, "tempdir", tmp
             assert "EASE_DISK" in str(e)
         else:
             raise AssertionError("disk limit ignored")
+with closing(
+    fit("EASE", inputs, reg=1.0, max_bytes=64 * (inputs.nnz + sum(x.shape) + 2) + 128 * len(x) * 5)
+) as multi:
+    inv = np.linalg.inv(x.T @ x + np.eye(x.shape[1]))
+    ref = x - (x @ inv) / np.diag(inv)
+    np.testing.assert_allclose(np.stack([multi(i) for i in range(len(x))]), ref, atol=2e-13)
+print("PASS direct and dual formulas including partial panels")
 print("PASS cancellation, resource limits and cleanup")
 print("Illustration only, NOT observed catalog", ease_disk.layout(27278, 20000263, 138493, 8 * 2**30))

@@ -4,8 +4,21 @@ from pathlib import Path
 import math, sqlite3, contextlib, hashlib, json
 from boot import need
 from thesis import digest, encode
-from ranking_core import prepare, fit, top
+from ranking_core import prepare, fit as fit_in_memory, top
 import numpy as np
+
+
+def fit(method, x, *, stop=lambda: False, max_bytes=512 * 2**20, **params):
+    """Select disk EASE only in the study. Keep the archived pilot code byte-identical."""
+    if method == "EASE" and 40 * x.shape[1] ** 2 > max_bytes:
+        from scipy import sparse
+        from ease_disk import fit as blocked_ease
+        matrix = sparse.csr_matrix(x, dtype=np.float64, copy=True)
+        matrix.sort_indices()
+        need(matrix.has_canonical_format and matrix.nnz and (matrix.data == 1).all()
+             and params.get("steps", 2) > 0 and params.get("rank", 8) > 0, "BINARY")
+        return blocked_ease(matrix, params.get("reg", 0.1), max_bytes, stop)
+    return fit_in_memory(method, x, stop=stop, max_bytes=max_bytes, **params)
 
 
 def freeze(plan, validation, code_pin):

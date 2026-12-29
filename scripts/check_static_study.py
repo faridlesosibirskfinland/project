@@ -5,7 +5,6 @@ import json
 from pathlib import Path
 import tempfile
 import zipfile
-import sqlite3
 import unittest
 from check_full_study_executor import PLAN, validation, result, SIGNATURE, ROOT
 from full_study_release import r02_factory
@@ -50,6 +49,24 @@ def source(root, profile, duplicate=False):
 
 
 class Static(unittest.TestCase):
+    def test_repeated_kl(self):
+        with tempfile.TemporaryDirectory() as work:
+            root = Path(work)
+            source(root, "KL")
+            path = root / "data/mag_verified_cache/KG.zip"
+            with zipfile.ZipFile(path, "w") as z:
+                z.writestr("last-fm/train.txt", "".join(f"{u} 0 1 1 2 3\n" for u in range(10)))
+                z.writestr("last-fm/test.txt", "0 1 4 4\n")
+            (root / "checked/inputs.json").write_text(
+                json.dumps(dict(files={path.name: dict(sha=sha(path), size=path.stat().st_size)}))
+            )
+            preview = prepare(root, "KL", go, overlap_policy="unseen_provider_test")
+            self.assertEqual(preview["overlap"], 1)
+            self.assertEqual(preview["duplicate_counts"], [10, 1])
+            self.assertEqual(json.loads((root / preview["truth"]["path"]).read_text()), [2, 0, 4, 1])
+            with self.assertRaisesRegex(RuntimeError, "STATIC_TRAIN_TEST_OVERLAP"):
+                prepare(root, "KL", go)
+
     def test_partitions(self):
         for profile in ("LF", *DOMAINS):
             with tempfile.TemporaryDirectory() as work:
@@ -72,7 +89,7 @@ class Static(unittest.TestCase):
                 else:
                     self.assertEqual(b, [[2, u, (u + 12) % 21, 1] for u in range(24)])
                     source(root, profile, True)
-                    with self.assertRaises(sqlite3.IntegrityError):
+                    with self.assertRaisesRegex(RuntimeError, "STATIC_TRAIN_TEST_OVERLAP"):
                         prepare(root, profile, go)
 
     def test_masks(self):

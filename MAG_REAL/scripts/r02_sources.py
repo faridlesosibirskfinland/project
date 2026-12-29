@@ -42,7 +42,13 @@ def links(src, profile):
                             yield u, i, part
 
 
-def prepare(root, profile, stop):
+def prepare(root, profile, stop, *, overlap_policy="reject"):
+    # The KL alternative is for population review until registration. It never
+    # changes a provider training edge based on a future target.
+    need(
+        overlap_policy == "reject" or (profile == "KL" and overlap_policy == "unseen_provider_test"),
+        "STATIC_OVERLAP_POLICY",
+    )
     root = Path(root).resolve()
     need(profile in {"LF", *DOMAINS}, "STATIC_PROFILE")
     name = "LF.zip" if profile == "LF" else "KG.zip"
@@ -63,6 +69,7 @@ def prepare(root, profile, stop):
             profile,
             pin,
             FOLDS,
+            overlap_policy,
             17,
             _file_sha(Path(__file__), stop),
             _file_sha(Path(__file__).with_name("study_masks.py"), stop),
@@ -77,9 +84,23 @@ def prepare(root, profile, stop):
                 db.execute(
                     "CREATE TABLE links(u INTEGER NOT NULL CHECK(u>=0),i INTEGER NOT NULL CHECK(i>=0),part INTEGER, PRIMARY KEY(u,i)) WITHOUT ROWID"
                 )
+                raw = [0, 0, 0]
+                db.execute(
+                    "CREATE TABLE held(u INTEGER NOT NULL CHECK(u>=0),i INTEGER NOT NULL CHECK(i>=0), PRIMARY KEY(u,i)) WITHOUT ROWID"
+                )
                 for u, i, part in links(src, profile):
                     _check(stop)
-                    db.execute("INSERT INTO links VALUES (?,?,?)", (u, i, part))
+                    raw[part] += 1
+                    if part == 0:
+                        db.execute("INSERT INTO links VALUES (?,?,0) ON CONFLICT(u,i) DO NOTHING", (u, i))
+                    else:
+                        db.execute("INSERT INTO held VALUES (?,?) ON CONFLICT(u,i) DO NOTHING", (u, i))
+                held = db.execute("SELECT COUNT(*) FROM held").fetchone()[0]
+                overlap = db.execute("SELECT COUNT(*) FROM held JOIN links USING(u,i)").fetchone()[0]
+                need(not overlap or overlap_policy == "unseen_provider_test", "STATIC_TRAIN_TEST_OVERLAP")
+                db.execute(
+                    "INSERT INTO links SELECT u,i,2 FROM held WHERE NOT EXISTS (SELECT 1 FROM links l WHERE l.u=held.u AND l.i=held.i)"
+                )
                 n = db.execute("SELECT COUNT(*) FROM links WHERE part=0").fetchone()[0]
                 need(16 * n <= 8 * 2**30, "STATIC_MASK_MEMORY")
                 mask = iter(assignments(n, provider=profile != "LF"))
@@ -110,6 +131,10 @@ def prepare(root, profile, stop):
                 dict(
                     binding=binding,
                     counts=counts,
+                    source_counts=raw,
+                    duplicate_counts=[raw[0] - n, raw[2] - held],
+                    overlap=overlap,
+                    overlap_policy=overlap_policy,
                     axis="static_fold",
                     expected_truth_sha=truth.hexdigest(),
                     validation_events=history,

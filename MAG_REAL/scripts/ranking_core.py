@@ -111,9 +111,7 @@ def fit(
         w = neighbors(x, k)
         return lambda u: (w[u] @ x).toarray()[0]
     if name == "EASE":
-        if 40*m*m > max_bytes:
-            from ease_disk import fit as blocked_ease
-            return blocked_ease(x, reg, max_bytes, stop)
+        need(8 * m * m * 5 <= max_bytes, "EASE_MEMORY")
         g = (x.T @ x).toarray()
         g.flat[:: m + 1] += reg
         w = solve(g, np.eye(m), assume_a="pos")

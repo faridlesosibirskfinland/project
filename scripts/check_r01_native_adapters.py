@@ -113,6 +113,19 @@ class NativeAdapters(unittest.TestCase):
         repeat = native.fit("SLIM", sparse.csr_matrix(x), seed=29, stop=GO, **PARAMS)
         self.assertEqual(repeat(7).tobytes(), score(7).tobytes())
 
+    def test_sparse_slim_same_cyclic_kkt_across_catalog(self):
+        for seed in range(3):
+            rng = np.random.default_rng(seed)
+            x = sparse.csr_matrix((rng.random((90, 500)) < .012).astype(float))
+            params = dict(PARAMS, tolerance=1.e-8, max_iter=5000)
+            csr = x.data.nbytes + x.indices.nbytes + x.indptr.nbytes
+            expected = native._slim_weights(x, dict(params, max_bytes=20000000), GO)
+            with patch.object(sparse.csc_matrix, "toarray", side_effect=AssertionError("dense")):
+                actual = native._slim_weights(x, dict(params, max_bytes=2000000), GO)
+            self.assertTrue(sparse.issparse(actual))
+            np.testing.assert_allclose(actual.toarray(), expected, rtol=1.e-12, atol=1.e-12)
+            self.assertEqual(native._sparse_slim(x, dict(params, l1=100.), GO, csr).nnz, 0)
+
     def test_slim_csr_guard_no_truncation_and_no_false_convergence(self):
         x = sparse.csr_matrix(binary())
         original_toarray = sparse.csr_matrix.toarray

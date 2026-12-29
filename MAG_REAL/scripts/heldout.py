@@ -129,11 +129,16 @@ class Ads(nn.Module):
         if name in ("DCN-V2", "AutoInt"):
             self.head = nn.Linear(fields * k, 1)
 
-    def forward(self, x):
-        z = self.linear(x).sum(1).ravel() + self.bias
+    def forward(self, x, values=None):
+        linear = self.linear(x)
+        if values is not None:
+            linear = linear * values.unsqueeze(-1)
+        z = linear.sum(1).ravel() + self.bias
         if self.name == "LR":
             return z
         emb = self.emb(x)
+        if values is not None:
+            emb = emb * values.unsqueeze(-1)
         if self.name == "FFM":
             i, j = self.pairs
             e = emb.reshape(len(x), x.shape[1], x.shape[1], -1)

@@ -69,6 +69,16 @@ def r01_factory(root, state, spec, *, plan, signature, history_path):
                                 history_path=history_path)
 
 
+def x05_factory(root, state, spec, *, plan, signature, history_path):
+    from ctr_study import CTRStudy
+    return CTRStudy(state, spec, signature)
+
+
+def evaluator_factory(*args, **kwargs):
+    from final_evaluator import factory
+    return factory(*args, **kwargs)
+
+
 def block_report_factory(spec, *, plan):
     require(type(spec) is dict and spec == {"grouping": "task_profile", "global_method_ranking": False},
             "REPORT_SPECIFICATION")
@@ -90,8 +100,8 @@ def block_report_factory(spec, *, plan):
 
 # These names resolve only to reviewed Python code bundled with the application.
 # An absent evaluator is a blocking fact; a same-process callback is not isolation.
-BLOCK_FACTORIES = {"r01-v1": r01_factory}
-ISOLATED_EVALUATOR_FACTORIES = {}
+BLOCK_FACTORIES = {"r01-v1": r01_factory, "x05-v1": x05_factory}
+ISOLATED_EVALUATOR_FACTORIES = {"restricted-pipes-v1": evaluator_factory}
 REPORT_FACTORIES = {"per-block-v1": block_report_factory}
 
 
@@ -119,7 +129,10 @@ def _load(root, state, plan, full_inputs):
     require(type(protocol) is dict and protocol.get("status") == "REGISTERED"
             and protocol.get("plan_sha256") == digest(plan), "SCIENTIFIC_PROTOCOL_NOT_REGISTERED")
     pins = spec["code_pins"]
-    required_code = {"MAG_REAL/scripts/full_study_release.py", "MAG_REAL/scripts/full_study_executor.py",
+    required_code = {"MAG_REAL/scripts/r01_sources.py", "MAG_REAL/scripts/ctr_study.py", "MAG_REAL/scripts/ctr_worker.py",
+                     "MAG_REAL/scripts/ctr_full_block.py", "MAG_REAL/scripts/worker_guard.py",
+                     "MAG_REAL/scripts/final_evaluator.py", "MAG_REAL/scripts/r01_worker.py",
+                     "MAG_REAL/scripts/full_study_release.py", "MAG_REAL/scripts/full_study_executor.py",
                      "MAG_REAL/scripts/thesis.py", "MAG_REAL/scripts/r01_block.py",
                      "MAG_REAL/scripts/executor_core.py", "MAG_REAL/scripts/ranking_core.py",
                      "MAG_REAL/scripts/validation_core.py", "MAG_REAL/scripts/outcome_core.py",
@@ -183,6 +196,17 @@ def _load(root, state, plan, full_inputs):
     bound = {key: BLOCK_FACTORIES[row["factory"]](root, state, deepcopy(row["spec"]),
              plan=plan, signature=signature, history_path=state / "thesis.sqlite3")
              for key, row in block_rows.items()}
+    for key, block in bound.items():
+        name = block_rows[key]["factory"]
+        if name in ("r01-v1", "x05-v1"):
+            require(key == ("R01" if name == "r01-v1" else "X05", block.profile), "BLOCK_PROFILE_MISMATCH")
+            expected = {k[2]: list(grid.items()) for k, grid in cell_grids.items() if k[:2] == key}
+            require({m:list(g.items()) for m,g in block.grids.items()} == expected, "BLOCK_GRID_MISMATCH")
+            if name == "x05-v1":
+                source_info = full_inputs.sources[key[1]]
+                require(block.input.source.archive_sha256 == source_info["sha"]
+                        and block.input.source.expected_records == source_info["counts"]["labeled"],
+                        "CTR_FULL_SOURCE_BINDING")
     isolated = ISOLATED_EVALUATOR_FACTORIES[evaluator["factory"]](root, state, deepcopy(evaluator["spec"]),
                 blocks=bound, plan=plan, signature=signature)
     reporter = REPORT_FACTORIES[report["factory"]](deepcopy(report["spec"]), plan=plan)

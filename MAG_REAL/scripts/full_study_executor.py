@@ -9,6 +9,7 @@ do not satisfy the scientific block contract by themselves.
 from __future__ import annotations
 
 from collections import defaultdict
+from contextlib import closing
 from copy import deepcopy
 import hashlib
 import json
@@ -164,7 +165,7 @@ class StudyFreezeReader:
     def __call__(self, rid):
         need(self.path.is_file() and not self.path.is_symlink(), "FULL_STUDY_HISTORY_MISSING")
         uri = self.path.resolve().as_uri() + "?mode=ro"
-        with sqlite3.connect(uri, uri=True) as db:
+        with closing(sqlite3.connect(uri, uri=True)) as db:
             progress = db.execute("select completed from progress where id=?", (rid,)).fetchone()
             need(progress is not None and type(progress[0]) is int and self.position < progress[0] <= len(self.plan),
                  "FULL_FREEZE_NOT_COMMITTED")
@@ -192,7 +193,7 @@ class FullStudyExecutor(Execution):
     """Study-compatible execution of one complete registered scientific package.
 
     ``blocks[(task, profile)]`` implements prepare, validate_trial_set and analyze.
-    For the five FullInputs source profiles, prepare_full is also mandatory.
+    For the five FullInputs source profiles, prepare_full replaces prepare.
     ``cell_grids[(task, profile, method)]`` is an ordered configuration dictionary.
     ``isolated.evaluate(rid, key, config, freeze_sha, stop)`` is a separately
     reviewed evaluator; this dispatcher does not create an OS isolation boundary.
@@ -286,6 +287,7 @@ class FullStudyExecutor(Execution):
                 bind(getattr(block, name, None))
         objects.extend((self.isolated, self.report, self.full_inputs))
         bind(getattr(self.isolated, "evaluate", None))
+        bind(getattr(self.isolated, "validate_trial_set", None))
         bind(self.report)
         for name in ("ready", "rows", "snapshot"):
             bind(getattr(self.full_inputs, name, None))
@@ -298,7 +300,7 @@ class FullStudyExecutor(Execution):
                        getattr(self.full_inputs, "signature", None)])
 
     def _artifact(self, relative, expected):
-        if type(relative) is not str or not relative or "\\" in relative or not sha256_string(expected):
+        if type(relative) is not str or not relative or ":" in relative or "\\" in relative or not sha256_string(expected):
             return False
         parts = PurePosixPath(relative)
         if parts.is_absolute() or any(part in ("", ".", "..") for part in parts.parts):
@@ -331,11 +333,11 @@ class FullStudyExecutor(Execution):
     def _block_valid(self, key):
         block = self.blocks.get(key[:2])
         if block is None or not all(callable(getattr(block, name, None))
-                                    for name in ("prepare", "validate_trial_set", "analyze")):
+                                    for name in ("validate_trial_set", "analyze")):
             return False
         if self.full_inputs is not None and key[1] in self.full_inputs.sources:
             return callable(getattr(block, "prepare_full", None))
-        return True
+        return callable(getattr(block, "prepare", None))
 
     def verify(self, key):
         return self._verify_cell(key, common_checked=False)
@@ -479,7 +481,8 @@ class FullStudyExecutor(Execution):
             elif phase == "validation":
                 grid = self.cell_grids.get(tuple(key))
                 need(grid is not None, "FULL_SCIENTIFIC_GRID_MISSING")
-                body = block.validate_trial_set(rid, key, deepcopy(grid), fetch("split", *key[:2]), stop)
+                validate = getattr(self.isolated, "validate_trial_set", block.validate_trial_set)
+                body = validate(rid, key, deepcopy(grid), fetch("split", *key[:2]), stop)
             elif phase == "test":
                 frozen = fetch("freeze")
                 need(frozen == sealed(), "CHANGED_SELECTION")

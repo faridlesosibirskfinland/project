@@ -330,6 +330,16 @@ class RegisteredR01Block:
                 self._operation_stop = None
 
     def prepare(self, rid, stop):
+        # Auto-convert only the explicitly pinned layout of the registered
+        # two-window design. Existing external event pins retain their contract.
+        if self._spec["validation_events"]["path"].startswith("data/r01_prepared/"):
+            from r01_sources import prepare
+            from boot import read, EXT
+            windows = {k:self._settings[k] for k in ("validation_cut", "validation_end", "final_cut", "final_end")}
+            source = read(EXT / "science/windows.json")[self.profile]
+            receipt = prepare(self._source_root, self.profile, source, windows, stop)
+            need(all(receipt[k] == self._spec[k] for k in ("validation_events", "final_training", "truth"))
+                 and receipt["expected_truth_sha"] == self._settings["expected_truth_sha"], "R01_PREPARED_PIN")
         return self._call("prepare", (rid,), stop)
 
     def validate_trial_set(self, rid, key, grid, split, stop):

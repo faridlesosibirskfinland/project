@@ -1,6 +1,6 @@
 """Isolated scheduler tests with protocol markers only. No scientific adapter."""
 
-import sys, tempfile, threading, contextlib, io
+import sys, tempfile, threading, contextlib, io, zipfile, json
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
@@ -58,6 +58,13 @@ with tempfile.TemporaryDirectory() as d:
     q.release = r
     rid = q.command(dict(action="start", id=""))["id"]
     assert r.enter.wait(5)
+    try:
+        Study(state, scope, q.env)
+    except OSError:
+        pass
+    else:
+        raise AssertionError("parallel writer accepted")
+    assert q.snapshot()["state"] == "RUNNING"
     q.command(dict(action="pause", id=rid))
     r.leave.set()
     q.worker.join()
@@ -75,6 +82,13 @@ with tempfile.TemporaryDirectory() as d:
         assert new.verify(db, rid) == [{"ordinal": 0}, {"ordinal": 1}]
         db.execute("UPDATE results SET checksum='damaged' WHERE pos=1")
     denied(lambda: new.command(dict(action="resume", id=rid)))
+    with zipfile.ZipFile(io.BytesIO(new.export())) as z:
+        assert "verification_error.json" in z.namelist() and "results.json" not in z.namelist()
+    with new.db() as db:
+        db.execute("UPDATE run SET state='DONE'")
+    assert new.snapshot()["state"] == "BLOCKED"
+    with new.db() as db:
+        db.execute("UPDATE run SET state='STOPPED'")
     print(
         "PASS 1214 planned operations, gate 0 and 121, no release, pause, reopen, resume, stop, corruption rejected; test markers only"
     )
@@ -112,3 +126,43 @@ with tempfile.TemporaryDirectory() as d:
     with q.db() as db:
         assert q.verify(db, rid) == [dict(ordinal=i) for i in range(1214)]
     print("PASS mid-step cancellation and 1214 committed markers, same id")
+    with zipfile.ZipFile(io.BytesIO(q.export())) as z:
+        assert len(json.loads(z.read("results.json"))) == 1214
+        assert {"events.json","analysis.json","metrics.csv","configurations.json","report.json"} <= set(z.namelist())
+    with q.db() as db:
+        payload = '{"ordinal":-1}'
+        db.execute("UPDATE results SET payload=?,checksum=? WHERE pos=0",
+                   (payload,digest([rid,0,q.plan[0],payload])))
+    assert q.snapshot()["state"] == "BLOCKED"
+    print("PASS concurrent writer denied, tampered DONE and resealed result blocked, error ZIP retained")
+
+
+def check_session_limit():
+    from unittest.mock import patch
+    from types import SimpleNamespace
+    import thesis
+
+    clock = SimpleNamespace(monotonic=lambda: 0.0)
+    with tempfile.TemporaryDirectory() as d, patch.object(thesis, "time", clock):
+        q = Study(Path(d), scope, {"engine": "fixture"})
+        q.rows = new.rows
+        q.release = Cooperative(q)
+        rid = q.command(dict(action="start", id=""))["id"]
+        assert q.release.enter.wait(5)
+        clock.monotonic = lambda: 43200.0
+        q.release.leave.set()
+        q.worker.join()
+        saved = q.snapshot()
+        assert saved["state"] == "PAUSED" and saved["done"] == 0
+        assert saved["pause_reason"] == "SESSION_LIMIT"
+        q.release = Cooperative(q)
+        q.command(dict(action="resume", id=rid))
+        assert q.release.enter.wait(5)
+        q.command(dict(action="pause", id=rid))
+        q.release.leave.set()
+        q.worker.join()
+        assert q.snapshot()["state"] == "PAUSED" and not q.snapshot()["pause_reason"]
+        print("PASS 12h cooperative pause, no incomplete result, fresh window on resume")
+
+
+check_session_limit()

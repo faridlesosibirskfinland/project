@@ -1,11 +1,13 @@
 """Server-side all-or-nothing scientific admission. Never call probe or measure."""
 
-import contextlib, hashlib, io, json, sqlite3, threading, uuid, zipfile
-from pathlib import Path
+import contextlib, csv, hashlib, io, json, re, sqlite3, threading, uuid, zipfile
+import time
+from ctr_full_block import _lock
 from boot import EXT, read, sha, now, need
 from store import Rejected
 
 BASE = EXT / "science"
+SESSION_SECONDS = 12 * 60 * 60
 
 
 def encode(value):
@@ -157,7 +159,10 @@ class Study:
         self.action = "STOPPED"
         self.error = ""
         self.active = ""
-        with self.db() as db:
+        self.lease = state / "study.lock"
+        self.native = self.audit = None
+        with _lock(self.lease), self.db() as db:
+            db.execute("CREATE TABLE IF NOT EXISTS events(id TEXT,utc TEXT,pos INTEGER,event TEXT,detail TEXT)")
             db.execute(
                 "CREATE TABLE IF NOT EXISTS run(id TEXT PRIMARY KEY,signature TEXT,state TEXT)"
             )
@@ -193,6 +198,10 @@ class Study:
         return self.worker is not None and self.worker.is_alive()
 
     def allowed(self):
+        if self.audit is not None and not self.audit.ready():
+            return False
+        if self.native is not None and not self.native["ready"]:
+            return False
         if self.full_inputs is not None and (
             not self.full_inputs.ready()
             or getattr(self.release, "full_inputs", None) is not self.full_inputs
@@ -214,6 +223,9 @@ class Study:
         if not approved:
             blockers.append(dict(code="FULL_RELEASE_NOT_APPROVED", owner="developer",
                 message="Полный научный исполнитель ещё не принят: нужны все адаптеры, зарегистрированный протокол и независимое оценивание."))
+        if release_load.get("code") == "SCIENTIFIC_RELEASE_NOT_REVIEWED":
+            blockers.append(dict(code="PROTOCOL_DECISIONS", owner="owner",
+                message="Владелец должен согласовать научные параметры в project/SCIENTIFIC_DECISIONS_REQUIRED.md."))
         if qualified != len(methods):
             blockers.append(dict(code="METHOD_QUALIFICATION_PENDING", owner="developer",
                 message=f"Научный допуск подтверждён для {qualified} из {len(methods)} методов. Требуется весь состав одновременно."))
@@ -222,7 +234,8 @@ class Study:
                  for k in ("code", "owner", "message")), "RELEASE_BLOCKER_CONTRACT")
             if item["code"] not in {row["code"] for row in blockers}:
                 blockers.append(dict(item))
-        data_ready = self.full_inputs is not None and self.full_inputs.ready()
+        data_ready = (self.full_inputs is not None and self.full_inputs.ready()
+                      and (self.audit is None or self.audit.ready()))
         if self.full_inputs is None:
             data_state = "UNKNOWN"
         elif data_ready:
@@ -233,6 +246,9 @@ class Study:
         if not data_ready:
             blockers.append(dict(code="CURRENT_INPUTS_NOT_VERIFIED", owner="student",
                 message="Перед научным запуском требуется проверить доступность зарегистрированных входов на этом компьютере. Это не означает, что прежние файлы отсутствуют."))
+        if self.native and not self.native["ready"]:
+            blockers.append(dict(code="NATIVE_CHECKS_REQUIRED", owner="student",
+                message="Проверка Windows не пройдена. Код " + self.native["status"]))
         if allowed:
             if state == "DONE":
                 action = dict(actor="owner", code="REVIEW_FULL_RESULTS",
@@ -249,6 +265,9 @@ class Study:
         elif not approved or qualified != len(methods):
             action = dict(actor="developer", code="COMPLETE_FULL_RELEASE",
                 text="Завершить полный научный исполнитель, проверку реализаций и регистрацию протокола. Дополнительный запуск для измерения скорости не требуется.")
+        elif self.native and not self.native["ready"]:
+            action = dict(actor="student", code="NATIVE_CHECKS_REQUIRED",
+                text="Передайте архив состояния с ошибкой проверки Windows.")
         elif not data_ready:
             action = dict(actor="student", code="VERIFY_EXISTING_INPUTS",
                 text="На вкладке «Данные» проверьте имеющиеся файлы. Готовые архивы используются повторно.")
@@ -273,6 +292,7 @@ class Study:
 
     def snapshot(self):
         with self.lock, self.db() as db:
+            db.execute("BEGIN")
             row = db.execute(
                 "SELECT id,state FROM run ORDER BY rowid DESC LIMIT 1"
             ).fetchone()
@@ -281,6 +301,23 @@ class Study:
                 "SELECT COUNT(*) FROM results WHERE id=?", (rid,)
             ).fetchone()[0]
             allowed = self.allowed()
+            error = self.error
+            pause_reason = None
+            if rid:
+                last = db.execute("SELECT event,detail FROM events WHERE id=? ORDER BY rowid DESC LIMIT 1", (rid,)).fetchone()
+                if state == "PAUSED" and last and last[0] == "PAUSED":
+                    pause_reason = last[1] or None
+                if state == "ERROR" and last and last[0] == "ERROR":
+                    error = last[1]
+                if (state not in {"RUNNING", "PAUSING", "STOPPING", "STOPPED", "PAUSED", "ERROR", "INTERRUPTED", "DONE"}
+                        or state == "DONE" and (n != len(self.plan) or not last or last[0] != "DONE") or
+                        db.execute("SELECT completed FROM progress WHERE id=?", (rid,)).fetchone() != (n,)):
+                    allowed, error = False, "VKR_INVALID_PROGRESS"
+                if allowed and state == "DONE":
+                    try:
+                        self.verify(db, rid)
+                    except (Rejected, ValueError, RuntimeError, TypeError, KeyError, OSError):
+                        allowed, error = False, "VKR_INVALID_RESULT"
             qualified = sum(
                 r["admission"] == "QUALIFIED"
                 and self.release is not None
@@ -297,7 +334,14 @@ class Study:
                 done=n,
                 total=len(self.plan),
                 active=self.active,
-                error=self.error,
+                pause_reason=pause_reason,
+                session_seconds=SESSION_SECONDS,
+                error=error,
+                native=self.native,
+                release_id=getattr(self.release, "signature", None),
+                protocol_sha256=getattr(self.release, "protocol_sha256", None),
+                plan_sha256=digest(self.plan),
+                next_phase=self.plan[n][0] if n < len(self.plan) else None,
                 admission=self.admission_status(allowed, qualified, state),
             )
 
@@ -324,42 +368,72 @@ class Study:
                 )
             if self.busy():
                 raise Rejected("ВКР уже выполняется")
-            signature = digest([self.env, self.release.signature, self.plan])
-            with self.db() as db:
-                if op == "start" and s["state"] == "READY":
-                    rid = uuid.uuid4().hex
+            if not s["admission"]["gate"]["launch_allowed"]:
+                raise Rejected("Повреждено состояние серии")
+            lease = contextlib.ExitStack()
+            try:
+                lease.enter_context(_lock(self.lease))
+                return self._launch(op, s, lease)
+            except OSError as exc:
+                lease.close()
+                raise Rejected("Не удалось заблокировать очередь ВКР") from exc
+            except BaseException:
+                lease.close()
+                raise
+
+    def _launch(self, op, s, lease):
+        signature = digest([self.env, self.release.signature, self.plan])
+        with self.db() as db:
+            latest = db.execute("SELECT id,state FROM run ORDER BY rowid DESC LIMIT 1").fetchone()
+            if (latest or ("", "READY")) != (s["id"], s["state"]):
+                raise Rejected("Серия изменилась в другом процессе")
+            if op == "start" and s["state"] == "READY":
+                rid = uuid.uuid4().hex
+                db.execute(
+                    "INSERT INTO run VALUES(?,?,'RUNNING')", (rid, signature)
+                )
+                db.execute("INSERT INTO progress VALUES(?,0)", (rid,))
+            elif op == "resume" and s["state"] in (
+                "PAUSED",
+                "STOPPED",
+                "INTERRUPTED",
+                "ERROR",
+            ):
+                rid = s["id"]
+                if (
                     db.execute(
-                        "INSERT INTO run VALUES(?,?,'RUNNING')", (rid, signature)
-                    )
-                    db.execute("INSERT INTO progress VALUES(?,0)", (rid,))
-                elif op == "resume" and s["state"] in (
-                    "PAUSED",
-                    "STOPPED",
-                    "INTERRUPTED",
-                    "ERROR",
+                        "SELECT signature FROM run WHERE id=?", (rid,)
+                    ).fetchone()[0]
+                    != signature
                 ):
-                    rid = s["id"]
-                    if (
-                        db.execute(
-                            "SELECT signature FROM run WHERE id=?", (rid,)
-                        ).fetchone()[0]
-                        != signature
-                    ):
-                        raise Rejected("Изменилась среда или программа ВКР")
-                    self.verify(db, rid)
-                    db.execute("UPDATE run SET state='RUNNING' WHERE id=?", (rid,))
-                else:
-                    raise Rejected("Недопустимый переход ВКР")
-            self.halt.clear()
-            self.error = ""
-            self.worker = threading.Thread(
-                target=self.process, args=(rid,), daemon=False
-            )
+                    raise Rejected("Изменилась среда или программа ВКР")
+                self.verify(db, rid)
+                db.execute("UPDATE run SET state='RUNNING' WHERE id=?", (rid,))
+            else:
+                raise Rejected("Недопустимый переход ВКР")
+            db.execute("INSERT INTO events VALUES(?,?,?,?,?)", (rid, now(), s["done"], op, signature))
+        self.halt.clear()
+        self.error = ""
+        self.worker = threading.Thread(
+            target=self._leased_process, args=(rid,lease), daemon=False
+        )
+        try:
             self.worker.start()
-            return dict(id=rid)
+        except RuntimeError:
+            self.worker = None
+            with self.db() as db:
+                db.execute("UPDATE run SET state='INTERRUPTED' WHERE id=?", (rid,))
+            raise
+        return dict(id=rid)
+
+    def _leased_process(self, rid, lease):
+        with lease:
+            self.process(rid)
 
     def verify(self, db, rid):
         previous = []
+        committed = db.execute("SELECT pos,detail FROM events WHERE id=? AND event='COMMITTED' ORDER BY rowid",
+                               (rid,)).fetchall()
         for i, payload, check in db.execute(
             "SELECT pos,payload,checksum FROM results WHERE id=? ORDER BY pos", (rid,)
         ):
@@ -372,20 +446,45 @@ class Study:
             item=json.loads(payload)
             if self.release is None or self.release.validate(self.plan[i],item) is not True:
                 raise Rejected("Результат не соответствует шагу ВКР")
+            if len(committed) <= i or committed[i] != (i, digest(item)):
+                raise Rejected("Нарушена связь результата с журналом")
+            if item.get("run", rid) != rid:
+                raise Rejected("Неверная серия результата")
+            if self.plan[i] == ["freeze"] and "body" in item:
+                path = self._freeze_path(rid)
+                if not path.is_file() or path.is_symlink() or read(path) != item["body"]:
+                    raise Rejected("Нарушена общая фиксация")
             previous.append(item)
-        if db.execute(
+        if len(committed) != len(previous) or db.execute(
             "SELECT completed FROM progress WHERE id=?", (rid,)
         ).fetchone() != (len(previous),):
             raise Rejected("Нарушена полнота сохранённых шагов ВКР")
         return previous
 
+    def _freeze_path(self, rid):
+        return self.path.parent / "seals" / digest([rid, self.release.signature]) / "freeze.json"
+
     def process(self, rid):
+        pos = -1
         state = "ERROR"
+        deadline = time.monotonic() + SESSION_SECONDS
+        reason = ""
+
+        def cancelled():
+            nonlocal reason
+            if not self.halt.is_set() and time.monotonic() >= deadline:
+                with self.lock:
+                    if not self.halt.is_set():
+                        self.action = "PAUSED"
+                        reason = "SESSION_LIMIT"
+                        self.halt.set()
+            return self.halt.is_set()
+
         try:
             with self.db() as db:
                 previous = self.verify(db, rid)
             for pos in range(len(previous), len(self.plan)):
-                if self.halt.is_set():
+                if cancelled():
                     state = self.action
                     break
                 job = self.plan[pos]
@@ -394,7 +493,7 @@ class Study:
                 try:
                     handler = getattr(self.release, "execute_interruptible", None)
                     result = (
-                        handler(rid, job, previous, self.halt.is_set)
+                        handler(rid, job, previous, cancelled)
                         if handler
                         else self.release.execute(rid, job, previous)
                     )
@@ -405,7 +504,12 @@ class Study:
                     break
                 need(self.release.validate(job, result) is True, "VKR_OUTPUT")
                 payload = encode(result)
+                if job == ["freeze"] and "body" in result:
+                    from final_evaluator import seal
+                    seal(self._freeze_path(rid), result["body"])
                 with self.db() as db:
+                    db.execute("INSERT INTO events VALUES(?,?,?,?,?)",
+                               (rid, now(), pos, "COMMITTED", digest(result)))
                     db.execute(
                         "INSERT INTO results VALUES(?,?,?,?)",
                         (rid, pos, payload, digest([rid, pos, job, payload])),
@@ -420,10 +524,15 @@ class Study:
                 state = "DONE"
         except Exception as e:
             self.error = type(e).__name__
+            if re.fullmatch(r"[A-Z][A-Z_0-9]{2,100}", str(e)):
+                self.error += " " + str(e)
+            elif isinstance(e, OSError):
+                self.error += " errno=" + str(e.errno)
             print("THESIS_ERROR", rid, self.error, flush=True)
         finally:
             with self.lock, self.db() as db:
                 db.execute("UPDATE run SET state=? WHERE id=?", (state, rid))
+                db.execute("INSERT INTO events VALUES(?,?,?,?,?)", (rid, now(), pos, state, reason if state == "PAUSED" else self.error))
                 self.active = ""
                 print("THESIS_END", now(), rid, state, flush=True)
 
@@ -447,13 +556,52 @@ class Study:
                     and f.suffix in (".md", ".csv", ".json", ".txt")
                 ):
                     z.write(f, f.name)
+            db.execute("BEGIN")
             s = self.snapshot()
             z.writestr("state.json", encode(s))
+            if s["id"]:
+                events = db.execute("SELECT utc,pos,event,detail FROM events WHERE id=? ORDER BY rowid",
+                                    (s["id"],)).fetchall()
+                z.writestr("events.json", encode(events))
             z.writestr("queue.json", encode(self.plan))
+            if self.audit is not None:
+                z.writestr("local_inputs.json", self.audit.export())
             if self.full_inputs is not None:
                 z.writestr("full_inputs.json", encode(self.full_inputs.snapshot()))
                 z.writestr("full_sources.json", encode(self.full_inputs.sources))
                 z.writestr("full_keys.json", encode(self.full_inputs.keys))
-            if self.allowed() and s["id"]:
-                z.writestr("results.json", encode(self.verify(db, s["id"])))
+            if self.release and s["id"]:
+                try:
+                    current = db.execute("SELECT signature FROM run WHERE id=?", (s["id"],)).fetchone()
+                    need(current == (digest([self.env, self.release.signature, self.plan]),), "VKR_EXPORT_SIGNATURE")
+                    results = self.verify(db, s["id"])
+                except (Rejected, RuntimeError, ValueError, OSError, KeyError, TypeError) as error:
+                    z.writestr("verification_error.json", encode(dict(error=type(error).__name__)))
+                else:
+                    z.writestr("results.json", encode(results))
+                    self._tables(z, results)
         return buf.getvalue()
+
+
+    def _tables(self, archive, results):
+        output = io.StringIO(newline="")
+        writer = csv.writer(output)
+        writer.writerow(["task", "profile", "method", "config", "seed", "metric", "value"])
+        analyses = []
+        grids = getattr(self.release, "cell_grids", {})
+        for job, result in zip(self.plan, results):
+            body = result.get("body", {})
+            if job[0] == "freeze" and body:
+                archive.writestr("freeze.json", encode(body))
+            if job[0] == "test":
+                for run in body.get("repeats", []):
+                    for metric, value in run["metrics"].items():
+                        if type(value) in (float, int) or value is None:
+                            writer.writerow([*job[1:], body["config"], run["seed"], metric, value])
+            if job[0] == "analysis":
+                analyses.append(dict(key=job[1:], analysis=body))
+            if job[0] == "report":
+                archive.writestr("report.json", encode(body))
+        archive.writestr("metrics.csv", output.getvalue().encode("utf-8-sig"))
+        archive.writestr("analysis.json", encode(analyses))
+        archive.writestr("configurations.json", encode([[list(k), list(v.items())] for k,v in grids.items()]))

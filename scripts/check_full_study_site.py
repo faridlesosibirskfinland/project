@@ -94,6 +94,9 @@ def browser_checks(host, actual):
             require(not any(method == "POST" for method, _ in requests), "navigation_must_not_start_work")
             require(not any(any(x in url for x in ("/api/pilot", "/api/real", "/api/start")) for _, url in requests),
                     "no_legacy_api_polling")
+            for view in ("datasets", "thesis"):
+                page.locator('[data-go="' + view + '"]').click()
+                require(page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"), "mobile_" + view)
             page.set_viewport_size({"width":1280, "height":1000})
             page.locator('[data-go="thesis"]').click()
             fixture = deepcopy(actual)

@@ -442,22 +442,26 @@ def load_reviewed_release(root, state, plan, full_inputs):
 
 
 def verify_selected(root, manifest):
-    from full_study_approval import SELECTED_PATH, SELECTED_SHA256
+    from full_study_approval import EDITIONS
+
+    record = EDITIONS.get(manifest["release_id"].split("-")[1])
+    require(record is not None, "UNKNOWN_EDITION")
 
     require(
-        json.loads(source(root, dict(path=SELECTED_PATH, sha256=SELECTED_SHA256))) == manifest,
+        json.loads(source(root, record)) == manifest,
         "SELECTED_MANIFEST_CHANGED",
     )
     for record in [manifest["protocol"], *manifest["evidence"], *manifest["code"]]:
         source(root, record)
 
 
-def load_selected(root, state, target):
-    from full_study_approval import SELECTED_PATH, SELECTED_SHA256
+def load_selected(root, state, target, edition="A3"):
+    from full_study_approval import EDITIONS
     from full_study_executor import SelectedExecutor, selected_plan, EVIDENCE_KINDS
 
     try:
-        manifest = json.loads(source(root, dict(path=SELECTED_PATH, sha256=SELECTED_SHA256)))
+        record = EDITIONS[edition]
+        manifest = json.loads(source(root, record))
         verify_selected(root, manifest)
         protocol = json.loads(source(root, manifest["protocol"]))
         keys = [[*protocol["block"], m] for m in protocol["methods"]]
@@ -465,7 +469,8 @@ def load_selected(root, state, target):
             protocol["status"] == "REGISTERED"
             and keys
             and keys == manifest["cells"]
-            and protocol["block"] == ["R01", "OR"]
+            and protocol["edition"] == edition
+            and protocol["block"] == ["R01", {"A3": "ML20", "A3B": "ML1", "A3C": "OR"}[edition]]
             and protocol["target_sha256"] == digest(target)
             and all(["test", *k] in target for k in keys)
             and manifest["queue"] == selected_plan(protocol)
@@ -473,7 +478,7 @@ def load_selected(root, state, target):
             and set(manifest["checks"]) == EVIDENCE_KINDS,
             "SELECTED_SCOPE",
         )
-        return SelectedExecutor(root, state, manifest, protocol, SELECTED_SHA256)
+        return SelectedExecutor(root, state, manifest, protocol, record["sha256"])
     except ReleaseBlocked:
         raise
     except (OSError, ValueError, TypeError, KeyError, ImportError, RuntimeError) as exc:

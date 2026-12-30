@@ -1,4 +1,4 @@
-"""Read-only A1/A2 receipt consistency check. No extraction, label access or automatic acceptance."""
+"""Read-only A1/A2/A3 receipt consistency check. No extraction, label access or automatic acceptance."""
 
 from pathlib import Path
 import csv, hashlib, io, json, math, re, subprocess, sys, zipfile
@@ -87,7 +87,17 @@ def inspect(path):
             return dict(status="BOOT_FAILED", run="NOT_CONFIRMED")
         if "export_error.json" in names:
             return dict(status="EXPORT_FAILED", run="NOT_CONFIRMED")
-        filename = "A2.json" if "A2.json" in names else TECH if TECH in names else "A1.json"
+        active = [f for f in ("A3.json", "A3B.json", "A3C.json") if f in names]
+        if active:
+            check(
+                len(active) == 1
+                and {n for n in names if n.startswith(("A1", "A2", "A3"))}
+                == {active[0], active[0].replace(".json", "_protocol.json")},
+                "MIXED_RELEASES",
+            )
+        filename = (
+            active[0] if active else "A2.json" if "A2.json" in names else TECH if TECH in names else "A1.json"
+        )
         if filename == "A2.json":
             check(not any(n.startswith("A1") for n in names), "MIXED_RELEASES")
         raw = (SCIENCE / filename).read_bytes()
@@ -103,7 +113,7 @@ def inspect(path):
         s = read("state.json")
         rid = s["id"]
         native = s["native"]
-        if filename in (TECH, "A2.json"):
+        if filename != "A1.json":
             check(read("native_diagnostics.json")["native"] == native, "NATIVE_DIAGNOSTICS")
         if not rid:
             if not native["ready"]:
@@ -140,7 +150,7 @@ def inspect(path):
                 "TECHNICAL_BINDING",
             )
 
-        if filename in (TECH, "A2.json"):
+        if filename != "A1.json":
             technical(native)
         check(
             re.fullmatch("[0-9a-f]{32}", rid)
@@ -195,7 +205,7 @@ def inspect(path):
                     "RELEASE_EVENT",
                 )
                 commit_pin(event["commit"], filename)
-                if filename in (TECH, "A2.json"):
+                if filename != "A1.json":
                     check(
                         event["native_run_id"] == event["native"]["run_id"]
                         and event["native_sha256"] == digest(event["native"])
@@ -274,7 +284,7 @@ def inspect(path):
                     coverage(b["coverage"], p.get("coverage", p["source"])["validation"])
                     quality(b["metrics"])
                     append_scores("validation", b)
-                    if filename == "A2.json":
+                    if active or filename == "A2.json":
                         check(
                             all(q["coverage"] == b["coverage"] for group in trials.values() for q in group),
                             "QUERY_DRIFT",
@@ -308,6 +318,11 @@ def inspect(path):
                     for k, v in b["means"][m].items():
                         values = [r["metrics"][k] for r in b["repeats"] if r["method"] == m]
                         check(abs(sum(values) / len(values) - v) < 1e-12, "SEED_MEAN")
+                check(
+                    set(b["comparisons"]) == set(p["analysis"]["contrasts"])
+                    and set(b["means"]) == set(p["methods"]),
+                    "REGISTERED_COMPARISONS",
+                )
                 for m in p["analysis"]["contrasts"]:
                     a = b["comparisons"][m]
                     lo, hi = a["interval"]

@@ -100,7 +100,13 @@ def run_worker(state, deny, stop, *, method=None, params=None, seed=None, view=N
         need(deny and all(p.resolve() == p and p.is_file() for p in deny), "MISSING_PRIVATE_PROBE")
         if view:
             request["shape"] = [len(view["users"]), len(view["items"])]
-            need(40 * len(view["items"]) ** 2 <= 8 * GIB, "CATALOG_MEMORY")
+            n, m = request["shape"]
+            need(n <= 140000 and m <= 27000 and len(view["train"]) <= 20_000_263 * 12, "CATALOG_MEMORY")
+            if method == "EASE":
+                from ease_disk import requirements
+
+                estimate = requirements(n, m, len(view["train"]) // 12, 8 * GIB)
+                need(shutil.disk_usage(state).free >= estimate["free_required"], "EASE_DISK")
         with (
             isolated(Path(__file__).with_name("release_worker.py"), folder, env, request) as proc,
             ThreadPoolExecutor(1) as pipe,
@@ -168,21 +174,34 @@ def _source(root, release):
     import fetch_data, zipfile
 
     archive = release.archive
+    profile = release.protocol["block"][1]
+    name = profile + ".zip"
+    need(archive.name == name, "SOURCE_PROFILE")
     need(archive.resolve() == archive, "ARCHIVE_PATH")
     archive.parent.mkdir(parents=True, exist_ok=True)
     if not archive.exists():
         registry = read(root / "checked/inputs.json")
-        registry["repack"].pop("OR.zip", None)  # Only the registered exact archive is eligible.
+        registry["repack"].pop(name, None)  # Only the registered exact archive is eligible.
         fetch_data.resolve(
-            "OR.zip",
+            name,
             registry,
             archive.parent,
             [root / "mag8/cache", root.parent / "data/mag_verified_cache"],
             True,
             None,
         )
-    need(archive.resolve() == archive and sha(archive) == release.protocol["source"]["sha256"], "OR_ARCHIVE")
+    need(
+        archive.resolve() == archive and sha(archive) == release.protocol["source"]["sha256"],
+        "SOURCE_ARCHIVE",
+    )
     with zipfile.ZipFile(archive) as z:
+        if profile in ("ML1", "ML20"):
+            key = "ml-1m/ratings.dat" if profile == "ML1" else "ml-20m/ratings.csv"
+            need(
+                z.namelist().count(key) == 1 and release.protocol["license"].startswith("GroupLens"),
+                "MOVIE_SOURCE",
+            )
+            return sha(archive)
         need(
             z.namelist() == ["online_retail_II.xlsx"] and release.protocol["license"] == "CC BY 4.0",
             "OR_LICENSE_OR_MEMBER",
@@ -221,7 +240,20 @@ def startup(root, state, release, environment):
         )
         with step("resources", "disk_memory"):
             result.update(resources(state, True))
-        with step("source", "verify_OR"):
+            if "EASE" in release.methods:
+                from ease_disk import requirements
+
+                p = release.protocol
+                plans = [
+                    requirements(c["train_users"], c["catalog"], sum(p["pins"]["counts"][:i]), 8 * GIB)
+                    for i, c in enumerate([p["coverage"]["validation"], p["coverage"]["test"]], 1)
+                ]
+                result["storage_plan"] = plans
+                need(
+                    shutil.disk_usage(state).free >= max(x["free_required"] for x in plans) + 2 * GIB,
+                    "EASE_DISK",
+                )
+        with step("source", "verify_archive"):
             result.update(
                 source=_source(root, release),
                 license=release.protocol["license"],

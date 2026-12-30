@@ -101,7 +101,8 @@ def fit(x, reg, budget, stop):
     return solve(x, reg, budget, stop)
 
 
-def solve(x, reg, budget, stop, *, original=None):
+def solve(x, reg, budget, stop, *, original=None, consume=None):
+    need(consume is None or (callable(consume) and original is None), "EASE_PANEL_MODE")
     n, m = x.shape
     spec = layout(m, x.nnz, n, budget)
     width = spec["width"]
@@ -179,11 +180,17 @@ def solve(x, reg, budget, stop, *, original=None):
                     continue
                 panel /= -diagonal
                 np.fill_diagonal(panel[cols], 0)
+                if consume is not None:
+                    consume(cols, panel)
+                    continue
                 for start, row in enumerate(panel):
                     if start % 256 == 0:
                         check(stop)
                     out.seek((start * m + cols.start) * 8)
                     out.write(row.tobytes())
+        if consume is not None:
+            out.close()
+            return
         out.flush()
         check_disk(0)
         need(out.seek(0, 2) == spec["weights"], "EASE_WEIGHTS_TRUNCATED")

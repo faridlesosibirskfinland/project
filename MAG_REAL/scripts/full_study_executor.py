@@ -519,7 +519,10 @@ class SelectedExecutor:
         self.protocol_sha256 = manifest["protocol"]["sha256"]
         self.release_id = protocol["release_id"]
         self.plan = selected_plan(protocol)
-        self.archive = root / "data/mag_verified_cache/OR.zip"
+        self.profile = protocol["block"][1]
+        self.archive = root / "data/mag_verified_cache" / (self.profile+".zip")
+        import movies_metrics,retail_metrics
+        self.metrics = retail_metrics if self.profile=="OR" else movies_metrics
         self.native = None
         self.methods = protocol["methods"]
         self.cell_grids = {(*protocol["block"], m): s["effective"] for m, s in self.methods.items()}
@@ -528,12 +531,12 @@ class SelectedExecutor:
 
     @property
     def approved(self):
-        from full_study_approval import SELECTED_SHA256
+        from full_study_approval import EDITIONS
         from boot import sha
         from release_runtime import current
 
         return (
-            self.signature == SELECTED_SHA256
+            self.signature == EDITIONS[self.protocol["edition"]]["sha256"]
             and self.binding == digest([self.manifest, self.protocol, self.plan])
             and current(self)
             and self.native.get("ready") is True
@@ -544,14 +547,14 @@ class SelectedExecutor:
         )
 
     def _history(self, stop):
-        import retail_metrics as metrics
+        metrics = self.metrics
 
         if self.cached is None:
             self.cached = metrics.read_rows(self.root, self.protocol["pins"]["final_training"], stop)
         return self.cached
 
     def _view(self, final, stop):
-        import retail_metrics as metrics
+        metrics = self.metrics
 
         cut = self.protocol["windows"]["final_cut" if final else "validation_cut"]
         if getattr(self, "current", {}).get("cut") != cut:
@@ -623,6 +626,8 @@ class SelectedExecutor:
 
     def _freeze(self, previous):
         selected = {}
+        coverages = [v["body"]["coverage"] for v in previous if v["job"][0]=="validation"]
+        need(coverages and all(c==coverages[0] for c in coverages),"QUERY_DRIFT")
         for m, s in self.methods.items():
             trials = [v["body"] for v in previous if v["job"][0] == "validation" and v["job"][3] == m]
             need(
@@ -637,7 +642,7 @@ class SelectedExecutor:
         from boot import read, sha
         from final_evaluator import seal
         from release_runtime import run_worker
-        import retail_metrics as metrics
+        metrics = self.metrics
 
         self._barrier(rid, job, previous)
         need(job[0] in ("validation", "predict"), "UNREGISTERED_FIT")
@@ -684,7 +689,7 @@ class SelectedExecutor:
     def _test(self, rid, previous, stop):
         from boot import read
         from final_evaluator import seal
-        import retail_metrics as metrics
+        metrics = self.metrics
         from collections import defaultdict
 
         self._barrier(rid, ["test", *self.protocol["block"]], previous)
@@ -742,7 +747,7 @@ class SelectedExecutor:
 
             guard.last = start
             p = self.protocol
-            pins = prepare(self.root, "OR", p["source"], p["windows"], guard)
+            pins = prepare(self.root, self.profile, p["source"], p["windows"], guard)
             need(pins == p["pins"], "SPLIT_PIN_MISMATCH")
             body = dict(counts=pins["counts"], inputs=pins["binding"], source=p["source"]["sha256"])
         elif phase in ("validation", "predict"):

@@ -77,6 +77,7 @@ class Study:
         self.rows = read(BASE / "methods.json")
         self.plan = self.target = compile_plan(scope)
         self.selected = False
+        self.edition = "A3"
         stage = read(BASE / "stage.json")
         ledger = {
             (r["task"], r["dataset"], r["method"]): r["component"]
@@ -180,12 +181,13 @@ class Study:
                 "UPDATE run SET state='INTERRUPTED' WHERE state IN ('RUNNING','STOPPING','PAUSING')"
             )
 
-    def bind_selected(self):
+    def bind_selected(self,edition="A3"):
+        self.edition=edition
         from full_study_release import load_selected,ReleaseBlocked
         from release_runtime import startup
         self.selected=True
         try:
-            self.release=load_selected(EXT.parent,self.path.parent,self.target)
+            self.release=load_selected(EXT.parent,self.path.parent,self.target,edition)
             self.plan=self.release.plan
             self.release_load=dict(status="REGISTERED",code=self.release.release_id)
             self.native=startup(EXT.parent,self.path.parent,self.release,self.env)
@@ -239,18 +241,18 @@ class Study:
             from full_study_release import SCOPE
             methods=list(self.release.methods) if self.release else []
             reason=self.native["status"]
-            text="Запустите A2. Передайте ZIP после первых метрик подбора и после завершения или при ошибке."
+            text=f"Запустите {self.edition}. Передайте ZIP после первых метрик подбора и после завершения или при ошибке."
             if not allowed:
                 reason=reason if not self.native["ready"] else "VERSION_OR_INPUT_CHANGED"
                 item=self.native.get("failure")
                 detail=describe_failure(item) if item else reason
                 text="Запуск закрыт. " + detail + ". Скачайте ZIP и передайте владельцу."
-                if reason in ("RAM_RESERVE","DISK_RESERVE"):
+                if reason in ("RAM_RESERVE","DISK_RESERVE","EASE_DISK"):
                     text+=" Освободите память или место на диске и перезапустите MAG."
             elif state=="ERROR":
                 text="Операция остановлена. Скачайте ZIP и передайте владельцу."
             elif state=="DONE":
-                text="A2 завершён. Передайте ZIP для проверки результатов."
+                text=f"{self.edition} завершён. Передайте ZIP для проверки результатов."
             elif state in ("RUNNING","STOPPING","PAUSING"):
                 text="Дождитесь сохранения операции. Для перерыва нажмите «Пауза»."
             elif state!="READY":
@@ -654,7 +656,7 @@ class Study:
             zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z,
         ):
             for f in BASE.iterdir():
-                if self.selected and f.name.startswith("A1"):
+                if self.selected and f.name.startswith(("A1","A2","A3")) and f.name not in (self.edition+".json",self.edition+"_protocol.json"):
                     continue
                 if (
                     f.is_file()

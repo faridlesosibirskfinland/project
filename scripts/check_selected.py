@@ -4,7 +4,7 @@ import io, json, tempfile, zipfile, threading, sys
 from pathlib import Path
 from unittest.mock import patch
 import numpy as np
-from register_a2 import protocol
+from register_a3 import protocol, EDITIONS, LENGTHS
 from register_selected import ROOT, read, sha, compile_plan, selected_plan, EVIDENCE_KINDS
 from thesis import Study, Rejected
 from full_study_release import load_selected, ReleaseBlocked
@@ -75,11 +75,16 @@ def reference():
     )
 
 
-def run(root):
+def run(root, edition):
     scope = read(ROOT / "checked/scope.json")
     target = compile_plan(scope)
-    p = protocol()
-    path = root / "data/mag_verified_cache/OR.zip"
+    p = protocol(edition)
+    profile = p["block"][1]
+    expected = LENGTHS[edition]
+    import movies_metrics, retail_metrics
+
+    metrics = retail_metrics if profile == "OR" else movies_metrics
+    path = root / "data/mag_verified_cache" / (profile + ".zip")
     path.parent.mkdir(parents=True)
     import hashlib
 
@@ -114,17 +119,28 @@ def run(root):
             + "</sheetData></worksheet>"
         )
 
-    book = io.BytesIO()
-    with zipfile.ZipFile(book, "w") as archive:
-        archive.writestr("xl/workbook.xml", "<workbook><sheets><sheet/><sheet/></sheets></workbook>")
-        archive.writestr(
-            "xl/sharedStrings.xml", "<sst>" + "".join(f"<si><t>{v}</t></si>" for v in words) + "</sst>"
-        )
-        archive.writestr("xl/worksheets/sheet1.xml", sheet(train))
-        archive.writestr("xl/worksheets/sheet2.xml", sheet(valid + final))
-    with zipfile.ZipFile(path, "w") as archive:
-        archive.writestr("online_retail_II.xlsx", book.getvalue())
-    p["xlsx_sha256"] = hashlib.sha256(book.getvalue()).hexdigest()
+    if profile != "OR":
+        train = [(u, u, a - 10) for u in range(1, 16)] + [(1, 2, a - 8)]
+        valid = [(u, u + 3, a) for u in range(1, 6)] + [(16, 1, a), (3, 16, a)]
+        final = [(u, u + 6, b) for u in range(1, 6)] + [(17, 1, end - 1)]
+        sep = "," if profile == "ML20" else "::"
+        content = "userId,movieId,rating,timestamp\n" if profile == "ML20" else ""
+        for u, i, t in train + valid + final:
+            content += sep.join(map(str, (u, i, 4, t))) + "\n"
+        with zipfile.ZipFile(path, "w") as archive:
+            archive.writestr("ml-20m/ratings.csv" if profile == "ML20" else "ml-1m/ratings.dat", content)
+    else:
+        book = io.BytesIO()
+        with zipfile.ZipFile(book, "w") as archive:
+            archive.writestr("xl/workbook.xml", "<workbook><sheets><sheet/><sheet/></sheets></workbook>")
+            archive.writestr(
+                "xl/sharedStrings.xml", "<sst>" + "".join(f"<si><t>{v}</t></si>" for v in words) + "</sst>"
+            )
+            archive.writestr("xl/worksheets/sheet1.xml", sheet(train))
+            archive.writestr("xl/worksheets/sheet2.xml", sheet(valid + final))
+        with zipfile.ZipFile(path, "w") as archive:
+            archive.writestr("online_retail_II.xlsx", book.getvalue())
+        p["xlsx_sha256"] = hashlib.sha256(book.getvalue()).hexdigest()
     p["source"] = dict(sha256=sha(path), rows=len(train + valid + final), end=end)
     p["coverage"] = {
         k: dict(
@@ -138,17 +154,22 @@ def run(root):
         )
         for k, n in (("validation", len(valid)), ("test", len(final)))
     }
+    if profile != "OR":
+        for v in p["coverage"].values():
+            v["excluded"].update(nonpositive=0, seen=0)
+            v["pairs"] = v["events"]
     # Tiny test ranks only. Registered grid is never rewritten.
-    for i, params in enumerate(p["methods"]["PureSVD"]["effective"].values()):
+    for i, params in enumerate(p["methods"].get("PureSVD", {}).get("effective", {}).values()):
         params["rank"] = 3 + i
-    p["pins"] = r01_sources.prepare(root, "OR", p["source"], w, lambda: False)
+    p["pins"] = r01_sources.prepare(root, profile, p["source"], w, lambda: False)
     assert p["pins"]["counts"] == list(map(len, (train, valid, final)))
-    import retail_metrics
 
-    history = retail_metrics.read_rows(root, p["pins"]["final_training"], lambda: False)
-    axis = retail_metrics.view(history, a)
-    assert {"001A", "01A", "1A"} <= set(axis["items"]) and len(axis["train"]) == 16 * 12
-    print("PASS OR workbook, exact codes, repeated purchases, boundaries and full history")
+    history = metrics.read_rows(root, p["pins"]["final_training"], lambda: False)
+    axis = metrics.view(history, a)
+    if profile == "OR":
+        assert {"001A", "01A", "1A"} <= set(axis["items"])
+    assert len(axis["train"]) == 16 * 12
+    print("PASS", profile, "fixture full history")
     spec = root / "protocol"
     spec.write_text(json.dumps(p))
     manifest = dict(
@@ -160,7 +181,7 @@ def run(root):
         code=[],
         evidence=[],
     )
-    f = root / anchor.SELECTED_PATH
+    f = root / "MAG_REAL/science" / (edition + ".json")
     f.parent.mkdir(parents=True)
     f.write_text(json.dumps(manifest))
     (root / "SHA256SUMS").write_bytes(b"fixture")
@@ -172,7 +193,7 @@ def run(root):
         result.update(commit="fixture", runtime_signature="fixture", manifest_sha256=sha(base / "SHA256SUMS"))
 
     with (
-        patch.object(anchor, "SELECTED_SHA256", sha(f)),
+        patch.object(anchor, "EDITIONS", {edition: dict(path=f.relative_to(root).as_posix(), sha256=sha(f))}),
         patch.object(runtime, "_windows", return_value=True),
         patch.object(runtime, "_installation", side_effect=install),
         patch("check_q10_windows.git", return_value="fixture"),
@@ -182,7 +203,8 @@ def run(root):
         def create():
             q = Study(state, scope, dict(fixture=True))
             q.selected = True
-            q.release = load_selected(root, state, target)
+            q.edition = edition
+            q.release = load_selected(root, state, target, edition)
             q.plan = q.release.plan
             q.release_load = dict(status="FIXTURE")
             q.native = dict(ready=False, status="PENDING")
@@ -198,7 +220,7 @@ def run(root):
             q.native = startup(root, state, q.release, q.env)
             assert q.native["ready"] and q.native["run_id"] != failed["run_id"]
             assert q.native["isolation"]["mode"].startswith("landlock-")
-            other = load_selected(root, state, target)
+            other = load_selected(root, state, target, edition)
             other.native = q.native
             assert not other.approved
             q.native["commit"] = "changed"
@@ -206,7 +228,7 @@ def run(root):
             q.native["commit"] = "fixture"
             assert q.allowed()
             print(
-                "PASS fixture only, injected OR workbook rejection, ZIP on BLOCKED, new preflight, foreign receipt denied"
+                "PASS fixture only, injected source rejection, ZIP on BLOCKED, new preflight, foreign receipt denied"
             )
             return q
 
@@ -254,42 +276,67 @@ def run(root):
         q = create()
         with zipfile.ZipFile(io.BytesIO(q.export())) as z:
             assert b"validation/" in z.read("metrics.csv") and b"final/" not in z.read("metrics.csv")
-        read_rows = retail_metrics.read_rows
+        read_rows = metrics.read_rows
 
         def guarded_read(root, pin, stop):
             if pin == p["pins"]["truth"]:
-                assert q.snapshot()["done"] == 27
+                assert q.snapshot()["done"] == expected - 2
                 assert (state / "private" / rid / "predictions.json").is_file()
                 assert q._freeze_path(rid).is_file()
             return read_rows(root, pin, stop)
 
-        with patch.object(retail_metrics, "read_rows", side_effect=guarded_read):
+        with patch.object(metrics, "read_rows", side_effect=guarded_read):
             q.command(dict(action="resume", id=rid))
             q.worker.join()
         q.worker.join()
         s = q.snapshot()
-        assert s["state"] == "DONE" and s["done"] == 29, s
+        assert s["state"] == "DONE" and s["done"] == expected, s
         with zipfile.ZipFile(io.BytesIO(q.export())) as z:
             report = json.loads(z.read("report.json"))
-            assert len(report["comparisons"]) == 3 and len(report["repeats"]) == 14
-            assert len(z.read("metrics.csv").splitlines()) == 51
+            assert len(report["comparisons"]) == len(p["analysis"]["contrasts"]) and len(
+                report["repeats"]
+            ) == sum(len(v["final_seeds"]) for v in p["methods"].values())
+            assert len(z.read("metrics.csv").splitlines()) == 2 * (expected - 4) + 1
             assert all(not n.startswith("private") for n in z.namelist())
-            assert sum(r[2] == "COMMITTED" for r in json.loads(z.read("events.json"))) == 29
+            assert sum(r[2] == "COMMITTED" for r in json.loads(z.read("events.json"))) == expected
         q.release._private(rid, q.plan[1]).write_bytes(b"changed")
         assert q.snapshot()["state"] == "BLOCKED"
         spec.write_bytes(b"changed")
-        reject(lambda: load_selected(root, state, target), (ReleaseBlocked,))
+        reject(lambda: load_selected(root, state, target, edition), (ReleaseBlocked,))
         q.close()
-        print(
-            "PASS 29 fixture operations, 25 restricted fits, pause/reopen, validation and final ZIP, 3 paired 100000-draw intervals"
-        )
+        print("PASS", edition, expected, "fixture operations, pause/reopen, validation and final ZIP")
         print(
             "PASS missing native receipt rejected, resource, Linux read/write probes, method, early test, tamper and recovery guards"
         )
 
 
+def large_solver():
+    from scipy.sparse import csr_matrix
+    import a3_ranking
+
+    rng = np.random.default_rng(411)
+    x = csr_matrix((rng.random((61, 47)) < 0.25).astype(float))
+    seen = x.maximum(csr_matrix((rng.random(x.shape) < 0.07).astype(float))).tocsr()
+    budget = 64 * (x.nnz + sum(x.shape) + 2) + 128 * 47 * 7
+    for reg in (100.0, 500.0):
+        ref = ranking_core.fit("EASE", x, reg=reg)
+        actual = a3_ranking.ease(x, seen, reg, budget)
+        assert actual == [ranking_core.top(ref(i), seen[i].indices, 10).tolist() for i in range(61)]
+    for k in (3, 50):
+        ref = ranking_core.fit("ItemKNN", x, k=k)
+        score = a3_ranking.item_knn(x, k)
+        for i in range(61):
+            np.testing.assert_allclose(score(i), ref(i), atol=1e-13)
+            assert (
+                a3_ranking.top(score(i), seen[i].indices)
+                == ranking_core.top(ref(i), seen[i].indices, 10).tolist()
+            )
+    print("PASS multi-panel exact disk Top10 vs dense ridge, ItemKNN transpose, all-rating mask")
+
+
 if __name__ == "__main__":
-    reference()
-    with tempfile.TemporaryDirectory() as tmp:
-        run(Path(tmp).resolve())
-    print("PASS A2 CHAIN Linux fixtures only, Windows PENDING_NATIVE, no scientific run")
+    large_solver()
+    for edition in EDITIONS:
+        with tempfile.TemporaryDirectory() as tmp:
+            run(Path(tmp).resolve(), edition)
+    print("PASS A3 CHAINS Linux fixtures only, Windows PENDING_NATIVE")

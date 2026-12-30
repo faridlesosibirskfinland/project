@@ -42,6 +42,7 @@ def main():
     from queue_real import Real
 
     from thesis import Study
+    from full_study_approval import EDITIONS
     import completed_release
     from preflight_core import Preflight
     from full_core import FullInputs
@@ -54,19 +55,35 @@ def main():
             nonlocal real, study, audit, full, pilot
             super().__init__(path)
             real = Real(ROOT, path, jobs, versions)
-            from full_study_approval import SELECTED_SHA256
-            directory=path/"studies"/(SELECTED_SHA256 or "blocked")[:16]
+            self.state_path=path
+            directory=path/"studies"/EDITIONS["A3"]["sha256"][:16]
             directory.mkdir(parents=True,exist_ok=True)
             study = Study(directory,real.scope,real.version)
             study.lease=path/"study.lock"
             audit = Preflight(ROOT,path,study.plan)
             full=FullInputs(ROOT,path,study.plan)
             study.bind_selected()
+            self.studies={"A3":study}
+
+        def select(self,edition):
+            nonlocal study
+            if type(edition) is not str or edition not in EDITIONS or study.busy():
+                raise Rejected("Недоступный выпуск или активная серия.")
+            if edition not in self.studies or not self.studies[edition].native["ready"]:
+                directory=self.state_path/"studies"/EDITIONS[edition]["sha256"][:16]
+                directory.mkdir(parents=True,exist_ok=True)
+                candidate=Study(directory,real.scope,real.version)
+                candidate.lease=self.state_path/"study.lock"
+                candidate.bind_selected(edition)
+                self.studies[edition]=candidate
+            study=self.studies[edition]
+            return dict(edition=edition)
+
             pilot = Pilot(ROOT, path)
         def close(self):
             failures = []
             try:
-                for component in (pilot, full, audit, study, real):
+                for component in (pilot, full, audit, *self.studies.values(), real):
                     try:
                         component.close()
                     except Exception as error:
@@ -141,6 +158,10 @@ def main():
                                     raise Rejected("Завершите научную операцию.")
                                 from ks_checks import local
                                 return self.send(local(ROOT))
+                            if isinstance(request,dict) and set(request)=={"select"}:
+                                return self.send(self.server.store.select(request["select"]),200)
+                            if not isinstance(request,dict) or request.pop("edition",None)!=study.edition:
+                                raise Rejected("Выпуск изменился. Обновите состояние.")
                             return self.send(study.command(request),202)
                         if study.busy() or audit.busy() or full.busy():
                             raise Rejected("Остановите научную серию.")
@@ -160,17 +181,26 @@ def main():
             if p == "/api/pilot.zip":
                 return self.send(pilot.export(rid), 200, "application/zip", "MAG_PILOT_" + (rid or "") + ".zip")
             if p == "/api/thesis":
-                return self.send(dict(study.snapshot(),a1=completed_release.summary()["report"]["means"],audit=audit.snapshot(),full=full.snapshot()))
+                active=study
+                return self.send(dict(active.snapshot(),edition=active.edition,
+                    archives={e:completed_release.summary(e)["report"]["means"] for e in completed_release.HASHES},
+                    audit=audit.snapshot(),full=full.snapshot()))
             if p=="/api/thesis-full.json":
                 return self.send(full.export().encode(),200,"application/json","MAG_FULL.json")
             if p=="/api/thesis-inputs.json":
                 return self.send(audit.export().encode(),200,"application/json","MAG_INPUTS.json")
             if p == "/api/thesis-methods":
                 return self.send(study.rows)
-            if p == "/api/a1.zip":
-                return self.send(completed_release.archive(),200,"application/zip","MAG_A1_RESULTS.zip")
+            if p in ("/api/a1.zip","/api/a2.zip"):
+                edition=p[5:7].upper()
+                return self.send(completed_release.archive(edition),200,"application/zip","MAG_"+edition+"_RESULTS.zip")
+            if p=="/api/completed.zip":
+                return self.send(completed_release.combined(),200,"application/zip","MAG_A1_A2_RESULTS.zip")
             if p == "/api/thesis.zip":
-                return self.send(study.export(),200,"application/zip","MAG_A2_AUDIT.zip")
+                active=study
+                if parse_qs(url.query).get("edition",[active.edition])!=[active.edition]:
+                    raise Rejected("Выпуск изменился. Обновите состояние.")
+                return self.send(active.export(),200,"application/zip","MAG_"+active.edition+"_AUDIT.zip")
             if p == "/api/real.zip":
                 if not rid or not __import__("re").fullmatch("[a-f0-9]{16}", rid):
                     raise Rejected("Выберите серию.")

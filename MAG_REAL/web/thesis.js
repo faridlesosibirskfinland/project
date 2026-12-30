@@ -6,7 +6,7 @@
   const runningStates = ['RUNNING', 'STOPPING', 'PAUSING'];
   const labels = {READY:'Готово к запуску', BLOCKED:'Запуск закрыт', RUNNING:'Исследование выполняется',
     PAUSING:'Сохранение перед паузой', PAUSED:'Исследование на паузе', STOPPING:'Сохранение перед остановкой',
-    STOPPED:'Исследование остановлено', INTERRUPTED:'Требуется продолжение', ERROR:'Ошибка исследования', DONE:'A2 завершён'};
+    STOPPED:'Исследование остановлено', INTERRUPTED:'Требуется продолжение', ERROR:'Ошибка исследования', DONE:'Выпуск завершён'};
   function navigate(to) {
     if (!sections.includes(to)) return;
     sections.forEach(id => { document.getElementById(id).hidden = id !== to; });
@@ -40,15 +40,24 @@
     }
     const scope = admission.scope, permitted = admission.gate.launch_allowed === true;
     [['Methods','methods'],['Combinations','combinations'],['Blocks','blocks'],['Operations','operations']].forEach(([id,key]) => {el(id).textContent = String(scope[key]);});
-    el('Title').textContent = s.state === 'DONE' ? labels.DONE : 'A2 · Online Retail II';
-    const archived = el('Edition').value === 'A1';
+    const names = {A1:'MovieLens 1M', A2:'Online Retail II', A3:'MovieLens 20M', A3B:'MovieLens 1M', A3C:'Online Retail II'};
+    const choice = el('Edition').value;
+    const archived = ['A1','A2'].includes(choice);
+    if (!archived) el('Edition').value = s.edition;
+    const title = s.edition + ' · ' + names[s.edition];
+    el('Title').textContent = s.state === 'DONE' ? s.edition + ' завершён' : title;
+    el('Export').href = '/api/thesis.zip?edition=' + s.edition;
     el('Archive').hidden = !archived;
     el('StatusCard').hidden = archived;
-    const past = Object.entries(s.a1 || {});
-    const finished = s.state === 'DONE' && permitted ? admission.gate.required : 0;
-    el('Completed').textContent = 'A1 завершён · ' + past.length + '/4 сочетания · Всего завершено ' +
-      (past.length + finished) + ' / ' + scope.combinations + (finished ? ' с учётом локального A2' : '');
+    const completed = Object.values(s.archives).reduce((n,means) => n + Object.keys(means).length,0);
+    el('Completed').textContent = 'Завершено по архивам A1 и A2 · ' + completed + ' / ' + scope.combinations + ' сочетаний · 6 уникальных методов';
     if (archived) {
+      const past = Object.entries(s.archives[choice]);
+      el('ArchiveTitle').textContent = choice + ' завершён · ' + names[choice];
+      el('ArchiveScope').textContent = choice === 'A1' ? '4/4 сочетания · 19/19 операций · 85 пользователей' : '6/6 сочетаний · 29/29 операций · 1 348 пользователей';
+      el('Interpretation').textContent = choice === 'A1' ? 'Все три интервала включают ноль. Превосходство и эквивалентность не установлены.' : 'На этом срезе OR интервалы разностей nDCG@10 для ItemKNN, iALS и EASE относительно MostPopular выше нуля. UserKNN и PureSVD разведочные.';
+      el('DownloadPast').href = '/api/' + choice.toLowerCase() + '.zip';
+      el('DownloadPast').textContent = 'Скачать результаты ' + choice + ' в ZIP';
       el('Means').replaceChildren();
       for (const [name, scores] of past) {
         const row = document.createElement('tr');
@@ -63,11 +72,11 @@
     el('State').dataset.ready = String(permitted); el('StatusCard').dataset.ready = String(permitted);
     const methods = admission.release?.methods || [];
     const release = s.release_id || 'Выпуск не загружен';
-    el('Why').textContent = [release, 'R01', 'OR', methods.join(', ')].join(' · ');
+    el('Why').textContent = [release, methods.join(', ')].join(' · ');
     el('Metrics').textContent = 'Проверено конфигураций на валидации — ' + (s.validation_metrics || 0) +
-      (s.final_metrics ? '. Итоговые метрики и интервалы доступны в ZIP.' : '. Итоговых метрик пока нет.');
-    el('ReleaseData').textContent = 'A2 · Online Retail II · 802 632 покупки из двух таблиц · ' + (s.native?.status || 'Ожидание проверки');
-    el('Deferred').textContent = 'За пределами A1 и A2 остаётся ' + (scope.combinations - past.length - methods.length) +
+      (s.final_metrics ? '. Итоговые метрики доступны в ZIP.' : '. Итоговых метрик пока нет.');
+    el('ReleaseData').textContent = title + ' · ' + (s.native?.status || 'Ожидание проверки');
+    el('Deferred').textContent = 'За пределами A1, A2 и трёх очередей A3 остаётся ' + (scope.combinations - completed - 22) +
       ' сочетаний. Для них продолжаются разработка, регистрация протоколов и проверка данных. Подробности в project/SCIENTIFIC_MATRIX.json.';
     const who = {developer:'Следующее действие · разработчик', student:'Следующее действие · студент', owner:'Следующее действие · владелец'};
     el('NextActor').textContent = who[admission.next_action.actor] || 'Следующее действие';
@@ -84,6 +93,7 @@
     const a = s.audit, f = s.full;
     const auditBusy = ['RUNNING','STOPPING'].includes(a.state), fullBusy = ['RUNNING','STOPPING'].includes(f.state);
     const operationBusy = runningStates.includes(s.state);
+    el('Edition').disabled = operationBusy || auditBusy || fullBusy || busy;
     el('Hours').disabled = operationBusy || !permitted;
     el('Start').hidden = !!s.id;
     el('Start').disabled = archived || busy || !connected || !permitted || s.state !== 'READY' || auditBusy || fullBusy;
@@ -119,7 +129,7 @@
   async function refresh(command) {
     if (busy) return;
     let fresh = false;
-    busy = true; disableActions();
+    busy = true; disableActions(); el('Edition').disabled = true;
     try {
       if (command) { await api(command); error(''); }
       state = await api(); connected = true; fresh = true; error('');
@@ -137,7 +147,7 @@
   }
   ['Start','Resume','Pause','Stop'].forEach(id => el(id).addEventListener('click', () => {
     if (state && !el(id).disabled) {
-      const command = {action:id.toLowerCase(), id:state.id};
+      const command = {action:id.toLowerCase(), id:state.id, edition:state.edition};
       if (id === 'Start' || id === 'Resume') command.hours = Number(el('Hours').value || '12');
       void refresh(command);
     }
@@ -147,7 +157,13 @@
       if (state && !el(prefix + id).disabled) void refresh({[key]:id.toLowerCase(), id:state[key].id});
     }));
   }
-  el('Edition').addEventListener('change', () => {if (state) render(); void refresh();});
+  el('Edition').addEventListener('change', () => {
+    const next = el('Edition').value;
+    if (!state || busy) return;
+    if (next === 'A1' || next === 'A2' || next === state.edition) {void refresh(); return;}
+    el('Title').textContent = 'Проверка ' + next + '…';
+    void refresh({select:next});
+  });
   el('Refresh').addEventListener('click', () => {void refresh();});
   navigate('thesis'); void refresh(); setInterval(() => {void refresh();}, 2500);
 })();

@@ -2,19 +2,25 @@
 
 import json
 from study_inventory import ROOT, build, read
-from full_study_approval import SELECTED_PATH
+from full_study_approval import EDITIONS
 
 
 def main():
-    release = read(ROOT / SELECTED_PATH)
-    completed = read(ROOT / "MAG_REAL/science/A1_completed.json")
+    releases = {e: read(ROOT / r["path"]) for e, r in EDITIONS.items()}
+    active_keys = {tuple(key): e for e, r in releases.items() for key in r["cells"]}
+    archives = {e: read(ROOT / ("MAG_REAL/science/" + e + "_completed.json")) for e in ("A1", "A2")}
+    closed = {tuple(key): e for e, r in archives.items() for key in r["cells"]}
+    assert len(active_keys) == 22 and len(closed) == 10 and not active_keys.keys() & closed.keys()
     matrix = build()
     assert json.loads(json.dumps(matrix)) == read(ROOT / "project/FULL_STUDY_MATRIX.json")
     entries = []
     for row in matrix["cells"]:
         key = list(row["key"])
         t, p, m = key
-        active = key in release["cells"]
+        active = tuple(key) in active_keys
+        if active:
+            edition = active_keys[tuple(key)]
+            release = releases[edition]
         owner = "developer"
         action = "Квалифицировать исполнителя, привязать входы и зарегистрировать протокол."
         dep = "effective config, isolation, memory, evaluation"
@@ -48,7 +54,9 @@ def main():
             log = "logs/a2_baskets_20261229_065558_k3ErHE.log"
             dep = "Absolute-time controls only. Register ties, priority, input isolation and order masks."
             if p == "IC":
-                dep = "Relative order only. Separate chronology required before using absolute-time components."
+                dep = (
+                    "Relative order only. Separate chronology required before using absolute-time components."
+                )
             action = "Проверить сбор полных заказов и маску, изоляцию и единый каталог до допуска R10."
         if t == "R17" and m in ("MostPopular", "BPR-MF", "CoNet"):
             log = "logs/fix203_transfer_20261229_055234_QUyq2o.log"
@@ -76,15 +84,19 @@ def main():
         ):
             log = "logs/fix203_replay_20261229_055155_2mYo4k.log"
             dep = "Shared prediction control only. Register selection, target and isolation before use."
-        if t == "R01" and p in ("ML20","AB","GO") and m == "EASE":
+        if t == "R01" and p in ("ML20", "AB", "GO") and m == "EASE":
             log = "logs/a2_disk_20261229_065200_W0Yneu.log"
-            dep = "Exact disk EASE fixture passed. Need scratch capacity, OS isolation and full worker budget."
-            action = "Проверить место на временном томе, память и изолированное выполнение с полным каталогом."
+            dep = (
+                "Exact disk EASE fixture passed. Need scratch capacity, OS isolation and full worker budget."
+            )
+            action = (
+                "Проверить место на временном томе, память и изолированное выполнение с полным каталогом."
+            )
         if active:
             owner, action, dep = (
                 "student",
-                "Запустить A2. Вернуть ZIP с первыми метриками и итогом или при ошибке.",
-                "Windows AppContainer, OR, CPU, disk, RAM",
+                f"Запустить {edition}. Вернуть ZIP с первыми метриками и итогом или при ошибке.",
+                f"Windows AppContainer, {p}, CPU, disk, RAM",
             )
         entries.append(
             dict(
@@ -93,10 +105,10 @@ def main():
                 profile=p,
                 method=m,
                 status="PENDING_NATIVE" if active else "DEFERRED",
-                evidence=SELECTED_PATH
+                evidence=EDITIONS[edition]["path"]
                 if active
                 else "project/FULL_STUDY_MATRIX.json#" + row["implementation"],
-                reason="A2 Windows native preflight and scientific receipt pending"
+                reason=f"{edition} Windows native preflight and scientific receipt pending"
                 if active
                 else row["defect"],
                 owner=owner,
@@ -106,22 +118,26 @@ def main():
                 log=release["evidence"][0]["path"] if active else log,
             )
         )
-        if key in completed["cells"]:
+        if tuple(key) in closed:
+            past = closed[tuple(key)]
+            completed = archives[past]
             assert not active
             entries[-1].update(
                 status=completed["status"],
                 release=completed["release_id"],
                 owner="owner",
-                action="Рассмотреть научную приёмку A1. Повторный запуск исключён.",
+                action=f"Рассмотреть научную приёмку {past}. Повторный запуск исключён.",
                 reason=None,
                 dependency=completed["owner_acceptance"],
-                evidence="MAG_REAL/science/A1_completed.json",
-                log="logs/a2_complete_20261229_063457_f1eyWp.log",
+                evidence=f"MAG_REAL/science/{past}_completed.json",
+                log="logs/a2_complete_20261229_063457_f1eyWp.log"
+                if past == "A1"
+                else "logs/a3_complete_20261230_034221_t1V2GX.log",
             )
-    count = sum(e["release"] == release["release_id"] for e in entries)
-    done = sum(e["status"] == completed["status"] for e in entries)
-    assert done == 4
-    assert count == len(release["cells"]) > 0 and len(entries) == 538
+    count = sum(e["status"] == "PENDING_NATIVE" for e in entries)
+    done = sum(e["status"].endswith("_EXECUTION_COMPLETE") for e in entries)
+    assert done == 10
+    assert count == len(active_keys) > 0 and len(entries) == 538
     (ROOT / "project/SCIENTIFIC_MATRIX.json").write_text(
         json.dumps(entries, ensure_ascii=False, indent=1) + "\n"
     )

@@ -396,6 +396,10 @@ def isolated(script, work, env, request):
                             "worker_guard.py",
                             "windows_isolation.py",
                             "ranking_core.py",
+                            "a3_ranking.py",
+                            "ease_disk.py",
+                            "r01_native_adapters.py",
+                            "r01_graph_adapters.py",
                             "boot.py",
                         }
                     ):

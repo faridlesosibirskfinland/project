@@ -25,7 +25,7 @@ names.update(p.relative_to(root).as_posix() for p in (root/'scripts').iterdir() 
 names.update(['README.md','MAG_REAL/resume_compat.json','CHECK_Q10.cmd','CHECK_R01.cmd','CHECK_R01_LIBRARY.cmd','PREPARE_STUDY.cmd',
               'scripts/pilot_queue_compat.json','scripts/pilot_code_compat.json'])
 names.update('project/'+name for name in ('SCIENTIFIC_MATRIX.json','START_DECISIONS_20261229.md',
-                                        'RELEASE_A1_REVIEW.md','RELEASE_A2_REVIEW.md','SCIENTIFIC_BLOCKERS.md','FIRST_RUN.md','TODO.md','CURRENT_STATE.md',
+                                        'RELEASE_A1_REVIEW.md','RELEASE_A2_REVIEW.md','RELEASE_A3_REVIEW.md','SCIENTIFIC_BLOCKERS.md','FIRST_RUN.md','TODO.md','CURRENT_STATE.md',
                                         'PROJECT_CONTEXT.md','README_PROJECT_HISTORY.md',
                                         'PILOT_WINDOWS_IO_FIX.md','SECOND_PILOT_REVIEW.md',
                                         'THIRD_PILOT_REVIEW.md','PILOT_ROUTE_RU.md',

@@ -53,15 +53,31 @@ def predict(header, raw):
         "PureSVD": {"rank"},
         "EASE": {"reg"},
         "iALS": {"reg", "alpha", "steps", "rank"},
+        "BPR-MF": {"reg", "lr", "steps", "rank"},
+        "Random": set(),
     }
+    import r01_graph_adapters
+
+    fields.update(r01_graph_adapters.PARAMETERS)
     need(method in fields and set(header["params"]) == fields[method], "UNREGISTERED_FIT")
     start = time.perf_counter()
-    score = ranking_core.fit(method, x, seed=header["seed"], max_bytes=header["bytes"], **header["params"])
+    import a3_ranking
+
+    if method == "EASE":
+        result = a3_ranking.ease(x, seen, header["params"]["reg"], header["bytes"])
+        elapsed = time.perf_counter() - start
+        return dict(
+            ranks=result,
+            total_seconds=elapsed,
+            solver="exact-panel-cholesky",
+            timing_includes_prediction=True,
+        )
+    score = a3_ranking.scorer(method, x, header["params"], header["seed"], header["bytes"])
     fit = time.perf_counter() - start
     result = []
     for u in range(users):
         viewed = seen.indices[seen.indptr[u] : seen.indptr[u + 1]]
-        result.append(ranking_core.top(score(u), viewed, 10).tolist())
+        result.append(a3_ranking.top(score(u), viewed))
     return dict(ranks=result, fit_seconds=fit, total_seconds=time.perf_counter() - start)
 
 
@@ -86,7 +102,7 @@ def main():
     # Verify both the runtime and a writable private scratch directory.
     with step("worker", "numeric_import"):
         import numpy, scipy
-        import ranking_core
+        import ranking_core, a3_ranking, ease_disk, r01_graph_adapters, r01_native_adapters
 
     assert callable(ranking_core.fit)
     with step("worker", "scratch_write"), open("scratch", "xb") as out:

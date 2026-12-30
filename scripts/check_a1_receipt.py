@@ -8,11 +8,12 @@ sys.path.insert(0, str(SCIENCE.parent / "scripts"))
 sys.path.insert(1, str(SCIENCE.parents[1] / "MAG_Handoff/app"))
 from thesis import Study
 
-TECH = "A2.json"
+edition = sys.argv[1] if len(sys.argv) > 1 else "A3"
+TECH = edition + ".json"
 commit = subprocess.check_output(["git", "rev-parse", "origin/main"], cwd=SCIENCE, text=True).strip()
 raw = (SCIENCE / TECH).read_bytes()
 manifest = json.loads(raw)
-protocol = (SCIENCE / "A2_protocol.json").read_bytes()
+protocol = (SCIENCE / (edition + "_protocol.json")).read_bytes()
 p = json.loads(protocol)
 queue = manifest["queue"]
 rid = "a" * 32
@@ -55,7 +56,7 @@ def sample(bad_csv=False):
         )
         archive.writestr(TECH, raw)
         archive.writestr("native_diagnostics.json", json.dumps(dict(native=native, failures=[])))
-        archive.writestr("A2_protocol.json", protocol)
+        archive.writestr((edition + "_protocol.json"), protocol)
         for key, value in (
             ("state", s),
             ("events", events),

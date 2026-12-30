@@ -76,10 +76,14 @@ def browser_checks(host, actual):
             require(page.locator("#vNextActor").inner_text().endswith("студент"), "browser_next_developer")
             require(page.locator("#pilot, #real, #series, #history, #details, #pStart, #rStart, #start").count() == 0,
                     "obsolete_dom_absent")
-            require(page.locator("#vEdition").input_value() == "A2", "default_a2")
+            require(page.locator("#vEdition").input_value() == "A3", "default_a3")
             page.locator("#vEdition").select_option("A1")
+            page.locator("#vArchive").wait_for()
             require(page.locator("#vStart").is_hidden() and page.locator("#vMeans tr").count() == 4, "archive_read_only")
             page.locator("#vEdition").select_option("A2")
+            page.wait_for_function("document.querySelectorAll('#vMeans tr').length === 6")
+            page.locator("#vEdition").select_option("A3")
+            page.locator("#vStatusCard").wait_for()
             desktop = ROOT / "logs" / ("full_study_site_desktop_" + stamp + ".png")
             page.screenshot(path=str(desktop), full_page=True)
             page.locator('[data-go="datasets"]').click()
@@ -101,7 +105,7 @@ def browser_checks(host, actual):
             page.locator('[data-go="thesis"]').click()
             fixture = deepcopy(actual)
             fixture.update(state="READY", id="", error="", active="")
-            fixture["admission"]["gate"] = dict(required=6, qualified=6, launch_allowed=True)
+            fixture["admission"]["gate"] = dict(required=8, qualified=8, launch_allowed=True)
             fixture["admission"]["blockers"] = []
             fixture["admission"]["next_action"] = dict(actor="student", code="START_FULL_STUDY", text="Контроль интерфейса: полный допуск.")
             posted = []
@@ -226,31 +230,42 @@ def main():
                     admission = value["admission"]
                     require(code == 200 and value["state"] == "BLOCKED" and value["qualified"] == 0, "scientific_gate_unchanged")
                     require(admission["scope"] == dict(methods=122, combinations=538, blocks=68, operations=1214), "full_scope_contract")
-                    require(admission["gate"] == dict(required=6, qualified=0, launch_allowed=False), "false_admission_forbidden")
+                    require(admission["gate"] == dict(required=8, qualified=0, launch_allowed=False), "false_admission_forbidden")
                     require(admission["next_action"]["actor"] == "student"
                             and admission["next_action"]["code"] == "PENDING_NATIVE", "next_action_is_development")
                     require(admission["release"]["loader"]["status"] == "REGISTERED", "missing_release_is_explicit")
-                    require(sum(x["operations"] for x in admission["phases"]) == 29, "phase_counts")
-                    code, data = request("/api/thesis", {"action":"start", "id":""})
+                    require(sum(x["operations"] for x in admission["phases"]) == 38, "phase_counts")
+                    code, data = request("/api/thesis", {"action":"start", "id":"","edition":"A3"})
                     require(code == 409 and "проверки" in json.loads(data)["error"], "blocked_launch_rejected")
                     require(not study.busy() and study.snapshot()["done"] == 0, "no_scientific_work_started")
-                    code, _ = request("/api/thesis", {"action":"start", "id":""}, foreign=True)
+                    code, _ = request("/api/thesis", {"action":"start", "id":"","edition":"A3"}, foreign=True)
                     require(code == 403, "origin_guard_preserved")
-                    require(value["pending"] == 116 and len(value["a1"]) == 4, "method_counts")
+                    require(value["pending"] == 114 and len(value["archives"]["A1"]) == 4 and len(value["archives"]["A2"])==6, "method_counts")
                     code, data = request("/api/a1.zip")
                     with zipfile.ZipFile(io.BytesIO(data)) as archive:
                         require(code == 200 and archive.testzip() is None and
                             set(archive.namelist()) == {"A1_completed.json", "A1_protocol.json", "A1_win203.json", "A1.json", "report.json", "metrics.csv", "freeze.json"} and
-                            json.loads(archive.read("report.json"))["means"] == value["a1"] and
+                            json.loads(archive.read("report.json"))["means"] == value["archives"]["A1"] and
                             len(archive.read("metrics.csv").splitlines()) == 31, "a1_summary")
                     code, data = request("/api/thesis.zip")
                     require(code == 200, "audit_export")
                     with zipfile.ZipFile(io.BytesIO(data)) as archive:
-                        require("A2.json" in archive.namelist() and not any(n.startswith("A1") for n in archive.namelist()), "separate_audits")
+                        require("A3.json" in archive.namelist() and not any(n.startswith("A1") for n in archive.namelist()), "separate_audits")
                         exported = json.loads(archive.read("state.json"))
                         require(len(set(archive.namelist()))==len(archive.namelist()) and json.loads(archive.read("native_diagnostics.json"))["native"] == exported["native"], "unique_native_diagnostics")
                         require(exported["admission"]["scope"] == admission["scope"], "exported_admission_contract")
-                        require(len(json.loads(archive.read("queue.json"))) == 29 and len(json.loads(archive.read("target_queue.json"))) == 1214, "exported_full_queue")
+                        require(len(json.loads(archive.read("queue.json"))) == 38 and len(json.loads(archive.read("target_queue.json"))) == 1214, "exported_full_queue")
+                    for edition in ("A1","A2","unregistered"):
+                        require(request("/api/thesis",{"select":edition})[0]==409,"no_completed_start")
+                    for edition,size in (("A3B",39),("A3C",29),("A3",38)):
+                        require(request("/api/thesis",{"select":edition})[0]==200,"switch")
+                        current=json.loads(request("/api/thesis")[1])
+                        require(current["edition"]==edition and current["total"]==size and current["done"]==0,"separate_queue")
+                        with zipfile.ZipFile(io.BytesIO(request("/api/thesis.zip?edition="+edition)[1])) as z:
+                            require({f for f in z.namelist() if f.startswith(("A1","A2","A3"))}=={edition+".json",edition+"_protocol.json"},"separate_zip")
+                    require(request("/api/thesis.zip?edition=A3C")[0]==409,"wrong_export")
+                    with zipfile.ZipFile(io.BytesIO(request("/api/completed.zip")[1])) as z:
+                        require(len(z.namelist())==13 and z.testzip() is None and len(z.read("A2/metrics.csv").splitlines())==51,"combined")
                     for endpoint in ("/api/pilot", "/api/real", "/api/status"):
                         code, _ = request(endpoint)
                         require(code == 200, "historical_endpoint_preserved:" + endpoint)

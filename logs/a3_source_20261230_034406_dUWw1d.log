@@ -1,0 +1,21 @@
+TASK=a3_source START=2026-12-30T03:44:06+00:00 LOG=logs/a3_source_20261230_034406_dUWw1d.log
+PURPOSE=source
++ .venv/bin/ruff format --line-length 110 scripts/check_a3_source.py scripts/register_a3.py MAG_REAL/scripts/movies_metrics.py
+3 files reformatted
++ .venv/bin/python -Bu scripts/check_a3_source.py
+ML20 96f243c338a8665f6bcc89c53edf6ee39162a846940de6b7c8c48aeada765ff3 [19816996, 97021, 86246] GroupLens research only, attribution, no redistribution or commercial use
+validation 137157 25661 19810441 warm history rows
+{'train_users': 137157, 'catalog': 25661, 'events': 97021, 'pairs': 46643, 'eligible_users': 1272, 'eligible_targets': 12134, 'excluded': {'no_history': 34353, 'outside': 156, 'seen': 0, 'nonpositive': 50378}, 'query_sha256': '07c4d2c497036930aa5b7ec9309b53dbd1d328590273b74e4f2bea087dd00eed'}
+{'width': 512, 'workspace': 2960008000, 'disk': 8048718920, 'previous': 26339476840, 'weights': 5267895368, 'axis': 'items', 'dense_bytes': 26339476840, 'free_required': 12343686216}
+test 137769 26251 19907462 warm history rows
+{'width': 512, 'workspace': 3004960512, 'disk': 8402795464, 'previous': 27564600040, 'weights': 5512920008, 'axis': 'items', 'dense_bytes': 27564600040, 'free_required': 12697762760}
+ML1 a6898adb50b9ca05aa231689da44c217cb524e7ebd39d264c56e2832f2c54e20 [996825, 1833, 1551] GroupLens research only, attribution, no redistribution or commercial use
+validation 6038 3706 996709 warm history rows
+{'train_users': 6038, 'catalog': 3706, 'events': 1833, 'pairs': 1038, 'eligible_users': 111, 'eligible_targets': 1038, 'excluded': {'no_history': 0, 'outside': 0, 'seen': 0, 'nonpositive': 795}, 'query_sha256': '3f02fbd970569333764717002a707419080aeffc26594ae9191efb6e43d85ffd'}
+test 6038 3706 998542 warm history rows
+OR 572e36277c2390fbfde10664750731e0a86f55e33470d91919085f0408e67bfb [685809, 51495, 65328] CC BY 4.0
+validation 5492 4530 418835 warm history rows
+{'train_users': 5492, 'catalog': 4530, 'eligible_users': 1147, 'eligible_targets': 22155, 'events': 51495, 'pairs': 46411, 'excluded': {'no_history': 6406, 'outside': 1441, 'seen': 16409}, 'query_sha256': 'b99b17924beed887066d227362e2bea2413ec67011ca53f90aa855b44a8159eb'}
+test 5691 4596 448837 warm history rows
+PASS A3 SOURCE full SHA and CRC, axes and validation queries. No final targets read, no scientific fit.
+END=2026-12-30T03:45:55+00:00 STATUS=PASS EXIT=0

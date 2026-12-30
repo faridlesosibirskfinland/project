@@ -1,0 +1,279 @@
+{
+  "status": "REGISTERED",
+  "release_id": "MAG-A3C-R01-OR-20261230",
+  "block": [
+    "R01",
+    "OR"
+  ],
+  "dataset": "Online Retail II",
+  "source": {
+    "sha256": "572e36277c2390fbfde10664750731e0a86f55e33470d91919085f0408e67bfb",
+    "rows": 802632,
+    "end": 1323435001,
+    "validation": {
+      "pairs": 46411,
+      "active_positive": 1444,
+      "cold_users": 199,
+      "outside_catalog": 1582,
+      "repeats": 16409,
+      "eligible": 1147
+    },
+    "test": {
+      "pairs": 54884,
+      "active_positive": 1647,
+      "cold_users": 161,
+      "outside_catalog": 557,
+      "repeats": 22750,
+      "eligible": 1348
+    }
+  },
+  "source_url": "https://archive.ics.uci.edu/static/public/502/online+retail+ii.zip",
+  "xlsx_sha256": "bcbe73b35f5b7babf197fb0cb983a11f5d9ff929078d4aa53d171b1f2df2e980",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "citation": "Chen, D. (2012). Online Retail II. UCI Machine Learning Repository. https://doi.org/10.24432/C5CG6D. CC BY 4.0. Filtered purchases and binary interaction matrices.",
+  "coverage": {
+    "validation": {
+      "train_users": 5492,
+      "catalog": 4530,
+      "events": 51495,
+      "pairs": 46411,
+      "eligible_users": 1147,
+      "eligible_targets": 22155,
+      "excluded": {
+        "no_history": 6406,
+        "outside": 1441,
+        "seen": 16409
+      }
+    },
+    "test": {
+      "train_users": 5691,
+      "catalog": 4596,
+      "events": 65328,
+      "pairs": 54884,
+      "eligible_users": 1348,
+      "eligible_targets": 26670,
+      "excluded": {
+        "no_history": 4940,
+        "outside": 524,
+        "seen": 22750
+      }
+    }
+  },
+  "pins": {
+    "binding": "c97705605e71bbc548391ade4beb7f04a5469fb4a19ca6e5bbb359c8c0368605",
+    "counts": [
+      685809,
+      51495,
+      65328
+    ],
+    "expected_truth_sha": "cb6d0055d26fc7711da6cef5643f63e6559b4bf5b75be447c9cb05db6f787f08",
+    "final_training": {
+      "path": "data/r01_prepared/c97705605e71bbc548391ade4beb7f04a5469fb4a19ca6e5bbb359c8c0368605/past.jsonl",
+      "rows": 737304,
+      "sha256": "08a3b37458178be79175a23dd8f538d390dcec8a4ac7f200ec5c2509ddd86e15"
+    },
+    "truth": {
+      "path": "data/r01_prepared/c97705605e71bbc548391ade4beb7f04a5469fb4a19ca6e5bbb359c8c0368605/truth.jsonl",
+      "rows": 65328,
+      "sha256": "a674531c3e91715cb8fae92db64c2c39ebb2b167655eed5a68f9351254e5ed4b"
+    },
+    "validation_events": {
+      "path": "data/r01_prepared/c97705605e71bbc548391ade4beb7f04a5469fb4a19ca6e5bbb359c8c0368605/past.jsonl",
+      "rows": 737304,
+      "sha256": "08a3b37458178be79175a23dd8f538d390dcec8a4ac7f200ec5c2509ddd86e15"
+    }
+  },
+  "target_sha256": "cd22c44a2c5317b429cf5075bba80ea139b0f8a24d28aec00295d9145a6f874d",
+  "decision": "2482edc0467c1791deb1684e3f52c80929207d5e7b5bd75a222bb3c6792dab38",
+  "windows": {
+    "validation_cut": 1318251001,
+    "validation_end": 1320843001,
+    "final_cut": 1320843001,
+    "final_end": 1323435001
+  },
+  "unit": "Excel 1900 local wall time as recorded, round((serial-25569)*86400), [cut,end). Train strictly before cut.",
+  "history": "Both sheets, numeric invoice, known positive integer customer, stock code starting with a digit, quantity and price positive. One binary edge per distinct past customer and stock code. No retroactive cancellation.",
+  "queries": "Rank all customers with history over the full historical catalog. Exclude all seen items. Exact string IDs in ascending order for ties. Distinct new positive pairs in the window, users with at least one such target only.",
+  "methods": {
+    "Random": {
+      "candidate_order": [
+        "fixed"
+      ],
+      "effective": {
+        "fixed": {}
+      },
+      "final_seeds": [
+        17,
+        29,
+        43,
+        61,
+        89
+      ],
+      "grid_sha256": "3cf723961aa2e88a1d7f732a9498faebbd9463ebf311d3302e609fe90be5b878"
+    },
+    "ItemKNN-BM25": {
+      "candidate_order": [
+        "primary",
+        "second"
+      ],
+      "effective": {
+        "primary": {
+          "max_bytes": 8589934592,
+          "block_items": 256,
+          "k": 50,
+          "k1": 1.2,
+          "b": 0.75
+        },
+        "second": {
+          "max_bytes": 8589934592,
+          "block_items": 256,
+          "k": 100,
+          "k1": 1.2,
+          "b": 0.75
+        }
+      },
+      "final_seeds": [
+        17
+      ],
+      "grid_sha256": "b59fad75fb8155cca8bd9ee3edb26e9955e350b43618aff22712af86a5cfcd68"
+    },
+    "AsymKNN": {
+      "candidate_order": [
+        "primary",
+        "second"
+      ],
+      "effective": {
+        "primary": {
+          "max_bytes": 8589934592,
+          "block_items": 256,
+          "k": 50,
+          "alpha": 0.3
+        },
+        "second": {
+          "max_bytes": 8589934592,
+          "block_items": 256,
+          "k": 50,
+          "alpha": 0.7
+        }
+      },
+      "final_seeds": [
+        17
+      ],
+      "grid_sha256": "b6297f91d219c7b8f439d52d586084cc4dfca5f5c85fac45726976f4314735f4"
+    },
+    "P3α": {
+      "candidate_order": [
+        "primary",
+        "second"
+      ],
+      "effective": {
+        "primary": {
+          "max_bytes": 8589934592,
+          "block_items": 256,
+          "alpha": 1.0
+        },
+        "second": {
+          "max_bytes": 8589934592,
+          "block_items": 256,
+          "alpha": 0.7
+        }
+      },
+      "final_seeds": [
+        17
+      ],
+      "grid_sha256": "545a5697c248e2db7c68ee3ca5bfeb7c7712808ff43239e08d76ea8b3ad5eb83"
+    },
+    "RP3β": {
+      "candidate_order": [
+        "primary",
+        "second"
+      ],
+      "effective": {
+        "primary": {
+          "max_bytes": 8589934592,
+          "block_items": 256,
+          "alpha": 1.0,
+          "beta": 0.5
+        },
+        "second": {
+          "max_bytes": 8589934592,
+          "block_items": 256,
+          "alpha": 1.0,
+          "beta": 0.8
+        }
+      },
+      "final_seeds": [
+        17
+      ],
+      "grid_sha256": "df951c279de5d3a079e6fe70fb320f8c2cf3c9a0991effcb7822a5d72e9c0281"
+    },
+    "BPR-MF": {
+      "candidate_order": [
+        "primary",
+        "second"
+      ],
+      "effective": {
+        "primary": {
+          "rank": 64,
+          "steps": 30,
+          "reg": 0.1,
+          "lr": 0.01
+        },
+        "second": {
+          "rank": 128,
+          "steps": 30,
+          "reg": 0.1,
+          "lr": 0.01
+        }
+      },
+      "final_seeds": [
+        17,
+        29,
+        43,
+        61,
+        89
+      ],
+      "grid_sha256": "33b73ea8efc4c7741b2c0123c9c938067d54168e08a734db062dfa3a8eb18df6"
+    }
+  },
+  "selection": "max macro nDCG@10, first registered tie, all trials required, seed 17",
+  "algorithms": {
+    "Random": "PCG64 uniform in canonical row-major order per seed",
+    "ItemKNN-BM25": "binary BM25 weighting then cosine, top k per source, X W",
+    "AsymKNN": "cooccurrence / (source degree^alpha * target degree^(1-alpha)), top k per source, X W",
+    "P3α": "item-user and user-item probabilities to alpha, no diagonal, all paths",
+    "RP3β": "P3alpha with target item degree penalty beta",
+    "BPR-MF": "PCG64 Gaussian factors, shuffled positives, uniform nonpositive item by rejection, pairwise logistic SGD, fixed sweeps"
+  },
+  "metrics": [
+    "nDCG@10",
+    "Recall@10"
+  ],
+  "analysis": {
+    "baseline": null,
+    "contrasts": []
+  },
+  "inference": "Descriptive only. Previously disclosed test. No new confirmatory contrast.",
+  "exploratory": [
+    "Random",
+    "ItemKNN-BM25",
+    "AsymKNN",
+    "P3α",
+    "RP3β",
+    "BPR-MF"
+  ],
+  "limitations": "Conditional on windows, selection grids, fixed budgets and seeds. No general ranking or convergence claim. All comparisons on this disclosed test are exploratory.",
+  "resources": {
+    "cpu": true,
+    "threads": 1,
+    "concurrent_fits": 1,
+    "session_hours_max": 12,
+    "checked_bytes": 8589934592,
+    "disk_reserve_gib": 4,
+    "ram_available_gib": 3,
+    "on_interrupt": "repeat incomplete operation"
+  },
+  "isolation": "Windows AppContainer, no capabilities, one process Job Object, deny private reads and writes before fit",
+  "edition": "A3C"
+}

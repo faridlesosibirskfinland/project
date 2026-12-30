@@ -1,0 +1,42 @@
+TASK=a3_site START=2026-12-30T03:52:02+00:00 LOG=logs/a3_site_20261230_035202_VFCLiS.log
+PURPOSE=site
++ git add MAG_REAL/scripts/webapp.py
++ git commit -m 'Initialize the existing controller before switching queues and closing the server'
+[main 62f330b] Initialize the existing controller before switching queues and closing the server
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+++ mktemp -d logs/private/a3_unpublished_XXXXXX
++ draft=logs/private/a3_unpublished_lS1aUB
++ mv MAG_REAL/science/A3.json MAG_REAL/science/A3B.json MAG_REAL/science/A3C.json logs/private/a3_unpublished_lS1aUB
++ .venv/bin/python -B scripts/register_a3.py logs/a3_source_20261230_034406_dUWw1d.log logs/a3_chains_20261230_034742_Kx3xUQ.log
+A3 04f211bb28cd63a06f1bee12f7a86d65b85cbe527ddb715be212f172e750feae 0659436de215d1b1686f1a2477ca1a9cf5d34f566ae25f15d030506e6120747f [['R01', 'ML20', 'MostPopular'], ['R01', 'ML20', 'ItemKNN'], ['R01', 'ML20', 'iALS'], ['R01', 'ML20', 'EASE'], ['R01', 'ML20', 'PureSVD'], ['R01', 'ML20', 'Random'], ['R01', 'ML20', 'ItemKNN-BM25'], ['R01', 'ML20', 'AsymKNN']] 38
+A3B 34f4fe79b8e4b55fe7896197f4262760e0be5efd5d0e2d015e545fc1772394cf 6256d76ab7a651a80db08c75e8ce52537634ac07a57cc4b442694a3180653611 [['R01', 'ML1', 'UserKNN'], ['R01', 'ML1', 'PureSVD'], ['R01', 'ML1', 'Random'], ['R01', 'ML1', 'ItemKNN-BM25'], ['R01', 'ML1', 'AsymKNN'], ['R01', 'ML1', 'P3α'], ['R01', 'ML1', 'RP3β'], ['R01', 'ML1', 'BPR-MF']] 39
+A3C 1409ef8071bb70dbb6623675af08b89da2b6cc5f02dc181058239112117a1aad 1e76dc0bce9845eedec0fd1ac1b3da58c3ed3466764660c8db3186133b296862 [['R01', 'OR', 'Random'], ['R01', 'OR', 'ItemKNN-BM25'], ['R01', 'OR', 'AsymKNN'], ['R01', 'OR', 'P3α'], ['R01', 'OR', 'RP3β'], ['R01', 'OR', 'BPR-MF']] 29
++ p=.venv/bin/python
++ .venv/bin/python -B scripts/build_manifest.py
+original.json 79
+extension.json 181
+SHA256SUMS 715
++ .venv/bin/python -B scripts/refresh_study_pins.py
+Updated 22 helper pins
++ .venv/bin/python -B scripts/build_manifest.py
+original.json 79
+extension.json 181
+SHA256SUMS 715
++ sha256sum --quiet -c SHA256SUMS
++ git diff --check
++ PYTHONPATH=/tmp/mag-a2-pw-20261229
++ MAG_CHROMIUM=/tmp/mag-a2-pw-20261229/chromium
++ .venv/bin/python -B scripts/check_full_study_site.py --browser
+PURPOSE: assembled full-study HTTP, real controller startup, historical evidence and strict admission
+MANIFEST: VERIFIED
+STARTUP_SUBSTITUTIONS: torch metadata/thread setter; native booster metadata
+LINE_ENDINGS_RESTORED 0
+LIBS {'numpy': '2.2.6', 'scipy': '1.15.3', 'torch': 'startup-only-stub', 'startup_booster': 'startup-only-stub', 'pyarrow': '20.0.0'}
+PASS: actual Study startup accepts current code while marking historical component evidence
+PASS: one scientific interface; no pilot/demo/technical navigation or scripts
+PASS: admission/export/full scope and legacy read endpoints preserved; no model starts
+PASS: Chromium DOM/navigation/mobile; explicit fixture start/pause/resume/stop; denied gate and offline recovery
+BROWSER_SCREENSHOTS: logs/full_study_site_desktop_20261230T035212Z_d6b5dff7.png logs/full_study_site_mobile_20261230T035212Z_d6b5dff7.png
+BOUNDARY: actual main/route/controller constructors; startup metadata stubs; no native Windows runtime, data download or training
+STATUS: PASS_FULL_STUDY_SITE
+END=2026-12-30T03:52:17+00:00 STATUS=PASS EXIT=0

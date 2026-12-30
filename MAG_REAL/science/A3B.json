@@ -1,0 +1,510 @@
+{
+  "release_id": "MAG-A3B-R01-ML1-20261230",
+  "source_commit": "62f330b374b882d690d72b6c2eedaeececb0447d",
+  "protocol": {
+    "path": "MAG_REAL/science/A3B_protocol.json",
+    "sha256": "34f4fe79b8e4b55fe7896197f4262760e0be5efd5d0e2d015e545fc1772394cf"
+  },
+  "cells": [
+    [
+      "R01",
+      "ML1",
+      "UserKNN"
+    ],
+    [
+      "R01",
+      "ML1",
+      "PureSVD"
+    ],
+    [
+      "R01",
+      "ML1",
+      "Random"
+    ],
+    [
+      "R01",
+      "ML1",
+      "ItemKNN-BM25"
+    ],
+    [
+      "R01",
+      "ML1",
+      "AsymKNN"
+    ],
+    [
+      "R01",
+      "ML1",
+      "P3α"
+    ],
+    [
+      "R01",
+      "ML1",
+      "RP3β"
+    ],
+    [
+      "R01",
+      "ML1",
+      "BPR-MF"
+    ]
+  ],
+  "queue": [
+    [
+      "split",
+      "R01",
+      "ML1"
+    ],
+    [
+      "validation",
+      "R01",
+      "ML1",
+      "UserKNN",
+      "primary",
+      17
+    ],
+    [
+      "validation",
+      "R01",
+      "ML1",
+      "UserKNN",
+      "second",
+      17
+    ],
+    [
+      "validation",
+      "R01",
+      "ML1",
+      "PureSVD",
+      "primary",
+      17
+    ],
+    [
+      "validation",
+      "R01",
+      "ML1",
+      "PureSVD",
+      "second",
+      17
+    ],
+    [
+      "validation",
+      "R01",
+      "ML1",
+      "Random",
+      "fixed",
+      17
+    ],
+    [
+      "validation",
+      "R01",
+      "ML1",
+      "ItemKNN-BM25",
+      "primary",
+      17
+    ],
+    [
+      "validation",
+      "R01",
+      "ML1",
+      "ItemKNN-BM25",
+      "second",
+      17
+    ],
+    [
+      "validation",
+      "R01",
+      "ML1",
+      "AsymKNN",
+      "primary",
+      17
+    ],
+    [
+      "validation",
+      "R01",
+      "ML1",
+      "AsymKNN",
+      "second",
+      17
+    ],
+    [
+      "validation",
+      "R01",
+      "ML1",
+      "P3α",
+      "primary",
+      17
+    ],
+    [
+      "validation",
+      "R01",
+      "ML1",
+      "P3α",
+      "second",
+      17
+    ],
+    [
+      "validation",
+      "R01",
+      "ML1",
+      "RP3β",
+      "primary",
+      17
+    ],
+    [
+      "validation",
+      "R01",
+      "ML1",
+      "RP3β",
+      "second",
+      17
+    ],
+    [
+      "validation",
+      "R01",
+      "ML1",
+      "BPR-MF",
+      "primary",
+      17
+    ],
+    [
+      "validation",
+      "R01",
+      "ML1",
+      "BPR-MF",
+      "second",
+      17
+    ],
+    [
+      "freeze"
+    ],
+    [
+      "predict",
+      "R01",
+      "ML1",
+      "UserKNN",
+      17
+    ],
+    [
+      "predict",
+      "R01",
+      "ML1",
+      "PureSVD",
+      17
+    ],
+    [
+      "predict",
+      "R01",
+      "ML1",
+      "PureSVD",
+      29
+    ],
+    [
+      "predict",
+      "R01",
+      "ML1",
+      "PureSVD",
+      43
+    ],
+    [
+      "predict",
+      "R01",
+      "ML1",
+      "PureSVD",
+      61
+    ],
+    [
+      "predict",
+      "R01",
+      "ML1",
+      "PureSVD",
+      89
+    ],
+    [
+      "predict",
+      "R01",
+      "ML1",
+      "Random",
+      17
+    ],
+    [
+      "predict",
+      "R01",
+      "ML1",
+      "Random",
+      29
+    ],
+    [
+      "predict",
+      "R01",
+      "ML1",
+      "Random",
+      43
+    ],
+    [
+      "predict",
+      "R01",
+      "ML1",
+      "Random",
+      61
+    ],
+    [
+      "predict",
+      "R01",
+      "ML1",
+      "Random",
+      89
+    ],
+    [
+      "predict",
+      "R01",
+      "ML1",
+      "ItemKNN-BM25",
+      17
+    ],
+    [
+      "predict",
+      "R01",
+      "ML1",
+      "AsymKNN",
+      17
+    ],
+    [
+      "predict",
+      "R01",
+      "ML1",
+      "P3α",
+      17
+    ],
+    [
+      "predict",
+      "R01",
+      "ML1",
+      "RP3β",
+      17
+    ],
+    [
+      "predict",
+      "R01",
+      "ML1",
+      "BPR-MF",
+      17
+    ],
+    [
+      "predict",
+      "R01",
+      "ML1",
+      "BPR-MF",
+      29
+    ],
+    [
+      "predict",
+      "R01",
+      "ML1",
+      "BPR-MF",
+      43
+    ],
+    [
+      "predict",
+      "R01",
+      "ML1",
+      "BPR-MF",
+      61
+    ],
+    [
+      "predict",
+      "R01",
+      "ML1",
+      "BPR-MF",
+      89
+    ],
+    [
+      "test",
+      "R01",
+      "ML1"
+    ],
+    [
+      "report"
+    ]
+  ],
+  "code": [
+    {
+      "path": "MAG_REAL/scripts/full_study_release.py",
+      "sha256": "5ec7b7f840554b324d39936b1ccadc34042bd9bc8f052b342252cb0b9ccf1459"
+    },
+    {
+      "path": "MAG_REAL/scripts/full_study_executor.py",
+      "sha256": "7910a4271d7cf29c2abd7976f9d64f8b76c9590764ec5ead343780bf7b846cfb"
+    },
+    {
+      "path": "MAG_REAL/scripts/release_worker.py",
+      "sha256": "4d5d8317bf867db07386cb99bf14c13cdbeec1fde734001ad51b486e2d811ba5"
+    },
+    {
+      "path": "MAG_REAL/scripts/release_metrics.py",
+      "sha256": "9685558ab0dcb2ef1fd275fcfe7fa76577397fb67bb089f0bb6940e1d10269ee"
+    },
+    {
+      "path": "MAG_REAL/scripts/release_runtime.py",
+      "sha256": "583c81205fa8ba56fadf7629899ce5d561237f1a78fffa5e7ba198914d2bf2b1"
+    },
+    {
+      "path": "MAG_REAL/scripts/r01_sources.py",
+      "sha256": "f2511982c3f9cbd84b91b11047fc9a8be7d92a3a9c7b9dbb89fcbdaa31df4ac0"
+    },
+    {
+      "path": "MAG_REAL/scripts/ranking_core.py",
+      "sha256": "fb38d8fa00483d1017fd47ac5667db468c78feb07c5bf89ed0e9aae87a8f597e"
+    },
+    {
+      "path": "MAG_REAL/scripts/worker_guard.py",
+      "sha256": "cf1fd78c3a8463c510fd2c905b4b3eda121cdea59616f42f0e2df57a9db39761"
+    },
+    {
+      "path": "MAG_REAL/scripts/windows_isolation.py",
+      "sha256": "1743d116f9b1997e1da59ee48e390390f5214154911d3baca8d9456d04901b82"
+    },
+    {
+      "path": "MAG_REAL/scripts/study_metrics.py",
+      "sha256": "13513a21931e16084ef3c5d5beb3fb356bfd0873f6f2298daf5189eeb9b0152a"
+    },
+    {
+      "path": "MAG_REAL/scripts/thesis.py",
+      "sha256": "18b3d9f16a3a2a2b7a2960fa41a502f7643430853716e6b88d4a6693521885c8"
+    },
+    {
+      "path": "MAG_REAL/scripts/final_evaluator.py",
+      "sha256": "2e16169b67847146eb8e9f2c85324d4151040bfe9133dbfddddc5646442692a5"
+    },
+    {
+      "path": "MAG_REAL/scripts/boot.py",
+      "sha256": "fd812152deecae6c85423be49bea9a15504b0b5c00085fd70246224f090cb5e9"
+    },
+    {
+      "path": "MAG_REAL/scripts/ctr_full_block.py",
+      "sha256": "e4bad24371cd371c5d3779ce4cb1b2debfa5dae65b827725a7748cd11cccb43b"
+    },
+    {
+      "path": "MAG_REAL/scripts/webapp.py",
+      "sha256": "cf9ebb26818fa04493237aeddd97cdb35c9602e5adba8744ba8e1f486571af10"
+    },
+    {
+      "path": "MAG_REAL/scripts/wheels.json",
+      "sha256": "1d52ed91f9eacca910759e43a87d874dec04a3088576f5e34a91163eaced27bf"
+    },
+    {
+      "path": "scripts/check_r01_windows.py",
+      "sha256": "b7a28f8071fc09481328cf6007189e9fb6932705b9163b00cc30e0cca172d2c1"
+    },
+    {
+      "path": "scripts/check_q10_windows.py",
+      "sha256": "7a6c06d92917d39efec1df40e8d478f6724ae06d609673220ffc965e6ce3fca6"
+    },
+    {
+      "path": "scripts/fetch_data.py",
+      "sha256": "7f505cb58d1ac0e8b2512fa23eb5d170894f386ac7d1160a7b3a5ff892fef0e2"
+    },
+    {
+      "path": "project/START_DECISIONS_20261229.md",
+      "sha256": "2482edc0467c1791deb1684e3f52c80929207d5e7b5bd75a222bb3c6792dab38"
+    },
+    {
+      "path": "project/STUDY_PROPOSAL_ORIGINAL.json",
+      "sha256": "01cb452591ab96c42b6975388ca4dec1ef86c53b83fc75dbc7a1adea632eeb1f"
+    },
+    {
+      "path": "checked/scope.json",
+      "sha256": "370725f8f1aff533059bd266c85c6953fb65583f3a76e9edcb67755e8a765868"
+    },
+    {
+      "path": "MAG_REAL/scripts/native_diagnostics.py",
+      "sha256": "d032b5eeff83e6896317511f9e00d0a4ef2e0809489f5afb4a4be4a71710db17"
+    },
+    {
+      "path": "MAG_REAL/scripts/retail_metrics.py",
+      "sha256": "bad0448f52bcd2f4bec942ef3d5619db0343c2f4055badf1bb06f52e7fa2b4d8"
+    },
+    {
+      "path": "MAG_REAL/scripts/completed_release.py",
+      "sha256": "a8ef6198796845650313a32d5e5864bc6bdbcf3fed526df7f5cba67e376e81c1"
+    },
+    {
+      "path": "checked/inputs.json",
+      "sha256": "41a09fa5a83f3debf197d8bdeb55da3c73e67a8ed987d113a0885f010af3dbd2"
+    },
+    {
+      "path": "MAG_REAL/science/A1_completed.json",
+      "sha256": "5b85dc14551baaaf8f404955582dbd2d9ec39790731530fdb640340fc084620a"
+    },
+    {
+      "path": "MAG_REAL/web/thesis.js",
+      "sha256": "a1d2ec277c7a6a856b6523ddcded73feba931e1990e2cd98525465650e8cbed8"
+    },
+    {
+      "path": "MAG_REAL/web/thesis.html",
+      "sha256": "5ae2653162e95680aafde5db14945a9ad0127bdef4ecd109ef60bd0cf003bb80"
+    },
+    {
+      "path": "MAG_REAL/scripts/movies_metrics.py",
+      "sha256": "5710161e839a17d6d858fe54695133b309e020a93da106b1bcfc36f83fc4a967"
+    },
+    {
+      "path": "MAG_REAL/scripts/ease_disk.py",
+      "sha256": "f7662c07d8a39512e5c8f4b564cffb2d6fb578fd6a1db5623926075f7887b88f"
+    },
+    {
+      "path": "MAG_REAL/scripts/r01_native_adapters.py",
+      "sha256": "7a2ff8869ab6e5ac56e9fbed7e875d0c7fb245447056cca0f6cb043af2252f4f"
+    },
+    {
+      "path": "MAG_REAL/scripts/r01_graph_adapters.py",
+      "sha256": "28f275fc8163a82b70aadec22a72035db5f03c6b1afbd602c9329836cd130025"
+    },
+    {
+      "path": "MAG_REAL/scripts/a3_ranking.py",
+      "sha256": "5bdc927895cd489a3ce940c4a88c4144c37e188f3213f4b1c6cfaf631a7e1f83"
+    },
+    {
+      "path": "MAG_REAL/science/A2_completed.json",
+      "sha256": "26f5ef46267b2cfca79c6d23f5b5ef53bfa338fd0880baa3213a44b4e5d19180"
+    },
+    {
+      "path": "project/RANKING_SOURCE_PINS.json",
+      "sha256": "52e9f05f06d53a8ee3c493b8c5d80386c4e003fecdd55d0bec4d2c119981bbb7"
+    }
+  ],
+  "checks": [
+    "budget",
+    "implementation",
+    "isolation",
+    "leakage",
+    "license",
+    "metrics",
+    "protocol",
+    "recovery",
+    "reference",
+    "source",
+    "split"
+  ],
+  "evidence": [
+    {
+      "path": "logs/a3_source_20261230_034406_dUWw1d.log",
+      "sha256": "12603492ea0c264435e6ef137fb6a42986190e303af2600b0e4e1b607a65eb8f"
+    },
+    {
+      "path": "logs/a3_chains_20261230_034742_Kx3xUQ.log",
+      "sha256": "fb7a76c906b75d0e5ce619d5ab327b323c808667eba57ce02b09f67ef32744bf"
+    },
+    {
+      "path": "logs/close29_ml_population_20261229_040144_BDXfRE.log",
+      "sha256": "1a13f575ac935d30326fc91886edce047610474a2dccfd4651eab63b861c6b42"
+    },
+    {
+      "path": "logs/close29_or_population_20261229_040234_poNk8f.log",
+      "sha256": "8cff8011511ce2cf9c0edd59a680a4944016c6dd75c61af9430b6090d3eb7260"
+    },
+    {
+      "path": "project/RELEASE_A3_REVIEW.md",
+      "sha256": "7e7034506eacfe768a8088111ad06296d63ee7bb25bc8d0857b9d006370550ff"
+    }
+  ],
+  "native": "REQUIRED_BEFORE_START"
+}

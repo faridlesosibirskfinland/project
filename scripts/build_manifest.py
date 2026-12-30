@@ -22,7 +22,7 @@ manifest=root/'SHA256SUMS'
 names={r[66:] for r in manifest.read_text(encoding='utf8').splitlines() if not r[66:].startswith("MAG_REAL/")}
 names.update("MAG_REAL/"+n for n in files)
 names.update(p.relative_to(root).as_posix() for p in (root/'scripts').iterdir() if p.suffix in ('.py','.sh','.cjs'))
-names.update(['README.md','MAG_REAL/resume_compat.json','CHECK_Q10.cmd','CHECK_R01.cmd','CHECK_R01_LIBRARY.cmd','PREPARE_STUDY.cmd',
+names.update(['README.md','VERIFY_SAVED.cmd','MAG_REAL/resume_compat.json','CHECK_Q10.cmd','CHECK_R01.cmd','CHECK_R01_LIBRARY.cmd','PREPARE_STUDY.cmd',
               'scripts/pilot_queue_compat.json','scripts/pilot_code_compat.json'])
 names.update('project/'+name for name in ('SCIENTIFIC_MATRIX.json','START_DECISIONS_20261229.md',
                                         'RELEASE_A1_REVIEW.md','RELEASE_A2_REVIEW.md','RELEASE_A3_REVIEW.md','SCIENTIFIC_BLOCKERS.md','FIRST_RUN.md','TODO.md','CURRENT_STATE.md',

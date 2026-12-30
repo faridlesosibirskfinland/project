@@ -191,8 +191,8 @@ def build():
                 if m in ("LightGBM", "PriorCTR")
                 else "raw shards / SGD weights and shard position / predictions"
             )
-        elif t == "R10" and m in {"MostPopular", "PersonalFreq", "LastBasket"}:
-            files.extend(["MAG_REAL/scripts/r10_history.py", "MAG_REAL/scripts/r10_evaluation.py"])
+        elif t == "R10" and m in {"MostPopular", "PersonalFreq", "LastBasket","ItemKNN"}:
+            files.extend(["MAG_REAL/scripts/r10_history.py", "MAG_REAL/scripts/r10_evaluation.py","MAG_REAL/scripts/r10_order_stream.py","MAG_REAL/scripts/r11_study.py"])
         elif t == "R17" and m in {"BPR-MF", "MostPopular", "CoNet"}:
             files.extend(["MAG_REAL/scripts/r17_inputs.py", "MAG_REAL/scripts/r17_ranking.py"])
             if m == "CoNet":

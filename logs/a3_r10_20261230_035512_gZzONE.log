@@ -1,0 +1,11 @@
+TASK=a3_r10 START=2026-12-30T03:55:12+00:00 LOG=logs/a3_r10_20261230_035512_gZzONE.log
+PURPOSE=r10
++ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
++ OPENBLAS_NUM_THREADS=1
++ OMP_NUM_THREADS=1
++ .venv/bin/ruff format --line-length 110 MAG_REAL/scripts/r10_order_stream.py scripts/check_r10_order_stream.py
+2 files reformatted
++ .venv/bin/python -B scripts/check_r10_order_stream.py
+PASS OR chronological masks, future-only ID invariance, no intra-order duplicates, sparse ItemKNN vs dense and four sealed methods
+PASS TF chronological masks, future-only ID invariance, no intra-order duplicates, sparse ItemKNN vs dense and four sealed methods
+END=2026-12-30T03:55:16+00:00 STATUS=PASS EXIT=0

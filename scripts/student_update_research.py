@@ -48,7 +48,7 @@ PINS = {
     'MAG_REAL/scripts/webapp.py': 'cf9ebb26818fa04493237aeddd97cdb35c9602e5adba8744ba8e1f486571af10',
     'MAG_REAL/web/thesis.html': '5ae2653162e95680aafde5db14945a9ad0127bdef4ecd109ef60bd0cf003bb80',
     'MAG_REAL/web/thesis.js': 'a1d2ec277c7a6a856b6523ddcded73feba931e1990e2cd98525465650e8cbed8',
-    'MAG_REAL/scripts/extension.json': 'd7cb088e2db79973bdc60df6723299a5b4831ca88b63b9110e1996184e2b0b6f',
+    'MAG_REAL/scripts/extension.json': '7401ad75fc55c2f4329d52fa0cbe503f8fffe625aee36bde6566d1137c7d51d2',
     'MAG_REAL/science/stage.json': 'fab0ebafcb86b3708640f3d6f68aa7fd2d8bfe53e06551aaa7d8c1330571d85a',
 }
 COMPLETED = {

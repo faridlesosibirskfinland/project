@@ -50,8 +50,8 @@ def main():
         log = "logs/start29_scope_20261229_045520_4JwmQZ.log"
         if t == "X05":
             log = "logs/start29_updates_20261229_051336_RSl3XY.log"
-        if t == "R10" and m in {"MostPopular", "PersonalFreq", "LastBasket"}:
-            log = "logs/a2_baskets_20261229_065558_k3ErHE.log"
+        if t == "R10" and m in {"MostPopular", "PersonalFreq", "LastBasket","ItemKNN"}:
+            log = "logs/a3_r10_20261230_035512_gZzONE.log"
             dep = "Absolute-time controls only. Register ties, priority, input isolation and order masks."
             if p == "IC":
                 dep = (

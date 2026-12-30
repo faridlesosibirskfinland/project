@@ -1,0 +1,9 @@
+TASK=a3_recheck START=2026-12-30T03:54:18+00:00 LOG=logs/a3_recheck_20261230_035418_SMShTZ.log
+PURPOSE=recheck
++ export OPENBLAS_NUM_THREADS=1
++ OPENBLAS_NUM_THREADS=1
++ .venv/bin/ruff format --line-length 110 scripts/check_saved_rankings.py scripts/verify_saved_rankings.py
+2 files reformatted
++ .venv/bin/python -B scripts/check_saved_rankings.py
+PASS synthetic read-only ledger, tamper, decimal ordering, mask, repeated purchases, recall, discounted gain and paired bootstrap. No real predictions read.
+END=2026-12-30T03:54:20+00:00 STATUS=PASS EXIT=0

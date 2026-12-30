@@ -4169,7 +4169,7 @@
   "action": "Проверить сбор полных заказов и маску, изоляцию и единый каталог до допуска R10.",
   "dependency": "Absolute-time controls only. Register ties, priority, input isolation and order masks.",
   "release": null,
-  "log": "logs/a2_baskets_20261229_065558_k3ErHE.log"
+  "log": "logs/a3_r10_20261230_035512_gZzONE.log"
  },
  {
   "block": "R10/OR",
@@ -4183,7 +4183,7 @@
   "action": "Проверить сбор полных заказов и маску, изоляцию и единый каталог до допуска R10.",
   "dependency": "Absolute-time controls only. Register ties, priority, input isolation and order masks.",
   "release": null,
-  "log": "logs/a2_baskets_20261229_065558_k3ErHE.log"
+  "log": "logs/a3_r10_20261230_035512_gZzONE.log"
  },
  {
   "block": "R10/OR",
@@ -4197,7 +4197,7 @@
   "action": "Проверить сбор полных заказов и маску, изоляцию и единый каталог до допуска R10.",
   "dependency": "Absolute-time controls only. Register ties, priority, input isolation and order masks.",
   "release": null,
-  "log": "logs/a2_baskets_20261229_065558_k3ErHE.log"
+  "log": "logs/a3_r10_20261230_035512_gZzONE.log"
  },
  {
   "block": "R10/OR",
@@ -4208,10 +4208,10 @@
   "evidence": "project/FULL_STUDY_MATRIX.json#historical/R10/ItemKNN",
   "reason": "Агрегация по исходящим соседям. Проверить направление отсечения top-k и отдельные ветви R09/R11.",
   "owner": "developer",
-  "action": "Подключить полный цикл обучения, прогноза и оценки для R10/OR.",
-  "dependency": "Агрегация по исходящим соседям. Проверить направление отсечения top-k и отдельные ветви R09/R11.",
+  "action": "Проверить сбор полных заказов и маску, изоляцию и единый каталог до допуска R10.",
+  "dependency": "Absolute-time controls only. Register ties, priority, input isolation and order masks.",
   "release": null,
-  "log": "logs/start29_scope_20261229_045520_4JwmQZ.log"
+  "log": "logs/a3_r10_20261230_035512_gZzONE.log"
  },
  {
   "block": "R10/OR",
@@ -4253,7 +4253,7 @@
   "action": "Проверить сбор полных заказов и маску, изоляцию и единый каталог до допуска R10.",
   "dependency": "Absolute-time controls only. Register ties, priority, input isolation and order masks.",
   "release": null,
-  "log": "logs/a2_baskets_20261229_065558_k3ErHE.log"
+  "log": "logs/a3_r10_20261230_035512_gZzONE.log"
  },
  {
   "block": "R10/TF",
@@ -4267,7 +4267,7 @@
   "action": "Проверить сбор полных заказов и маску, изоляцию и единый каталог до допуска R10.",
   "dependency": "Absolute-time controls only. Register ties, priority, input isolation and order masks.",
   "release": null,
-  "log": "logs/a2_baskets_20261229_065558_k3ErHE.log"
+  "log": "logs/a3_r10_20261230_035512_gZzONE.log"
  },
  {
   "block": "R10/TF",
@@ -4281,7 +4281,7 @@
   "action": "Проверить сбор полных заказов и маску, изоляцию и единый каталог до допуска R10.",
   "dependency": "Absolute-time controls only. Register ties, priority, input isolation and order masks.",
   "release": null,
-  "log": "logs/a2_baskets_20261229_065558_k3ErHE.log"
+  "log": "logs/a3_r10_20261230_035512_gZzONE.log"
  },
  {
   "block": "R10/TF",
@@ -4292,10 +4292,10 @@
   "evidence": "project/FULL_STUDY_MATRIX.json#historical/R10/ItemKNN",
   "reason": "Агрегация по исходящим соседям. Проверить направление отсечения top-k и отдельные ветви R09/R11.",
   "owner": "developer",
-  "action": "Подключить полный цикл обучения, прогноза и оценки для R10/TF.",
-  "dependency": "Агрегация по исходящим соседям. Проверить направление отсечения top-k и отдельные ветви R09/R11.",
+  "action": "Проверить сбор полных заказов и маску, изоляцию и единый каталог до допуска R10.",
+  "dependency": "Absolute-time controls only. Register ties, priority, input isolation and order masks.",
   "release": null,
-  "log": "logs/start29_scope_20261229_045520_4JwmQZ.log"
+  "log": "logs/a3_r10_20261230_035512_gZzONE.log"
  },
  {
   "block": "R10/TF",
@@ -4337,7 +4337,7 @@
   "action": "Проверить сбор полных заказов и маску, изоляцию и единый каталог до допуска R10.",
   "dependency": "Relative order only. Separate chronology required before using absolute-time components.",
   "release": null,
-  "log": "logs/a2_baskets_20261229_065558_k3ErHE.log"
+  "log": "logs/a3_r10_20261230_035512_gZzONE.log"
  },
  {
   "block": "R10/IC",
@@ -4351,7 +4351,7 @@
   "action": "Проверить сбор полных заказов и маску, изоляцию и единый каталог до допуска R10.",
   "dependency": "Relative order only. Separate chronology required before using absolute-time components.",
   "release": null,
-  "log": "logs/a2_baskets_20261229_065558_k3ErHE.log"
+  "log": "logs/a3_r10_20261230_035512_gZzONE.log"
  },
  {
   "block": "R10/IC",
@@ -4365,7 +4365,7 @@
   "action": "Проверить сбор полных заказов и маску, изоляцию и единый каталог до допуска R10.",
   "dependency": "Relative order only. Separate chronology required before using absolute-time components.",
   "release": null,
-  "log": "logs/a2_baskets_20261229_065558_k3ErHE.log"
+  "log": "logs/a3_r10_20261230_035512_gZzONE.log"
  },
  {
   "block": "R10/IC",
@@ -4376,10 +4376,10 @@
   "evidence": "project/FULL_STUDY_MATRIX.json#historical/R10/ItemKNN",
   "reason": "Агрегация по исходящим соседям. Проверить направление отсечения top-k и отдельные ветви R09/R11.",
   "owner": "developer",
-  "action": "Подключить полный цикл обучения, прогноза и оценки для R10/IC.",
-  "dependency": "Агрегация по исходящим соседям. Проверить направление отсечения top-k и отдельные ветви R09/R11.",
+  "action": "Проверить сбор полных заказов и маску, изоляцию и единый каталог до допуска R10.",
+  "dependency": "Relative order only. Separate chronology required before using absolute-time components.",
   "release": null,
-  "log": "logs/start29_scope_20261229_045520_4JwmQZ.log"
+  "log": "logs/a3_r10_20261230_035512_gZzONE.log"
  },
  {
   "block": "R10/IC",

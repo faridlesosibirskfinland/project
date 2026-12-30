@@ -14199,6 +14199,10 @@
   "historical/R10/ItemKNN": {
    "contract": null,
    "files": {
+    "MAG_REAL/scripts/r10_evaluation.py": "6e3b9f73a904755498d53217ab20c568747d84216aa8abfd382a095ff342d850",
+    "MAG_REAL/scripts/r10_history.py": "bb7aa10d6adc8f1fa0a5a99df1de0f238b62970547d913b2f777c9e79891cbbd",
+    "MAG_REAL/scripts/r10_order_stream.py": "06c8fa5e0fb1cdbf7a8efc64195ca8d43e82391afca988765d1dcbd4d2257114",
+    "MAG_REAL/scripts/r11_study.py": "5b56fe3f8f6e1ed9465ccd07e83bd8c83e49d73d436e9e79bd7a0e81df348349",
     "checked/scripts/core.py": "2ea4ebc5dd6f8fc720022c193e10717231414bce8ebbdaab0c86c16fb9a4ce8b"
    },
    "historical": "checked/scripts/core.py#L197",
@@ -14210,6 +14214,8 @@
    "files": {
     "MAG_REAL/scripts/r10_evaluation.py": "6e3b9f73a904755498d53217ab20c568747d84216aa8abfd382a095ff342d850",
     "MAG_REAL/scripts/r10_history.py": "bb7aa10d6adc8f1fa0a5a99df1de0f238b62970547d913b2f777c9e79891cbbd",
+    "MAG_REAL/scripts/r10_order_stream.py": "06c8fa5e0fb1cdbf7a8efc64195ca8d43e82391afca988765d1dcbd4d2257114",
+    "MAG_REAL/scripts/r11_study.py": "5b56fe3f8f6e1ed9465ccd07e83bd8c83e49d73d436e9e79bd7a0e81df348349",
     "checked/scripts/core.py": "2ea4ebc5dd6f8fc720022c193e10717231414bce8ebbdaab0c86c16fb9a4ce8b"
    },
    "historical": "checked/scripts/core.py#L274",
@@ -14221,6 +14227,8 @@
    "files": {
     "MAG_REAL/scripts/r10_evaluation.py": "6e3b9f73a904755498d53217ab20c568747d84216aa8abfd382a095ff342d850",
     "MAG_REAL/scripts/r10_history.py": "bb7aa10d6adc8f1fa0a5a99df1de0f238b62970547d913b2f777c9e79891cbbd",
+    "MAG_REAL/scripts/r10_order_stream.py": "06c8fa5e0fb1cdbf7a8efc64195ca8d43e82391afca988765d1dcbd4d2257114",
+    "MAG_REAL/scripts/r11_study.py": "5b56fe3f8f6e1ed9465ccd07e83bd8c83e49d73d436e9e79bd7a0e81df348349",
     "checked/scripts/core.py": "2ea4ebc5dd6f8fc720022c193e10717231414bce8ebbdaab0c86c16fb9a4ce8b"
    },
    "historical": "checked/scripts/core.py#L190",
@@ -14232,6 +14240,8 @@
    "files": {
     "MAG_REAL/scripts/r10_evaluation.py": "6e3b9f73a904755498d53217ab20c568747d84216aa8abfd382a095ff342d850",
     "MAG_REAL/scripts/r10_history.py": "bb7aa10d6adc8f1fa0a5a99df1de0f238b62970547d913b2f777c9e79891cbbd",
+    "MAG_REAL/scripts/r10_order_stream.py": "06c8fa5e0fb1cdbf7a8efc64195ca8d43e82391afca988765d1dcbd4d2257114",
+    "MAG_REAL/scripts/r11_study.py": "5b56fe3f8f6e1ed9465ccd07e83bd8c83e49d73d436e9e79bd7a0e81df348349",
     "checked/scripts/core.py": "2ea4ebc5dd6f8fc720022c193e10717231414bce8ebbdaab0c86c16fb9a4ce8b"
    },
    "historical": "checked/scripts/core.py#L274",

@@ -1,0 +1,8 @@
+TASK=a3_historical_pins START=2026-12-30T03:53:25+00:00 LOG=logs/a3_historical_pins_20261230_035325_vxnmup.log
+PURPOSE=historical_pins
++ .venv/bin/python -B -
+A1 6c919f7349613a22a5ea36d31204edb55edc7077cfffa01e829725a8942a7841 19 ['artifact', 'artifact_sha256', 'config', 'coverage', 'method', 'metrics', 'params', 'seed', 'worker'] ['EASE', 'ItemKNN', 'iALS']
+private/b1aea65fbbf245b99ac62522546333ba/1.json {'catalog': 3706, 'eligible_targets': 836, 'eligible_users': 85, 'events': 1551, 'excluded': {'no_positive_history': 0, 'nonpositive': 715, 'outside_catalog': 0, 'seen': 0}, 'query_sha256': '3736c4f1b3681ba8540e4059f3f4824ac113b6d9410bb0c7d32bd9f008ae9205', 'train_users': 6038}
+A2 3248cfcd6952f1a4e3c9b7c19af936ad8e66145417bffdceb357012f9ca3d7af 29 ['artifact', 'artifact_sha256', 'config', 'coverage', 'method', 'metrics', 'params', 'seed', 'worker'] ['EASE', 'ItemKNN', 'iALS']
+private/ec9b3a8f777d407fac77c3272cfe87f0/1.json {'catalog': 4596, 'eligible_targets': 26670, 'eligible_users': 1348, 'events': 65328, 'excluded': {'no_history': 4940, 'outside': 524, 'seen': 22750}, 'pairs': 54884, 'query_sha256': 'a8b18b63876074b0cc1973b1cb4df85600ddca168acb8da18717af028fa6bfaf', 'train_users': 5691}
+END=2026-12-30T03:53:25+00:00 STATUS=PASS EXIT=0

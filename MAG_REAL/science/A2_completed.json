@@ -1,0 +1,840 @@
+{
+  "prediction_hashes": [
+    {
+      "method": "MostPopular",
+      "seed": 17,
+      "sha256": "f2bcef2f8f8f7870ef7bb7941eb5105f98f378aa7a41d860acb819d9323fcf1d"
+    },
+    {
+      "method": "ItemKNN",
+      "seed": 17,
+      "sha256": "266f12919527c1f5392f0e9f92289cfcf47ce13c1d829683d3a1b2c745090f23"
+    },
+    {
+      "method": "iALS",
+      "seed": 17,
+      "sha256": "fd79fe7b6b385c53898667ccae6dc93c25e31d54d855890399a60c29ea973817"
+    },
+    {
+      "method": "iALS",
+      "seed": 29,
+      "sha256": "a8b8043fc13137b1359ed9d0c266e6a93d9698d138e10a3c3932782d59f613d3"
+    },
+    {
+      "method": "iALS",
+      "seed": 43,
+      "sha256": "86bb33f8b23b2072192fe53ae9ba22cc95c39f8f698d1dc2ed6e4dff02adc7d3"
+    },
+    {
+      "method": "iALS",
+      "seed": 61,
+      "sha256": "3dfaed309b1716f40ea4d30bdeb5007a773546f284d73df43bbb97523adf7300"
+    },
+    {
+      "method": "iALS",
+      "seed": 89,
+      "sha256": "31787a6fc7c3510c6873a5576d52fbfb0f2745f3f23799ab6528924f7b3cbbdd"
+    },
+    {
+      "method": "EASE",
+      "seed": 17,
+      "sha256": "93b1e13a22f067e7b80ac84fa90281fe11306e874cdcfdd7ad915408abf994bb"
+    },
+    {
+      "method": "UserKNN",
+      "seed": 17,
+      "sha256": "1ef862bd4eb11746f52dffb25f60701bfa344bf7d770ff12d9858f43ad321ed7"
+    },
+    {
+      "method": "PureSVD",
+      "seed": 17,
+      "sha256": "f9e8ee9eea68be2d9474fc644802373d12d85b9186ec92b423c3daf5b909a49d"
+    },
+    {
+      "method": "PureSVD",
+      "seed": 29,
+      "sha256": "fc52f10157ae34cd6e45307d0fbfa19fca292691a222cfa34cbfa994d2f3ea28"
+    },
+    {
+      "method": "PureSVD",
+      "seed": 43,
+      "sha256": "c6f168c5b6c6e15164b95b029b22507f98e920a0a6fba33c2a359cb9ba3638ba"
+    },
+    {
+      "method": "PureSVD",
+      "seed": 61,
+      "sha256": "95babd24544b16468404e8538eb634571256c9bd65b6a4d9f32793c55eeb5f34"
+    },
+    {
+      "method": "PureSVD",
+      "seed": 89,
+      "sha256": "2f9c9460e3fc28eac501229a399fe80c8759713b0c952eff51f58a567fa0d70e"
+    }
+  ],
+  "native_receipt": {
+    "commit": "5b2bb6ce6e825d147c2524e476c61211810a005a",
+    "manifest_sha256": "d0da3a1f127c08e242c9dead2b9cbc09e4a849b4f6e29c09a8ce1f0e595cfcec",
+    "runtime_signature": "31de5f6f0c7ed3e64d6b2098579353f1b3a34ae77c31c3ed4945d6a368d228e3",
+    "environment_sha256": "49f4dcfede386547b96610089c6cea687a0db2c048a9db4c7b6f7641bece0aa6",
+    "source": "572e36277c2390fbfde10664750731e0a86f55e33470d91919085f0408e67bfb",
+    "run_id": "20b2672860ef453096bbc48013a6d90a"
+  },
+  "source_commit": "d6aea8e279703f3f06bfd0223884a6d880fe356e",
+  "status": "A2_EXECUTION_COMPLETE",
+  "audit_verified": true,
+  "owner_acceptance": "PENDING_OWNER_REVIEW",
+  "archive_sha256": "3463e166b83ff5febb7e54f74e1196be26118bb49afb4d39f84c6cd646f1899a",
+  "local_original": "logs/private/3463e166b83ff5febb7e54f74e1196be26118bb49afb4d39f84c6cd646f1899a.zip",
+  "crc_entries": 55,
+  "verification": {
+    "study_id": "ec9b3a8f777d407fac77c3272cfe87f0",
+    "state": "DONE",
+    "commit": "5b2bb6ce6e825d147c2524e476c61211810a005a",
+    "committed": 29,
+    "run": "STARTED",
+    "result_type": "INDEPENDENT_FINAL",
+    "status": "CONSISTENT_REQUIRES_OWNER_REVIEW",
+    "owner_accepted": false
+  },
+  "release_id": "MAG-A2-R01-OR-20261229",
+  "technical_sha256": "2fe5d3e1507fa80587df46d8d0ed499a31cd03f0c880590096043b48e278af2a",
+  "protocol_sha256": "879daea86c18a54771902dd24b9fac4e587447fb3c3c43f4d5f4a4f2bfef8f7f",
+  "native_status": "PASS_NATIVE_RELEASE",
+  "isolation": "appcontainer-no-capabilities",
+  "cells": [
+    [
+      "R01",
+      "OR",
+      "MostPopular"
+    ],
+    [
+      "R01",
+      "OR",
+      "ItemKNN"
+    ],
+    [
+      "R01",
+      "OR",
+      "iALS"
+    ],
+    [
+      "R01",
+      "OR",
+      "EASE"
+    ],
+    [
+      "R01",
+      "OR",
+      "UserKNN"
+    ],
+    [
+      "R01",
+      "OR",
+      "PureSVD"
+    ]
+  ],
+  "counts": [
+    685809,
+    51495,
+    65328
+  ],
+  "validation_coverage": {
+    "catalog": 4530,
+    "eligible_targets": 22155,
+    "eligible_users": 1147,
+    "events": 51495,
+    "excluded": {
+      "no_history": 6406,
+      "outside": 1441,
+      "seen": 16409
+    },
+    "pairs": 46411,
+    "query_sha256": "b99b17924beed887066d227362e2bea2413ec67011ca53f90aa855b44a8159eb",
+    "train_users": 5492
+  },
+  "validation_operations": 11,
+  "final_predictions": 14,
+  "metrics_csv": [
+    [
+      "task",
+      "profile",
+      "method",
+      "config",
+      "seed",
+      "metric",
+      "value"
+    ],
+    [
+      "R01",
+      "OR",
+      "MostPopular",
+      "fixed",
+      "17",
+      "validation/Recall@10",
+      "0.016333369347117613"
+    ],
+    [
+      "R01",
+      "OR",
+      "MostPopular",
+      "fixed",
+      "17",
+      "validation/nDCG@10",
+      "0.031830693529495406"
+    ],
+    [
+      "R01",
+      "OR",
+      "ItemKNN",
+      "primary",
+      "17",
+      "validation/Recall@10",
+      "0.047807571370938606"
+    ],
+    [
+      "R01",
+      "OR",
+      "ItemKNN",
+      "primary",
+      "17",
+      "validation/nDCG@10",
+      "0.06500462659692778"
+    ],
+    [
+      "R01",
+      "OR",
+      "ItemKNN",
+      "second",
+      "17",
+      "validation/Recall@10",
+      "0.046194135787116"
+    ],
+    [
+      "R01",
+      "OR",
+      "ItemKNN",
+      "second",
+      "17",
+      "validation/nDCG@10",
+      "0.0660050706436288"
+    ],
+    [
+      "R01",
+      "OR",
+      "iALS",
+      "primary",
+      "17",
+      "validation/Recall@10",
+      "0.032253572965368536"
+    ],
+    [
+      "R01",
+      "OR",
+      "iALS",
+      "primary",
+      "17",
+      "validation/nDCG@10",
+      "0.0450299826679688"
+    ],
+    [
+      "R01",
+      "OR",
+      "iALS",
+      "second",
+      "17",
+      "validation/Recall@10",
+      "0.03743279466145864"
+    ],
+    [
+      "R01",
+      "OR",
+      "iALS",
+      "second",
+      "17",
+      "validation/nDCG@10",
+      "0.04830547872348769"
+    ],
+    [
+      "R01",
+      "OR",
+      "EASE",
+      "primary",
+      "17",
+      "validation/Recall@10",
+      "0.05099383825090788"
+    ],
+    [
+      "R01",
+      "OR",
+      "EASE",
+      "primary",
+      "17",
+      "validation/nDCG@10",
+      "0.07221012866627541"
+    ],
+    [
+      "R01",
+      "OR",
+      "EASE",
+      "second",
+      "17",
+      "validation/Recall@10",
+      "0.05081057884607531"
+    ],
+    [
+      "R01",
+      "OR",
+      "EASE",
+      "second",
+      "17",
+      "validation/nDCG@10",
+      "0.07429619047141492"
+    ],
+    [
+      "R01",
+      "OR",
+      "UserKNN",
+      "primary",
+      "17",
+      "validation/Recall@10",
+      "0.040618596821884186"
+    ],
+    [
+      "R01",
+      "OR",
+      "UserKNN",
+      "primary",
+      "17",
+      "validation/nDCG@10",
+      "0.06224919153434504"
+    ],
+    [
+      "R01",
+      "OR",
+      "UserKNN",
+      "second",
+      "17",
+      "validation/Recall@10",
+      "0.03869934089140349"
+    ],
+    [
+      "R01",
+      "OR",
+      "UserKNN",
+      "second",
+      "17",
+      "validation/nDCG@10",
+      "0.06225554059848149"
+    ],
+    [
+      "R01",
+      "OR",
+      "PureSVD",
+      "primary",
+      "17",
+      "validation/Recall@10",
+      "0.04898368594881227"
+    ],
+    [
+      "R01",
+      "OR",
+      "PureSVD",
+      "primary",
+      "17",
+      "validation/nDCG@10",
+      "0.0707875725541564"
+    ],
+    [
+      "R01",
+      "OR",
+      "PureSVD",
+      "second",
+      "17",
+      "validation/Recall@10",
+      "0.046797506628917525"
+    ],
+    [
+      "R01",
+      "OR",
+      "PureSVD",
+      "second",
+      "17",
+      "validation/nDCG@10",
+      "0.06735155691672402"
+    ],
+    [
+      "R01",
+      "OR",
+      "MostPopular",
+      "fixed",
+      "17",
+      "final/Recall@10",
+      "0.01981474085645475"
+    ],
+    [
+      "R01",
+      "OR",
+      "MostPopular",
+      "fixed",
+      "17",
+      "final/nDCG@10",
+      "0.03420659066740209"
+    ],
+    [
+      "R01",
+      "OR",
+      "ItemKNN",
+      "second",
+      "17",
+      "final/Recall@10",
+      "0.04602395406273164"
+    ],
+    [
+      "R01",
+      "OR",
+      "ItemKNN",
+      "second",
+      "17",
+      "final/nDCG@10",
+      "0.07022396842726616"
+    ],
+    [
+      "R01",
+      "OR",
+      "iALS",
+      "second",
+      "17",
+      "final/Recall@10",
+      "0.03478343735225341"
+    ],
+    [
+      "R01",
+      "OR",
+      "iALS",
+      "second",
+      "17",
+      "final/nDCG@10",
+      "0.05244891418773408"
+    ],
+    [
+      "R01",
+      "OR",
+      "iALS",
+      "second",
+      "29",
+      "final/Recall@10",
+      "0.035546913064963534"
+    ],
+    [
+      "R01",
+      "OR",
+      "iALS",
+      "second",
+      "29",
+      "final/nDCG@10",
+      "0.053162813513042244"
+    ],
+    [
+      "R01",
+      "OR",
+      "iALS",
+      "second",
+      "43",
+      "final/Recall@10",
+      "0.03415810931696043"
+    ],
+    [
+      "R01",
+      "OR",
+      "iALS",
+      "second",
+      "43",
+      "final/nDCG@10",
+      "0.0534652056385392"
+    ],
+    [
+      "R01",
+      "OR",
+      "iALS",
+      "second",
+      "61",
+      "final/Recall@10",
+      "0.03240453357959922"
+    ],
+    [
+      "R01",
+      "OR",
+      "iALS",
+      "second",
+      "61",
+      "final/nDCG@10",
+      "0.051975535989434295"
+    ],
+    [
+      "R01",
+      "OR",
+      "iALS",
+      "second",
+      "89",
+      "final/Recall@10",
+      "0.03501266706399965"
+    ],
+    [
+      "R01",
+      "OR",
+      "iALS",
+      "second",
+      "89",
+      "final/nDCG@10",
+      "0.05326370879896807"
+    ],
+    [
+      "R01",
+      "OR",
+      "EASE",
+      "second",
+      "17",
+      "final/Recall@10",
+      "0.05142583816046017"
+    ],
+    [
+      "R01",
+      "OR",
+      "EASE",
+      "second",
+      "17",
+      "final/nDCG@10",
+      "0.07885137777600949"
+    ],
+    [
+      "R01",
+      "OR",
+      "UserKNN",
+      "second",
+      "17",
+      "final/Recall@10",
+      "0.04520790085254496"
+    ],
+    [
+      "R01",
+      "OR",
+      "UserKNN",
+      "second",
+      "17",
+      "final/nDCG@10",
+      "0.06830962982042436"
+    ],
+    [
+      "R01",
+      "OR",
+      "PureSVD",
+      "primary",
+      "17",
+      "final/Recall@10",
+      "0.04713368439897662"
+    ],
+    [
+      "R01",
+      "OR",
+      "PureSVD",
+      "primary",
+      "17",
+      "final/nDCG@10",
+      "0.07551557533295146"
+    ],
+    [
+      "R01",
+      "OR",
+      "PureSVD",
+      "primary",
+      "29",
+      "final/Recall@10",
+      "0.04713368439897662"
+    ],
+    [
+      "R01",
+      "OR",
+      "PureSVD",
+      "primary",
+      "29",
+      "final/nDCG@10",
+      "0.07551557533295146"
+    ],
+    [
+      "R01",
+      "OR",
+      "PureSVD",
+      "primary",
+      "43",
+      "final/Recall@10",
+      "0.04713368439897662"
+    ],
+    [
+      "R01",
+      "OR",
+      "PureSVD",
+      "primary",
+      "43",
+      "final/nDCG@10",
+      "0.07551557533295146"
+    ],
+    [
+      "R01",
+      "OR",
+      "PureSVD",
+      "primary",
+      "61",
+      "final/Recall@10",
+      "0.04713368439897662"
+    ],
+    [
+      "R01",
+      "OR",
+      "PureSVD",
+      "primary",
+      "61",
+      "final/nDCG@10",
+      "0.07551557533295146"
+    ],
+    [
+      "R01",
+      "OR",
+      "PureSVD",
+      "primary",
+      "89",
+      "final/Recall@10",
+      "0.04713368439897662"
+    ],
+    [
+      "R01",
+      "OR",
+      "PureSVD",
+      "primary",
+      "89",
+      "final/nDCG@10",
+      "0.07551557533295146"
+    ]
+  ],
+  "freeze": {
+    "protocol": "879daea86c18a54771902dd24b9fac4e587447fb3c3c43f4d5f4a4f2bfef8f7f",
+    "selected": {
+      "EASE": "second",
+      "ItemKNN": "second",
+      "MostPopular": "fixed",
+      "PureSVD": "primary",
+      "UserKNN": "second",
+      "iALS": "second"
+    },
+    "validation_sha256": "7f908992de9498d40d14bbfe7592e76d5301a4f829c80ef3dbbd6a2724cbf764"
+  },
+  "report": {
+    "citation": "Chen, D. (2012). Online Retail II. UCI Machine Learning Repository. https://doi.org/10.24432/C5CG6D. CC BY 4.0. Filtered purchases and binary interaction matrices.",
+    "comparisons": {
+      "EASE": {
+        "difference": 0.0446447871086074,
+        "interval": [
+          0.033472589490730474,
+          0.05620220263310128
+        ],
+        "n": 1348
+      },
+      "ItemKNN": {
+        "difference": 0.03601737775986407,
+        "interval": [
+          0.024724412259221475,
+          0.04779427795309439
+        ],
+        "n": 1348
+      },
+      "iALS": {
+        "difference": 0.01865664495814149,
+        "interval": [
+          0.010125533475151221,
+          0.027376932924820095
+        ],
+        "n": 1348
+      }
+    },
+    "coverage": {
+      "catalog": 4596,
+      "eligible_targets": 26670,
+      "eligible_users": 1348,
+      "events": 65328,
+      "excluded": {
+        "no_history": 4940,
+        "outside": 524,
+        "seen": 22750
+      },
+      "pairs": 54884,
+      "query_sha256": "a8b18b63876074b0cc1973b1cb4df85600ddca168acb8da18717af028fa6bfaf",
+      "train_users": 5691
+    },
+    "limitations": "Conditional on candidate grids and seeds. 1348 eligible final customers. Repeated purchases excluded. No convergence or general superiority claim. UserKNN and PureSVD exploratory. Later OR comparisons exploratory.",
+    "means": {
+      "EASE": {
+        "Recall@10": 0.05142583816046017,
+        "nDCG@10": 0.07885137777600949
+      },
+      "ItemKNN": {
+        "Recall@10": 0.04602395406273164,
+        "nDCG@10": 0.07022396842726616
+      },
+      "MostPopular": {
+        "Recall@10": 0.01981474085645475,
+        "nDCG@10": 0.03420659066740209
+      },
+      "PureSVD": {
+        "Recall@10": 0.04713368439897662,
+        "nDCG@10": 0.07551557533295146
+      },
+      "UserKNN": {
+        "Recall@10": 0.04520790085254496,
+        "nDCG@10": 0.06830962982042436
+      },
+      "iALS": {
+        "Recall@10": 0.03438113207555525,
+        "nDCG@10": 0.052863235625543584
+      }
+    },
+    "protocol_sha256": "879daea86c18a54771902dd24b9fac4e587447fb3c3c43f4d5f4a4f2bfef8f7f",
+    "repeats": [
+      {
+        "config": "fixed",
+        "method": "MostPopular",
+        "metrics": {
+          "Recall@10": 0.01981474085645475,
+          "nDCG@10": 0.03420659066740209
+        },
+        "seed": 17
+      },
+      {
+        "config": "second",
+        "method": "ItemKNN",
+        "metrics": {
+          "Recall@10": 0.04602395406273164,
+          "nDCG@10": 0.07022396842726616
+        },
+        "seed": 17
+      },
+      {
+        "config": "second",
+        "method": "iALS",
+        "metrics": {
+          "Recall@10": 0.03478343735225341,
+          "nDCG@10": 0.05244891418773408
+        },
+        "seed": 17
+      },
+      {
+        "config": "second",
+        "method": "iALS",
+        "metrics": {
+          "Recall@10": 0.035546913064963534,
+          "nDCG@10": 0.053162813513042244
+        },
+        "seed": 29
+      },
+      {
+        "config": "second",
+        "method": "iALS",
+        "metrics": {
+          "Recall@10": 0.03415810931696043,
+          "nDCG@10": 0.0534652056385392
+        },
+        "seed": 43
+      },
+      {
+        "config": "second",
+        "method": "iALS",
+        "metrics": {
+          "Recall@10": 0.03240453357959922,
+          "nDCG@10": 0.051975535989434295
+        },
+        "seed": 61
+      },
+      {
+        "config": "second",
+        "method": "iALS",
+        "metrics": {
+          "Recall@10": 0.03501266706399965,
+          "nDCG@10": 0.05326370879896807
+        },
+        "seed": 89
+      },
+      {
+        "config": "second",
+        "method": "EASE",
+        "metrics": {
+          "Recall@10": 0.05142583816046017,
+          "nDCG@10": 0.07885137777600949
+        },
+        "seed": 17
+      },
+      {
+        "config": "second",
+        "method": "UserKNN",
+        "metrics": {
+          "Recall@10": 0.04520790085254496,
+          "nDCG@10": 0.06830962982042436
+        },
+        "seed": 17
+      },
+      {
+        "config": "primary",
+        "method": "PureSVD",
+        "metrics": {
+          "Recall@10": 0.04713368439897662,
+          "nDCG@10": 0.07551557533295146
+        },
+        "seed": 17
+      },
+      {
+        "config": "primary",
+        "method": "PureSVD",
+        "metrics": {
+          "Recall@10": 0.04713368439897662,
+          "nDCG@10": 0.07551557533295146
+        },
+        "seed": 29
+      },
+      {
+        "config": "primary",
+        "method": "PureSVD",
+        "metrics": {
+          "Recall@10": 0.04713368439897662,
+          "nDCG@10": 0.07551557533295146
+        },
+        "seed": 43
+      },
+      {
+        "config": "primary",
+        "method": "PureSVD",
+        "metrics": {
+          "Recall@10": 0.04713368439897662,
+          "nDCG@10": 0.07551557533295146
+        },
+        "seed": 61
+      },
+      {
+        "config": "primary",
+        "method": "PureSVD",
+        "metrics": {
+          "Recall@10": 0.04713368439897662,
+          "nDCG@10": 0.07551557533295146
+        },
+        "seed": 89
+      }
+    ],
+    "result_type": "INDEPENDENT_FINAL"
+  },
+  "ials_ndcg_sample_sd": 0.0006269303126412629,
+  "intervals_include_zero": false,
+  "timing": {
+    "start": "2026-12-30T09:49:48+07:00",
+    "end": "2026-12-30T10:30:53+07:00",
+    "elapsed_seconds": 2465.0,
+    "sum_operation_seconds": 2463.8215395999996,
+    "max_worker_peak_bytes": 766017536
+  },
+  "limits": "Archive consistency only. Private predictions and truth absent. No unit-level or bootstrap recomputation. All three registered OR contrasts vs MostPopular have positive reported bounds. Conditional on masks, seeds and selection. No other comparisons inferred. Later OR additions exploratory."
+}

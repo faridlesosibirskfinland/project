@@ -1,0 +1,22 @@
+TASK=a3_complete START=2026-12-30T03:42:21+00:00 LOG=logs/a3_complete_20261230_034221_t1V2GX.log
+PURPOSE=complete
++ .venv/bin/ruff format --line-length 110 scripts/record_a2.py
+1 file reformatted
++ .venv/bin/python -B scripts/record_a2.py
+PureSVD five distinct artifact hashes, verify locally on Windows ['f9e8ee9eea68be2d9474fc644802373d12d85b9186ec92b423c3daf5b909a49d', 'fc52f10157ae34cd6e45307d0fbfa19fca292691a222cfa34cbfa994d2f3ea28', 'c6f168c5b6c6e15164b95b029b22507f98e920a0a6fba33c2a359cb9ba3638ba', '95babd24544b16468404e8538eb634571256c9bd65b6a4d9f32793c55eeb5f34', '2f9c9460e3fc28eac501229a399fe80c8759713b0c952eff51f58a567fa0d70e']
+A2_EXECUTION_COMPLETE {'study_id': 'ec9b3a8f777d407fac77c3272cfe87f0', 'state': 'DONE', 'commit': '5b2bb6ce6e825d147c2524e476c61211810a005a', 'committed': 29, 'run': 'STARTED', 'result_type': 'INDEPENDENT_FINAL', 'status': 'CONSISTENT_REQUIRES_OWNER_REVIEW', 'owner_accepted': False} {'start': '2026-12-30T09:49:48+07:00', 'end': '2026-12-30T10:30:53+07:00', 'elapsed_seconds': 2465.0, 'sum_operation_seconds': 2463.8215395999996, 'max_worker_peak_bytes': 766017536}
+SHA256 3463e166b83ff5febb7e54f74e1196be26118bb49afb4d39f84c6cd646f1899a CRC 55 11 validation, 14 predictions, 50 scores, 29 unique commits, iALS SD 0.0006269303126412629
+{'EASE': {'Recall@10': 0.05142583816046017, 'nDCG@10': 0.07885137777600949}, 'ItemKNN': {'Recall@10': 0.04602395406273164, 'nDCG@10': 0.07022396842726616}, 'MostPopular': {'Recall@10': 0.01981474085645475, 'nDCG@10': 0.03420659066740209}, 'PureSVD': {'Recall@10': 0.04713368439897662, 'nDCG@10': 0.07551557533295146}, 'UserKNN': {'Recall@10': 0.04520790085254496, 'nDCG@10': 0.06830962982042436}, 'iALS': {'Recall@10': 0.03438113207555525, 'nDCG@10': 0.052863235625543584}} {'EASE': {'difference': 0.0446447871086074, 'interval': [0.033472589490730474, 0.05620220263310128], 'n': 1348}, 'ItemKNN': {'difference': 0.03601737775986407, 'interval': [0.024724412259221475, 0.04779427795309439], 'n': 1348}, 'iALS': {'difference': 0.01865664495814149, 'interval': [0.010125533475151221, 0.027376932924820095], 'n': 1348}}
++ sha256sum MAG_REAL/science/A2_completed.json
+26f5ef46267b2cfca79c6d23f5b5ef53bfa338fd0880baa3213a44b4e5d19180  MAG_REAL/science/A2_completed.json
++ git grep -n -E 'seed=seed|seed=header|default_rng|standard_normal|run_worker\(' 5b2bb6c -- MAG_REAL/scripts/full_study_executor.py MAG_REAL/scripts/ranking_core.py MAG_REAL/scripts/release_runtime.py MAG_REAL/scripts/release_worker.py
++ tail -11
+5b2bb6c:MAG_REAL/scripts/full_study_executor.py:660:        worker = run_worker(self.state, deny, stop, method=method, params=params, seed=seed, view=view)
+5b2bb6c:MAG_REAL/scripts/full_study_executor.py:668:            seed=seed,
+5b2bb6c:MAG_REAL/scripts/ranking_core.py:103:    rng = np.random.default_rng(seed)
+5b2bb6c:MAG_REAL/scripts/ranking_core.py:128:            x, k=rank, return_singular_vectors="vh", v0=rng.standard_normal(min(n, m))
+5b2bb6c:MAG_REAL/scripts/release_runtime.py:86:def run_worker(state, deny, stop, *, method=None, params=None, seed=None, view=None):
+5b2bb6c:MAG_REAL/scripts/release_runtime.py:99:        request = dict(deny=list(map(str, deny)), method=method, params=params, seed=seed, bytes=8 * GIB)
+5b2bb6c:MAG_REAL/scripts/release_runtime.py:234:                result["isolation"] = run_worker(
+5b2bb6c:MAG_REAL/scripts/release_worker.py:59:    score = ranking_core.fit(method, x, seed=header["seed"], max_bytes=header["bytes"], **header["params"])
+END=2026-12-30T03:42:21+00:00 STATUS=PASS EXIT=0

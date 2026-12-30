@@ -64,6 +64,7 @@ def main():
             full=FullInputs(ROOT,path,study.plan)
             study.bind_selected()
             self.studies={"A3":study}
+            pilot=Pilot(ROOT,path)
 
         def select(self,edition):
             nonlocal study
@@ -79,7 +80,6 @@ def main():
             study=self.studies[edition]
             return dict(edition=edition)
 
-            pilot = Pilot(ROOT, path)
         def close(self):
             failures = []
             try:
